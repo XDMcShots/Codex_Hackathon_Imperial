@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
 import theme from "@/features/mental-support/mental-support.module.css";
@@ -15,12 +15,26 @@ export const dynamic = "force-dynamic";
 
 export const metadata = { title: "Personal Interview | Mental Support" };
 
-export default async function InterviewPage() {
+export default async function InterviewPage({
+  searchParams,
+}: Readonly<{
+  searchParams: Promise<Readonly<{ from?: string | string[] }>>;
+}>) {
   const cookieStore = await cookies();
   const principal = await resolveCurrentPrincipal(
     cookieStore.get(sessionCookieName)?.value,
   );
   if (!principal) redirect("/start");
+  const adaptiveEnabled =
+    principal.fictional &&
+    principal.authProvider === "demo" &&
+    localInterviewEnabled();
+  const { from } = await searchParams;
+  if (
+    (Array.isArray(from) ? from.includes("chat") : from === "chat") &&
+    !adaptiveEnabled
+  )
+    notFound();
 
   return (
     <main id="main-content" className={theme.theme}>
@@ -30,7 +44,7 @@ export default async function InterviewPage() {
       </header>
       <div className={styles.frame}>
         <h1>Personal Interview</h1>
-        {principal.fictional && localInterviewEnabled() ? (
+        {adaptiveEnabled ? (
           <AdaptiveInterview key={principal.id} principalId={principal.id} />
         ) : (
           <PersonalInterview key={principal.id} principalId={principal.id} />

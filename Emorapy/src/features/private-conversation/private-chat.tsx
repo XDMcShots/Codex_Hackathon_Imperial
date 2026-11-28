@@ -91,6 +91,7 @@ import {
   type PrivateRunKeyBinding,
 } from "./private-run-conflict";
 import { requestPrivateCommand } from "./private-run-request";
+import { PersonalChatInterview } from "./personal-chat-interview";
 import { PersonalChatModuleView } from "./personal-chat-module";
 import { PersonalChatTodo } from "./personal-chat-todo";
 
@@ -3395,6 +3396,24 @@ export function PrivateChat({
                           canRespond={
                             thread.status === "active" &&
                             thread.messages.at(-1)?.id === message.id
+                          }
+                        />
+                      ) : null}
+                      {!own &&
+                      personal &&
+                      inlineSupportModules &&
+                      message.personalInterviewAction ===
+                        "open_adaptive_interview" &&
+                      thread.status === "active" &&
+                      thread.contextMode === "ordinary" &&
+                      thread.messages.at(-1)?.id === message.id &&
+                      status === "idle" &&
+                      readStatus === "idle" ? (
+                        <PersonalChatInterview
+                          principalId={principal.id}
+                          messageId={message.id}
+                          focusComposer={() =>
+                            composer.current?.focus({ preventScroll: true })
                           }
                         />
                       ) : null}

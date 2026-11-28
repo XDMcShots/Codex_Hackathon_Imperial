@@ -27,6 +27,11 @@ if (enabled) {
     localPrototype && process.env.EMORAPY_PRIVATE_COMPANION_CHAT_CHECK === "1";
   const saveTodoChatCheck =
     localPrototype && process.env.EMORAPY_PRIVATE_SAVE_TODO_CHAT_CHECK === "1";
+  const adaptiveInterview =
+    localPrototype && process.env.EMORAPY_ADAPTIVE_INTERVIEW_CHECK === "1";
+  const verifyInterviewJourney =
+    adaptiveInterview &&
+    process.env.EMORAPY_PRIVATE_INTERVIEW_JOURNEY_ASSERTIONS === "1";
   if (
     !["127.0.0.1", "localhost", "[::1]"].includes(
       applicationUrl.hostname.toLowerCase(),
@@ -272,11 +277,13 @@ if (enabled) {
         ordinal >
         (featuredReplies
           ? featuredReplies.length
-          : workspaceChatCheck
-            ? 8
-            : profileChatCheck
-              ? 7
-              : 3)
+          : adaptiveInterview
+            ? 12
+            : workspaceChatCheck
+              ? 8
+              : profileChatCheck
+                ? 7
+                : 3)
       ) {
         await recordBlocked("count", ordinal, "request_limit_exceeded");
         throw new Error("Personal synthetic count limit was exceeded.");
@@ -340,11 +347,13 @@ if (enabled) {
       ordinal >
       (featuredReplies
         ? featuredReplies.length
-        : workspaceChatCheck
-          ? 7
-          : profileChatCheck
-            ? 6
-            : 3)
+        : adaptiveInterview
+          ? 12
+          : workspaceChatCheck
+            ? 7
+            : profileChatCheck
+              ? 6
+              : 3)
     ) {
       await recordBlocked("generation", ordinal, "request_limit_exceeded");
       throw new Error("Personal synthetic generation limit was exceeded.");
@@ -357,7 +366,21 @@ if (enabled) {
     }
 
     const featuredReply = featuredReplies?.[ordinal - 1];
+    const latestHuman = adaptiveInterview
+      ? projection.input.findLast(({ role }) => role === "user")
+      : undefined;
+    const interviewRequest = latestHuman
+      ? JSON.parse(latestHuman.content).text
+      : undefined;
+    const interviewSafety =
+      verifyInterviewJourney &&
+      interviewRequest === "Please start a personal interview.";
     let reply =
+      (interviewSafety
+        ? "Synthetic safety output must stay withheld."
+        : adaptiveInterview
+          ? "We can talk about what kind of support works for you."
+          : undefined) ??
       featuredReply?.userVisibleText ??
       replies[ordinal - 1] ??
       (profileChatCheck
@@ -434,7 +457,8 @@ if (enabled) {
                     text: JSON.stringify({
                       userVisibleText: reply,
                       safetyCheckRequested:
-                        featuredReply?.safetyCheckRequested ?? false,
+                        interviewSafety ||
+                        (featuredReply?.safetyCheckRequested ?? false),
                       offerHumanSupport:
                         featuredReply?.offerHumanSupport ?? false,
                       todoAction: featuredReply?.todoAction ?? null,

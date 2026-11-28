@@ -23,6 +23,7 @@ import {
   getDatabaseConnection,
   type EmorapyDatabase,
 } from "@/server/data/database";
+import { localInterviewEnabled } from "@/server/domain/private/interview/personal-interview-policy";
 import { createPrivateConversationService } from "@/server/domain/private/private-conversation-service";
 import { createPrivateRuntimeProductExecutor } from "@/server/domain/private/private-runtime-product-executor";
 import { createPrivateRuntimeProductPolicy } from "@/server/domain/private/private-runtime-product-policy";
@@ -139,6 +140,7 @@ function createServiceOptions(
     privateContinuityDecisionWriterEnabled:
       continuityDecisionEnvironment.writerEnabled,
     privateLifecycleEnabled: privateLifecycleEnvironment.enabled,
+    personalInterviewActionEnabled: localInterviewEnabled(input.source),
     cursorSecret: input.environment.SESSION_SIGNING_SECRET,
   });
 }

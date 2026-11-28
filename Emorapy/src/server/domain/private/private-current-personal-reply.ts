@@ -22,7 +22,7 @@ export async function readCurrentPersonalReplyUsing(
   database: EmorapyDatabase | Transaction,
   namespace: string,
   input: PersonalReplySelection & { principalId: string },
-  purpose: "avatar" | "avatar-live" | "todo",
+  purpose: "avatar" | "avatar-live" | "todo" | "interview",
   lock = false,
 ) {
   const thread = privateThreads;

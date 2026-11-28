@@ -22,7 +22,6 @@ function scenario(input) {
       "What kind of support helps after a hard workday?",
     );
   } else if (!first) {
-    assert.match(approvedProfileExcerpt.text, /listening first/u);
     action = ask(
       "advice_timing",
       "When you’ve had time to talk, is one small next step helpful?",

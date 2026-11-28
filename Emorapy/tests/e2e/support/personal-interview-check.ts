@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { chromium, expect } from "@playwright/test";
 
 import {
@@ -39,7 +40,7 @@ function getPolicy(fixture: PrivateRuntimeApplicationFixture) {
   );
 }
 
-async function qualifyAdaptiveInterview(
+export async function qualifyAdaptiveInterview(
   fixture: PrivateRuntimeApplicationFixture,
 ) {
   const { profile } = getPolicy(fixture);
@@ -86,6 +87,8 @@ type ProviderReceipt = {
   };
 };
 
+const interviewRequest = "Could you interview me about my support preferences?";
+const withheldInterviewRequest = "Please start a personal interview.";
 const focus = "Help after hard workdays";
 const selected = "After hard workdays, I prefer listening first.";
 const privateDetail = "Unselected fictional detail PROFILE-PRIVATE-304.";
@@ -99,6 +102,7 @@ const edited =
   "After hard workdays, ask before switching from listening to advice.";
 const documentPath = "/api/support-workspace?view=document";
 const permissionPath = "/api/support-workspace?view=profile-chat";
+const apiTokenRefillDelayMs = 600;
 
 export async function verifyAdaptiveInterview(
   origin: string,
@@ -106,8 +110,8 @@ export async function verifyAdaptiveInterview(
   receiptsDirectory: string,
 ) {
   type Headers = Record<string, string>;
-  function request(path: string, headers: Headers = {}, body?: unknown) {
-    return fetch(`${origin}${path}`, {
+  async function request(path: string, headers: Headers = {}, body?: unknown) {
+    const init: RequestInit = {
       headers: {
         ...headers,
         ...(body === undefined
@@ -117,9 +121,17 @@ export async function verifyAdaptiveInterview(
       ...(body === undefined
         ? {}
         : { method: "POST", body: JSON.stringify(body) }),
-      signal: AbortSignal.timeout(60_000),
       redirect: "error",
-    });
+    };
+    for (let attempt = 0; ; attempt += 1) {
+      const response = await fetch(`${origin}${path}`, {
+        ...init,
+        signal: AbortSignal.timeout(60_000),
+      });
+      if (response.status !== 429 || attempt === 3) return response;
+      await response.body?.cancel();
+      await delay(apiTokenRefillDelayMs);
+    }
   }
   async function success<T>(response: Response): Promise<T> {
     const payload = (await response.json()) as {
@@ -201,6 +213,7 @@ export async function verifyAdaptiveInterview(
   await allowPriorNote(seeded);
 
   const browser = await chromium.launch();
+  let acceptedInvitation: { threadId: string; messageId: string } | undefined;
   let interviewSession: InterviewView | undefined;
   let savedProfile: MemoryDocument | undefined;
   let confirmedGrant: ProfileChatSetting | undefined;
@@ -238,6 +251,7 @@ export async function verifyAdaptiveInterview(
     });
 
     await expect(checkbox).not.toBeChecked();
+    await expect(page.getByLabel("Focus (optional)")).toHaveValue("");
     await page.getByLabel("Focus (optional)").fill(focus);
     await start.click();
     await page
@@ -259,7 +273,98 @@ export async function verifyAdaptiveInterview(
     ).toBeVisible();
     assert.deepEqual(await readProfile(), seeded);
 
-    await page.reload();
+    const interviewWire = join(receiptsDirectory, "interview-requests.jsonl");
+    const wireBeforeChat = await readFile(interviewWire, "utf8");
+    await page.goto(`${origin}/private`);
+
+    const invitation = page.getByRole("group", {
+      name: "Personal Interview invitation",
+    });
+    const openInterview = invitation.getByRole("link", {
+      name: "Open Personal Interview",
+    });
+    const composer = page.getByLabel("Message your companion");
+    const sendChatMessage = page.getByRole("button", {
+      name: "Send",
+      exact: true,
+    });
+    async function sendChat(text: string) {
+      await composer.fill(text);
+      const [response] = await Promise.all([
+        page.waitForResponse(
+          (response) =>
+            response.request().method() === "POST" &&
+            /\/api\/private\/threads\/[^/]+\/runs$/u.test(
+              new URL(response.url()).pathname,
+            ),
+        ),
+        sendChatMessage.click(),
+      ]);
+      const path = new URL(response.url()).pathname.replace(/\/runs$/u, "");
+      const readback = await success<PrivateThreadReadModel>(
+        await request(path, owner),
+      );
+      assert.equal(response.status(), 200);
+      assert.equal(readback.latestRun?.status, "validated");
+      return { path, readback };
+    }
+
+    const invited = await sendChat(interviewRequest);
+    const invitedReply = invited.readback.messages.at(-1)!;
+    assert.equal(invitedReply.authorType, "private_ai");
+    assert.equal(
+      invitedReply.personalInterviewAction,
+      "open_adaptive_interview",
+    );
+    const { rows: publication } = await fixture.connection.pool.query(
+      "select state from private_runtime_publications where fixture_namespace = $1 and output_message_id = $2",
+      [fixture.fixtureNamespace, invitedReply.id],
+    );
+    assert.deepEqual(publication, [{ state: "published" }]);
+    assert.equal((await request(invited.path, nonOwner)).status, 404);
+
+    await expect(openInterview).toBeVisible();
+    await invitation.getByRole("button", { name: "No thanks" }).click();
+    await expect(invitation).toHaveCount(0);
+    const chatPage = `${origin}/private?thread=${invited.readback.id}`;
+    await page.goto(chatPage);
+    await composer.fill("Not now.");
+    await expect(sendChatMessage).toBeEnabled();
+    await expect(invitation).toHaveCount(0);
+
+    const declined = await sendChat("Not now.");
+    assert.equal(
+      declined.readback.messages.some(
+        (message) => message.personalInterviewAction,
+      ),
+      false,
+    );
+    await expect(invitation).toHaveCount(0);
+
+    const renewed = await sendChat(interviewRequest);
+    const renewedReply = renewed.readback.messages.at(-1)!;
+    assert.notEqual(renewedReply.id, invitedReply.id);
+    assert.equal(
+      renewedReply.personalInterviewAction,
+      "open_adaptive_interview",
+    );
+    assert.equal(
+      renewed.readback.messages.filter(
+        (message) => message.personalInterviewAction,
+      ).length,
+      1,
+    );
+    acceptedInvitation = {
+      threadId: renewed.readback.id,
+      messageId: renewedReply.id,
+    };
+    await openInterview.click();
+    await expect(page).toHaveURL(`${origin}/interview?from=chat`);
+    assert.equal(await readFile(interviewWire, "utf8"), wireBeforeChat);
+    await expect(checkbox).not.toBeChecked();
+    await expect(page.getByLabel("Focus (optional)")).toHaveValue("");
+    assert.deepEqual(await readProfile(), seeded);
+
     await page.getByLabel("Focus (optional)").fill(focus);
     await checkbox.check();
     const profile = page.getByLabel("Select the text you want to share");
@@ -344,12 +449,22 @@ export async function verifyAdaptiveInterview(
       latest.markdown.replace(selected, edited),
     );
     assert.equal((await readGrant()).selection, null);
-    await page
-      .getByRole("button", {
-        name: "Allow Personal Chat to use this note",
-        exact: true,
-      })
-      .click();
+    const refreshChatPermission = page.getByRole("button", {
+      name: "Refresh Chat permission",
+      exact: true,
+    });
+    if (await refreshChatPermission.isVisible()) {
+      await delay(apiTokenRefillDelayMs);
+      await refreshChatPermission.click();
+    }
+    const allowChat = page.getByRole("button", {
+      name: "Allow Personal Chat to use this note",
+      exact: true,
+    });
+    await expect(allowChat).toBeVisible();
+    // The fixture's authenticated API bucket replenishes two tokens per second.
+    await delay(apiTokenRefillDelayMs);
+    await allowChat.click();
     await expect(
       page
         .getByRole("status")
@@ -362,6 +477,8 @@ export async function verifyAdaptiveInterview(
       text: edited,
     });
 
+    // Reloading runs an authenticated freshness check before the safety turn.
+    await delay(apiTokenRefillDelayMs * 3);
     await page.reload();
     await page.getByLabel("Focus (optional)").fill("Synthetic safety scenario");
     await start.click();
@@ -376,7 +493,9 @@ export async function verifyAdaptiveInterview(
     await browser.close();
   }
 
-  assert(interviewSession && savedProfile && confirmedGrant);
+  assert(
+    acceptedInvitation && interviewSession && savedProfile && confirmedGrant,
+  );
   const wirePath = join(receiptsDirectory, "interview-requests.jsonl");
   const wire = (await readFile(wirePath, "utf8"))
     .trim()
@@ -393,6 +512,10 @@ export async function verifyAdaptiveInterview(
     assert.deepEqual(count.session, generation.session);
     assert.equal(
       JSON.stringify(generation.request).includes(privateDetail),
+      false,
+    );
+    assert.equal(
+      JSON.stringify(generation.request).includes(interviewRequest),
       false,
     );
   }
@@ -481,13 +604,10 @@ export async function verifyAdaptiveInterview(
   );
   assert.deepEqual(interviewMessages, []);
 
+  const threadPath = `/api/private/threads/${acceptedInvitation.threadId}`;
   const thread = await success<PrivateThreadReadModel>(
-    await fetch(`${origin}/api/private/threads`, {
-      method: "POST",
-      headers: { ...owner, "Idempotency-Key": randomUUID() },
-    }),
+    await request(threadPath, owner),
   );
-  const threadPath = `/api/private/threads/${thread.id}`;
   const { messageId } = await success<{ messageId: string }>(
     await request(`${threadPath}/messages`, owner, {
       text: "Can you help me after a hard workday?",
@@ -507,6 +627,32 @@ export async function verifyAdaptiveInterview(
   );
   assert.equal(chat.latestRun?.status, "validated");
   assert.equal(chat.messages.at(-1)?.authorType, "private_ai");
+  assert.equal(
+    chat.messages.some((message) => message.personalInterviewAction),
+    false,
+  );
+
+  const { messageId: withheldSourceId } = await success<{ messageId: string }>(
+    await request(`${threadPath}/messages`, owner, {
+      text: withheldInterviewRequest,
+      clientMessageId: randomUUID(),
+      expectedThreadVersion: chat.version,
+    }),
+  );
+  const withheld = await success<PrivateThreadReadModel>(
+    await request(
+      `${threadPath}/runs`,
+      { ...owner, "Idempotency-Key": randomUUID() },
+      { sourceMessageId: withheldSourceId, taskId: "AI-PRI-CONVERSE-001" },
+    ),
+  );
+  assert.equal(withheld.latestRun?.status, "withheld");
+  assert.equal(withheld.latestRun?.failureKind, "safety_signal");
+  assert.equal(withheld.messages.at(-1)?.authorType, "human");
+  assert.equal(
+    withheld.messages.some((message) => message.personalInterviewAction),
+    false,
+  );
 
   const files = (await readdir(receiptsDirectory)).filter((name) =>
     name.startsWith("pid-"),
@@ -515,12 +661,19 @@ export async function verifyAdaptiveInterview(
     await Promise.all(
       files.map((name) => readFile(join(receiptsDirectory, name), "utf8")),
     )
-  ).flatMap((file) =>
-    file
-      .trim()
-      .split("\n")
-      .map((line) => JSON.parse(line)),
-  );
+  )
+    .flatMap((file) =>
+      file
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line)),
+    )
+    .filter(({ request }) => {
+      const trigger = request?.input.findLast(
+        ({ role }: { role: string }) => role === "user",
+      );
+      return trigger && JSON.parse(trigger.content).sourceId === messageId;
+    });
   assert.deepEqual(
     ordinary.map(({ kind }) => kind),
     ["count", "generation"],
@@ -547,6 +700,7 @@ export async function verifyAdaptiveInterview(
     status: "pass",
     databaseMajor: fixture.databaseMajor,
     fixtureNamespace: fixture.fixtureNamespace,
+    acceptedInvitation,
     interviewSession: interviewSession.sessionId,
     interviewProfileDigest: profile.digest,
     sameTopicFollowUp: {
@@ -571,6 +725,11 @@ export async function verifyAdaptiveInterview(
       "edited correction readback",
       "independent Chat grant",
       "shared safety outcome",
+      "published Chat reply provides a fresh Interview invitation",
+      "dismissal survives navigation and later replies remove earlier actions",
+      "foreign Chat thread excluded",
+      "open has no Interview request or Profile write",
+      "ordinary and safety-withheld Chat replies have no Interview action",
       "ordinary Chat prompt and separate history",
     ],
   };

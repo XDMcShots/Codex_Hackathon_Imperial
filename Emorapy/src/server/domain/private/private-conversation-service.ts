@@ -130,6 +130,7 @@ type Options = Readonly<{
   privateContinuityDecisionWriterEnabled?: boolean;
   privateContinuityDecisionPolicyAvailable?: boolean;
   privateLifecycleEnabled?: boolean;
+  personalInterviewActionEnabled?: boolean;
   cursorSecret?: string;
 }>;
 
@@ -295,6 +296,7 @@ export function createPrivateConversationService(options: Options) {
         fixtureNamespace: options.fixtureNamespace,
         cursorSecret: options.cursorSecret,
         privateLifecycleEnabled,
+        personalInterviewActionEnabled: options.personalInterviewActionEnabled === true,
       })
     : null;
   const activeConversationSources = new Map<

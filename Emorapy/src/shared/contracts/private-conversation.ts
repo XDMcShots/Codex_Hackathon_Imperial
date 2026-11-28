@@ -25,6 +25,7 @@ export type PrivateMessageReadModel = Readonly<{
   content: string;
   personalChatModule?: PersonalChatModule;
   personalTodoAction?: PersonalTodoAction;
+  personalInterviewAction?: "open_adaptive_interview";
   createdAt: string;
   rememberedContext: readonly Readonly<{
     itemId: string;

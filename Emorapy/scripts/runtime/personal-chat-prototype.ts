@@ -33,6 +33,7 @@ import { verifyPersonalChatTodoSave } from "../../tests/e2e/support/private-runt
 
 import {
   adaptiveInterviewEnvironment,
+  qualifyAdaptiveInterview,
   verifyAdaptiveInterview,
 } from "../../tests/e2e/support/personal-interview-check";
 
@@ -52,6 +53,7 @@ const { values } = parseArgs({
     "openai-live": { type: "boolean" },
     "check-profile-chat": { type: "boolean" },
     "check-adaptive-interview": { type: "boolean" },
+    "adaptive-interview": { type: "boolean" },
     "check-todo-chat": { type: "boolean" },
     "check-workspace-chat": { type: "boolean" },
     "check-companion-chat": { type: "boolean" },
@@ -59,6 +61,8 @@ const { values } = parseArgs({
   },
 });
 const checkAdaptiveInterview = values["check-adaptive-interview"];
+const adaptiveInterview =
+  checkAdaptiveInterview || values["adaptive-interview"];
 const checkProfileChat = values["check-profile-chat"];
 const checkTodoChat = values["check-todo-chat"];
 const checkWorkspaceChat = values["check-workspace-chat"];
@@ -69,9 +73,13 @@ const focusedChecks = [checkAdaptiveInterview, checkProfileChat, checkTodoChat, 
 );
 assert(focusedChecks.length <= 1, "Choose one focused Chat check.");
 assert(
+  !values["adaptive-interview"] || (!values.check && focusedChecks.length === 0),
+  "Choose the interactive Interview demo or one verification mode.",
+);
+assert(
   !(values["avatar-live"] && values["avatar-simulation"]) &&
     (!(values["avatar-live"] || values["avatar-simulation"]) ||
-      focusedChecks.length === 0),
+      (focusedChecks.length === 0 && !adaptiveInterview)),
   "Choose one Avatar mode with the ordinary Personal Chat fixture.",
 );
 const useOpenAI = Boolean(values["openai-live"]);
@@ -648,12 +656,15 @@ async function main() {
       appOrigin: origin,
       ...(localOpenAI ? { localOpenAI } : {}),
     });
+    if (adaptiveInterview && !checkAdaptiveInterview) {
+      await qualifyAdaptiveInterview(fixture);
+    }
     const preload = pathToFileURL(
       join(
         projectRoot,
         useOpenAI
           ? "scripts/runtime/personal-chat-openai-preload.mjs"
-          : checkAdaptiveInterview
+          : adaptiveInterview
             ? "tests/e2e/support/personal-interview-provider-preload.mjs"
             : "tests/e2e/support/private-runtime-provider-preload.mjs",
       ),
@@ -677,7 +688,10 @@ async function main() {
         env: {
           ...baseEnvironment,
           ...fixture.appEnvironment,
-          ...(checkAdaptiveInterview ? adaptiveInterviewEnvironment : {}),
+          ...(adaptiveInterview ? adaptiveInterviewEnvironment : {}),
+          ...(checkAdaptiveInterview
+            ? { EMORAPY_PRIVATE_INTERVIEW_JOURNEY_ASSERTIONS: "1" }
+            : {}),
           SUPPORT_WORKSPACE_ROOT: supportWorkspaceRoot,
           NODE_ENV: "development",
           // Next's development advisory check is skipped in offline checks.
@@ -764,12 +778,15 @@ async function main() {
       await verifyCompanionChat(origin, fixture, receipts);
     } else if (checkSaveTodoChat) {
       await verifyPersonalChatTodoSave(origin, fixture);
-    } else if (!values["avatar-live"] || values.check) {
+    } else if (
+      !adaptiveInterview &&
+      (!values["avatar-live"] || values.check)
+    ) {
       await verifyPersonalTurn(origin, fixture, receipts);
     }
     if (!values.check && !focusedChecks.length && !shutdown.signal.aborted) {
       console.log(
-        `Personal Chat prototype (${useOpenAI ? "live OpenAI" : "synthetic model"}): ${origin}/start · fictional accounts and replies only · Ctrl+C to stop`,
+        `Personal Chat${adaptiveInterview ? " and Interview" : ""} prototype (${useOpenAI ? "live OpenAI" : "synthetic model"}): ${origin}/start · fictional accounts and replies only · Ctrl+C to stop`,
       );
       await Promise.race([
         childExit.then(() => {

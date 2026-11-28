@@ -23,6 +23,8 @@ import {
 } from "@/server/domain/private/private-conversation-read-cursor";
 import { privateConversationRunSafetyPrecedence } from "@/server/domain/private/private-conversation-run-order";
 import { hasVisiblePrivateReply } from "@/server/domain/private/private-conversation-recovery-read";
+import { isPersonalInterviewRequest } from "@/server/domain/private/interview/personal-interview-request";
+import { readCurrentPersonalReplyUsing } from "@/server/domain/private/private-current-personal-reply";
 import { readPersonalTodoActionUsing } from "@/server/domain/private/private-personal-chat-todo";
 import { ApplicationError } from "@/shared/contracts/application-error";
 import { isAmbiguousPrivateConversationFailure } from "@/shared/contracts/private-conversation";
@@ -46,6 +48,7 @@ type Options = Readonly<{
   fixtureNamespace: string;
   cursorSecret: string;
   privateLifecycleEnabled: boolean;
+  personalInterviewActionEnabled?: boolean;
 }>;
 
 type PrivateReadTransaction = Parameters<
@@ -550,6 +553,31 @@ export function createPrivateConversationReadService(options: Options) {
               },
             )
           : undefined;
+        const interviewReply =
+          options.personalInterviewActionEnabled &&
+          thread.status === "active" &&
+          thread.contextMode === "ordinary" &&
+          latest?.authorType === "private_ai" &&
+          !latest.personalChatModule
+            ? await readCurrentPersonalReplyUsing(
+                transaction,
+                options.fixtureNamespace,
+                {
+                  principalId: ownerUserId,
+                  threadId,
+                  threadVersion: thread.version,
+                  segmentId: thread.currentContextSegmentId,
+                  messageId: latest.id,
+                  messageVersion: latest.version,
+                },
+                "interview",
+              )
+            : undefined;
+        const interviewActionMessageId =
+          interviewReply &&
+          isPersonalInterviewRequest(interviewReply.sourceContent)
+            ? interviewReply.id
+            : undefined;
         const [competingActiveThread] =
           thread.status === "archived"
             ? await transaction
@@ -604,6 +632,9 @@ export function createPrivateConversationReadService(options: Options) {
               : {}),
             ...(message.id === latest?.id && todoAction
               ? { personalTodoAction: todoAction }
+              : {}),
+            ...(message.id === interviewActionMessageId
+              ? { personalInterviewAction: "open_adaptive_interview" as const }
               : {}),
             createdAt: message.createdAt.toISOString(),
             rememberedContext: message.modelRunId
