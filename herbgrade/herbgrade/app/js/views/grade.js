@@ -102,7 +102,7 @@ function jarSVG(c) {
     <path d="M72 168 Q180 158 288 168 V352 Q180 342 72 352Z" fill="url(#paper)"/>
     <path d="M72 168 Q180 158 288 168" fill="none" stroke="#1D2C55" stroke-width="3"/>
     <path d="M72 352 Q180 342 288 352" fill="none" stroke="#1D2C55" stroke-width="3"/>
-    <text x="96" y="196" class="lbl-text" font-size="11" fill="#4B5A7C">HerbGrade, Thailand</text>
+    <text x="96" y="196" class="lbl-text" font-size="11" fill="#4B5A7C">HerbGrade · Demo batch</text>
     <text x="96" y="222" class="lbl-title" font-size="${titleSize}">${esc(scheme.product)}</text>
     <text x="96" y="240" class="lbl-text" font-size="11.5" font-style="italic" fill="#4B5A7C">${esc(plant.binomial)}</text>
     <!-- seal -->
@@ -131,12 +131,12 @@ function resultHtml(c) {
   const kitchen = directDishes.length
     ? `Used in ${directDishes.slice(0, 3).join(', ')}${directDishes.length > 3 ? ` and ${directDishes.length - 3} more dishes` : ''}.`
     : `${(plant.foodPreparation || 'Traditional Thai food plant').replace(/[.\s]+$/, '')}.`;
-  return `<div class="shelf">${jarSVG(c)}</div>
+  return `<div class="shelf"><div class="batch-preview-title">Product label <span>Demo batch</span></div>${jarSVG(c)}</div>
     <div class="scan" aria-live="polite">
       ${codePattern(hash(s.lot))}
       <div>
         <div style="font-weight:600">${band.level === 0 ? 'Below the lowest grade' : `Grade ${esc(band.label)}`}</div>
-        <p class="note">This lot measured ${esc(s.value)} ${esc(unit)} of ${esc(plant.marker)}. Scanning the jar opens this lot's certificate.</p>
+        <p class="note">This lot measured ${esc(s.value)} ${esc(unit)} of ${esc(plant.marker)}. The label shows the grade for this demo batch.</p>
         <div class="meta" style="margin-top:10px">
           <div><div class="k">Origin</div>Province to be set</div>
           <div><div class="k">Lab</div>Accredited lab to be set</div>
@@ -160,10 +160,19 @@ export function render(c) {
   const { s, scheme, plant, unit } = current(c);
   const herbs = Object.keys(c.data.grading.schemes).map((id) => [id, `${plantName(c.data.plantById.get(id))}: ${c.data.grading.schemes[id].product}`]);
   return `
-    <header class="page-head"><h1>Grade a batch<span class="th" lang="th">ให้เกรดผลิตภัณฑ์ตามสารสำคัญ</span></h1>
-      <p>Enter the lab result for a lot. The jar's grade seal and the trace printed on its label update as you type. Grade bands are demo values from config/grading.json.</p></header>
-    <div class="grade">
+    <header class="batch-cover">
+      <div class="batch-intro">
+        <p class="batch-section">Grade a batch <span lang="th">/ ให้เกรดผลิตภัณฑ์</span></p>
+        <h1>${esc(scheme.product)}</h1>
+        <p class="batch-species"><i>${esc(plant.binomial)}</i> <span lang="th">${esc(plant.thai)}</span></p>
+      </div>
+      ${s.herb === 'boesenbergia-rotunda'
+        ? '<img src="assets/krachai.jpg" alt="Illustrative portrait of Thai fingerroot with golden cut rhizomes">'
+        : `<div class="batch-symbol" aria-hidden="true">${esc(scheme.code)}</div>`}
+    </header>
+    <div class="grade batch-workbench">
       <div class="card lot">
+        <h2>Batch details</h2>
         <label>Herb and product
           <select class="select" data-change="herb">${options(herbs, s.herb)}</select></label>
         <label>Lot ID
@@ -173,7 +182,7 @@ export function render(c) {
         <div><div class="note" style="font-weight:600;margin-bottom:6px">Grade bands (demo)</div>
           <div class="bands" id="grade-bands">${bandsHtml(c)}</div></div>
         ${methodHtml(plant)}
-        <p class="note">The marker for ${esc(plantName(plant))} is set in config/plants_extra.json${plant.markerSource ? ` or taken from evidence record ${esc(plant.markerSource)}` : ''}. The product name "${esc(scheme.product)}" is set in config/grading.json.</p>
+
       </div>
       <div id="grade-result">${resultHtml(c)}</div>
     </div>`;
