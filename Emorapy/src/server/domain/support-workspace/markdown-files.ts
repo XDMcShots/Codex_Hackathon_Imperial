@@ -4,6 +4,7 @@ import {
   lstat,
   mkdir,
   open,
+  readFile,
   realpath,
   rename,
   rmdir,
@@ -53,10 +54,74 @@ export async function checkDirectory(directory: string, create = false) {
   return true;
 }
 
+async function assertRailwayVolumeRoot(root: string) {
+  const mountPath = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+  const uid = process.getuid?.();
+  if (!uid || !mountPath || !path.isAbsolute(mountPath)) {
+    throw new ApplicationError("retryable_failure");
+  }
+
+  const mount = await realpath(mountPath);
+  if (
+    mount === path.parse(mount).root ||
+    root === mount ||
+    !within(mount, root)
+  ) {
+    throw new ApplicationError("retryable_failure");
+  }
+
+  // Railway supplies the intended path at runtime. Linux mount info also
+  // proves that it is mounted and that no nested mount owns the storage root.
+  const mountInfo = await readFile("/proc/self/mountinfo", "utf8");
+  const mountPoints = mountInfo.split("\n").flatMap((line) => {
+    const mountPoint = line.split(" ")[4];
+    return mountPoint
+      ? [
+          mountPoint.replace(/\\([0-7]{3})/g, (_, octal: string) =>
+            String.fromCharCode(Number.parseInt(octal, 8)),
+          ),
+        ]
+      : [];
+  });
+  if (
+    !mountPoints.includes(mount) ||
+    mountPoints.some(
+      (point) => point !== mount && within(mount, point) && within(point, root),
+    )
+  ) {
+    throw new ApplicationError("retryable_failure");
+  }
+
+  const info = await lstat(root);
+  if (
+    !info.isDirectory() ||
+    info.uid !== uid ||
+    (info.mode & 0o7777) !== 0o700
+  ) {
+    throw new ApplicationError("retryable_failure");
+  }
+  for (let parent = path.dirname(root); ; parent = path.dirname(parent)) {
+    const info = await lstat(parent);
+    if (
+      !info.isDirectory() ||
+      (info.uid !== 0 && info.uid !== uid) ||
+      (info.mode & 0o022) !== 0
+    ) {
+      throw new ApplicationError("retryable_failure");
+    }
+    if (parent === mount) break;
+  }
+}
+
 export async function getStorageRoot() {
   const configured = process.env.SUPPORT_WORKSPACE_ROOT;
+  const appEnvironment = process.env.APP_ENV;
+  const local = appEnvironment === "local" || appEnvironment === "test";
+  const railwayVolume =
+    appEnvironment === "production" &&
+    process.env.SUPPORT_WORKSPACE_RAILWAY_VOLUME === "enabled";
   if (
-    (process.env.APP_ENV !== "local" && process.env.APP_ENV !== "test") ||
+    (!local && !railwayVolume) ||
     !configured ||
     !path.isAbsolute(configured)
   ) {
@@ -67,6 +132,7 @@ export async function getStorageRoot() {
   if (!(await checkDirectory(location)))
     throw new ApplicationError("retryable_failure");
   const root = await realpath(location);
+  if (railwayVolume) await assertRailwayVolumeRoot(root);
   const cwd = await realpath(process.cwd());
   if (within(cwd, root) || within(root, cwd)) {
     throw new ApplicationError("retryable_failure");

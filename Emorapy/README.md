@@ -28,6 +28,14 @@ pnpm prototype:personal
 
 The command runs one local smoke check using fictional accounts. It verifies dashboard access, saves and reads back a To-do item, and confirms that ECR completes the turn, publishes the reply, and lets the owner read it back. Signed-out requests and requests from the other account are rejected. After the check passes, open the `localhost` URL printed in the terminal, select **Try the demo**, then select **Open demo dashboard** to reach `/dashboard`. Choose **Chat Room** when you want to start a chat. The demo offers one sign-in. The second fictional account is used for the access and storage checks. Use fictional data only. Each launch starts To-do and Memory in a fresh private temporary directory. The OpenClaw harness executes the turn, and the local test provider returns a fixed reply. Each launch supports three generation requests, including the startup check. Press `Ctrl+C` to stop the app and its temporary database. Run `pnpm prototype:personal --check` to stop automatically after verification.
 
+### Production To-do, Memory, and Interview Profile storage
+
+Production Markdown storage is off by default. To enable it on the single-replica Linux service, attach a [Railway volume](https://docs.railway.com/volumes) at an absolute path outside the app checkout, such as `/data`. Railway supplies `RAILWAY_VOLUME_MOUNT_PATH` and mounts the volume at runtime. The application checks the actual Linux mount before accessing the workspace. [Railway's volume limits](https://docs.railway.com/volumes/reference#caveats) include a brief interruption during redeploys.
+
+Determine the app process's non-root UID and GID. After Railway mounts the volume, use an authorized provisioning context to create a dedicated directory such as `/data/support-workspace`, owned by that UID and GID with mode `0700`. The volume mount and any directories between it and the workspace must be owned by root or the app user and writable only by their owner. If the runtime user cannot create the directory and no authorized provisioning context can set its ownership on the mounted volume, enabling storage is blocked. Keep the web process non-root.
+
+Set `APP_ENV=production`, `SUPPORT_WORKSPACE_RAILWAY_VOLUME=enabled`, and `SUPPORT_WORKSPACE_ROOT=/data/support-workspace` for the example mount. With fictional data, verify that a signed-in account can save and reopen a To-do item and Profile after a service restart and that a second account has a separate workspace. The volume retains the existing per-account Markdown files.
+
 ## Writing and workflow
 
 Use English for new or updated project README and Markdown files. Keep the established technical terms, product names, identifiers, and code names. AI authors and reviews the project's substantive documentation directly after reading the sources. Keep scripts out of bulk import and generation for that content.
