@@ -1,0 +1,75 @@
+{
+  "_about": "Rules that link dishes to plants in thai_food_plants_database.csv. Patterns are Python/JS regular expressions matched against the lower-cased ingredient text. 'direct' rules use ingredients that are named in the dish table. 'pastes' and 'recipes' are inferred from typical Thai recipes and are flagged as inferred in the app.",
+
+  "direct": [
+    {"pattern": "\\bgarlic\\b", "plant": "allium-sativum"},
+    {"pattern": "\\bshallots?\\b", "plant": "allium-ascalonicum"},
+    {"pattern": "(?<!spring )\\bonions?\\b", "plant": "allium-cepa"},
+    {"pattern": "\\bspring onions?\\b|\\bchives?\\b", "plant": "allium-cepa-aggregatum"},
+    {"pattern": "\\bcoriander\\b", "plant": "coriandrum-sativum"},
+    {"pattern": "\\bculantro\\b", "plant": "eryngium-foetidum"},
+    {"pattern": "\\bcumin\\b", "plant": "cuminum-cyminum"},
+    {"pattern": "\\bchil(?:i|ies|li|lies)\\b", "plant": "capsicum-frutescens"},
+    {"pattern": "(?<!kaffir )\\blimes?\\b", "plant": "citrus-aurantifolia"},
+    {"pattern": "\\bkaffir\\b|\\bmakrut\\b", "plant": "citrus-hystrix"},
+    {"pattern": "\\blemongrass\\b", "plant": "cymbopogon-citratus"},
+    {"pattern": "\\bgalangal\\b", "plant": "alpinia-galanga"},
+    {"pattern": "\\bturmeric\\b", "plant": "curcuma-longa"},
+    {"pattern": "\\bginger\\b", "plant": "zingiber-officinale"},
+    {"pattern": "\\bholy basil\\b", "plant": "ocimum-sanctum"},
+    {"pattern": "(?<!holy )\\bbasil\\b", "plant": "ocimum-basilicum"},
+    {"pattern": "\\btamarind\\b", "plant": "tamarindus-indica"},
+    {"pattern": "\\bpepper\\b", "plant": "piper-nigrum"},
+    {"pattern": "\\bpapaya\\b", "plant": "carica-papaya"},
+    {"pattern": "\\bcinnamon\\b|\\bfive-spice\\b", "plant": "cinnamomum-verum"},
+    {"pattern": "\\bcloves?\\b|\\bfive-spice\\b", "plant": "syzygium-aromaticum"},
+    {"pattern": "\\bnutmeg\\b", "plant": "myristica-fragrans"},
+    {"pattern": "\\bpandan\\b|\\bscrewpine\\b", "plant": "pandanus-amaryllifolius"},
+    {"pattern": "\\bsesame\\b", "plant": "sesamum-indicum"},
+    {"pattern": "\\bsenna\\b", "plant": "senna-siamea"},
+    {"pattern": "\\bgarcinia\\b", "plant": "garcinia-cowa"},
+    {"pattern": "\\bbanana blossom\\b", "plant": "musa-paradisiaca"},
+    {"pattern": "\\btomato", "plant": "lycopersicon-esculentum"},
+    {"pattern": "\\bpumpkin\\b", "plant": "cucurbita-moschata"},
+    {"pattern": "\\bmint\\b", "plant": "mentha-cordifolia"}
+  ],
+
+  "pastes": [
+    {"pattern": "massaman", "label": "Massaman curry paste",
+     "plants": ["capsicum-frutescens", "allium-ascalonicum", "allium-sativum", "cymbopogon-citratus", "alpinia-galanga", "coriandrum-sativum", "cuminum-cyminum", "piper-nigrum", "cinnamomum-verum", "syzygium-aromaticum", "myristica-fragrans"]},
+    {"pattern": "yellow curry paste", "label": "Yellow curry paste",
+     "plants": ["capsicum-frutescens", "allium-ascalonicum", "allium-sativum", "cymbopogon-citratus", "alpinia-galanga", "curcuma-longa", "coriandrum-sativum", "cuminum-cyminum"]},
+    {"pattern": "hang lay curry paste", "label": "Hang lay curry paste",
+     "plants": ["capsicum-frutescens", "allium-ascalonicum", "allium-sativum", "cymbopogon-citratus", "alpinia-galanga", "curcuma-longa"]},
+    {"pattern": "sour curry paste", "label": "Sour curry paste",
+     "plants": ["capsicum-frutescens", "allium-ascalonicum", "allium-sativum"]},
+    {"pattern": "green curry paste|red curry paste|panaeng curry paste|(?<!yellow )(?<!sour )(?<!massaman )(?<!lay )\\bcurry paste\\b", "label": "Red/green curry paste",
+     "plants": ["capsicum-frutescens", "allium-ascalonicum", "allium-sativum", "cymbopogon-citratus", "alpinia-galanga", "citrus-hystrix", "coriandrum-sativum", "cuminum-cyminum", "piper-nigrum"]},
+    {"pattern": "\\bcurry powder\\b", "label": "Curry powder",
+     "plants": ["curcuma-longa", "coriandrum-sativum", "cuminum-cyminum", "piper-nigrum"]}
+  ],
+
+  "recipes": [
+    {"dish": "Tom Yam", "plants": ["cymbopogon-citratus", "alpinia-galanga", "citrus-hystrix", "capsicum-frutescens", "citrus-aurantifolia"]},
+    {"dish": "Tom Saep", "plants": ["cymbopogon-citratus", "alpinia-galanga", "citrus-hystrix", "capsicum-frutescens"]},
+    {"dish": "Tom Kloang", "plants": ["cymbopogon-citratus", "alpinia-galanga", "citrus-hystrix", "tamarindus-indica", "allium-ascalonicum"]},
+    {"dish": "Kaeng Liang", "plants": ["boesenbergia-rotunda", "allium-ascalonicum", "piper-nigrum", "ocimum-africanum"]},
+    {"dish": "Kaeng Paa", "plants": ["boesenbergia-rotunda", "ocimum-sanctum", "citrus-hystrix"]},
+    {"dish": "Lab", "plants": ["mentha-cordifolia", "allium-ascalonicum", "citrus-aurantifolia"]},
+    {"dish": "Nam Tok", "plants": ["mentha-cordifolia", "allium-ascalonicum", "citrus-aurantifolia"]},
+    {"dish": "Tod Mun", "plants": ["citrus-hystrix", "capsicum-frutescens"]},
+    {"dish": "Miang Kham", "plants": ["piper-sarmentosum", "zingiber-officinale", "allium-ascalonicum", "citrus-aurantifolia", "capsicum-frutescens"]}
+  ],
+
+  "plant_db_dish_aliases": {
+    "_about": "Dish names as spelled in the plants file's 'Food preparation' column, mapped to the dish table's en_name. Used to link plants to dishes the plants file itself mentions.",
+    "Tom Yum": "Tom Yam",
+    "Tom Kah": "Tom Kha Kai",
+    "Som Tum": "Som Tam",
+    "Pad Thai": "Phat Thai",
+    "Mussaman": "Kaeng Matsaman",
+    "Miang Kham": "Miang Kham",
+    "Thong Muan": "Thong Muon",
+    "Yellow curry": "Kaeng Lueang"
+  }
+}

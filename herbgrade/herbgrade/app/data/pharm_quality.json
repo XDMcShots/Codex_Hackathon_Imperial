@@ -1,0 +1,260 @@
+{
+ "profiles": 1149,
+ "profilesWithActivities": 1030,
+ "activityRows": 109301,
+ "distinctActivities": 3142,
+ "totalReferences": 416010,
+ "csvRows": 109301,
+ "csvMatchesJsonl": true,
+ "collectionErrors": 0,
+ "duplicateBinomials": [
+  "capsicum annuum",
+  "citrus medica",
+  "clerodendrum paniculatum",
+  "coix lachryma-jobi",
+  "crateva adansonii",
+  "datura metel",
+  "diospyros malabarica",
+  "erythrina variegata",
+  "mangifera quadrifida",
+  "mucuna pruriens",
+  "sida rhombifolia",
+  "urena lobata",
+  "xylia ylocarpa",
+  "ziziphus oenoplia"
+ ],
+ "families": 179,
+ "referencesMapped": 0.877,
+ "topUnmappedActivities": [
+  {
+   "name": "APPETITE STIMULANT",
+   "refs": 499,
+   "plants": 139
+  },
+  {
+   "name": "TRYPSIN INHIBITION",
+   "refs": 446,
+   "plants": 102
+  },
+  {
+   "name": "METABOLISM STIMULATION",
+   "refs": 443,
+   "plants": 128
+  },
+  {
+   "name": "COMMON COLD RELIEF",
+   "refs": 443,
+   "plants": 126
+  },
+  {
+   "name": "CHELATING EFFECT(IRON)",
+   "refs": 428,
+   "plants": 171
+  },
+  {
+   "name": "LIPOPROTEIN MODIFICATION",
+   "refs": 428,
+   "plants": 84
+  },
+  {
+   "name": "PROSTATE TREATMENT",
+   "refs": 419,
+   "plants": 122
+  },
+  {
+   "name": "DNA DISRUPTION EFFECT",
+   "refs": 416,
+   "plants": 151
+  },
+  {
+   "name": "ANTIHEMORRHAGIC ACTIVITY",
+   "refs": 412,
+   "plants": 125
+  },
+  {
+   "name": "XANTHINE OXIDASE INHIBITION",
+   "refs": 409,
+   "plants": 196
+  },
+  {
+   "name": "BLOOD SYSTEM EFFECTS(UNSPECIFIED)",
+   "refs": 395,
+   "plants": 120
+  },
+  {
+   "name": "FRACTURE HEALING ACCELERATION",
+   "refs": 385,
+   "plants": 69
+  },
+  {
+   "name": "BACTERIAL STIMULANT ACTIVITY",
+   "refs": 377,
+   "plants": 116
+  },
+  {
+   "name": "ANTIVERTIGO EFFECT",
+   "refs": 376,
+   "plants": 80
+  },
+  {
+   "name": "SMOOTH MUSCLE RELAXANT ACTIVITY",
+   "refs": 367,
+   "plants": 201
+  },
+  {
+   "name": "ANTIALCOHOLIC ACTIVITY",
+   "refs": 325,
+   "plants": 97
+  },
+  {
+   "name": "MINERAL METABOLISM EFFECTS",
+   "refs": 323,
+   "plants": 104
+  },
+  {
+   "name": "ANTIDEMENTIA ACTIVITY",
+   "refs": 308,
+   "plants": 111
+  },
+  {
+   "name": "PROTEIN PHOSPHORYLATION INHIBITION",
+   "refs": 307,
+   "plants": 115
+  },
+  {
+   "name": "BUN LOWERING EFFECT",
+   "refs": 305,
+   "plants": 120
+  },
+  {
+   "name": "ANTISPECK EFFECT",
+   "refs": 304,
+   "plants": 88
+  },
+  {
+   "name": "ANTIDANDRUFF EFFECT",
+   "refs": 302,
+   "plants": 122
+  },
+  {
+   "name": "PROTEIN SYNTHESIS STIMULATION",
+   "refs": 302,
+   "plants": 132
+  },
+  {
+   "name": "ANTI-RHINITIC EFFECT",
+   "refs": 300,
+   "plants": 117
+  },
+  {
+   "name": "PSYCHOTROPIC ACTIVITY",
+   "refs": 299,
+   "plants": 106
+  }
+ ],
+ "areaTotals": [
+  {
+   "id": "antioxidant",
+   "label": "Oxidative stress and ageing",
+   "refs": 50266
+  },
+  {
+   "id": "metabolic",
+   "label": "Blood sugar, weight and fats",
+   "refs": 34425
+  },
+  {
+   "id": "inflammation",
+   "label": "Inflammation and pain",
+   "refs": 33689
+  },
+  {
+   "id": "cancer",
+   "label": "Cancer",
+   "refs": 25369
+  },
+  {
+   "id": "infection",
+   "label": "Bacteria, fungi and parasites",
+   "refs": 23103
+  },
+  {
+   "id": "cardio",
+   "label": "Heart and blood vessels",
+   "refs": 22935
+  },
+  {
+   "id": "skin",
+   "label": "Skin and wounds",
+   "refs": 22332
+  },
+  {
+   "id": "brain",
+   "label": "Brain, memory and mood",
+   "refs": 14598
+  },
+  {
+   "id": "viral",
+   "label": "Viruses and immunity",
+   "refs": 13665
+  },
+  {
+   "id": "digestive",
+   "label": "Gut and digestion",
+   "refs": 9872
+  },
+  {
+   "id": "liver",
+   "label": "Liver",
+   "refs": 7277
+  },
+  {
+   "id": "kidney",
+   "label": "Kidneys and urinary tract",
+   "refs": 5618
+  },
+  {
+   "id": "reproductive",
+   "label": "Fertility and hormones",
+   "refs": 5579
+  },
+  {
+   "id": "bone",
+   "label": "Bones and muscles",
+   "refs": 4429
+  },
+  {
+   "id": "respiratory",
+   "label": "Lungs and breathing",
+   "refs": 3456
+  },
+  {
+   "id": "eye",
+   "label": "Eyes",
+   "refs": 1450
+  },
+  {
+   "id": "oral",
+   "label": "Mouth and teeth",
+   "refs": 1242
+  }
+ ],
+ "plantsWithSevereSafety": 470,
+ "core": {
+  "linked": 63,
+  "total": 70,
+  "byMatch": {
+   "latin name": 61,
+   "Thai name + genus": 2
+  },
+  "notLinked": [
+   "allium-cepa-aggregatum",
+   "citrus-aurantium",
+   "cratoxylum-formosum",
+   "gnetum-gnemon",
+   "neptunia-prostrata",
+   "nymphaea-pubescens",
+   "persicaria-odorata"
+  ]
+ }
+}

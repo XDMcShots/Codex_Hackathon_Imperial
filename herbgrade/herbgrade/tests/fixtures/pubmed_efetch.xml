@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<PubmedArticleSet>
+ <PubmedArticle>
+  <MedlineCitation><PMID>90000001</PMID>
+   <Article>
+    <Journal><Title>Fixture Journal of Otolaryngology</Title><JournalIssue><PubDate><Year>2019</Year></PubDate></JournalIssue></Journal>
+    <ArticleTitle>FIXTURE: Randomised placebo-controlled trial of manuka honey sinus rinse in chronic rhinosinusitis.</ArticleTitle>
+    <Abstract>
+     <AbstractText Label="BACKGROUND">Manuka honey has antibacterial activity.</AbstractText>
+     <AbstractText Label="METHODS">Patients with chronic rhinosinusitis were randomised to manuka honey sinus rinse or saline for 30 days.</AbstractText>
+     <AbstractText Label="RESULTS">Manuka honey rinse did not significantly improve symptom scores compared with saline.</AbstractText>
+     <AbstractText Label="CONCLUSIONS">Manuka honey sinus rinse was not superior to saline for airway symptoms.</AbstractText>
+    </Abstract>
+    <AuthorList><Author><LastName>Alpha</LastName><Initials>A</Initials></Author><Author><LastName>Beta</LastName><Initials>B</Initials></Author></AuthorList>
+    <PublicationTypeList><PublicationType>Journal Article</PublicationType><PublicationType>Randomized Controlled Trial</PublicationType></PublicationTypeList>
+   </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="pubmed">90000001</ArticleId><ArticleId IdType="doi">10.0000/fixture.1</ArticleId></ArticleIdList></PubmedData>
+ </PubmedArticle>
+ <PubmedArticle>
+  <MedlineCitation><PMID>90000005</PMID>
+   <Article>
+    <Journal><Title>Fixture Paediatrics</Title><JournalIssue><PubDate><MedlineDate>2018 Jan-Feb</MedlineDate></PubDate></JournalIssue></Journal>
+    <ArticleTitle>FIXTURE: Manuka honey for night-time cough in children with upper respiratory tract infection: an open-label clinical study</ArticleTitle>
+    <Abstract>
+     <AbstractText Label="METHODS">Children aged 2-12 with cough were given 10 ml of manuka honey orally at bedtime.</AbstractText>
+     <AbstractText Label="RESULTS">Cough frequency was significantly reduced compared with baseline.</AbstractText>
+     <AbstractText Label="CONCLUSION">Manuka honey may relieve night-time cough; controlled trials are needed.</AbstractText>
+    </Abstract>
+    <PublicationTypeList><PublicationType>Journal Article</PublicationType><PublicationType>Clinical Trial</PublicationType></PublicationTypeList>
+   </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="doi">10.0000/fixture.5</ArticleId><ArticleId IdType="pmc">PMC9000005</ArticleId></ArticleIdList></PubmedData>
+ </PubmedArticle>
+</PubmedArticleSet>

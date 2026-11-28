@@ -1,0 +1,569 @@
+{
+ "_about": "Maps PHARM activity names (upper case, e.g. 'ANTIASTHMATIC ACTIVITY') to health areas. Area ids match the 'outcomes' in research_lexicon.json so the Research screen and Opportunity Finder speak the same language. An activity can fall in several areas. 'exclude' patterns stop false hits (e.g. 'MITOCHONDRIAL RESPIRATION' is not about lungs). Patterns are Python regular expressions, matched case-insensitively. Activities flagged as safety signals are kept out of the health-area totals: a harm study is not evidence of benefit.",
+ "areas": [
+  {
+   "id": "respiratory",
+   "label": "Lungs and breathing",
+   "include": [
+    "RESPIRAT",
+    "ASTHMA",
+    "BRONCH",
+    "\\bLUNG",
+    "TUSSIVE",
+    "COUGH",
+    "EXPECTORANT",
+    "PULMON",
+    "AIRWAY",
+    "MUCOLYTIC",
+    "DECONGEST"
+   ],
+   "exclude": [
+    "MITOCHONDRIAL RESPIRATION",
+    "RESPIRATORY BURST",
+    "RESPIRATORY CHAIN"
+   ]
+  },
+  {
+   "id": "digestive",
+   "label": "Gut and digestion",
+   "include": [
+    "GASTR",
+    "ULCER",
+    "INTESTIN",
+    "DIARRH",
+    "LAXATIVE",
+    "PURGATIVE",
+    "CONSTIPAT",
+    "COLITIS",
+    "DIGEST",
+    "EMETIC",
+    "HELICOBACTER",
+    "BILE",
+    "CHOLERETIC",
+    "CHOLAGOG",
+    "CARMINATIVE",
+    "PEPTIC",
+    "BOWEL",
+    "MICROBIOTA",
+    "PROBIOTIC",
+    "PREBIOTIC",
+    "STOMACH",
+    "DYSPEPS",
+    "FLATUL"
+   ],
+   "exclude": [
+    "ULCEROGENIC"
+   ]
+  },
+  {
+   "id": "liver",
+   "label": "Liver",
+   "include": [
+    "HEPAT",
+    "LIVER",
+    "AMINOTRANSFERASE"
+   ],
+   "exclude": [
+    "^HEPATOTOXIC"
+   ]
+  },
+  {
+   "id": "skin",
+   "label": "Skin and wounds",
+   "include": [
+    "SKIN",
+    "WOUND",
+    "DERMA",
+    "ACNE",
+    "MELANIN",
+    "TYROSINASE",
+    "COSMETIC",
+    "\\bHAIR",
+    "PSORIA",
+    "SUNSCREEN",
+    "\\bUV\\b",
+    "PHOTOPROTECT",
+    "COLLAGEN",
+    "ELASTASE",
+    "WRINKL",
+    "BURN",
+    "SCAR",
+    "KERATIN",
+    "PRURIT",
+    "RADIOPROTECT",
+    "ANTIRADIATION"
+   ],
+   "exclude": [
+    "PLANT WOUND",
+    "WOUND HEALING INHIBITION"
+   ]
+  },
+  {
+   "id": "inflammation",
+   "label": "Inflammation and pain",
+   "include": [
+    "INFLAMM",
+    "ARTHRIT",
+    "ANALGESIC",
+    "NOCICEPT",
+    "\\bPAIN",
+    "PROSTAGLANDIN",
+    "CYCLOOXYGENASE",
+    "LIPOXYGENASE",
+    "ANTIPYRETIC",
+    "NITRIC OXIDE",
+    "TUMOR NECROSING FACTOR",
+    "INTERLEUKIN",
+    "NUCLEAR FACTOR KAPPA",
+    "EDEMA",
+    "OEDEMA",
+    "\\bGOUT",
+    "HISTAMIN",
+    "ANTIIRRITANT",
+    "ANTIALLERG"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "infection",
+   "label": "Bacteria, fungi and parasites",
+   "include": [
+    "BACTER",
+    "MICROBIAL",
+    "FUNG",
+    "YEAST",
+    "MYCOBACT",
+    "MALARI",
+    "PARASIT",
+    "PROTOZO",
+    "HELMINT",
+    "\\bWORM",
+    "AMOEB",
+    "LEISHMAN",
+    "TRYPANO",
+    "PLASMOD",
+    "GIARDI",
+    "TRICHOMON",
+    "SCABIC",
+    "BIOFILM",
+    "QUORUM"
+   ],
+   "exclude": [
+    "PLANT PATHOGEN",
+    "BACTERIAL STIMULANT"
+   ]
+  },
+  {
+   "id": "viral",
+   "label": "Viruses and immunity",
+   "include": [
+    "VIRAL",
+    "VIRUS",
+    "\\bHIV",
+    "\\bAIDS\\b",
+    "HERPES",
+    "INFLUENZA",
+    "HEPATITIS B",
+    "IMMUN",
+    "INTERFERON",
+    "NATURAL KILLER",
+    "T-CELL",
+    "LYMPHOCYT",
+    "PHAGOCYT",
+    "MACROPHAGE",
+    "COMPLEMENT",
+    "ANTIBODY"
+   ],
+   "exclude": [
+    "PLANT PATHOGEN",
+    "VIRAL STIMULANT",
+    "PROMOTOR GENE STIMULATION"
+   ]
+  },
+  {
+   "id": "metabolic",
+   "label": "Blood sugar, weight and fats",
+   "include": [
+    "GLYC",
+    "DIABET",
+    "INSULIN",
+    "OBESITY",
+    "WEIGHT",
+    "LIPID",
+    "CHOLESTER",
+    "TRIGLYCER",
+    "\\bLDL",
+    "\\bHDL",
+    "GLUCOSIDASE",
+    "AMYLASE",
+    "\\bLIPASE",
+    "ADIPO",
+    "LIPOGENESIS",
+    "METABOLIC",
+    "GLUCOSE"
+   ],
+   "exclude": [
+    "LIPID PEROXID",
+    "WEIGHT GAIN"
+   ]
+  },
+  {
+   "id": "cardio",
+   "label": "Heart and blood vessels",
+   "include": [
+    "CARDI",
+    "HYPERTENS",
+    "HYPOTENS",
+    "VASO",
+    "BLOOD PRESSURE",
+    "CIRCULATION",
+    "ANGIOTENSIN",
+    "PLATELET",
+    "THROMB",
+    "COAGUL",
+    "FIBRINOL",
+    "ISCHEM",
+    "ARRHYTHM",
+    "ENDOTHEL",
+    "CHRONOTROPIC",
+    "INOTROPIC",
+    "BLOOD FLOW",
+    "ATHEROSCLER",
+    "HEMOSTA",
+    "HAEMOSTA",
+    "BLOOD VESSEL",
+    "STROKE",
+    "ANGINA",
+    "ANGINAL",
+    "HEMATINIC",
+    "ANEMI",
+    "ANAEMI"
+   ],
+   "exclude": [
+    "^CARDIOTOXIC",
+    "MITOCHONDRIAL"
+   ]
+  },
+  {
+   "id": "brain",
+   "label": "Brain, memory and mood",
+   "include": [
+    "\\bCNS",
+    "NEURO",
+    "MEMORY",
+    "COGNI",
+    "ALZHEIMER",
+    "PARKINSON",
+    "ANXI",
+    "DEPRESS",
+    "SEDAT",
+    "SLEEP",
+    "HYPNOT",
+    "CONVULS",
+    "EPILEP",
+    "ACETYLCHOLINESTERASE",
+    "FATIGUE",
+    "STRESS",
+    "TRANQUIL",
+    "SEROTONIN",
+    "\\bGABA",
+    "DOPAMIN",
+    "LEARNING",
+    "NOOTROP",
+    "CEREBR"
+   ],
+   "exclude": [
+    "^NEUROTOXIC",
+    "OXIDATIVE STRESS",
+    "RESPIRATORY DEPRESSANT"
+   ]
+  },
+  {
+   "id": "cancer",
+   "label": "Cancer",
+   "include": [
+    "CANCER",
+    "TUMOR(?! NECROSING)",
+    "TUMOUR",
+    "CARCINOGENESIS INHIBITION",
+    "CYTOTOXIC",
+    "APOPTOSIS",
+    "PROLIFERAT",
+    "LEUKEMI",
+    "ANTIMUTAGEN",
+    "METASTA",
+    "ANGIOGEN",
+    "CHEMOPREVENT",
+    "DNA DAMAGE PREVENT"
+   ],
+   "exclude": [
+    "TUMOR PROMOTION$",
+    "CARCINOGENIC ACTIVITY",
+    "CANCER-ASSOCIATED RISK"
+   ]
+  },
+  {
+   "id": "oral",
+   "label": "Mouth and teeth",
+   "include": [
+    "DENTAL",
+    "CARIES",
+    "PERIODONT",
+    "GINGIV",
+    "\\bORAL",
+    "SALIVA",
+    "PLAQUE",
+    "TOOTH",
+    "HALITOSIS",
+    "CARIOGENIC"
+   ],
+   "exclude": [
+    "ORAL TOXICITY"
+   ]
+  },
+  {
+   "id": "kidney",
+   "label": "Kidneys and urinary tract",
+   "include": [
+    "RENAL",
+    "KIDNEY",
+    "NEPHR",
+    "DIURETIC",
+    "URINARY",
+    "\\bURIC",
+    "CREATININE",
+    "LITHOTRIP",
+    "UROLITH",
+    "BLADDER",
+    "CALCULI"
+   ],
+   "exclude": [
+    "^NEPHROTOXIC"
+   ]
+  },
+  {
+   "id": "antioxidant",
+   "label": "Oxidative stress and ageing",
+   "include": [
+    "ANTIOXIDANT",
+    "OXIDANT",
+    "RADICAL",
+    "SCAVENG",
+    "PEROXID",
+    "SUPEROXIDE",
+    "CATALASE",
+    "GLUTATHIONE",
+    "REDUCING AGENT",
+    "MALONDIALDEHYDE",
+    "THIOBARBIT",
+    "REACTIVE OXYGEN",
+    "AGING",
+    "AGEING",
+    "LONGEVITY",
+    "OXIDATIVE STRESS",
+    "LIFESPAN"
+   ],
+   "exclude": [
+    "PROOXIDANT"
+   ]
+  },
+  {
+   "id": "reproductive",
+   "label": "Fertility and hormones",
+   "include": [
+    "ESTROGEN",
+    "OESTROGEN",
+    "FERTIL",
+    "SPERM",
+    "UTER",
+    "GALACTAGOG",
+    "MENSTRU",
+    "ANDROGEN",
+    "APHRODIS",
+    "OVULAT",
+    "CONTRACEPT",
+    "LACTAT",
+    "PROGEST",
+    "TESTOSTER",
+    "LIBIDO",
+    "ERECTILE",
+    "MENOPAUS",
+    "HORMON",
+    "SEXUAL"
+   ],
+   "exclude": [
+    "PLANT",
+    "INVERTEBRATE",
+    "FERTILIZER"
+   ]
+  },
+  {
+   "id": "bone",
+   "label": "Bones and muscles",
+   "include": [
+    "\\bBONE",
+    "OSTEO",
+    "SKELETAL",
+    "\\bMUSCLE",
+    "CARTILAGE",
+    "CHONDRO",
+    "CALCIFICATION"
+   ],
+   "exclude": [
+    "SMOOTH MUSCLE"
+   ]
+  },
+  {
+   "id": "eye",
+   "label": "Eyes",
+   "include": [
+    "OPHTHALM",
+    "\\bEYE",
+    "CATARACT",
+    "RETIN",
+    "OCULAR",
+    "VISION",
+    "VISUAL"
+   ],
+   "exclude": [
+    "RETINOL"
+   ]
+  }
+ ],
+ "safety": {
+  "_about": "Activities that signal possible harm. 'severe' ones are flagged prominently; the rest are shown as 'has toxicity studies'. Names starting with ANTI, or ending in a protective word (e.g. GENOTOXICITY INHIBITION), never match. Safety studies are kept out of health-area totals.",
+  "severe": [
+   "TERATOGEN",
+   "ABORTIFACIENT",
+   "EMBRYOTOX",
+   "FETOTOX",
+   "^HEPATOTOXIC",
+   "NEPHROTOXIC",
+   "CARCINOGENIC ACTIVITY",
+   "^MUTAGENIC",
+   "GENOTOXIC",
+   "NEUROTOXIC",
+   "CARDIOTOXIC",
+   "UTERINE STIMULANT",
+   "^ANTIFERTILITY",
+   "DRUG INTERACTION",
+   "RESPIRATORY SYSTEM TOXICITY"
+  ],
+  "general": [
+   "^TOXICITY",
+   "^TOXIC EFFECT",
+   "ALLERGENIC",
+   "^IRRITANT",
+   "HEMOLYTIC",
+   "HAEMOLYTIC",
+   "ULCEROGENIC",
+   "DERMATITIS(?! INHIBITION)",
+   "SENSITIZ",
+   "CYTOCHROME P-?450 INHIBITION",
+   "RESPIRATORY DEPRESSANT",
+   "ABUSE",
+   "ADDICT",
+   "DEPENDENCE",
+   "PROBLEMS\\(UNSPEC",
+   "BRONCHOCONSTRICTOR",
+   "CANCER-ASSOCIATED RISK"
+  ],
+  "protectiveSuffixes": [
+   "INHIBITION",
+   "PREVENTION",
+   "PROTECTI",
+   "REDUCTION",
+   "DECREASE",
+   "AMELIORATION",
+   "IMPROVEMENT"
+  ]
+ },
+ "nonMedical": {
+  "_about": "Activities about crops, insects or the environment rather than human health. Kept in the data but left out of health totals.",
+  "patterns": [
+   "INSECT",
+   "LARVICID",
+   "PESTICID",
+   "HERBICID",
+   "\\bPLANT\\b",
+   "PHYTOTOX",
+   "SEED GERMINATION",
+   "FEEDING DETERRENT",
+   "FEEDING STIMULANT",
+   "OVIPOSITION",
+   "MOLLUSC",
+   "ACARICID",
+   "NEMATICID",
+   "REPELLENT",
+   "FERTILIZER",
+   "ENVIRONMENTAL",
+   "STORAGE",
+   "FERMENTATION",
+   "ANTIFEEDANT",
+   "PLANT PATHOGEN",
+   "INVERTEBRATE",
+   "TERMITE",
+   "MOSQUITO",
+   "FISH TOXICITY",
+   "PISCICID",
+   "ANIMAL PRODUCTION",
+   "FEED EFFICIENCY",
+   "GROWTH PROMOTER",
+   "LIVESTOCK",
+   "POULTRY",
+   "EGG PRODUCTION",
+   "MILK PRODUCTION",
+   "WEIGHT GAIN"
+  ]
+ },
+ "general": {
+  "_about": "Overview items that are not a specific activity.",
+  "patterns": [
+   "^REVIEW OF",
+   "^BIOLOGICAL ARTICLE",
+   "PHARMACOKINETIC",
+   "^METABOLISM OF",
+   "BIOAVAILABILITY",
+   "MISCELLANEOUS",
+   "PROTEIN EXPRESSION",
+   "GENE EXPRESSION",
+   "LECTIN",
+   "^PROTECTIVE ACTIVITY",
+   "CELL GROWTH",
+   "FATTY ACID COMPOSITION",
+   "ENZYME",
+   "RECEPTOR BINDING",
+   "CASPASE",
+   "KINASE",
+   "SIGNAL TRANSDUCTION",
+   "PROTEASE",
+   "AGGLUTININ",
+   "ANTIVENIN",
+   "ANTITOXIC",
+   "DEODORI",
+   "CYTOPROTECT",
+   "PHOSPHATASE",
+   "CYTOCHROME",
+   "HYPOTHERMIC",
+   "HYPERTHERMIC",
+   "FATTY ACID CONTENT"
+  ]
+ },
+ "food": {
+  "_about": "Activities that suggest the plant is used as food. Used by the Opportunity Finder's food-familiarity score. Safety items (e.g. FOOD-DRUG INTERACTION) never count.",
+  "patterns": [
+   "^HEALTH FOOD",
+   "^FOOD USE",
+   "BEVERAGE USE",
+   "^NUTRITIONAL VALUE",
+   "^NUTRITIONAL",
+   "FOOD ADDITIVE",
+   "FOOD PRESERVATIVE",
+   "\\bSPICE",
+   "FLAVOU?R",
+   "SWEETENER",
+   "EDIBLE",
+   "^VEGETABLE"
+  ]
+ }
+}
