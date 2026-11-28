@@ -251,7 +251,11 @@ export async function verifyAdaptiveInterview(
       name: "Start interview",
       exact: true,
     });
-    const next = page.getByRole("button", { name: "Continue", exact: true });
+    const next = page.getByRole("button", { name: "Send", exact: true });
+    const conversation = page.getByRole("list", {
+      name: "Interview conversation",
+    });
+    const turns = conversation.getByRole("listitem");
     const discard = page.getByRole("button", {
       name: "Finish without saving",
       exact: true,
@@ -265,19 +269,61 @@ export async function verifyAdaptiveInterview(
     await expect(page.getByLabel("Focus (optional)")).toHaveValue("");
     await page.getByLabel("Focus (optional)").fill(focus);
     await start.click();
-    await page
-      .getByLabel("What kind of support helps after a hard workday?")
-      .fill(anotherAnswer);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const firstQuestion = "What kind of support helps after a hard workday?";
+    const firstComposer = page.getByLabel(firstQuestion);
+    await expect(
+      page.getByRole("heading", { name: firstQuestion }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(firstComposer).toBeFocused();
+    await firstComposer.fill(anotherAnswer);
+    let requestId: string | undefined;
+    await page.route("**/api/interview", async (route) => {
+      const command = route.request().postDataJSON();
+      if (command.operation !== "answer") return route.continue();
+      if (requestId) {
+        assert.equal(command.requestId, requestId);
+        return route.continue();
+      }
+      requestId = command.requestId;
+      const response = await route.fetch();
+      assert.equal(response.status(), 200);
+      await route.abort();
+    });
     await next.click();
+    await expect(
+      page.getByRole("button", { name: "Retry last action" }),
+    ).toBeVisible();
+    await expect(turns).toHaveCount(1);
+    await expect(conversation.getByText(anotherAnswer)).toHaveCount(0);
+    await expect(firstComposer).toHaveValue(anotherAnswer);
+    await expect(firstComposer).not.toBeEditable();
+    await page.getByRole("button", { name: "Retry last action" }).click();
     await expect(
       page.getByLabel("What helps you unwind after a difficult workday?"),
     ).toBeVisible();
+    await page.unroute("**/api/interview");
+    await expect(turns).toHaveCount(2);
+    await expect(turns.nth(0)).toContainText(firstQuestion);
+    await expect(turns.nth(0)).toContainText(anotherAnswer);
+    await expect(turns.nth(1)).toContainText(
+      "What helps you unwind after a difficult workday?",
+    );
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+      true,
+    );
     await page
       .getByRole("button", { name: "End interview", exact: true })
       .click();
     await expect(page.getByLabel("Add this note")).toHaveValue(
       "A wind-down routine helps after a difficult workday.",
     );
+    await expect(turns).toHaveCount(2);
+    await expect(turns.nth(0)).toContainText(anotherAnswer);
     await discard.click();
     await expect(
       page.getByRole("heading", { name: "Interview finished" }),
@@ -409,6 +455,13 @@ export async function verifyAdaptiveInterview(
       (await (await draftResponse).json()) as { data: InterviewView }
     ).data;
     assert.equal(interviewSession.stage.kind, "review");
+    await expect(turns).toHaveCount(2);
+    await expect(turns.nth(0)).toContainText(answer);
+    await expect(turns.nth(1)).toContainText(adviceFollowUp);
+    await expect(
+      turns.nth(1).getByText("Skipped", { exact: true }),
+    ).toBeVisible();
+    await expect(turns.nth(1).getByText("You", { exact: true })).toHaveCount(0);
     await expect(page.getByLabel("New text")).toHaveValue(
       "Please ask before offering advice after a difficult workday.",
     );
@@ -728,6 +781,9 @@ export async function verifyAdaptiveInterview(
       "opt-in and exact revision",
       "answer-dependent questions",
       "different follow-up on an answered topic",
+      "ordered dialogue and keyboard focus at narrow width",
+      "lost response replays once without duplicate dialogue",
+      "skipped question keeps no simulated user reply",
       "early finish",
       "skip then draft",
       "foreign owner",

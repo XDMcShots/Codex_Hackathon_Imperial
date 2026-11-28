@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type SyntheticEvent, useEffect, useRef, useState } from "react";
 
+import { companionLabel } from "@/features/ai-naming/ai-names";
 import theme from "@/features/mental-support/mental-support.module.css";
 import { invalidateAuthenticatedPage } from "@/features/session/invalidate-authenticated-page";
 import { ProfileChatPermission } from "@/features/support-memory/profile-chat-permission";
@@ -17,6 +18,7 @@ import {
   interviewAnswerLimit,
   interviewGoalLimit,
   interviewNoteLimit,
+  interviewQuestionLimit,
   type InterviewCommand,
   type InterviewStart,
   type InterviewView,
@@ -68,10 +70,19 @@ async function requestInterview(
   return payload.data;
 }
 
+type DialogueTurn = Readonly<{
+  questionNumber: number;
+  question: string;
+  answer?: string | null;
+}>;
+
+type DialogueView = InterviewView & { turns?: readonly DialogueTurn[] };
+
 type Feedback = {
   message: string;
   reviewLatest?: boolean;
   staleTurn?: TurnIntent;
+  retryIntent?: Intent;
   restart?: boolean;
 };
 
@@ -136,7 +147,7 @@ function errorFeedback(code: ApplicationErrorCode, intent: Intent): Feedback {
 }
 
 export function AdaptiveInterview({ principalId }: { principalId: string }) {
-  const [view, setView] = useState<InterviewView>();
+  const [view, setView] = useState<DialogueView>();
   const [goal, setGoal] = useState("");
   const [answer, setAnswer] = useState("");
   const [note, setNote] = useState("");
@@ -152,6 +163,15 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
   const lastRequest = useRef<{ key: string; requestId: string }>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const stage = view?.stage;
+  const turns =
+    view?.turns ??
+    (stage?.kind === "review"
+      ? stage.answers.map((entry, index) => ({
+          ...entry,
+          questionNumber: index + 1,
+        }))
+      : []);
+  const retryPending = feedback?.retryIntent !== undefined;
 
   useEffect(() => {
     if (view) heading.current?.focus();
@@ -203,7 +223,8 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
   }
 
   async function send(intent: Intent) {
-    if (running.current) return;
+    if (running.current || (retryPending && intent !== feedback?.retryIntent))
+      return;
     const version = view?.version;
     if (intent.operation !== "start" && version === undefined) return;
     currentSession.current ||= crypto.randomUUID();
@@ -221,7 +242,33 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
     setFeedback(undefined);
     try {
       const next = await requestInterview(principalId, command);
-      setView(next);
+      let confirmedTurns = turns;
+      if (next.stage.kind === "done" || next.stage.kind === "safety") {
+        confirmedTurns = [];
+      } else if (
+        stage?.kind === "ask" &&
+        (intent.operation === "answer" ||
+          intent.operation === "skip" ||
+          intent.operation === "finish")
+      ) {
+        const { question, questionNumber } = stage;
+        if (!turns.some((turn) => turn.questionNumber === questionNumber)) {
+          confirmedTurns = [
+            ...turns,
+            {
+              question,
+              questionNumber,
+              ...(intent.operation === "finish"
+                ? {}
+                : {
+                    answer:
+                      intent.operation === "answer" ? intent.answer : null,
+                  }),
+            },
+          ];
+        }
+      }
+      setView({ ...next, turns: confirmedTurns });
       setAnswer("");
       if (next.stage.kind === "review") {
         if (intent.operation !== "review_latest") setNote(next.stage.note);
@@ -238,9 +285,20 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
         error instanceof WorkspaceRequestError
           ? error.code
           : "retryable_failure";
-      setFeedback(errorFeedback(code, intent));
-      if (code === "stale_version" && intent.operation === "start")
-        await loadProfile();
+      if (
+        code === "retryable_failure" ||
+        (retryPending && code === "conflict")
+      ) {
+        setFeedback({
+          message:
+            "Couldn’t confirm the last action. Retry to check what happened.",
+          retryIntent: intent,
+        });
+      } else {
+        setFeedback(errorFeedback(code, intent));
+        if (code === "stale_version" && intent.operation === "start")
+          await loadProfile();
+      }
     } finally {
       running.current = false;
       setWorking(false);
@@ -264,14 +322,34 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
       <p className={styles.error} role="alert">
         {feedback.message}
       </p>
-      {feedback.staleTurn && (
+      {feedback.retryIntent && (
         <button
           className={theme.secondary}
           type="button"
           disabled={working}
           onClick={() => {
-            if (feedback.staleTurn)
-              void send({ ...feedback.staleTurn, dropProfile: true });
+            if (feedback.retryIntent) void send(feedback.retryIntent);
+          }}
+        >
+          Retry last action
+        </button>
+      )}
+      {feedback.staleTurn && (
+        <button
+          className={theme.secondary}
+          type="button"
+          disabled={
+            working ||
+            (feedback.staleTurn.operation === "answer" && !answer.trim())
+          }
+          onClick={() => {
+            const intent = feedback.staleTurn;
+            if (!intent) return;
+            void send(
+              intent.operation === "answer"
+                ? { ...intent, answer: answer.trim(), dropProfile: true }
+                : { ...intent, dropProfile: true },
+            );
           }}
         >
           Continue without the excerpt
@@ -298,11 +376,49 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
     <button
       className={styles.textButton}
       type="button"
-      disabled={working}
+      disabled={working || retryPending}
       onClick={() => void send({ operation: "discard" })}
     >
       Finish without saving
     </button>
+  );
+
+  const dialogue: readonly DialogueTurn[] =
+    stage?.kind === "ask" ? [...turns, stage] : turns;
+  const conversation = dialogue.length > 0 && (
+    <ol
+      className={styles.dialogue}
+      aria-label="Interview conversation"
+      role="list"
+      tabIndex={0}
+    >
+      {dialogue.map(({ question, questionNumber, answer: reply }) => {
+        const current =
+          stage?.kind === "ask" && stage.questionNumber === questionNumber;
+        return (
+          <li className={styles.dialogueTurn} key={questionNumber}>
+            <div className={styles.questionBubble}>
+              <p className={styles.speaker}>{companionLabel}</p>
+              {current ? (
+                <h2 ref={heading} tabIndex={-1} className={styles.question}>
+                  <label htmlFor="adaptive-answer">{question}</label>
+                </h2>
+              ) : (
+                <p className={styles.bubbleText}>{question}</p>
+              )}
+            </div>
+            {typeof reply === "string" ? (
+              <div className={styles.answerBubble}>
+                <p className={styles.speaker}>You</p>
+                <p className={styles.bubbleText}>{reply}</p>
+              </div>
+            ) : reply === null ? (
+              <p className={styles.skipped}>Skipped</p>
+            ) : null}
+          </li>
+        );
+      })}
+    </ol>
   );
 
   if (stage?.kind === "done" || stage?.kind === "safety") {
@@ -342,136 +458,142 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
 
   if (stage?.kind === "review") {
     return (
-      <form
-        className={styles.panel}
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (note.trim()) void send({ operation: "save", note: note.trim() });
-        }}
-      >
-        <h2 ref={heading} tabIndex={-1}>
-          Review your Profile note
-        </h2>
-        {stage.oldText !== null && (
-          <div>
-            <strong>Replace this saved text</strong>
-            <blockquote className={styles.excerpt}>{stage.oldText}</blockquote>
+      <div className={styles.conversation}>
+        {conversation}
+        <form
+          className={styles.panel}
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (note.trim())
+              void send({ operation: "save", note: note.trim() });
+          }}
+        >
+          <h2 ref={heading} tabIndex={-1}>
+            Review your Profile note
+          </h2>
+          {stage.oldText !== null && (
+            <div>
+              <strong>Replace this saved text</strong>
+              <blockquote className={styles.excerpt}>
+                {stage.oldText}
+              </blockquote>
+            </div>
+          )}
+          {stage.latestProfile !== undefined && (
+            <details className={styles.answers} open>
+              <summary>Latest Profile text</summary>
+              <pre className={styles.excerpt}>
+                {stage.latestProfile || "Your Profile is empty."}
+              </pre>
+            </details>
+          )}
+          {stage.correctionUnavailable && (
+            <p className={styles.error}>
+              The old text no longer has one clear match in your Profile. This
+              correction can’t be saved.
+            </p>
+          )}
+          {stage.activeChatGrant && (
+            <p className={styles.hint}>
+              Saving ends the current permission for Personal Chat to use a
+              Profile note.
+            </p>
+          )}
+          <label htmlFor="adaptive-note">
+            {stage.oldText !== null ? "New text" : "Add this note"}
+          </label>
+          <input
+            id="adaptive-note"
+            className={styles.field}
+            autoComplete="off"
+            maxLength={interviewNoteLimit}
+            readOnly={working || retryPending}
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+          />
+          {alert}
+          <div className={styles.actions}>
+            <button
+              className={theme.primary}
+              type="submit"
+              disabled={
+                working ||
+                retryPending ||
+                !note.trim() ||
+                stage.correctionUnavailable ||
+                feedback?.reviewLatest ||
+                feedback?.restart
+              }
+            >
+              {working ? "Working…" : "Save to Profile"}
+            </button>
+            {discard}
           </div>
-        )}
-        {stage.latestProfile !== undefined && (
-          <details className={styles.answers} open>
-            <summary>Latest Profile text</summary>
-            <pre className={styles.excerpt}>
-              {stage.latestProfile || "Your Profile is empty."}
-            </pre>
-          </details>
-        )}
-        {stage.correctionUnavailable && (
-          <p className={styles.error}>
-            The old text no longer has one clear match in your Profile. This
-            correction can’t be saved.
-          </p>
-        )}
-        {stage.activeChatGrant && (
-          <p className={styles.hint}>
-            Saving ends the current permission for Personal Chat to use a
-            Profile note.
-          </p>
-        )}
-        <label htmlFor="adaptive-note">
-          {stage.oldText !== null ? "New text" : "Add this note"}
-        </label>
-        <input
-          id="adaptive-note"
-          className={styles.field}
-          autoComplete="off"
-          maxLength={interviewNoteLimit}
-          readOnly={working}
-          value={note}
-          onChange={(event) => setNote(event.target.value)}
-        />
-        <details className={styles.answers}>
-          <summary>Review my answers</summary>
-          <dl>
-            {stage.answers.map(({ question, answer }, index) => (
-              <div key={index}>
-                <dt>{question}</dt>
-                <dd>{answer}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-        {alert}
-        <div className={styles.actions}>
-          <button
-            className={theme.primary}
-            type="submit"
-            disabled={
-              working ||
-              !note.trim() ||
-              stage.correctionUnavailable ||
-              feedback?.reviewLatest ||
-              feedback?.restart
-            }
-          >
-            {working ? "Working…" : "Save to Profile"}
-          </button>
-          {discard}
-        </div>
-      </form>
+        </form>
+      </div>
     );
   }
 
   if (stage?.kind === "ask") {
+    const actionsDisabled = working || retryPending || feedback?.restart;
     return (
-      <form
-        className={styles.panel}
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (answer.trim())
-            void send({ operation: "answer", answer: answer.trim() });
-        }}
-      >
-        <p className={styles.step}>Question {stage.questionNumber}</p>
-        <h2 ref={heading} tabIndex={-1}>
-          <label htmlFor="adaptive-answer">{stage.question}</label>
-        </h2>
-        <textarea
-          id="adaptive-answer"
-          autoComplete="off"
-          maxLength={interviewAnswerLimit}
-          readOnly={working}
-          value={answer}
-          onChange={(event) => setAnswer(event.target.value)}
-        />
-        {alert}
-        <div className={styles.actions}>
-          <button
-            className={theme.primary}
-            type="submit"
-            disabled={working || !answer.trim() || feedback?.restart}
-          >
-            {working ? "Working…" : "Continue"}
-          </button>
-          <button
-            className={theme.secondary}
-            type="button"
-            disabled={working || feedback?.restart}
-            onClick={() => void send({ operation: "skip" })}
-          >
-            Skip
-          </button>
-          <button
-            className={styles.textButton}
-            type="button"
-            disabled={working || feedback?.restart}
-            onClick={() => void send({ operation: "finish" })}
-          >
-            End interview
-          </button>
+      <div className={styles.conversation}>
+        {conversation}
+        <form
+          className={styles.composer}
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (answer.trim() && !actionsDisabled)
+              void send({ operation: "answer", answer: answer.trim() });
+          }}
+        >
+          <p className={styles.questionProgress}>
+            Question {stage.questionNumber} of up to {interviewQuestionLimit}
+          </p>
+          <textarea
+            id="adaptive-answer"
+            autoComplete="off"
+            rows={2}
+            placeholder="Write your answer…"
+            maxLength={interviewAnswerLimit}
+            readOnly={working || retryPending || feedback?.restart}
+            value={answer}
+            onChange={(event) => setAnswer(event.target.value)}
+          />
+          {alert}
+          {working && (
+            <p className={styles.hint} role="status">
+              Continuing the interview…
+            </p>
+          )}
+          <div className={styles.actions}>
+            <button
+              className={theme.primary}
+              type="submit"
+              disabled={actionsDisabled || !answer.trim()}
+            >
+              Send
+            </button>
+            <button
+              className={theme.secondary}
+              type="button"
+              disabled={actionsDisabled}
+              onClick={() => void send({ operation: "skip" })}
+            >
+              Skip
+            </button>
+            <button
+              className={styles.textButton}
+              type="button"
+              disabled={actionsDisabled}
+              onClick={() => void send({ operation: "finish" })}
+            >
+              End interview
+            </button>
+          </div>
           {discard}
-        </div>
-      </form>
+        </form>
+      </div>
     );
   }
 
@@ -480,7 +602,7 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
       className={styles.panel}
       onSubmit={(event) => {
         event.preventDefault();
-        if (!useProfile || excerpt)
+        if ((!useProfile || excerpt) && !working && !retryPending)
           void send({
             operation: "start",
             goal: goal.trim(),
@@ -495,7 +617,7 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
         className={styles.field}
         autoComplete="off"
         maxLength={interviewGoalLimit}
-        readOnly={working}
+        readOnly={working || retryPending}
         value={goal}
         onChange={(event) => setGoal(event.target.value)}
       />
@@ -507,7 +629,7 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
         <input
           type="checkbox"
           checked={useProfile}
-          disabled={working || loadingProfile}
+          disabled={working || retryPending || loadingProfile}
           onChange={(event) => {
             setUseProfile(event.target.checked);
             setExcerpt(undefined);
@@ -532,7 +654,7 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
             <button
               className={theme.secondary}
               type="button"
-              disabled={working}
+              disabled={working || retryPending}
               onClick={() => void loadProfile()}
             >
               Load Profile
@@ -564,7 +686,12 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
         <button
           className={theme.primary}
           type="submit"
-          disabled={working || loadingProfile || (useProfile && !excerpt)}
+          disabled={
+            working ||
+            retryPending ||
+            loadingProfile ||
+            (useProfile && !excerpt)
+          }
         >
           {working ? "Starting…" : "Start interview"}
         </button>
