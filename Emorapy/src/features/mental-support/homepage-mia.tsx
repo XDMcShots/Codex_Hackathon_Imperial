@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
-import standby from "../../../public/avatar-playback/mia-studio-standby.webp";
 import { productName } from "./brand";
 import { homepageMiaSessionPath } from "./homepage-mia-access";
+import { HomepageMiaStage } from "./homepage-mia-stage";
 import styles from "./homepage.module.css";
 
 type Call = {
@@ -192,13 +191,7 @@ export function HomepageMia() {
 
   return (
     <section className={styles.miaPanel} aria-labelledby={`${id}-title`}>
-      <div className={styles.miaStage} data-live={live}>
-        <Image
-          src={standby}
-          alt=""
-          fill
-          sizes="(max-width: 1536px) 94vw, 1440px"
-        />
+      <HomepageMiaStage live={live}>
         <video
           id={videoId}
           ref={video}
@@ -207,7 +200,7 @@ export function HomepageMia() {
           muted
           aria-label="Mia's video"
         />
-      </div>
+      </HomepageMiaStage>
       <div className={styles.miaContent}>
         <h2 id={`${id}-title`}>Mia, your AI product guide</h2>
         <p id={`${id}-disclosure`}>

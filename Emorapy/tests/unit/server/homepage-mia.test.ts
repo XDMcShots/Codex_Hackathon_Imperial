@@ -3,6 +3,10 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { POST } from "@/app/dev/homepage-mia/session/route";
 import { homepageMiaSessionPath } from "@/features/mental-support/homepage-mia-access";
+import {
+  productQuestions,
+  readHomepageMiaBrief,
+} from "@/features/mental-support/homepage-mia-brief";
 import { proxy } from "@/proxy";
 
 const origin = "http://127.0.0.1:3917";
@@ -61,6 +65,24 @@ it("refuses non-local, cross-origin, and browser-configured requests before mint
   ).toBe(400);
   vi.stubEnv("HOMEPAGE_MIA_DEMO", "0");
   expect((await POST(request())).status).toBe(404);
+  expect(providerFetch).not.toHaveBeenCalled();
+});
+
+it("derives the homepage answers from the public product facts only", async () => {
+  const brief = await readHomepageMiaBrief();
+  expect(brief).not.toBeNull();
+  const questions = productQuestions(brief!.productFacts);
+  expect(questions[0]).toMatchObject({
+    question: "What is Feeling Good?",
+    answer: expect.stringContaining("non-clinical emotional support"),
+  });
+  expect(questions).toContainEqual({
+    question: "How much does it cost, and how do you know it helps?",
+    answer: expect.stringContaining("has not announced pricing"),
+  });
+  expect(JSON.stringify(questions)).not.toMatch(
+    /Presenter behavior|Suggested greeting|Maintenance|docs\.google\.com/,
+  );
   expect(providerFetch).not.toHaveBeenCalled();
 });
 

@@ -31,9 +31,9 @@ export default async function HomePage({
 }: {
   searchParams: Promise<{ mia?: string | string[] }>;
 }) {
-  const showMia =
+  const localMiaCall =
     homepageMiaOrigin() !== null &&
     (await searchParams).mia === "1" &&
     canUseHomepageMia(await headers());
-  return <MentalSupportHomepage showMia={showMia} />;
+  return <MentalSupportHomepage localMiaCall={localMiaCall} />;
 }

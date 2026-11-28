@@ -1,5 +1,9 @@
 # Local Talk to Mia demo
 
+The homepage shows Mia’s portrait and written product questions from the
+brief’s Product facts for the avatar section. Voice calls require the
+loopback-only opt-in below.
+
 Run Next in development mode on a loopback-only listener with no public tunnel
 or forwarding. Pass the existing Anam development credential to the server as
 `ANAM_AVATAR_PLAYBACK_DEV_API_KEY` through the approved local secure launcher.
