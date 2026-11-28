@@ -196,7 +196,7 @@ export function HomepageMia() {
           src={standby}
           alt=""
           fill
-          sizes="(max-width: 600px) 100vw, 180px"
+          sizes="(max-width: 1536px) 94vw, 1440px"
         />
         <video
           id={videoId}
