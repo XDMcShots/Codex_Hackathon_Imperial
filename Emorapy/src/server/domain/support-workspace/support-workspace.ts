@@ -5,9 +5,12 @@ import { z } from "zod";
 
 import type { CurrentPrincipal } from "@/server/auth/current-principal-contract";
 import { ApplicationError } from "@/shared/contracts/application-error";
+import type { CompanionPreference } from "@/shared/contracts/companion";
 
 import {
   caseTitleFromMarkdown,
+  companionChangeSchema,
+  companionPetSchema,
   memoryChangeSchema,
   memoryRefSchema,
   taskSchema,
@@ -32,6 +35,7 @@ import {
 const maxTasks = 100;
 const maxCases = 40;
 const caseIdSchema = z.uuidv4();
+const companionFilename = "COMPANION.md";
 
 function revision(markdown: string | null) {
   return markdown === null
@@ -75,6 +79,17 @@ function tasksFromMarkdown(markdown: string | null): SupportTask[] {
 async function readTodo(directory: string): Promise<TodoSnapshot> {
   const markdown = await readPrivateMarkdown(path.join(directory, "TODO.md"));
   return { items: tasksFromMarkdown(markdown), revision: revision(markdown) };
+}
+
+async function readCompanion(directory: string): Promise<CompanionPreference> {
+  const markdown = await readPrivateMarkdown(
+    path.join(directory, companionFilename),
+  );
+  if (markdown === null) return { pet: null };
+
+  const pet = companionPetSchema.safeParse(markdown.trim());
+  if (!pet.success) throw new ApplicationError("retryable_failure");
+  return { pet: pet.data };
 }
 
 async function readDocument(
@@ -172,6 +187,17 @@ export function getSupportWorkspace(principal: CurrentPrincipal) {
   }
 
   return {
+    readCompanion: () => access(readCompanion),
+    async changeCompanion(input: unknown): Promise<CompanionPreference> {
+      const { pet } = validated(companionChangeSchema, input);
+      return await access(async (directory) => {
+        const file = path.join(directory, companionFilename);
+        const current = await readPrivateMarkdown(file);
+        const markdown = `${pet}\n`;
+        if (current !== markdown) await replacePrivateMarkdown(file, markdown);
+        return { pet };
+      }, true);
+    },
     readTodo: () => access(readTodo),
     async changeTodo(input: TodoChange): Promise<TodoSnapshot> {
       const change = validated(todoChangeSchema, input);

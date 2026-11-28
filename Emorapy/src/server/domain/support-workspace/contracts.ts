@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+import { companionPets } from "@/shared/contracts/companion";
+
+export const companionPetSchema = z.enum(companionPets);
+export const companionChangeSchema = z.strictObject({ pet: companionPetSchema });
+
 export const taskTitleLimit = 160;
 export const caseTitleLimit = 120;
 export const memoryCharacterLimit = 8_192;

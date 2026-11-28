@@ -1,0 +1,151 @@
+.avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--sage);
+}
+
+.sprite {
+  position: relative;
+  display: block;
+  width: 84%;
+  transform-origin: center 95%;
+}
+
+.sprite img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sprite[data-animate] {
+    animation: companion-breathe 4.6s ease-in-out;
+  }
+
+  .sprite[data-animate]::after {
+    position: absolute;
+    inset: 0;
+    background: center / contain no-repeat;
+    opacity: 0;
+    content: "";
+    animation: companion-blink 4.6s step-end;
+  }
+
+  .sprite[data-animate][data-companion-pet="cat"]::after {
+    background-image: url("/brand-assets/companions/cat-blink.webp");
+  }
+
+  .sprite[data-animate][data-companion-pet="capybara"]::after {
+    background-image: url("/brand-assets/companions/capybara-blink.webp");
+  }
+
+  @keyframes companion-breathe {
+    50% {
+      transform: scale(1.04, 1.05);
+    }
+  }
+
+  @keyframes companion-blink {
+    0%,
+    46%,
+    100% {
+      opacity: 0;
+    }
+
+    43% {
+      opacity: 1;
+    }
+  }
+}
+
+.frame {
+  width: min(calc(100% - 2.5rem), 36rem);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 8vh, 5.5rem) 3rem;
+}
+
+.frame h1 {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 490;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.55rem, 2vw, 1rem);
+  padding: 0;
+  border: 0;
+}
+
+.choice {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: center;
+  padding: clamp(0.7rem, 3vw, 1.35rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--surface-strong);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choice:has(input:disabled) {
+  cursor: default;
+}
+
+.choiceLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 670;
+}
+
+.choiceLabel input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.preview {
+  width: min(100%, 8rem);
+  aspect-ratio: 1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.actions button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.feedback {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.feedback:empty {
+  margin: 0;
+}

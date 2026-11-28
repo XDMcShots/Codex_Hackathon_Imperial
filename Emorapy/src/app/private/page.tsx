@@ -19,6 +19,7 @@ import { sessionCookieName } from "@/server/auth/session-cookie";
 import { getPrivateConversationRuntime } from "@/server/domain/private/private-conversation-runtime";
 import { getAuthEnvironment } from "@/server/config/auth-environment";
 import { readPrivateEntry } from "@/server/domain/navigation/private-entry";
+import { getSupportWorkspace } from "@/server/domain/support-workspace/support-workspace";
 import { ApplicationError } from "@/shared/contracts/application-error";
 import { getModelProcessingProvider } from "@/server/runtime/model-runtime";
 
@@ -45,7 +46,19 @@ export default async function PrivateConversationPage({
 
   const runtime = getPrivateConversationRuntime();
   const service = runtime.service;
-  const privatePage = await service.listThreadPages(principal.id, "all");
+  const [privatePage, companion] = await Promise.all([
+    service.listThreadPages(principal.id, "all"),
+    getSupportWorkspace(principal)
+      .readCompanion()
+      .catch((error: unknown) => {
+        if (
+          error instanceof ApplicationError &&
+          error.code === "retryable_failure"
+        )
+          return { pet: null };
+        throw error;
+      }),
+  ]);
   const environment = getAuthEnvironment();
   const selection = (await searchParams)?.thread;
   let entry;
@@ -97,6 +110,7 @@ export default async function PrivateConversationPage({
           <PrivateChat
             key={`${principal.id}:${entry.thread?.id ?? "empty"}`}
             personal
+            companionPet={companion.pet ?? "cat"}
             principal={{ id: principal.id, displayName: principal.displayName }}
             initialThread={entry.thread}
             initialThreadList={entry.page}

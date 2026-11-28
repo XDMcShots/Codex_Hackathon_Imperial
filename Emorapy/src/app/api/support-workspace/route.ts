@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { NextRequest } from "next/server";
 
 import {
+  companionChangeSchema,
   memoryChangeSchema,
   memoryRefSchema,
   todoChangeSchema,
@@ -51,6 +52,7 @@ export async function GET(request: NextRequest) {
       return workspace.readMemory(result.data);
     }
     if (Object.keys(target).length === 0) {
+      if (view === "companion") return workspace.readCompanion();
       if (view === "todo") return workspace.readTodo();
       if (view === "catalog") return workspace.listMemory();
     }
@@ -68,6 +70,10 @@ export async function POST(request: NextRequest) {
       throw new ApplicationError("forbidden");
     }
     if (Object.keys(target).length === 0) {
+      if (view === "companion")
+        return workspace.changeCompanion(
+          await parseAuthenticatedRequest(request, companionChangeSchema),
+        );
       if (view === "todo")
         return workspace.changeTodo(
           await parseAuthenticatedRequest(request, todoChangeSchema),

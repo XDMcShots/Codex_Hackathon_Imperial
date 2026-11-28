@@ -858,6 +858,18 @@
   text-align: center;
 }
 
+.personalEmptyAvatar {
+  width: clamp(3.75rem, 10vw, 5.25rem);
+  aspect-ratio: 1;
+  margin: 0 auto 0.75rem;
+}
+
+.personalMessageAvatar {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--rule);
+}
+
 .personalEmpty h2 {
   font-family: var(--font-newsreader), Georgia, serif;
   font-size: clamp(1.8rem, 4vw, 3.35rem);

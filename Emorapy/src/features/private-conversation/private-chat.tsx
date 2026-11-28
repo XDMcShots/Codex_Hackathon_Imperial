@@ -19,6 +19,7 @@ import { focusAuthenticatedPage } from "@/features/session/focus-authenticated-p
 import { companionLabel } from "@/features/ai-naming/ai-names";
 import { ConversationDrawer } from "@/features/chats/conversation-drawer";
 import { ConversationList } from "@/features/chats/conversation-list";
+import { CompanionAvatar } from "@/features/companion/companion-avatar";
 import {
   useConversationSessionDenial,
   usePrivateConversationStopped,
@@ -29,6 +30,7 @@ import {
   useChatTranscript,
 } from "@/features/chats/use-chat-viewport";
 import chatStyles from "@/features/chats/chats.module.css";
+import type { CompanionPet } from "@/shared/contracts/companion";
 import type { ConversationIndex } from "@/shared/contracts/conversation-index";
 
 import { AiProcessingNotice } from "@/features/ai-processing/ai-processing-notice";
@@ -103,6 +105,7 @@ type WithdrawalCommandData = Readonly<{
 type Props = Readonly<{
   conversationIndex?: ConversationIndex;
   personal?: boolean;
+  companionPet?: CompanionPet;
   principal: Readonly<{ id: string; displayName: string }>;
   initialThread: PrivateThreadReadModel | null;
   initialThreadList: PrivateThreadListReadModel;
@@ -598,6 +601,7 @@ function isWithdrawalAcknowledgment(
 export function PrivateChat({
   conversationIndex,
   personal = false,
+  companionPet = "cat",
   principal,
   initialThread,
   initialThreadList,
@@ -2703,6 +2707,15 @@ export function PrivateChat({
   const chatControlsBusy = status !== "idle" || readStatus !== "idle";
   const threadSelectionBlocked =
     unconfirmedMessage || threadCreationHold !== null;
+  const companionResponding =
+    status === "reflecting" ||
+    status === "stopping_run" ||
+    status === "structuring";
+  const latestCompanionMessageId =
+    personal && !companionResponding
+      ? thread?.messages.findLast((message) => message.authorType !== "human")
+          ?.id
+      : undefined;
 
   return (
     <div
@@ -3071,6 +3084,11 @@ export function PrivateChat({
               {!thread?.messages.length && thread?.status !== "archived" ? (
                 personal ? (
                   <div className={styles.personalEmpty}>
+                    <CompanionAvatar
+                      pet={companionPet}
+                      animate
+                      className={styles.personalEmptyAvatar}
+                    />
                     <h2>What’s on your mind?</h2>
                     <p>Start with whatever feels easiest to put into words.</p>
                   </div>
@@ -3098,16 +3116,24 @@ export function PrivateChat({
                     data-message-id={message.id}
                     aria-label={`${own ? principal.displayName : companionLabel} message`}
                   >
-                    <span
-                      className={own ? styles.ownAvatar : styles.aiAvatar}
-                      aria-hidden="true"
-                    >
-                      {own ? (
-                        principal.displayName.slice(0, 1)
-                      ) : (
-                        <Feather size={18} weight="regular" />
-                      )}
-                    </span>
+                    {!own && personal ? (
+                      <CompanionAvatar
+                        pet={companionPet}
+                        animate={message.id === latestCompanionMessageId}
+                        className={styles.personalMessageAvatar}
+                      />
+                    ) : (
+                      <span
+                        className={own ? styles.ownAvatar : styles.aiAvatar}
+                        aria-hidden="true"
+                      >
+                        {own ? (
+                          principal.displayName.slice(0, 1)
+                        ) : (
+                          <Feather size={18} weight="regular" />
+                        )}
+                      </span>
+                    )}
                     <div>
                       <p className={styles.messageAuthor}>
                         {own ? principal.displayName : companionLabel}
@@ -3295,13 +3321,19 @@ export function PrivateChat({
                   </article>
                 );
               })}
-              {status === "reflecting" ||
-              status === "stopping_run" ||
-              status === "structuring" ? (
+              {companionResponding ? (
                 <article className={styles.aiMessage}>
-                  <span className={styles.aiAvatar} aria-hidden="true">
-                    <Feather size={18} weight="regular" />
-                  </span>
+                  {personal ? (
+                    <CompanionAvatar
+                      pet={companionPet}
+                      animate
+                      className={styles.personalMessageAvatar}
+                    />
+                  ) : (
+                    <span className={styles.aiAvatar} aria-hidden="true">
+                      <Feather size={18} weight="regular" />
+                    </span>
+                  )}
                   <div>
                     <p className={styles.messageAuthor}>{companionLabel}</p>
                     <p className={styles.messageContent}>
