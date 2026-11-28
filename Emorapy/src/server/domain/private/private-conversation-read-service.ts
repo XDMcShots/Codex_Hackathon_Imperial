@@ -23,6 +23,7 @@ import {
 } from "@/server/domain/private/private-conversation-read-cursor";
 import { privateConversationRunSafetyPrecedence } from "@/server/domain/private/private-conversation-run-order";
 import { hasVisiblePrivateReply } from "@/server/domain/private/private-conversation-recovery-read";
+import { readPersonalTodoActionUsing } from "@/server/domain/private/private-personal-chat-todo";
 import { ApplicationError } from "@/shared/contracts/application-error";
 import { isAmbiguousPrivateConversationFailure } from "@/shared/contracts/private-conversation";
 import type {
@@ -310,6 +311,7 @@ export function createPrivateConversationReadService(options: Options) {
                 authorType: privateMessages.authorType,
                 content: privateMessages.content,
                 personalChatModule: privateMessages.personalChatModule,
+                personalTodoAction: privateMessages.personalTodoAction,
                 createdAt: privateMessages.createdAt,
                 modelRunId: privateMessages.modelRunId,
                 threadSequence: privateMessages.threadSequence,
@@ -533,6 +535,21 @@ export function createPrivateConversationReadService(options: Options) {
             : null;
 
         const oldest = visible.at(0);
+        const latest = position ? undefined : visible.at(-1);
+        const todoAction = latest?.personalTodoAction
+          ? await readPersonalTodoActionUsing(
+              transaction,
+              options.fixtureNamespace,
+              {
+                principalId: ownerUserId,
+                threadId,
+                threadVersion: thread.version,
+                segmentId: thread.currentContextSegmentId,
+                messageId: latest.id,
+                messageVersion: latest.version,
+              },
+            )
+          : undefined;
         const [competingActiveThread] =
           thread.status === "archived"
             ? await transaction
@@ -584,6 +601,9 @@ export function createPrivateConversationReadService(options: Options) {
             content: message.content,
             ...(message.personalChatModule
               ? { personalChatModule: message.personalChatModule }
+              : {}),
+            ...(message.id === latest?.id && todoAction
+              ? { personalTodoAction: todoAction }
               : {}),
             createdAt: message.createdAt.toISOString(),
             rememberedContext: message.modelRunId

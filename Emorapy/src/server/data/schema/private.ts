@@ -5,6 +5,7 @@ import {
   foreignKey,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   primaryKey,
@@ -17,6 +18,7 @@ import {
 
 import { users } from "./identity";
 import type { PersonalChatModule } from "@/shared/contracts/personal-chat-module";
+import type { PersonalTodoAction } from "@/shared/contracts/personal-chat-todo";
 
 export const privateThreadPurpose = pgEnum("private_thread_purpose", [
   "daily_reflection",
@@ -251,6 +253,9 @@ export const privateMessages = pgTable(
     personalChatModule: text(
       "personal_chat_module",
     ).$type<PersonalChatModule>(),
+    personalTodoAction: jsonb(
+      "personal_todo_action",
+    ).$type<PersonalTodoAction>(),
     clientMessageId: text("client_message_id"),
     modelRunId: uuid("model_run_id").references(
       (): AnyPgColumn => privateModelRuns.id,
@@ -357,6 +362,20 @@ export const privateMessages = pgTable(
       sql`${table.personalChatModule} is null or (
         ${table.authorType} = 'private_ai' and
         ${table.personalChatModule} in ('fun_fact', 'support_offer', 'support_area_selection', 'england_support')
+      )`,
+    ),
+    check(
+      "private_messages_personal_todo_action_shape",
+      sql`${table.personalTodoAction} is null or (
+        ${table.authorType} = 'private_ai' and ${table.personalChatModule} is null and (
+          ${table.personalTodoAction} = '{"kind":"invite"}'::jsonb or (
+            ${table.personalTodoAction}->>'kind' = 'suggestion' and
+            jsonb_typeof(${table.personalTodoAction}->'title') = 'string' and
+            length(${table.personalTodoAction}->>'title') between 1 and 160 and
+            ${table.personalTodoAction}->>'workspaceRevision' ~ '^(missing|[a-f0-9]{64})$' and
+            ${table.personalTodoAction} - array['kind', 'title', 'workspaceRevision'] = '{}'::jsonb
+          )
+        ) is true
       )`,
     ),
     check(

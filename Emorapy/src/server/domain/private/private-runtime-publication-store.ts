@@ -20,7 +20,10 @@ import {
   type SourceRef,
 } from "@/server/ai/conversation-runtime/contracts/turn";
 import { privateConversationOperationAuthorityContract } from "@/server/ai/contracts/private-conversation-operation-authority";
-import { personalCompanionOutputFormatName } from "@/server/ai/conversation-runtime/private-product-output";
+import {
+  personalCompanionOutputFormatName,
+  personalTodoOutputFormatName,
+} from "@/server/ai/conversation-runtime/private-product-output";
 import type { EmorapyDatabase } from "@/server/data/database";
 import {
   privateRuntimeOperations,
@@ -45,7 +48,12 @@ import {
   type CapturedPrivateRuntimeDispatch,
 } from "./private-runtime-dispatch-authority";
 import { mapPrivateRuntimePublicationRow } from "./private-runtime-publication-read-model";
-import { resolvePersonalChatModule } from "./personal-chat-module";
+import {
+  resolvePersonalChatModule,
+  resolvePersonalTodoCandidate,
+} from "./personal-chat-module";
+import { getSupportWorkspace } from "@/server/domain/support-workspace/support-workspace";
+import type { PersonalTodoAction } from "@/shared/contracts/personal-chat-todo";
 import { loadPrivateSourceViewUsing } from "./private-runtime-source-read-port";
 import { loadPrivateRuntimeEffectivePreferenceProjectionUsing } from "./private-runtime-preference-projection";
 import { captureOrMatchPrivateRuntimePreferenceDependenciesUsing } from "./private-runtime-preference-dependencies";
@@ -538,12 +546,14 @@ export function createPrivateRuntimePublicationStore(
           .orderBy(desc(providerRuntimeNodeBindings.ordinal))
           .limit(1);
         if (tailNode?.nodeId !== node.nodeId) abort("conflict");
+        const responseFormat = node.profile.profile.modelProfile.responseFormat;
+        const hasTodoOutput = responseFormat === personalTodoOutputFormatName;
         const hasCompanionOutput =
-          node.profile.profile.modelProfile.responseFormat ===
-          personalCompanionOutputFormatName;
+          hasTodoOutput || responseFormat === personalCompanionOutputFormatName;
         if (
           hasCompanionOutput !==
-          (outcome.reply.offerHumanSupport !== undefined)
+            (outcome.reply.offerHumanSupport !== undefined) ||
+          hasTodoOutput !== (outcome.reply.todoAction !== undefined)
         ) {
           abort("conflict");
         }
@@ -985,6 +995,34 @@ export function createPrivateRuntimePublicationStore(
           .limit(1);
         if (existingReceipt) abort("conflict");
 
+        const personalChatModule = hasCompanionOutput
+          ? resolvePersonalChatModule(
+              triggerSource.content,
+              outcome.reply.offerHumanSupport,
+            )
+          : null;
+        const todoCandidate =
+          authority.contextMode === "ordinary" &&
+          !outcome.reply.offerHumanSupport
+            ? resolvePersonalTodoCandidate(
+                triggerSource.content,
+                outcome.reply.todoAction,
+                personalChatModule,
+              )
+            : null;
+        let personalTodoAction: PersonalTodoAction | null = null;
+        if (todoCandidate) {
+          const workspace = await getSupportWorkspace({ id: input.principalId })
+            .readTodo()
+            .catch(() => null);
+          if (workspace) {
+            personalTodoAction =
+              todoCandidate.kind === "invite"
+                ? todoCandidate
+                : { ...todoCandidate, workspaceRevision: workspace.revision };
+          }
+        }
+
         const now = await databaseNowUsing(transaction);
         if (
           now === undefined ||
@@ -1037,12 +1075,8 @@ export function createPrivateRuntimePublicationStore(
             ownerUserId: input.principalId,
             authorType: "private_ai",
             content: replyInput.outcome.reply.text,
-            personalChatModule: hasCompanionOutput
-              ? resolvePersonalChatModule(
-                  triggerSource.content,
-                  outcome.reply.offerHumanSupport,
-                )
-              : null,
+            personalChatModule,
+            personalTodoAction,
             clientMessageId: null,
             modelRunId: operation.operationId,
             status: "committed",

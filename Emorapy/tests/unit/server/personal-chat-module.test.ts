@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { resolvePersonalChatModule } from "@/server/domain/private/personal-chat-module";
+import {
+  resolvePersonalChatModule,
+  resolvePersonalTodoCandidate,
+} from "@/server/domain/private/personal-chat-module";
+import { personalTodoSuggestionRequest } from "@/shared/contracts/personal-chat-todo";
 
 describe("Personal Chat module routing", () => {
   it.each([
@@ -28,5 +32,66 @@ describe("Personal Chat module routing", () => {
 
   it("honors a request just to listen even when an offer was proposed", () => {
     expect(resolvePersonalChatModule("Please just listen.", true)).toBeNull();
+  });
+});
+
+describe("Personal Chat To-do action routing", () => {
+  const suggestion = {
+    kind: "suggestion",
+    title: "Take a short walk",
+  } as const;
+  const invite = { kind: "invite" } as const;
+
+  it.each([
+    personalTodoSuggestionRequest,
+    "Could you suggest a small next step to add to my To-do list?",
+    "可唔可以建議一個小活動加落我嘅 To-do list？",
+  ])("accepts a validated title for this explicit request: %s", (request) => {
+    expect(resolvePersonalTodoCandidate(request, suggestion, null)).toEqual(
+      suggestion,
+    );
+    expect(resolvePersonalTodoCandidate(request, invite, null)).toBeNull();
+  });
+
+  it.each([
+    "No, thanks.",
+    "Please just listen, I need a moment.",
+    "I only want to talk.",
+    "唔好建議活動，我淨係想傾下。",
+  ])("suppresses both actions after a decline: %s", (request) => {
+    expect(resolvePersonalTodoCandidate(request, suggestion, null)).toBeNull();
+    expect(resolvePersonalTodoCandidate(request, invite, null)).toBeNull();
+  });
+
+  it("uses only the current human request and rejects invalid titles and competing modules", () => {
+    expect(
+      resolvePersonalTodoCandidate("Could we talk?", suggestion, null),
+    ).toBeNull();
+    expect(
+      resolvePersonalTodoCandidate(
+        `They said “${personalTodoSuggestionRequest}”`,
+        suggestion,
+        null,
+      ),
+    ).toBeNull();
+    expect(
+      resolvePersonalTodoCandidate("Today feels long.", invite, null),
+    ).toEqual(invite);
+    expect(
+      resolvePersonalTodoCandidate(
+        "Today feels long.",
+        invite,
+        "support_offer",
+      ),
+    ).toBeNull();
+    for (const title of [" ", "foo\nbar", "x".repeat(161)]) {
+      expect(
+        resolvePersonalTodoCandidate(
+          personalTodoSuggestionRequest,
+          { ...suggestion, title },
+          null,
+        ),
+      ).toBeNull();
+    }
   });
 });

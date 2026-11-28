@@ -35,6 +35,7 @@ import {
 import chatStyles from "@/features/chats/chats.module.css";
 import type { CompanionPet } from "@/shared/contracts/companion";
 import type { ConversationIndex } from "@/shared/contracts/conversation-index";
+import { personalTodoSuggestionRequest } from "@/shared/contracts/personal-chat-todo";
 
 import { AiProcessingNotice } from "@/features/ai-processing/ai-processing-notice";
 import type {
@@ -87,6 +88,7 @@ import {
 } from "./private-run-conflict";
 import { requestPrivateCommand } from "./private-run-request";
 import { PersonalChatModuleView } from "./personal-chat-module";
+import { PersonalChatTodo } from "./personal-chat-todo";
 
 type CommandEnvelope<T> = Readonly<{ data: T }>;
 type ErrorEnvelope = Readonly<{ error?: Readonly<{ message?: string }> }>;
@@ -3214,6 +3216,37 @@ export function PrivateChat({
                             thread.status === "active" &&
                             thread.messages.at(-1)?.id === message.id
                           }
+                        />
+                      ) : null}
+                      {!own &&
+                      personal &&
+                      inlineSupportModules &&
+                      message.personalTodoAction &&
+                      thread.status === "active" &&
+                      thread.contextMode === "ordinary" &&
+                      thread.messages.at(-1)?.id === message.id ? (
+                        <PersonalChatTodo
+                          key={`${principal.id}:${thread.id}:${thread.version}:${message.id}:${message.version}`}
+                          action={message.personalTodoAction}
+                          principalId={principal.id}
+                          reply={{
+                            threadId: thread.id,
+                            threadVersion: thread.version,
+                            segmentId: thread.currentContextSegmentId,
+                            messageId: message.id,
+                            messageVersion: message.version,
+                          }}
+                          canRespond={
+                            status === "idle" && readStatus === "idle"
+                          }
+                          requestSuggestion={() =>
+                            void sendMessage(personalTodoSuggestionRequest)
+                          }
+                          focusComposer={() => {
+                            if (isPrivateViewCurrent()) {
+                              composer.current?.focus({ preventScroll: true });
+                            }
+                          }}
                         />
                       ) : null}
                       {own ? (

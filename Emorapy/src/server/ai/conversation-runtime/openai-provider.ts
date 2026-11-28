@@ -201,6 +201,7 @@ type ParsedProviderOutput =
       text: string;
       calls: readonly ConversationRuntimeToolCall[];
       offerHumanSupport?: boolean;
+      todoAction?: ReplyCandidate["todoAction"];
     }>
   | Readonly<{ ok: true; kind: "safety_signal" }>
   | Readonly<{
@@ -525,6 +526,9 @@ function parseOutput(
       calls,
       ...(privateOutput?.offerHumanSupport !== undefined
         ? { offerHumanSupport: privateOutput.offerHumanSupport }
+        : {}),
+      ...(privateOutput?.todoAction !== undefined
+        ? { todoAction: privateOutput.todoAction }
         : {}),
     };
   }
@@ -1055,6 +1059,9 @@ export async function executeOpenAIConversation(
     proposedCaseDelta: null,
     ...(parsedOutput.offerHumanSupport !== undefined
       ? { offerHumanSupport: parsedOutput.offerHumanSupport }
+      : {}),
+    ...(parsedOutput.todoAction !== undefined
+      ? { todoAction: parsedOutput.todoAction }
       : {}),
   };
   return { kind: "reply", observation: capturedObservation, reply };

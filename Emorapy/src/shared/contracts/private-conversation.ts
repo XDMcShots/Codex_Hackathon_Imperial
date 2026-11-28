@@ -1,4 +1,5 @@
 import type { PersonalChatModule } from "./personal-chat-module";
+import type { PersonalTodoAction } from "./personal-chat-todo";
 
 export const privateResetContinuityPreviewVersion =
   "private_reset_continuity_preview.v1" as const;
@@ -23,6 +24,7 @@ export type PrivateMessageReadModel = Readonly<{
   authorType: "human" | "private_ai";
   content: string;
   personalChatModule?: PersonalChatModule;
+  personalTodoAction?: PersonalTodoAction;
   createdAt: string;
   rememberedContext: readonly Readonly<{
     itemId: string;

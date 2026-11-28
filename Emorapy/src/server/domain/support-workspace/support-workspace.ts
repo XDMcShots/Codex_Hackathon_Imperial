@@ -49,6 +49,8 @@ import {
 } from "./markdown-files";
 
 const maxTasks = 100;
+const todoFile = "TODO.md";
+const todoWriteMarker = /^<!-- todo-write:[a-f0-9-]{36} -->\n/u;
 const maxCases = 40;
 const caseIdSchema = z.uuidv4();
 const companionFilename = "COMPANION.md";
@@ -102,8 +104,9 @@ function validated<Schema extends z.ZodType>(
 }
 
 function tasksFromMarkdown(markdown: string | null): SupportTask[] {
-  if (markdown === null || markdown === "") return [];
-  const lines = markdown.replace(/\n$/, "").split("\n");
+  const tasks = markdown?.replace(todoWriteMarker, "");
+  if (!tasks) return [];
+  const lines = tasks.replace(/\n$/, "").split("\n");
   if (lines.length > maxTasks) throw new ApplicationError("retryable_failure");
 
   const ids = new Set<string>();
@@ -122,8 +125,25 @@ function tasksFromMarkdown(markdown: string | null): SupportTask[] {
 }
 
 async function readTodo(directory: string): Promise<TodoSnapshot> {
-  const markdown = await readPrivateMarkdown(path.join(directory, "TODO.md"));
+  const markdown = await readPrivateMarkdown(path.join(directory, todoFile));
   return { items: tasksFromMarkdown(markdown), revision: revision(markdown) };
+}
+
+async function writeTodo(directory: string, items: readonly SupportTask[]) {
+  // Every write changes the revision, even when the list returns to prior contents.
+  const markdown = `<!-- todo-write:${randomUUID()} -->\n${items
+    .map(
+      (item) =>
+        `- [${item.completed ? "x" : " "}] ${item.title} <!-- ${item.id} -->\n`,
+    )
+    .join("")}`;
+  await replacePrivateMarkdown(path.join(directory, todoFile), markdown);
+  return { items, revision: revision(markdown) };
+}
+
+function appendTodo(items: readonly SupportTask[], task: SupportTask) {
+  if (items.length >= maxTasks) throw new ApplicationError("request_too_large");
+  return [...items, task];
 }
 
 async function readCompanion(directory: string): Promise<CompanionPreference> {
@@ -429,35 +449,45 @@ export function getSupportWorkspace(principal: Pick<CurrentPrincipal, "id">) {
       }, true);
     },
     readTodo: () => access(readTodo),
+    async saveChatTodoSuggestion(
+      input: Readonly<{ id: string; title: string; revision: string }>,
+    ) {
+      const task = validated(taskSchema, {
+        id: input.id,
+        title: input.title,
+        completed: false,
+      });
+      return await access(async (directory) => {
+        const current = await readTodo(directory);
+        const existing = current.items.find((item) => item.id === task.id);
+        if (existing?.title === task.title) return;
+        assertRevision(input.revision, current.revision);
+        if (existing) throw new ApplicationError("conflict");
+        await writeTodo(directory, appendTodo(current.items, task));
+      }, true);
+    },
     async changeTodo(input: TodoChange): Promise<TodoSnapshot> {
       const change = validated(todoChangeSchema, input);
       return await access(async (directory) => {
         const current = await readTodo(directory);
         assertRevision(change.revision, current.revision);
-        const items = [...current.items];
         if (change.operation === "add") {
-          if (items.length >= maxTasks)
-            throw new ApplicationError("request_too_large");
-          items.push({
-            id: randomUUID(),
-            title: change.title,
-            completed: false,
-          });
-        } else {
-          const index = items.findIndex((item) => item.id === change.id);
-          const item = items[index];
-          if (!item) throw new ApplicationError("not_found");
-          if (change.operation === "delete") items.splice(index, 1);
-          else items[index] = { ...item, completed: change.completed };
+          return writeTodo(
+            directory,
+            appendTodo(current.items, {
+              id: randomUUID(),
+              title: change.title,
+              completed: false,
+            }),
+          );
         }
-        const markdown = items
-          .map(
-            (item) =>
-              `- [${item.completed ? "x" : " "}] ${item.title} <!-- ${item.id} -->\n`,
-          )
-          .join("");
-        await replacePrivateMarkdown(path.join(directory, "TODO.md"), markdown);
-        return { items, revision: revision(markdown) };
+        const items = [...current.items];
+        const index = items.findIndex((item) => item.id === change.id);
+        const item = items[index];
+        if (!item) throw new ApplicationError("not_found");
+        if (change.operation === "delete") items.splice(index, 1);
+        else items[index] = { ...item, completed: change.completed };
+        return writeTodo(directory, items);
       }, true);
     },
     listMemory: () => access(readCatalog),

@@ -226,6 +226,7 @@ function typedReplyResponse(
             userVisibleText,
             safetyCheckRequested,
             offerHumanSupport: false,
+            todoAction: null,
           }),
           annotations: [],
         },
@@ -744,7 +745,7 @@ describe("Personal conversation runtime constructor", () => {
       "ecr_personal_runtime_v3",
     );
     expect(fixture.runtime.ecrDescriptor?.policyRevision).toMatch(
-      /^ecr_personal_policy_v8_/,
+      /^ecr_personal_policy_v9_/,
     );
     const instructions = fixture.generationBodies[0]?.instructions;
     expect(instructions).toContain(
@@ -3610,7 +3611,7 @@ describe("Personal conversation runtime constructor", () => {
       format: { type: "json_schema", name: "ai_pri_reflect_001" },
     });
     expect(fixture.generationBodies[0]?.text).not.toMatchObject({
-      format: { name: "emorapy_private_result_v2" },
+      format: { name: "emorapy_private_result_v3" },
     });
   });
 

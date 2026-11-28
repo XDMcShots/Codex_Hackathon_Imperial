@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { personalTodoCandidateSchema } from "@/shared/contracts/personal-chat-todo";
+
 import { caseDeltaSchema } from "@/server/ai/conversation-runtime/contracts/case";
 import { toolCallSchema } from "@/server/ai/conversation-runtime/contracts/context";
 import { sourceRefSchema } from "@/server/ai/conversation-runtime/contracts/turn";
@@ -112,6 +114,7 @@ export const replyCandidateSchema = z
     citedSourceRefs: z.array(sourceRefSchema),
     proposedCaseDelta: caseDeltaSchema.nullable(),
     offerHumanSupport: z.boolean().optional(),
+    todoAction: personalTodoCandidateSchema.nullable().optional(),
   })
   .strict();
 

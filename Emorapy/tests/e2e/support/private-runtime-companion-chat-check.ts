@@ -189,7 +189,7 @@ export async function verifyCompanionChat(
     );
     assert.deepEqual(turns[0]?.request.input, turns[1]?.request.input);
     for (const { request } of turns) {
-      assert.equal(request.text.format.name, "emorapy_private_result_v2");
+      assert.equal(request.text.format.name, "emorapy_private_result_v3");
       assert(request.text.format.schema.required.includes("offerHumanSupport"));
       for (const rule of [
         "Attend first to the person's current words and feelings",

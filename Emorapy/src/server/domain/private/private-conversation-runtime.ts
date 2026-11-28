@@ -3,7 +3,7 @@ import {
   createProfileQualifiedConversationInputTokenCounter,
 } from "@/server/ai/conversation-runtime/conversation-input-token-counter";
 import {
-  personalCompanionOutputFormatName,
+  personalTodoOutputFormatName,
   privateProductOutputTextFormat,
 } from "@/server/ai/conversation-runtime/private-product-output";
 import {
@@ -206,7 +206,7 @@ function createEcrRuntime(
     countInput: providerCountInput,
     providerProfiles: product.providerProfiles,
     replyOutputFormat: privateProductOutputTextFormat(
-      personalCompanionOutputFormatName,
+      personalTodoOutputFormatName,
     ),
     isProfileReady: (profile) =>
       isConversationRuntimeProviderProfileReadyUsing({

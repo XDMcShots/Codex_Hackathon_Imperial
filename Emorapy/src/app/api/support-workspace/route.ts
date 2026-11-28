@@ -1,7 +1,9 @@
 import { randomUUID } from "node:crypto";
 import type { NextRequest } from "next/server";
+import { z } from "zod";
 
 import { parsePrivateConversationRuntimeEnvironment } from "@/server/config/private-conversation-runtime-environment";
+import { decidePersonalChatTodo } from "@/server/domain/private/private-personal-chat-todo";
 import {
   companionChangeSchema,
   memoryChangeSchema,
@@ -20,11 +22,20 @@ import {
 } from "@/server/http/authenticated-route";
 import { assertExpectedPrincipal } from "@/server/http/expected-principal";
 import { ApplicationError } from "@/shared/contracts/application-error";
+import {
+  personalTodoDecisionSchema,
+  personalTodoReplySelectionSchema,
+} from "@/shared/contracts/personal-chat-todo";
 import { profileChatChangeSchema } from "@/shared/contracts/profile-chat";
 import { workspaceChatChangeSchema } from "@/shared/contracts/workspace-chat";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+
+const chatTodoDecisionSchema = z.strictObject({
+  reply: personalTodoReplySelectionSchema,
+  decision: personalTodoDecisionSchema,
+});
 
 function personalChatAvailable() {
   try {
@@ -41,6 +52,7 @@ async function withWorkspace(
   operation: (
     workspace: ReturnType<typeof getSupportWorkspace>,
     query: Record<string, string>,
+    principalId: string,
   ) => Promise<unknown>,
 ) {
   try {
@@ -50,7 +62,11 @@ async function withWorkspace(
     const query = Object.fromEntries(entries);
     if (Object.keys(query).length !== entries.length)
       throw new ApplicationError("invalid_request");
-    const data = await operation(getSupportWorkspace(principal), query);
+    const data = await operation(
+      getSupportWorkspace(principal),
+      query,
+      principal.id,
+    );
     return privateNoStore(queryResponse(data));
   } catch (error) {
     return privateNoStore(errorResponse(error, randomUUID()));
@@ -86,7 +102,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  return withWorkspace(request, async (workspace, { view, ...target }) => {
+  return withWorkspace(request, async (workspace, query, principalId) => {
+    const { view, ...target } = query;
     const origin = request.headers.get("origin");
     if (
       (origin && origin !== request.nextUrl.origin) ||
@@ -103,6 +120,14 @@ export async function POST(request: NextRequest) {
         return workspace.changeTodo(
           await parseAuthenticatedRequest(request, todoChangeSchema),
         );
+      if (view === "chat-todo") {
+        if (!personalChatAvailable()) throw new ApplicationError("not_found");
+        const { reply, decision } = await parseAuthenticatedRequest(
+          request,
+          chatTodoDecisionSchema,
+        );
+        return decidePersonalChatTodo(principalId, reply, decision);
+      }
       if (view === "document")
         return workspace.changeMemory(
           await parseAuthenticatedRequest(request, memoryChangeSchema),

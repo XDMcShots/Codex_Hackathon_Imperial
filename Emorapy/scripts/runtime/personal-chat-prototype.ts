@@ -25,6 +25,7 @@ import { verifyProfileChatConnection } from "../../tests/e2e/support/private-run
 import { verifyTodoChatConnection } from "../../tests/e2e/support/private-runtime-todo-chat-check";
 import { verifyWorkspaceChatConnection } from "../../tests/e2e/support/private-runtime-workspace-chat-check";
 import { verifyCompanionChat } from "../../tests/e2e/support/private-runtime-companion-chat-check";
+import { verifyPersonalChatTodoSave } from "../../tests/e2e/support/private-runtime-todo-save-check";
 
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 const baseEnvironment: NodeJS.ProcessEnv = {
@@ -42,13 +43,15 @@ const { values } = parseArgs({
     "check-todo-chat": { type: "boolean" },
     "check-workspace-chat": { type: "boolean" },
     "check-companion-chat": { type: "boolean" },
+    "check-save-todo-chat": { type: "boolean" },
   },
 });
 const checkProfileChat = values["check-profile-chat"];
 const checkTodoChat = values["check-todo-chat"];
 const checkWorkspaceChat = values["check-workspace-chat"];
 const checkCompanionChat = values["check-companion-chat"];
-const focusedChecks = [checkProfileChat, checkTodoChat, checkWorkspaceChat, checkCompanionChat].filter(
+const checkSaveTodoChat = values["check-save-todo-chat"];
+const focusedChecks = [checkProfileChat, checkTodoChat, checkWorkspaceChat, checkCompanionChat, checkSaveTodoChat].filter(
   Boolean,
 );
 assert(focusedChecks.length <= 1, "Choose one focused Chat check.");
@@ -601,6 +604,7 @@ async function main() {
             ? { EMORAPY_PRIVATE_WORKSPACE_CHAT_CHECK: "1" }
             : {}),
           ...(checkCompanionChat ? { EMORAPY_PRIVATE_COMPANION_CHAT_CHECK: "1" } : {}),
+          ...(checkSaveTodoChat ? { EMORAPY_PRIVATE_SAVE_TODO_CHAT_CHECK: "1" } : {}),
         },
         stdio: ["ignore", "inherit", "inherit"],
       },
@@ -638,6 +642,8 @@ async function main() {
       await verifyWorkspaceChatConnection(origin, fixture, receipts);
     } else if (checkCompanionChat) {
       await verifyCompanionChat(origin, fixture, receipts);
+    } else if (checkSaveTodoChat) {
+      await verifyPersonalChatTodoSave(origin, fixture);
     } else {
       await verifyPersonalTurn(origin, fixture, receipts);
     }

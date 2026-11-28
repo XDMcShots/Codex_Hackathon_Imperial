@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { companionPets } from "@/shared/contracts/companion";
+import { workspaceTodoRevisionSchema } from "@/shared/contracts/personal-chat-todo";
 import {
   longTermMemoryRefSchema,
   personalCaseRefSchema,
@@ -16,10 +17,7 @@ export const caseTitleLimit = 120;
 export const memoryCharacterLimit = 8_192;
 
 const idSchema = z.uuidv4();
-const revisionSchema = z.union([
-  z.literal("missing"),
-  z.string().regex(/^[a-f0-9]{64}$/),
-]);
+const revisionSchema = workspaceTodoRevisionSchema;
 
 function singleLine(limit: number) {
   return z
@@ -38,7 +36,7 @@ export const memoryRefSchema = z.discriminatedUnion("kind", [
   personalCaseRefSchema,
 ]);
 
-const taskTitleSchema = singleLine(taskTitleLimit);
+export const taskTitleSchema = singleLine(taskTitleLimit);
 const caseTitleSchema = singleLine(caseTitleLimit);
 
 export const taskSchema = z.strictObject({

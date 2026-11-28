@@ -6,7 +6,9 @@ import {
   readdir,
   realpath,
   symlink,
+  writeFile,
 } from "node:fs/promises";
+import { createHash, randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -75,6 +77,41 @@ it("keeps production off by default even with a private mounted directory", asyn
     unavailable,
   );
   expect(readMountInfo).not.toHaveBeenCalled();
+});
+
+it("opens a legacy To-do file and changes its revision when the old contents return", async () => {
+  vi.stubEnv("APP_ENV", "local");
+  const ownerKey = createHash("sha256")
+    .update(`personal-support\0${first.id}`)
+    .digest("hex");
+  const ownerDirectory = path.join(root, ownerKey);
+  await mkdir(ownerDirectory, { mode: 0o700 });
+  const id = randomUUID();
+  await writeFile(
+    path.join(ownerDirectory, "TODO.md"),
+    `- [ ] Existing task <!-- ${id} -->\n`,
+    { flag: "wx", mode: 0o600 },
+  );
+  const workspace = getSupportWorkspace(first);
+  const legacy = await workspace.readTodo();
+  expect(legacy.items).toEqual([
+    { id, title: "Existing task", completed: false },
+  ]);
+  const completed = await workspace.changeTodo({
+    operation: "complete",
+    id,
+    completed: true,
+    revision: legacy.revision,
+  });
+  const restored = await workspace.changeTodo({
+    operation: "complete",
+    id,
+    completed: false,
+    revision: completed.revision,
+  });
+  expect(restored.items).toEqual(legacy.items);
+  expect(restored.revision).not.toBe(legacy.revision);
+  expect(await workspace.readTodo()).toEqual(restored);
 });
 
 describe.skipIf(!process.getuid?.())("non-root Railway storage", () => {

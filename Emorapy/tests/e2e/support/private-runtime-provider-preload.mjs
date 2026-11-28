@@ -25,6 +25,8 @@ if (enabled) {
     localPrototype && process.env.EMORAPY_PRIVATE_WORKSPACE_CHAT_CHECK === "1";
   const companionChatCheck =
     localPrototype && process.env.EMORAPY_PRIVATE_COMPANION_CHAT_CHECK === "1";
+  const saveTodoChatCheck =
+    localPrototype && process.env.EMORAPY_PRIVATE_SAVE_TODO_CHAT_CHECK === "1";
   if (
     !["127.0.0.1", "localhost", "[::1]"].includes(
       applicationUrl.hostname.toLowerCase(),
@@ -129,7 +131,7 @@ if (enabled) {
     return (
       typeof format === "object" &&
       format !== null &&
-      format.name === "emorapy_private_result_v2"
+      format.name === "emorapy_private_result_v3"
     );
   }
 
@@ -166,6 +168,38 @@ if (enabled) {
       offerHumanSupport: true,
     },
   ];
+  const todoSuggestion = {
+    kind: "suggestion",
+    title: "Take a two-minute walk",
+  };
+  const todoActionReplies = [
+    {
+      userVisibleText: "It sounds like today has felt long.",
+      todoAction: { kind: "invite" },
+    },
+    ...Array.from({ length: 4 }, () => ({
+      userVisibleText: "A little time away from the desk could be one option.",
+      todoAction: todoSuggestion,
+    })),
+    {
+      userVisibleText: "Tell me more about what happened.",
+      todoAction: todoSuggestion,
+    },
+    {
+      userVisibleText: "I’m here and listening.",
+      todoAction: { kind: "invite" },
+    },
+    {
+      userVisibleText: "Synthetic safety output must stay withheld.",
+      safetyCheckRequested: true,
+      todoAction: todoSuggestion,
+    },
+  ];
+  const featuredReplies = saveTodoChatCheck
+    ? todoActionReplies
+    : companionChatCheck
+      ? companionReplies
+      : null;
 
   globalThis.fetch = async function personalSyntheticFetch(input, init) {
     let url;
@@ -223,8 +257,8 @@ if (enabled) {
       const ordinal = ++state.countRequests;
       if (
         ordinal >
-        (companionChatCheck
-          ? companionReplies.length
+        (featuredReplies
+          ? featuredReplies.length
           : workspaceChatCheck
             ? 8
             : profileChatCheck
@@ -291,8 +325,8 @@ if (enabled) {
     const ordinal = ++state.generationRequests;
     if (
       ordinal >
-      (companionChatCheck
-        ? companionReplies.length
+      (featuredReplies
+        ? featuredReplies.length
         : workspaceChatCheck
           ? 7
           : profileChatCheck
@@ -309,11 +343,9 @@ if (enabled) {
       );
     }
 
-    const companionReply = companionChatCheck
-      ? companionReplies[ordinal - 1]
-      : undefined;
+    const featuredReply = featuredReplies?.[ordinal - 1];
     let reply =
-      companionReply?.userVisibleText ??
+      featuredReply?.userVisibleText ??
       replies[ordinal - 1] ??
       (profileChatCheck
         ? "Synthetic Personal reply for the Profile Chat check."
@@ -389,9 +421,10 @@ if (enabled) {
                     text: JSON.stringify({
                       userVisibleText: reply,
                       safetyCheckRequested:
-                        companionReply?.safetyCheckRequested ?? false,
+                        featuredReply?.safetyCheckRequested ?? false,
                       offerHumanSupport:
-                        companionReply?.offerHumanSupport ?? false,
+                        featuredReply?.offerHumanSupport ?? false,
+                      todoAction: featuredReply?.todoAction ?? null,
                     }),
                     annotations: [],
                   },
