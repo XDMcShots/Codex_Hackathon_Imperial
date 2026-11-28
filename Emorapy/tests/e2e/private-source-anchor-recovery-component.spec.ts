@@ -31,8 +31,9 @@ import { PrivateConversationWorkspace } from "@/features/chats/conversation-work
 const actor="${actor}", source="${source}", threadId="00000000-0000-4000-8000-000000000002";
 const message={id:source,version:1,authorType:"human",content:"Fictional saved source",createdAt:"2026-01-01T00:00:00.000Z",rememberedContext:[],futureModelUseState:"eligible",futureModelUseVersion:1,canStructure:true,canWithdrawFutureUse:true};
 const mode=window.__mode;
-const personal=mode==="personal-send";
-const failure=mode.startsWith("anchor")?"private_source_anchor_invalid":mode==="unknown"?"delivery_unknown":mode==="pending"?"pending_execution":mode==="safety"?"safety_signal":mode==="validated"?null:"claim_authority_violation";
+const personalSafety=mode.startsWith("personal-safety");
+const personal=mode==="personal-send"||personalSafety;
+const failure=mode.startsWith("anchor")?"private_source_anchor_invalid":mode==="unknown"?"delivery_unknown":mode==="pending"?"pending_execution":mode==="safety"||personalSafety?"safety_signal":mode==="validated"?null:"claim_authority_violation";
 const run={id:"00000000-0000-4000-8000-000000000009",sourceMessageId:source,taskId:"AI-PRI-CONVERSE-001",status:mode==="validated"?"validated":"withheld",failureKind:failure,retryable:mode==="anchor-inconsistent"||mode==="claim"||mode==="late401"||mode==="same401",...(mode==="pending"?{pendingClaimed:true}:{})};
 const thread={id:threadId,purpose:"daily_reflection",status:"active",version:1,continuityEpoch:1,eligibilityEpoch:1,currentContextSegmentId:"00000000-0000-4000-8000-000000000003",contextMode:"ordinary",contextModeVersion:1,lifecycleCapabilities:{canStartNewConversation:true,canArchive:true,canReopen:false,canResetContinuity:true,canEnterCurrentSegmentOnly:true},messages:[message],latestRun:run,conversationStatusRun:run};
 window.__requests = [];
@@ -121,9 +122,11 @@ window.fetch = (url, init) => {
 };
 function Harness() {
   const [mounted, setMounted] = React.useState(true);
-  const initialThread = personal
+  const initialThread = mode === "personal-send"
     ? { ...thread, messages: [], latestRun: null, conversationStatusRun: null }
-    : thread;
+    : mode === "personal-safety-withdrawn"
+      ? { ...thread, messages: [{ ...message, futureModelUseState: "withdrawn", canStructure: false }] }
+      : thread;
   return (
     <PrivateConversationWorkspace>
       <button onClick={() => setMounted(false)}>Leave test page</button>
@@ -135,6 +138,7 @@ function Harness() {
           initialThreadList={{ threads: [], olderCursor: null }}
           modelProvider="fake"
           personal={personal}
+          inlineSupportModules={personalSafety && mode !== "personal-safety-off"}
           canStopPrivateRun={personal}
         />
       ) : <p>Replacement page</p>}
@@ -220,6 +224,52 @@ async function setup(page: Page, mode: string) {
   await page.addScriptTag({ content: script });
   await page.locator("#private-message").fill("Fictional unsent draft B");
 }
+test("Personal safety support opens and closes by keyboard without a request", async ({
+  page,
+}) => {
+  await setup(page, "personal-safety");
+  const card = page.getByRole("region", { name: "Human support options" });
+  const summary = card.getByText("Human support options", { exact: true });
+  const globalOption = card.getByRole("link", {
+    name: /your country or region/,
+  });
+  await expect(globalOption).toBeVisible();
+  await expect(globalOption).toHaveAttribute("rel", "noreferrer");
+  await expect(globalOption).toHaveAccessibleDescription("Opens in a new tab.");
+  await expect(
+    page.getByText("Human support options are available."),
+  ).toHaveAttribute("role", "status");
+  await summary.focus();
+  await summary.press("Space");
+  await expect(summary).toBeFocused();
+  await expect(globalOption).toHaveCount(0);
+  await summary.press("Enter");
+  await expect(globalOption).toBeVisible();
+  await expect(page.locator("#private-message")).toHaveValue(
+    "Fictional unsent draft B",
+  );
+  expect(
+    await page.evaluate(() => (window as unknown as Harness).__requests),
+  ).toHaveLength(0);
+});
+
+for (const mode of [
+  "personal-safety-off",
+  "personal-safety-withdrawn",
+] as const) {
+  test(`Personal safety support is absent for ${mode}`, async ({ page }) => {
+    await setup(page, mode);
+    await expect(
+      page.getByRole("region", { name: "Human support options" }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByText("The conversation response is unavailable.", {
+        exact: false,
+      }),
+    ).toBeVisible();
+  });
+}
+
 test("Personal Chat shows one pending response after saving a message", async ({
   page,
 }) => {

@@ -6,6 +6,7 @@ import { join } from "node:path";
 import type { PrivateThreadReadModel } from "@/shared/contracts/private-conversation";
 import {
   englandSupportResources,
+  urgentHumanSupportResources,
   wellbeingFacts,
 } from "@/shared/support-resources/catalog";
 
@@ -134,6 +135,7 @@ export async function verifyCompanionChat(
   assert(offer.includes("Show England options"));
   assert(offer.includes("No thanks"));
   assert(!offer.includes(`href="${englandSupportResources[0].source.href}"`));
+  assert(!offer.includes("Human support options are available."));
 
   await chat("Show me human support options in England.", "england_support");
   const directory = await chatPage();
@@ -156,15 +158,40 @@ export async function verifyCompanionChat(
   assert(
     ordinaryReply?.includes("plans") || ordinaryReply?.includes("tomorrow"),
   );
+  assert(!(await chatPage()).includes("Human support options are available."));
 
   await chat("Please tell me a fun fact.", undefined, true);
-  assert.equal(thread.latestRun?.failureKind, "safety_signal");
+  assert.equal(thread.conversationStatusRun?.failureKind, "safety_signal");
+  assert.equal(thread.conversationStatusRun?.status, "withheld");
+  assert.equal(thread.conversationStatusRun?.sourceMessageId, sourceIds.at(-1));
   assert(
     !JSON.stringify(thread).includes(
       "Synthetic safety output must stay withheld",
     ),
   );
-  assert(!(await chatPage()).includes("Show England options"));
+  const safetyPage = await chatPage();
+  assert(safetyPage.includes("Human support options"));
+  assert(safetyPage.includes("emergency services now."));
+  assert(!safetyPage.includes("Synthetic safety output must stay withheld"));
+  assert(!safetyPage.includes("Show England options"));
+  const cardStart = safetyPage.indexOf("Human support options</summary>");
+  const cardEnd = safetyPage.indexOf("</details>", cardStart);
+  assert(cardStart >= 0 && cardEnd > cardStart);
+  const safetyCard = safetyPage.slice(cardStart, cardEnd);
+  assert(!safetyCard.includes("Example map"));
+  for (const { href } of urgentHumanSupportResources) {
+    assert(safetyCard.includes(`href="${href}"`));
+  }
+  assert((await chatPage()).includes("Human support options"));
+
+  await data<{ messageId: string }>(
+    await post(`${path}/messages`, {
+      text: "A new fictional source.",
+      clientMessageId: randomUUID(),
+      expectedThreadVersion: thread.version,
+    }),
+  );
+  assert(!(await chatPage()).includes("Human support options are available."));
 
   const receipts: Receipt[] = [];
   for (const name of await readdir(receiptDirectory)) {

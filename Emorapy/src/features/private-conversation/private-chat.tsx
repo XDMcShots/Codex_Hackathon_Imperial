@@ -93,6 +93,10 @@ import {
 import { requestPrivateCommand } from "./private-run-request";
 import { PersonalChatInterview } from "./personal-chat-interview";
 import { PersonalChatModuleView } from "./personal-chat-module";
+import {
+  currentPersonalSafetySupportRun,
+  PersonalSafetySupport,
+} from "./personal-safety-support";
 import { PersonalChatTodo } from "./personal-chat-todo";
 import { PrivateDictation } from "./private-dictation";
 
@@ -2433,6 +2437,10 @@ export function PrivateChat({
   const hasRunConflict = matchesPrivateRunConflict(thread, runConflict);
   const needsLatestReview = hasRunConflict && runConflict?.kind === "stale";
   const conversationRun = thread ? currentPrivateConversationRun(thread) : null;
+  const safetySupportRun =
+    personal && inlineSupportModules && !hasRunConflict && !isPrivateStopped?.()
+      ? currentPersonalSafetySupportRun(thread)
+      : null;
   const nonRetryableConversation =
     conversationRun?.taskId === "AI-PRI-CONVERSE-001" &&
     conversationRun.status === "withheld" &&
@@ -3668,7 +3676,17 @@ export function PrivateChat({
               ) : null}
             </div>
 
-            {unknownDelivery && !needsLatestReview ? (
+            {personal && inlineSupportModules ? (
+              <p className="sr-only" role="status">
+                {safetySupportRun ? "Human support options are available." : ""}
+              </p>
+            ) : null}
+            {safetySupportRun && thread ? (
+              <PersonalSafetySupport
+                key={`${thread.id}:${safetySupportRun.id}`}
+                revealInTranscript={revealInTranscript}
+              />
+            ) : unknownDelivery && !needsLatestReview ? (
               <aside className={styles.recoveryPanel} role="status">
                 <div>
                   <strong>Your message is saved.</strong>

@@ -56,6 +56,21 @@ export const englandUrgentSupportSource = {
   href: "https://www.nhs.uk/nhs-services/mental-health-services/",
 } as const satisfies Source;
 
+export const urgentHumanSupportResources = [
+  {
+    name: "Find crisis support in your country or region (IASP)",
+    href: "https://www.iasp.info/crisis-centres-helplines/",
+  },
+  {
+    name: "England · NHS urgent mental health help",
+    href: "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+  },
+  {
+    name: "United States · SAMHSA crisis support",
+    href: "https://www.samhsa.gov/find-support/in-crisis",
+  },
+] as const satisfies readonly Source[];
+
 export type WellbeingFact = Readonly<{
   id: string;
   title: string;
