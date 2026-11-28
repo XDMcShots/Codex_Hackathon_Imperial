@@ -93,7 +93,7 @@
     "@clerk/nextjs": "7.5.22",
     "@phosphor-icons/react": "^2.1.10",
     "drizzle-orm": "0.45.2",
-    "next": "16.4.1",
+    "next": "16.4.6",
     "openai": "6.48.0",
     "pg": "8.22.0",
     "react": "19.2.7",
