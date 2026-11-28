@@ -18,6 +18,7 @@ import {
 import { focusAuthenticatedPage } from "@/features/session/focus-authenticated-page";
 
 import { companionLabel } from "@/features/ai-naming/ai-names";
+import { PersonalReplySimulation } from "@/features/avatar-playback/personal-reply-simulation";
 import { ConversationDrawer } from "@/features/chats/conversation-drawer";
 import { ConversationList } from "@/features/chats/conversation-list";
 import { CompanionAvatar } from "@/features/companion/companion-avatar";
@@ -115,6 +116,7 @@ type Props = Readonly<{
   initialThreadList: PrivateThreadListReadModel;
   modelProvider: ModelProcessingProvider;
   canStopPrivateRun?: boolean;
+  personalAvatarSimulation?: boolean;
 }>;
 
 type PrivateStopRequestBinding = Readonly<{
@@ -612,6 +614,7 @@ export function PrivateChat({
   initialThreadList,
   modelProvider,
   canStopPrivateRun = false,
+  personalAvatarSimulation = false,
 }: Props) {
   const denySession = useConversationSessionDenial();
   const isPrivateStopped = usePrivateConversationStopped();
@@ -3141,6 +3144,14 @@ export function PrivateChat({
               ) : null}
               {thread?.messages.map((message) => {
                 const own = message.authorType === "human";
+                const showAvatarSimulation =
+                  personal &&
+                  personalAvatarSimulation &&
+                  !own &&
+                  !message.personalChatModule &&
+                  thread.status === "active" &&
+                  thread.contextMode === "ordinary" &&
+                  thread.messages.at(-1)?.id === message.id;
                 const reflectionHold = reflectionHolds.get(
                   reflectionHoldKey(principal.id, thread.id, message.id),
                 );
@@ -3180,6 +3191,18 @@ export function PrivateChat({
                         )}
                       </p>
                       <p className={styles.messageContent}>{message.content}</p>
+                      {showAvatarSimulation ? (
+                        <PersonalReplySimulation
+                          key={`${principal.id}:${thread.id}:${thread.currentContextSegmentId}:${thread.version}:${message.id}:${message.version}`}
+                          principalId={principal.id}
+                          threadId={thread.id}
+                          threadVersion={thread.version}
+                          segmentId={thread.currentContextSegmentId}
+                          messageId={message.id}
+                          messageVersion={message.version}
+                          replyText={message.content}
+                        />
+                      ) : null}
                       {!own && personal && message.personalChatModule ? (
                         <PersonalChatModuleView
                           module={message.personalChatModule}

@@ -1,9 +1,10 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import type { Viewport } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
+import { canSimulatePersonalReply } from "@/features/avatar-playback/personal-simulation-access";
 import supportStyles from "@/features/mental-support/mental-support.module.css";
 import { PrivateChat } from "@/features/private-conversation/private-chat";
 import {
@@ -114,6 +115,10 @@ export default async function PrivateConversationPage({
             initialThreadList={entry.page}
             modelProvider={getModelProcessingProvider()}
             inlineSupportModules={runtime.ecrDescriptor !== undefined}
+            personalAvatarSimulation={canSimulatePersonalReply(
+              await headers(),
+              principal,
+            )}
             canStopPrivateRun={
               typeof runtime.stopPrivateConversationRun === "function"
             }

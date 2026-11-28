@@ -37,6 +37,7 @@ const baseEnvironment: NodeJS.ProcessEnv = {
 const { values } = parseArgs({
   options: {
     check: { type: "boolean" },
+    "avatar-simulation": { type: "boolean" },
     "check-profile-chat": { type: "boolean" },
     "check-todo-chat": { type: "boolean" },
     "check-workspace-chat": { type: "boolean" },
@@ -51,6 +52,10 @@ const focusedChecks = [checkProfileChat, checkTodoChat, checkWorkspaceChat, chec
   Boolean,
 );
 assert(focusedChecks.length <= 1, "Choose one focused Chat check.");
+assert(
+  !values["avatar-simulation"] || focusedChecks.length === 0,
+  "Avatar simulation uses the ordinary Personal Chat fixture.",
+);
 
 function docker(args: string[], password?: string) {
   return execFileSync("docker", args, {
@@ -213,7 +218,10 @@ async function verifyPersonalTurn(
   const threadPath = `/api/private/threads/${threadId}`;
   const text =
     "Fictional Personal prototype: help me plan a quiet weekend walk.";
-  const source = await readSuccess<CommandEnvelope<{ messageId: string }>>(
+  const source = await readSuccess<CommandEnvelope<{
+    thread: PrivateThreadReadModel;
+    messageId: string;
+  }>>(
     await request(`${threadPath}/messages`, {
       method: "POST",
       headers: { ...owner, "Content-Type": "application/json" },
@@ -225,6 +233,26 @@ async function verifyPersonalTurn(
     }),
   );
   const sourceMessageId = source.data.messageId;
+  const availabilityPath = (
+    snapshot: PrivateThreadReadModel,
+    messageId: string,
+    messageVersion: number,
+  ) =>
+    `${threadPath}/avatar-simulation?${new URLSearchParams({
+      threadVersion: String(snapshot.version),
+      segmentId: snapshot.currentContextSegmentId,
+      messageId,
+      messageVersion: String(messageVersion),
+    })}`;
+  const unpublishedSelection = availabilityPath(
+    source.data.thread,
+    sourceMessageId,
+    1,
+  );
+  assert.equal(
+    (await request(unpublishedSelection, { headers: owner })).status,
+    404,
+  );
   const runRequest = {
     method: "POST",
     body: JSON.stringify({ sourceMessageId, taskId: "AI-PRI-CONVERSE-001" }),
@@ -293,8 +321,55 @@ async function verifyPersonalTurn(
     reply?.content,
     "Synthetic Personal reply one: I will keep the plan simple and practical.",
   );
+  assert(reply);
 
   const stranger = await signIn("daniel", fixture.nonOwner.id);
+  const publishedSelection = availabilityPath(
+    reread.data,
+    reply.id,
+    reply.version,
+  );
+  const avatarExpected = values["avatar-simulation"] ? 204 : 404;
+  const availability = await request(publishedSelection, { headers: owner });
+  assert.equal(availability.status, avatarExpected);
+  assert.equal(availability.headers.get("cache-control"), "private, no-store");
+  if (values["avatar-simulation"]) {
+    for (const path of [
+      availabilityPath(reread.data, sourceMessageId, 1),
+      availabilityPath(
+        { ...reread.data, version: reread.data.version - 1 },
+        reply.id,
+        reply.version,
+      ),
+      availabilityPath(
+        { ...reread.data, currentContextSegmentId: randomUUID() },
+        reply.id,
+        reply.version,
+      ),
+      availabilityPath(reread.data, reply.id, reply.version + 1),
+    ]) {
+      assert.equal((await request(path, { headers: owner })).status, 404);
+    }
+    assert.equal(
+      (await request(publishedSelection, { headers: stranger })).status,
+      404,
+    );
+    assert.equal((await request(publishedSelection)).status, 401);
+    if (values.check) {
+      const revoked = await fixture.connection.pool.query(
+        `update private_runtime_publications
+            set state = 'revoked'
+          where fixture_namespace = $1 and owner_user_id = $2
+            and thread_id = $3 and receipt_id = $4 and state = 'published'`,
+        [fixture.fixtureNamespace, fixture.owner.id, threadId, publication.receipt_id],
+      );
+      assert.equal(revoked.rowCount, 1);
+      assert.equal(
+        (await request(publishedSelection, { headers: owner })).status,
+        404,
+      );
+    }
+  }
   const signedOut = await request(`${threadPath}/runs`, {
     ...runRequest,
     headers: runHeaders,
@@ -367,6 +442,7 @@ async function verifyPersonalTurn(
         operation: publication.operation_state,
         publication: publication.publication_state,
         provider: providerKinds,
+        avatarSimulation: availability.status,
         todoStorage: "verified",
         reply: reply.content,
         signedOut: signedOut.status,
@@ -516,6 +592,9 @@ async function main() {
           EMORAPY_PRIVATE_PROTOTYPE_MODE: "1",
           EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1",
           EMORAPY_PRIVATE_BROWSER_RECEIPT_DIR: receipts,
+          ...(values["avatar-simulation"]
+            ? { PERSONAL_CHAT_AVATAR_SIMULATION_PRINCIPAL_ID: fixture.owner.id }
+            : {}),
           ...(checkProfileChat ? { EMORAPY_PRIVATE_PROFILE_CHAT_CHECK: "1" } : {}),
           ...(checkTodoChat ? { EMORAPY_PRIVATE_TODO_CHAT_CHECK: "1" } : {}),
           ...(checkWorkspaceChat

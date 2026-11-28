@@ -27,12 +27,14 @@ type ReplyPlaybackProps = {
   replyText: string;
   createSession: CreateAvatarPlaybackSession;
   simulation?: boolean;
+  showTranscript?: boolean;
 };
 
 export function ReplyPlayback({
   replyText,
   createSession,
   simulation = false,
+  showTranscript = true,
 }: ReplyPlaybackProps) {
   const [mode, setMode] = useState<"text" | "avatar">("text");
   const [status, setStatus] = useState<AvatarPlaybackStatus>("idle");
@@ -79,10 +81,13 @@ export function ReplyPlayback({
           aria-pressed={mode === "avatar"}
           onClick={() => setMode("avatar")}
         >
-          <HeadphonesIcon aria-hidden="true" size={17} /> AI Avatar
+          <HeadphonesIcon aria-hidden="true" size={17} />{" "}
+          {simulation && !showTranscript
+            ? "AI Avatar (simulation)"
+            : "AI Avatar"}
         </button>
       </div>
-      <p className={styles.reply}>{replyText}</p>
+      {showTranscript ? <p className={styles.reply}>{replyText}</p> : null}
       <div className={styles.avatar} hidden={mode !== "avatar"}>
         <p className={styles.disclosure}>
           {simulation

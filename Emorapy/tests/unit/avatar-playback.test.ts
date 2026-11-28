@@ -11,7 +11,9 @@ import {
   createAvatarPlayback,
   type AvatarPlaybackSession,
 } from "@/features/avatar-playback/playback";
+import { canSimulatePersonalReply } from "@/features/avatar-playback/personal-simulation-access";
 import { ReplyPlayback } from "@/features/avatar-playback/reply-playback";
+import type { CurrentPrincipal } from "@/server/auth/current-principal-contract";
 
 function mockPlayback() {
   const video = { muted: true, pause: vi.fn(), srcObject: null };
@@ -49,6 +51,63 @@ afterEach(() => {
 });
 
 describe("local Avatar playback", () => {
+  it("limits Personal Chat simulation to the opted-in loopback fixture owner", () => {
+    const principal: CurrentPrincipal = {
+      id: "00000000-0000-4000-8000-000000000001",
+      displayName: "Fictional account",
+      avatarKey: "maya",
+      fictional: true,
+      authProvider: "demo",
+      connectionCode: null,
+      sessionExpiresAt: null,
+      availableActions: ["sign_out"],
+    };
+    const headers = new Headers({ host: "localhost:3900" });
+    const env = {
+      NODE_ENV: "development",
+      APP_ENV: "test",
+      APP_BASE_URL: "http://localhost:3900",
+      AUTH_PROVIDER: "demo",
+      PRIVATE_CONVERSATION_RUNTIME_MODE: "ecr_v1",
+      EMORAPY_PRIVATE_PROTOTYPE_MODE: "1",
+      EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1",
+    };
+    expect(canSimulatePersonalReply(headers, principal, env)).toBe(false);
+    const enabled = {
+      ...env,
+      PERSONAL_CHAT_AVATAR_SIMULATION_PRINCIPAL_ID: principal.id,
+    };
+    expect(canSimulatePersonalReply(headers, principal, enabled)).toBe(true);
+    expect(
+      canSimulatePersonalReply(headers, principal, {
+        ...enabled,
+        APP_ENV: "hosted_demo",
+      }),
+    ).toBe(false);
+    expect(
+      canSimulatePersonalReply(
+        headers,
+        {
+          ...principal,
+          authProvider: "clerk",
+        },
+        enabled,
+      ),
+    ).toBe(false);
+    expect(
+      canSimulatePersonalReply(
+        headers,
+        {
+          ...principal,
+          fictional: false,
+        },
+        enabled,
+      ),
+    ).toBe(false);
+    headers.set("x-forwarded-for", "192.0.2.8");
+    expect(canSimulatePersonalReply(headers, principal, enabled)).toBe(false);
+  });
+
   it("renders Text first, waits for sound, sends the fixture once, and stops independently", async () => {
     const { createSession, play, playback, session, status, video } =
       mockPlayback();
