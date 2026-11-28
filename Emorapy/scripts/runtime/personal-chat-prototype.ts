@@ -27,6 +27,11 @@ import { verifyWorkspaceChatConnection } from "../../tests/e2e/support/private-r
 import { verifyCompanionChat } from "../../tests/e2e/support/private-runtime-companion-chat-check";
 import { verifyPersonalChatTodoSave } from "../../tests/e2e/support/private-runtime-todo-save-check";
 
+import {
+  adaptiveInterviewEnvironment,
+  verifyAdaptiveInterview,
+} from "../../tests/e2e/support/personal-interview-check";
+
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 const baseEnvironment: NodeJS.ProcessEnv = {
   PATH: [dirname(process.execPath), process.env.PATH].join(":"),
@@ -40,18 +45,20 @@ const { values } = parseArgs({
     check: { type: "boolean" },
     "avatar-simulation": { type: "boolean" },
     "check-profile-chat": { type: "boolean" },
+    "check-adaptive-interview": { type: "boolean" },
     "check-todo-chat": { type: "boolean" },
     "check-workspace-chat": { type: "boolean" },
     "check-companion-chat": { type: "boolean" },
     "check-save-todo-chat": { type: "boolean" },
   },
 });
+const checkAdaptiveInterview = values["check-adaptive-interview"];
 const checkProfileChat = values["check-profile-chat"];
 const checkTodoChat = values["check-todo-chat"];
 const checkWorkspaceChat = values["check-workspace-chat"];
 const checkCompanionChat = values["check-companion-chat"];
 const checkSaveTodoChat = values["check-save-todo-chat"];
-const focusedChecks = [checkProfileChat, checkTodoChat, checkWorkspaceChat, checkCompanionChat, checkSaveTodoChat].filter(
+const focusedChecks = [checkAdaptiveInterview, checkProfileChat, checkTodoChat, checkWorkspaceChat, checkCompanionChat, checkSaveTodoChat].filter(
   Boolean,
 );
 assert(focusedChecks.length <= 1, "Choose one focused Chat check.");
@@ -565,7 +572,9 @@ async function main() {
     const preload = pathToFileURL(
       join(
         projectRoot,
-        "tests/e2e/support/private-runtime-provider-preload.mjs",
+        checkAdaptiveInterview
+          ? "tests/e2e/support/personal-interview-provider-preload.mjs"
+          : "tests/e2e/support/private-runtime-provider-preload.mjs",
       ),
     );
     const supportWorkspaceRoot = await mkdtemp(
@@ -587,6 +596,10 @@ async function main() {
         env: {
           ...baseEnvironment,
           ...fixture.appEnvironment,
+          ...(checkAdaptiveInterview ? adaptiveInterviewEnvironment : {}),
+          ...(checkAdaptiveInterview && process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES
+            ? { NEXT_FONT_GOOGLE_MOCKED_RESPONSES: process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES }
+            : {}),
           SUPPORT_WORKSPACE_ROOT: supportWorkspaceRoot,
           NODE_ENV: "development",
           // Next's development advisory check is skipped in offline checks.
@@ -634,7 +647,9 @@ async function main() {
         throw new Error("Next exited before readiness.");
       }),
     ]);
-    if (checkProfileChat) {
+    if (checkAdaptiveInterview) {
+      await verifyAdaptiveInterview(origin, fixture, receipts);
+    } else if (checkProfileChat) {
       await verifyProfileChatConnection(origin, fixture, receipts);
     } else if (checkTodoChat) {
       await verifyTodoChatConnection(origin, fixture, receipts);

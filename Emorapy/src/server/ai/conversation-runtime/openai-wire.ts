@@ -47,6 +47,8 @@ import {
 import { livingMemoryRoomSupportPolicyVersion } from "@/shared/contracts/living-memory-shared-personalization";
 import { sharedFixedPreferencesDeliveryPolicyVersion } from "@/shared/contracts/shared-fixed-preferences";
 
+import { personalInterviewOutputFormatName } from "./personal-interview-output";
+
 export const conversationWireRevision = "openai_conversation_wire/2";
 
 type FieldPath = readonly (string | number)[];
@@ -1384,8 +1386,11 @@ export function buildConversationResponseRequest(
     truncation: "disabled",
     parallel_tool_calls: false,
     tool_choice: "auto",
-    tools: allowsPersonalTodoRead(turn, scope, policy)
-      ? [...conversationTools, personalTodoTool]
-      : conversationTools,
+    tools:
+      profile.responseFormat === personalInterviewOutputFormatName
+        ? []
+        : allowsPersonalTodoRead(turn, scope, policy)
+          ? [...conversationTools, personalTodoTool]
+          : conversationTools,
   };
 }

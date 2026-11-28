@@ -14,6 +14,12 @@ import {
   type ConversationProductOutput,
 } from "@/server/ai/conversation-runtime/conversation-product-output";
 
+import {
+  parsePersonalInterviewOutput,
+  personalInterviewOutputFormatName,
+  personalInterviewTextFormat,
+} from "./personal-interview-output";
+
 export { privateProductOutputFormatName };
 export const privateProductOutputSchema = conversationProductOutputSchema;
 export const personalCompanionOutputFormatName = "emorapy_private_result_v2";
@@ -33,7 +39,8 @@ export type PrivateProductOutput = ConversationProductOutput & {
 type PrivateProductOutputFormat =
   | typeof privateProductOutputFormatName
   | typeof personalCompanionOutputFormatName
-  | typeof personalTodoOutputFormatName;
+  | typeof personalTodoOutputFormatName
+  | typeof personalInterviewOutputFormatName;
 
 export function isPrivateProductOutputFormat(
   format: unknown,
@@ -41,13 +48,16 @@ export function isPrivateProductOutputFormat(
   return (
     format === privateProductOutputFormatName ||
     format === personalCompanionOutputFormatName ||
-    format === personalTodoOutputFormatName
+    format === personalTodoOutputFormatName ||
+    format === personalInterviewOutputFormatName
   );
 }
 
 export function privateProductOutputTextFormat(
   formatName: PrivateProductOutputFormat = privateProductOutputFormatName,
 ) {
+  if (formatName === personalInterviewOutputFormatName)
+    return personalInterviewTextFormat();
   if (formatName !== privateProductOutputFormatName) {
     const schema =
       formatName === personalTodoOutputFormatName
@@ -70,6 +80,8 @@ export function parsePrivateProductOutputText(
 ): PrivateProductOutput | null {
   if (formatName !== privateProductOutputFormatName) {
     try {
+      if (formatName === personalInterviewOutputFormatName)
+        return parsePersonalInterviewOutput(input);
       const schema =
         formatName === personalTodoOutputFormatName
           ? personalTodoOutputSchema

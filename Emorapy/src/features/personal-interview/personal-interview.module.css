@@ -136,3 +136,35 @@
 .error {
   color: #922925;
 }
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #aab7cd;
+  border-radius: 0.45rem;
+  color: var(--ink);
+  font: inherit;
+}
+
+.panel .field:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.excerpt {
+  margin: 0.35rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 2px solid var(--rule);
+  background: var(--canvas);
+  color: var(--ink-soft);
+  font: inherit;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.feedback {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+}

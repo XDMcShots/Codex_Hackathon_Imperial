@@ -1282,6 +1282,13 @@
       "when": 1795874265376,
       "tag": "0182_personal_chat_todo",
       "breakpoints": true
+    },
+    {
+      "idx": 183,
+      "version": "7",
+      "when": 1795878190000,
+      "tag": "0183_personal_interview_safety_receipt",
+      "breakpoints": true
     }
   ]
 }

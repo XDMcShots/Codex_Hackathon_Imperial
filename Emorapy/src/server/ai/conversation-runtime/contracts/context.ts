@@ -6,6 +6,7 @@ import {
   sha256Utf8,
 } from "@/server/ai/contracts/model-input-vnext-primitives";
 import { caseBriefSchema } from "@/server/ai/conversation-runtime/contracts/case";
+import { personalInterviewOutputFormatName } from "@/shared/contracts/personal-interview";
 import { sourceRefSchema } from "@/server/ai/conversation-runtime/contracts/turn";
 import { livingMemoryRoomSupportPolicySchema } from "@/server/domain/living-memory/living-memory-support-envelope-policy";
 import {
@@ -519,6 +520,7 @@ export const conversationModelProfileSchema = z
         "emorapy_private_result_v3",
         "emorapy_shared_result_v1",
         sharedCaseBriefMaintenanceResponseFormatName,
+        personalInterviewOutputFormatName,
       ])
       .optional(),
   })
