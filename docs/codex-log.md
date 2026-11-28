@@ -7,3 +7,4 @@
 | 2026-11-28 14:41 UTC | 4 · #5 | Codex desktop | GPT-6.2 Astra | Passed bilingual parsing, structured SDK and protocol number checks offline. Live smoke awaits credentials. | None |
 | 2026-11-28 14:44 UTC | 3 · #6 | Codex desktop | GPT-6.2 Sol | Verified the persisted study and brief review workflow, stale approvals and the real HTTP round trip across a server restart. | None |
 | 2026-11-28 14:46 UTC | 5 · #7 | Codex desktop | GPT-6.2 Sol | Verified the bilingual offline reviewer in Streamlit AppTest and Chrome. Captured three screenshots with temporary approval state. | None |
+| 2026-11-28 14:46 UTC | 6 · #8 | Codex desktop | GPT-6.2 Sol | Tested the eval runner and added the labelled-case skill. Zero independently labelled abstracts were supplied, so accuracy remains unmeasured. | None |
