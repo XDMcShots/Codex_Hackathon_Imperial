@@ -35,6 +35,7 @@ import {
 import chatStyles from "@/features/chats/chats.module.css";
 import type { CompanionPet } from "@/shared/contracts/companion";
 import type { ConversationIndex } from "@/shared/contracts/conversation-index";
+import { personalChatPromptParagraphSeparator } from "@/shared/contracts/personal-chat-module";
 import { personalTodoSuggestionRequest } from "@/shared/contracts/personal-chat-todo";
 
 import { AiProcessingNotice } from "@/features/ai-processing/ai-processing-notice";
@@ -92,6 +93,8 @@ import { PersonalChatTodo } from "./personal-chat-todo";
 
 type CommandEnvelope<T> = Readonly<{ data: T }>;
 type ErrorEnvelope = Readonly<{ error?: Readonly<{ message?: string }> }>;
+const maxPrivateMessageLength = 4_000;
+
 type FrozenPrivateMessage = Readonly<{
   actor: string;
   threadId: string;
@@ -663,6 +666,13 @@ export function PrivateChat({
   // UX-010C: text carried from the Home launcher arrives as unsent text.
   const [carriedText] = useState(() => peekCarriedPrivateDraft(principal.id));
   const [draft, setDraft] = useState(carriedText ?? "");
+  const [suggestedChatPrompt, setSuggestedChatPrompt] = useState<string | null>(
+    null,
+  );
+  const draftWithChatPrompt =
+    suggestedChatPrompt !== null && draft
+      ? `${draft}${personalChatPromptParagraphSeparator}${suggestedChatPrompt}`
+      : suggestedChatPrompt;
   const [unconfirmedMessage, setUnconfirmedMessage] = useState(false);
   const [messageVersionRejected, setMessageVersionRejected] = useState(false);
   const [threadCreationHold, setThreadCreationHold] = useState<Readonly<{
@@ -918,6 +928,7 @@ export function PrivateChat({
   function discardDraft() {
     updateDraft("");
     setCarriedFromHome(false);
+    setSuggestedChatPrompt(null);
   }
 
   async function openThreadAndFocus(threadId: string) {
@@ -2655,10 +2666,20 @@ export function PrivateChat({
     return personal ? (
       <>
         <MentalSupportTools
-          onChatRequest={
-            inlineSupportModules ? (text) => void sendMessage(text) : undefined
+          onDraftPrompt={
+            inlineSupportModules
+              ? (text) => {
+                  if (draft) {
+                    setSuggestedChatPrompt(text);
+                  } else {
+                    updateDraft(text);
+                    setSuggestedChatPrompt(null);
+                  }
+                  composer.current?.focus();
+                }
+              : undefined
           }
-          chatRequestDisabled={disabled}
+          draftPromptDisabled={disabled}
         />
         {content}
       </>
@@ -2745,6 +2766,14 @@ export function PrivateChat({
   const chatControlsBusy = status !== "idle" || readStatus !== "idle";
   const threadSelectionBlocked =
     unconfirmedMessage || threadCreationHold !== null;
+  const chatPromptsDisabled =
+    chatControlsBusy ||
+    threadSelectionBlocked ||
+    thread?.status === "archived" ||
+    confirmingLifecycle === "new_conversation";
+  const chatPromptExceedsLimit =
+    draftWithChatPrompt !== null &&
+    draftWithChatPrompt.length > maxPrivateMessageLength;
   const companionResponding =
     status === "reflecting" ||
     status === "stopping_run" ||
@@ -3734,11 +3763,49 @@ export function PrivateChat({
                     ? "private-composer-paused"
                     : undefined
                 }
-                maxLength={4_000}
+                maxLength={maxPrivateMessageLength}
                 rows={1}
                 placeholder="Write privately…"
                 onChange={(event) => updateDraft(event.target.value)}
               />
+              {inlineSupportModules ? (
+                <div className={styles.chatPromptStatus} role="status">
+                  {suggestedChatPrompt !== null ? (
+                    <p>
+                      Suggested prompt · {suggestedChatPrompt}
+                      {chatPromptExceedsLimit
+                        ? " Shorten your draft to add it."
+                        : null}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+              {draftWithChatPrompt !== null ? (
+                <div className={styles.chatPromptActions}>
+                  <button
+                    className={styles.carriedDiscard}
+                    type="button"
+                    disabled={chatPromptsDisabled || chatPromptExceedsLimit}
+                    onClick={() => {
+                      updateDraft(draftWithChatPrompt);
+                      setSuggestedChatPrompt(null);
+                      composer.current?.focus();
+                    }}
+                  >
+                    Add to draft
+                  </button>
+                  <button
+                    className={styles.carriedDiscard}
+                    type="button"
+                    onClick={() => {
+                      setSuggestedChatPrompt(null);
+                      composer.current?.focus();
+                    }}
+                  >
+                    Dismiss prompt
+                  </button>
+                </div>
+              ) : null}
               <div className={styles.composerFooter}>
                 <button
                   className={styles.aboutAi}
@@ -3786,11 +3853,5 @@ export function PrivateChat({
       </section>
     </div>
   );
-  return withPersonalTools(
-    chat,
-    chatControlsBusy ||
-      threadSelectionBlocked ||
-      thread?.status === "archived" ||
-      confirmingLifecycle === "new_conversation",
-  );
+  return withPersonalTools(chat, chatPromptsDisabled);
 }

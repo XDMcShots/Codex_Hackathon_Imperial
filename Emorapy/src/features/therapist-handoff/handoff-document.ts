@@ -5,7 +5,7 @@ import {
 
 export const handoffDocumentTitle = "My therapist brief";
 export const handoffDocumentAttribution =
-  "Personal account excerpts and saved notes. The person sharing this brief may have edited or removed text. The source notes describe what was captured before review.";
+  "Excerpts from the account holder’s Chat and saved notes. The person sharing this brief may have edited or removed text. The source notes describe what was captured before review.";
 
 export function handoffDocumentDate(preparedAt: string) {
   return `Prepared ${preparedAt.slice(0, 10)} (UTC)`;

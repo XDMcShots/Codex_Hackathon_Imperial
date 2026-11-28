@@ -18,7 +18,7 @@ export const handoffSectionTitles = {
   profile: "Profile and approved Interview notes",
   memory: "Saved experiences and Memory notes",
   cases: "Personal Case Briefs",
-  chat: "Private Chat timeline",
+  chat: "Chat excerpts",
 } as const;
 
 export type HandoffSection = Readonly<{

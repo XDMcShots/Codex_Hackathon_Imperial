@@ -184,7 +184,7 @@ async function readChatPages(
           `${createdAt.slice(0, 16).replace("T", " ")} UTC\n${content}`,
       )
       .join("\n\n"),
-    scope: `${entries.length} eligible messages you wrote. Read ${threadsRead} complete Personal Chat threads (active or archived).${bounded ? " The preparation limit was reached, so some history may be missing." : ""}`,
+    scope: `Captured ${entries.length} eligible Chat ${entries.length === 1 ? "message" : "messages"}. Read ${threadsRead} complete Chat ${threadsRead === 1 ? "thread" : "threads"} (active or archived).${entries.length ? " These excerpts may include preset text from earlier Chat shortcuts." : ""}${bounded ? " The preparation limit was reached, so some history may be missing." : ""}`,
   };
 }
 
@@ -200,7 +200,7 @@ async function readChat(
       source: "chat",
       text: "",
       scope:
-        "Private Chat could not be captured. The history may have changed during preparation.",
+        "Chat messages could not be captured. The history may have changed during preparation.",
     };
   }
 }

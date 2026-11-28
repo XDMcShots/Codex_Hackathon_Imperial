@@ -1,5 +1,9 @@
 import { taskTitleSchema } from "@/server/domain/support-workspace/contracts";
-import type { PersonalChatModule } from "@/shared/contracts/personal-chat-module";
+import {
+  personalChatPromptParagraphSeparator,
+  personalChatPrompts,
+  type PersonalChatModule,
+} from "@/shared/contracts/personal-chat-module";
 import {
   personalTodoSuggestionRequest,
   type PersonalTodoCandidate,
@@ -15,6 +19,10 @@ const supportRequest =
   /^(?:(?:can|could|would) you )?(?:please )?(?:show me|give me|find me|share(?: with me)?) (?:some )?(?:(?:human |mental health )?support (?:options|resources)|support around you)(?: (in england|(?:in|for) [^.!?]+))?(?: please)?[.!?]*$/iu;
 const declinedOffer =
   /^(?:no(?:,? thank(?:s| you))?|not now|maybe later|i(?:'d|’d| would) rather just talk|i just want to talk|(?:please )?just listen)[.!?]*$/iu;
+const appendedChatPromptModules = new Map<string, PersonalChatModule>([
+  [personalChatPrompts.support, "support_area_selection"],
+  [personalChatPrompts.funFact, "fun_fact"],
+]);
 
 const noActivityAdvice =
   /\b(?:no,? thank(?:s| you)|no (?:advice|suggestions|activities)|(?:just|only) (?:want (?:you )?to )?(?:listen|vent|talk)|don['’]t (?:suggest|recommend|give me)|do not (?:suggest|recommend|give me))\b|只想(?:傾|講)|淨係想(?:傾|講)|(?:唔使|唔好|不用|不要)(?:建議|推薦)|(?:聽我講|聽我說)(?:就得|即可)/iu;
@@ -47,7 +55,28 @@ export function resolvePersonalChatModule(
   triggerText: string,
   offerHumanSupport: boolean | undefined,
 ): PersonalChatModule | null {
-  const request = triggerText.trim().replace(/\s+/gu, " ");
+  const text = triggerText.trim();
+  // Add to draft appends a stock prompt as its own final paragraph.
+  const separator = personalChatPromptParagraphSeparator;
+  const promptBoundary = text.lastIndexOf(separator);
+  if (promptBoundary !== -1) {
+    const appendedModule = appendedChatPromptModules.get(
+      text.slice(promptBoundary + separator.length),
+    );
+    if (appendedModule) {
+      const precedingText = text.slice(0, promptBoundary);
+      const declined =
+        noActivityAdvice.test(precedingText) ||
+        precedingText
+          .split(separator)
+          .some((paragraph) =>
+            declinedOffer.test(paragraph.trim().replace(/\s+/gu, " ")),
+          );
+      return declined ? null : appendedModule;
+    }
+  }
+
+  const request = text.replace(/\s+/gu, " ");
   const factOpener =
     englishFactRequestOpener.exec(request)?.[0] ??
     cantoneseFactRequestOpener.exec(request)?.[0];

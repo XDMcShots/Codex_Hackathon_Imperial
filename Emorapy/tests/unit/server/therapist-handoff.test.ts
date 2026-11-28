@@ -279,6 +279,10 @@ it("compiles only owner Markdown and eligible personal messages across result pa
         message("Archived self-report", {
           createdAt: "2026-11-26T09:00:00.000Z",
         }),
+        message("Could you share a fun fact?", {
+          id: "earlier-shortcut-message",
+          createdAt: "2026-11-26T10:00:00.000Z",
+        }),
       ]);
     if (cursor === "older-chat")
       return page(id, [
@@ -290,6 +294,10 @@ it("compiles only owner Markdown and eligible personal messages across result pa
       id,
       [
         message("I want to talk about sleep & stress."),
+        message("Could you share a fun fact?", {
+          id: "typed-message",
+          createdAt: "2026-11-27T10:21:00.000Z",
+        }),
         message("Assistant response", { authorType: "private_ai" }),
         message("Withdrawn statement", { futureModelUseState: "withdrawn" }),
         message("Unknown statement", { futureModelUseState: "legacy_unknown" }),
@@ -323,9 +331,15 @@ it("compiles only owner Markdown and eligible personal messages across result pa
     },
     {
       source: "chat",
-      text: "2026-11-25 09:00 UTC\nEarlier self-report\n\n2026-11-26 09:00 UTC\nArchived self-report\n\n2026-11-27 10:20 UTC\nI want to talk about sleep & stress.",
+      text: [
+        "2026-11-25 09:00 UTC\nEarlier self-report",
+        "2026-11-26 09:00 UTC\nArchived self-report",
+        "2026-11-26 10:00 UTC\nCould you share a fun fact?",
+        "2026-11-27 10:20 UTC\nI want to talk about sleep & stress.",
+        "2026-11-27 10:21 UTC\nCould you share a fun fact?",
+      ].join("\n\n"),
       scope: expect.stringContaining(
-        "3 eligible messages you wrote. Read 2 complete Personal Chat threads",
+        "Captured 5 eligible Chat messages. Read 2 complete Chat threads (active or archived). These excerpts may include preset text from earlier Chat shortcuts.",
       ),
     },
   ]);
@@ -354,6 +368,8 @@ it("compiles only owner Markdown and eligible personal messages across result pa
     "&lt;script&gt;alert(&quot;modified&quot;)&lt;/script&gt;",
   );
   expect(html).toContain("sleep &amp; stress");
+  expect(html).toContain("<h2>Chat excerpts</h2>");
+  expect(html).toContain("preset text from earlier Chat shortcuts");
   expect(html).toContain("@media print");
   expect(html).toContain("default-src 'none'");
   expect(html).not.toMatch(/<(script|img)\b|quiet start/);

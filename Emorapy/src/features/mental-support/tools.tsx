@@ -1,45 +1,49 @@
 import Link from "next/link";
 
+import { personalChatPrompts } from "@/shared/contracts/personal-chat-module";
+
 import styles from "./mental-support.module.css";
 import { mentalSupportTools } from "./tool-links";
 
-const chatRequests = {
-  "/support-around-you": "Show me human support options.",
-  "/fun-facts": "Could you share a fun fact?",
+const chatPrompts = {
+  "/support-around-you": {
+    label: "Draft a support request",
+    text: personalChatPrompts.support,
+  },
+  "/fun-facts": {
+    label: "Draft a fun fact request",
+    text: personalChatPrompts.funFact,
+  },
 } as const;
 
 export function MentalSupportTools({
-  onChatRequest,
-  chatRequestDisabled,
+  onDraftPrompt,
+  draftPromptDisabled,
 }: Readonly<{
-  onChatRequest: ((text: string) => void) | undefined;
-  chatRequestDisabled: boolean;
+  onDraftPrompt: ((text: string) => void) | undefined;
+  draftPromptDisabled: boolean;
 }>) {
   return (
     <nav className={styles.tools} aria-label="Support tools">
       <h2>Tools</h2>
       <ul>
         {mentalSupportTools.map(({ href, label, Icon }) => {
-          const content = (
-            <>
-              <Icon size={19} aria-hidden="true" />
-              {label}
-            </>
-          );
           return (
             <li key={href}>
-              {onChatRequest &&
+              {onDraftPrompt &&
               (href === "/support-around-you" || href === "/fun-facts") ? (
                 <button
                   type="button"
-                  disabled={chatRequestDisabled}
-                  onClick={() => onChatRequest(chatRequests[href])}
+                  disabled={draftPromptDisabled}
+                  onClick={() => onDraftPrompt(chatPrompts[href].text)}
                 >
-                  {content}
+                  <Icon size={19} aria-hidden="true" />
+                  {chatPrompts[href].label}
                 </button>
               ) : (
                 <Link href={href} prefetch={false}>
-                  {content}
+                  <Icon size={19} aria-hidden="true" />
+                  {label}
                 </Link>
               )}
             </li>

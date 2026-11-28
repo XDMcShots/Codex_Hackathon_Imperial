@@ -6,3 +6,10 @@ export const personalChatModules = [
 ] as const;
 
 export type PersonalChatModule = (typeof personalChatModules)[number];
+
+export const personalChatPrompts = {
+  support: "Show me human support options.",
+  funFact: "Could you share a fun fact?",
+} as const;
+
+export const personalChatPromptParagraphSeparator = "\n\n";

@@ -389,6 +389,19 @@
 .carriedNotice p {
   margin: 0;
 }
+.chatPromptStatus:empty {
+  position: absolute;
+}
+.chatPromptStatus p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+.chatPromptActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
 .composer .carriedDiscard {
   min-height: 2.75rem;
   padding: 0 0.25rem;

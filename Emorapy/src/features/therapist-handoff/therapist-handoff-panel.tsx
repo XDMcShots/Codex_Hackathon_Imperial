@@ -190,11 +190,14 @@ export function TherapistHandoffPanel({
           </li>
           <li>Past experiences and other notes saved in Memory</li>
           <li>Personal Case Briefs</li>
-          <li>Eligible messages you wrote in Private Chat</li>
+          <li>
+            Eligible messages from active and archived Chat threads, which may
+            include preset text from earlier Chat shortcuts
+          </li>
         </ul>
         <p>
-          You can edit or remove text before downloading. You decide whether to
-          share the file.
+          You can review, edit, or remove text before downloading or printing.
+          You decide whether to share the brief.
         </p>
         <div className={styles.actions}>
           <button
@@ -251,43 +254,14 @@ export function TherapistHandoffPanel({
             : "Check the text below before you download or print it."}
         </p>
         <div className={styles.actions}>
-          {editing ? (
-            <button
-              type="button"
-              className={theme.primary}
-              disabled={checking}
-              onClick={() => setEditing(false)}
-            >
-              Done editing
-            </button>
-          ) : (
-            <>
-              <button
-                type="button"
-                className={theme.primary}
-                disabled={checking || outputPending || !hasText}
-                onClick={() => void output("html")}
-              >
-                Download HTML
-              </button>
-              <button
-                type="button"
-                className={theme.secondary}
-                disabled={checking || outputPending || !hasText}
-                onClick={() => void output("print")}
-              >
-                Print / Save as PDF
-              </button>
-              <button
-                type="button"
-                className={theme.secondary}
-                disabled={checking || outputPending}
-                onClick={() => setEditing(true)}
-              >
-                Edit brief
-              </button>
-            </>
-          )}
+          <button
+            type="button"
+            className={theme.primary}
+            disabled={checking || outputPending}
+            onClick={() => setEditing(!editing)}
+          >
+            {editing ? "Done editing" : "Edit brief"}
+          </button>
           <button
             type="button"
             className={styles.discard}
@@ -300,11 +274,6 @@ export function TherapistHandoffPanel({
           </button>
         </div>
         {checking && <p role="status">Checking your session…</p>}
-        {error && (
-          <p role="alert" className={styles.error}>
-            {error}
-          </p>
-        )}
       </div>
       <article
         className={`${styles.paper} ${editing ? styles.screenOnly : ""}`}
@@ -360,6 +329,33 @@ export function TherapistHandoffPanel({
           </section>
         ))}
       </article>
+      {editing ? null : (
+        <div className={styles.screenOnly}>
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={theme.secondary}
+              disabled={checking || outputPending || !hasText}
+              onClick={() => void output("html")}
+            >
+              Download HTML
+            </button>
+            <button
+              type="button"
+              className={theme.secondary}
+              disabled={checking || outputPending || !hasText}
+              onClick={() => void output("print")}
+            >
+              Print / Save as PDF
+            </button>
+          </div>
+          {error && (
+            <p role="alert" className={styles.error}>
+              {error}
+            </p>
+          )}
+        </div>
+      )}
     </section>
   );
 }
