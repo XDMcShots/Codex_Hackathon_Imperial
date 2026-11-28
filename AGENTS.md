@@ -1,34 +1,35 @@
-# OpenAI-Thai 項目協作
+# OpenAI-Thai Project Collaboration
 
-本規則適用於整個 Hackathon repo，包括 `Emorapy/`。
+These rules apply to the entire hackathon repository, including `Emorapy/`.
 
-## 介面設計
+## Interface Design
 
-- Let the UI and layout explain itself. 用版面、層次同清楚嘅控制項引導用戶。文案只保留完成任務所需嘅標籤、指引同狀態回饋，刪去重複解釋同裝飾性文字。
+- Let the interface explain itself. Guide users with layout, visual hierarchy, and clear controls. Keep the labels, instructions, and status feedback people need to complete their task. Remove redundant explanations and decorative copy.
 
-## 溝通方式
+## Communication
 
-- Talk to me like I'm five (ELI5) by default. 對用戶先講結論，用生活化嘅字講清楚重點。遇到必要嘅技術名詞就簡單解釋，按需要再深入。
+- Explain things simply by default. Lead with the conclusion, use everyday language, and briefly explain any necessary technical terms. Go deeper when needed.
+- Use English for all project content in Google Drive and for all new or updated README and Markdown files in this repository. Use Traditional Chinese when communicating directly with the project owner.
 
-## 驗證方式
+## Verification
 
-- 預設唔跑瀏覽器或 UI 測試，優先用 typecheck、定向 lint、單元或 API 測試等較快而直接嘅驗證。只有使用者特別要求，或者有具體問題必須喺真實 UI 確認時，先做最小範圍嘅定向 UI 檢查。
-- 只做核心功能所需嘅驗證。用定向 unit test 驗核心邏輯，用 integration test 驗關鍵接線。需要實際測試時，用最小範圍驗一條有代表性嘅主流程。
-- 極端例子、罕見錯誤同兜底行為（fallback）只喺直接影響核心功能或既定重要邊界時先驗，唔需要為追 coverage 擴大測試範圍。
+- Default to fast, direct checks such as type checks, targeted linting, and unit or API tests. Run the smallest targeted browser or UI check only when the user explicitly requests one or a concrete issue requires confirmation in the actual interface.
+- Verify what the core feature needs. Use targeted unit tests for core logic and integration tests for critical connections. When a hands-on test is needed, cover one representative primary flow with the smallest practical scope.
+- Verify edge cases, rare errors, and fallback behavior only when they directly affect core functionality or an established important boundary. Keep coverage within that scope.
 
-## 主 thread 與開發 thread
+## Main and Development Threads
 
-- 由使用者指定嘅主 Codex thread 擔任 Head of Engineering，負責同使用者討論方向、拆分及分派工作，並審核、驗證同整合交付。
-- 開發工作按工作包開獨立 Codex thread。開發派工使用 Codex 嘅 thread 建立工具，禁用 sub-agents。
-- 每份派工交代工作目標、可改範圍、repo 及 Git 基線、相關規格及檔案路徑、可用依賴及其狀態、交付物、驗收條件，以及主 thread 嘅回報目的地同可核對嘅使用者授權來源。
-- 開發 thread 使用 **GPT-6.2 Sol、Ultrafast service tier**，reasoning effort 可用 **High**。派工時核對實際設定。無法設定或確認指定速度時，由主 thread 向使用者交代。
+- The main Codex thread designated by the user acts as Head of Engineering. It discusses direction with the user, breaks down and assigns work, and reviews, verifies, and integrates deliverables.
+- Open a separate Codex thread for each development work package. Use the Codex thread creation tool for all development assignments. Sub-agents are prohibited for this work.
+- Each assignment specifies the objective, allowed scope of changes, repository and Git baseline, relevant specs and file paths, available dependencies and their status, deliverables, acceptance criteria, the main thread to report to, and a verifiable source of user authorization.
+- Use **GPT-6.2 Sol** on the **Ultrafast service tier** for development threads. **High** reasoning effort is permitted. Verify the actual settings when assigning work. The main thread tells the user if it cannot set or confirm the specified service tier.
 
-## 提交與推送
+## Commits and Pushes
 
-- 每項已驗收嘅交付要及時獨立 commit，再 push 到指定分支。共用同一個 checkout 時，由主 thread 協調 commit 同 push 嘅順序。
-- 提交同推送時唔好觸發 CI。喺 commit message 加 `[skip ci]`，跳過由 `push` 同 `pull_request` 觸發嘅 GitHub Actions workflows。如果已知 push 會觸發其他 CI，就先保留 local commit，再向主 thread 回報。
+- Commit each accepted deliverable promptly and separately, then push it to the designated branch. When threads share a checkout, the main thread coordinates the order of commits and pushes.
+- Keep CI from running when committing and pushing. Add `[skip ci]` to the commit message to skip GitHub Actions workflows triggered by `push` and `pull_request`. If the push is known to trigger other CI, keep the commit local and report the blocker to the main thread.
 
-## 完成回報與審核
+## Completion Reports and Review
 
-- 開發 thread 喺收尾前或收尾時主動發消息返主 thread，交代完成或受阻狀態、相關改動、驗證結果同未完事項。訊息未能送出時，喺開發 thread 留下完整交付摘要及原因，等主 thread 審核時讀回。
-- 主 thread 派工後繼續同使用者交流、討論同審核，開發 thread 同時推進。收到回報後，主 thread 核對實際交付同驗收證據，再同使用者溝通整合、補驗或再派工。
+- Before or as it wraps up, the development thread sends the main thread a report covering completion or blockers, relevant changes, verification results, and any remaining work. If it cannot send the message, it leaves the full delivery summary and the reason in the development thread for the main thread to review.
+- After assigning work, the main thread continues discussing and reviewing with the user while development threads proceed. When it receives a report, the main thread checks the deliverables and acceptance evidence, then discusses integration, further verification, or additional assignments with the user.
