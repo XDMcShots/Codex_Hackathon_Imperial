@@ -13,9 +13,15 @@ type Props = Readonly<{
   title: string;
   description: string;
   children: ReactNode;
+  appearance?: "support-directory";
 }>;
 
-export async function ResourcePage({ title, description, children }: Props) {
+export async function ResourcePage({
+  title,
+  description,
+  children,
+  appearance,
+}: Props) {
   const cookieStore = await cookies();
   const principal = await resolveCurrentPrincipal(
     cookieStore.get(sessionCookieName)?.value,
@@ -24,7 +30,10 @@ export async function ResourcePage({ title, description, children }: Props) {
   if (!principal) redirect("/start");
 
   return (
-    <main className={styles.page} id="main-content">
+    <main
+      className={appearance ? `${styles.page} ${styles.support}` : styles.page}
+      id="main-content"
+    >
       <div className={styles.container}>
         <Link className={styles.back} href="/private">
           <ArrowLeft aria-hidden="true" size={17} weight="bold" />

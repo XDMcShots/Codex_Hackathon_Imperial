@@ -58,3 +58,24 @@
   outline: 3px solid var(--resource-accent);
   outline-offset: 3px;
 }
+
+.support {
+  --resource-surface: var(--surface-strong);
+  --resource-ink: var(--ink-strong);
+  --resource-muted: var(--ink-soft);
+  --resource-accent: var(--private-strong);
+  --resource-rule: var(--rule);
+
+  background: var(--canvas);
+}
+
+.support .heading {
+  margin-block: clamp(0.85rem, 3vw, 1.75rem) clamp(1.35rem, 3vw, 1.9rem);
+}
+
+.support .heading h1 {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2.65rem, 6.2vw, 4.75rem);
+  font-weight: 520;
+  line-height: 0.99;
+}
