@@ -17,8 +17,7 @@
   color: var(--ink);
 }
 
-.publicHeader,
-.homeHero {
+.publicHeader {
   width: min(100% - 2 * clamp(1.25rem, 5vw, 5rem), 82rem);
   margin-inline: auto;
 }
@@ -52,20 +51,6 @@
   color: var(--accent);
 }
 
-.homepage {
-  display: grid;
-  grid-template-rows: auto 1fr;
-}
-
-.homeHero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 6rem);
-  padding-block: clamp(2.5rem, 8vh, 7rem);
-}
-
-.homeCopy h1,
 .accountPanel h1,
 .dashboard h1 {
   margin: 0;
@@ -75,22 +60,11 @@
   text-wrap: balance;
 }
 
-.homeCopy h1 {
-  max-width: 15ch;
-  font-size: clamp(3.4rem, 6.25vw, 6.65rem);
-  line-height: 0.96;
-}
-
-.homeCopy p,
 .accountPanel p {
   margin-block: 1.1rem 1.6rem;
   color: var(--ink-soft);
   font-size: clamp(1.05rem, 1.75vw, 1.28rem);
   line-height: 1.45;
-}
-
-.homeCopy p {
-  max-width: 35ch;
 }
 
 .primary,
@@ -124,41 +98,6 @@
 
 .secondary:hover:not(:disabled) {
   background: var(--sage);
-}
-
-.homeArt {
-  display: grid;
-  min-width: 0;
-  aspect-ratio: 1;
-  align-items: center;
-  justify-items: center;
-  overflow: hidden;
-  border-radius: 50% 50% 0 50%;
-  background: #2d4ac4;
-  isolation: isolate;
-}
-
-.echo,
-.paper {
-  grid-area: 1 / 1;
-  width: 48%;
-  aspect-ratio: 1;
-  border-radius: 50% 50% 50% 0;
-}
-
-.echo {
-  transform: translate(-14%, -13%);
-  border: 1px solid #b5c7fb;
-  background: #415cd0;
-}
-
-.paper {
-  transform: translate(9%, 9%);
-  background:
-    linear-gradient(#8197dc, #8197dc) 50% 46% / 39% 1px no-repeat,
-    linear-gradient(#8197dc, #8197dc) 44% 55% / 25% 1px no-repeat,
-    #e8edff;
-  box-shadow: 0 0.8rem 2rem rgb(20 39 123 / 22%);
 }
 
 .account {
@@ -372,21 +311,6 @@
 @media (max-width: 43rem) {
   .publicHeader {
     min-height: 4rem;
-  }
-
-  .homeHero {
-    grid-template-columns: 1fr;
-    align-content: center;
-    gap: 2rem;
-  }
-
-  .homeCopy h1 {
-    font-size: clamp(2.85rem, 9.5vw, 4.5rem);
-  }
-
-  .homeArt {
-    width: min(58vw, 17rem);
-    justify-self: end;
   }
 }
 
