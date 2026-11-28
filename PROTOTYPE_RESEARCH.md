@@ -79,6 +79,63 @@
 | อาหารที่มีวิตามิน K + warfarin | ฉลากยาใน DailyMed ระบุว่าปริมาณวิตามิน K จากอาหารอาจมีผลต่อการรักษา และแนะนำให้รับประทานอาหารสมดุลโดยคงปริมาณวิตามิน K ให้สม่ำเสมอ [DailyMed: warfarin](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab98f729-31b4-2b6d-e053-2995a90afed7) | สื่อสารเรื่องความสม่ำเสมอของอาหารและการปรึกษาผู้รักษา ไม่ใช้ข้อความให้หลีกเลี่ยงผักทั้งหมด |
 | อาหารหรือสมุนไพรสองชนิดร่วมกัน | ยังไม่ควรสร้างคำเตือนจากการรวมรายการโดยอัตโนมัติ หากไม่มีข้อมูลเฉพาะของคู่นั้น การพบกลไกแยกกันไม่ได้พิสูจน์ว่าคู่นั้นมีผลเสียหรือเสริมฤทธิ์กันในคน | ค้นหลักฐานเป็นรายคู่ หากไม่มีให้แสดง “ข้อมูลไม่เพียงพอ” พร้อมบอกว่าตรวจจากแหล่งใดและวันไหน |
 
+## Diabetes prototype: competitor scan and differentiation hypothesis
+
+**Desk-research snapshot: 28 November 2026.** This is an initial scan of publicly described products and research, not a complete competitor audit. Features may change; verify them with users and direct product testing before making market claims.
+
+| Existing product or evidence | Publicly described capabilities | Product implication |
+|---|---|---|
+| [Rama Diabetes Care app study, JMIR Diabetes (2025)](https://diabetes.jmir.org/2025/1/e83685) | A Thai type 2 diabetes self-management app with a dietitian-verified Thai/international food database and six domains: food logging, glucose, medication, activity, weight, and symptom screening. | “Thai food database + diabetes tracking” is already represented; it is not enough as the product's sole differentiator. |
+| [FoodChoice, NECTEC](https://www.nectec.or.th/innovation/innovation-mobile-application/foodchoice.html) | Scans packaged-food barcodes and presents label nutrition in a simpler form for health-related product choices. | Packaged-food label interpretation is an existing local capability; the prototype can focus on prepared meals and practical adaptations. |
+| [DMThai Diary](https://play.google.com/store/apps/details?hl=en_US&id=th.or.nectec.hlm.diabetesone) | Supports type 1 diabetes logging, carbohydrate calculation, insulin-dose calculation, and glucose alerts. | Avoid duplicating insulin and glucose-management functions; medication or insulin calculations are out of scope for this food-first prototype. |
+| [Doctor Anywhere Thailand nutrition service](https://www.doctoranywhere.co.th/nutrition) | Offers access to nutrition experts and personalised plans for chronic conditions including diabetes. | A professional-facing workflow alone is not a differentiator; test whether a lightweight patient-facing meal decision can complement professional care. |
+| [KinD Thai nutrition app listing](https://apps.apple.com/th/app/kind-%E0%B8%81-%E0%B8%99%E0%B8%94/id6784714284) | Describes Thai meal planning, dish substitutions, budget-aware plans, logging, and health/allergy filters. | Generic Thai meal planning and substitutions are also present. Diabetes-specific constraints, transparent evidence, and shared review need to be tested as a combined workflow. |
+| [Kairi: Blood Pressure & Sugar app listing](https://apps.apple.com/th/app/kairi-blood-pressure-sugar/id6817054094) | Describes meal/menu/barcode scanning, carbohydrate counting, health-number tracking, recipes, and meal planning for blood sugar and other goals. | Diabetes-focused scanning, carb counting, and meal planning are already claimed by a Thai-market app; test whether evidence-transparent adaptations and professional review solve a distinct unmet need. |
+| [Thai Diabetes Association clinical practice guideline (2023; revised February 2024)](https://dmthai.org/new/index.php/activities-and-news/news-pr/naewthang-wech-ptibati-sahrab-rokh-bea-hwan-2566-chbab-prabprung-kph-67) | Current local clinical guidance is the source to prioritise when defining diabetes safety and referral boundaries. | Have a diabetes clinician and dietitian translate reviewed guidance into any prototype rules; do not derive clinical thresholds from app competitor features. |
+
+### What Thai research says about dietary follow-through
+
+The team's observation that some people find it hard to follow food advice has support in Thai studies, but it should not be framed as a national character trait or as patients simply refusing advice:
+
+- A qualitative study interviewed 24 Thai adults with type 2 diabetes and found misunderstandings about carbohydrates, difficulty estimating portions, and external pressures on eating. Work constraints and the influence of family and friends mattered; the authors specifically noted that portion-estimation methods should fit Thai eating styles ([Prutanopajai et al., 2018](https://he01.tci-thaijo.org/index.php/JNAT/article/view/160026)).
+- A cross-sectional study of 304 Thai adults with type 2 diabetes at two Bangkok hospitals found high free-sugar intake and low fibre intake relative to recommendations. In a 213-person subset, nutrition knowledge was not associated with reported dietary self-care behaviour. This supports testing practical support, while the two-hospital sample and self-reported measures limit generalisation ([Thewjitcharoen et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6317123/)).
+- A small qualitative study of 27 Thai Buddhist and Muslim adults with type 2 diabetes after an empowerment programme described diet as the hardest self-care area and identified economic difficulty, incorrect knowledge, and misleading beliefs as barriers ([Lundberg & Thrakul, 2018](https://onlinelibrary.wiley.com/doi/10.1111/nhs.12423)).
+
+Taken together, these studies suggest a **knowledge-to-daily-life gap**, not merely a lack of meal plans. They are older and specific to their samples; validate present-day barriers with the intended users and care teams.
+
+### Differentiation hypothesis to test
+
+Position the first prototype as a **real-life follow-through companion** for people with diabetes. A person brings a care-team-agreed food goal into an actual Thai eating situation (home, street-food stall, workplace canteen), gets a few feasible adaptations to familiar food, and can record what made the goal hard (cost, work schedule, portion uncertainty, family/social meals, taste, or food availability). With the person's consent, the care team can review the barrier summary and adapt the plan together. Keep this non-judgmental and avoid adherence scores, streaks, or shame-based reminders. The combination may be a useful product angle, but this desk scan does not establish that it is unique; test it with people with diabetes and healthcare professionals before making a market claim.
+
+One useful prototype experiment is to compare two clickable flows: **(A)** generic weekly meal plan; **(B)** “what are you about to eat?” with practical substitutions and a “what made this difficult?” option that creates a patient-controlled clinician discussion summary. Ask participants which better fits a normal week, what feels intrusive or blaming, and whether the suggested adaptations are realistic and affordable.
+
+## Regional edible plants and culinary herbs
+
+Regional vegetables and culinary herbs can make the meal adaptations more familiar and locally practical. Treat them as **foods first** and maintain a clear boundary from medicinal-herb advice.
+
+| Source | What it contributes | Use and limitation |
+|---|---|---|
+| [Thai Local Vegetables Database, JIRCAS](https://www.jircas.go.jp/en/database/thaivege) | A searchable reference on Thai local edible plants, with taxonomy and information on local use; developed with Kasetsart University's Institute of Food Research and Product Development and other partners. | Useful for discovering names, identities, and local-use context. It is not by itself proof of a diabetes benefit, comprehensive nutrient composition, or current market availability. Check reuse terms and cite the database. |
+| [Online Thai Food Composition Database v3, INMU Mahidol](https://inmu.mahidol.ac.th/thaifcd/) | Reviewed nutrient composition data, version 3 (August 2025), developed using FAO/INFOODS processes. | Use for nutrient values only where the food and preparation match. The site allows free non-commercial use with acknowledgement; commercial reuse requires permission. |
+| [Nutrient and mineral composition of wild leafy vegetables of Karen and Lawa communities](https://pubmed.ncbi.nlm.nih.gov/33256047/) | Analysis of selected wild leafy vegetables consumed in Northern Thailand. | Demonstrates that composition can be measured for specific plants and communities; the study itself recommends further food-safety analysis for compounds such as heavy metals and anti-nutrients. Do not generalise its findings to all local plants. |
+| [DTAM Knowledge Repository](https://ttdkl.dtam.moph.go.th/) | Government traditional-medicine knowledge portal and links to Thai medicinal plant research resources. | Use as a discovery/reference source for medicinal plant identity and traditional-use claims; verify the underlying source, evidence type, safety, and product/preparation before making an interaction statement. |
+
+### Plant data and safety rules
+
+- Keep separate records for **edible vegetable**, **culinary herb/spice**, **traditional medicinal plant**, and **supplement/extract**. One species may appear in more than one category, but the consumed part and preparation must be explicit.
+- Capture Thai/common/local names and aliases, accepted scientific name, edible or used plant part, preparation/form, region/community, season only when sourced, serving basis, nutrient source, evidence type, safety notes, and source/license.
+- Match nutrient data to edible portion and preparation. If the composition of the identified local variety is unknown, leave the value unknown instead of copying a value from a different species or preparation.
+- Keep evidence levels visible: food-composition analysis; human clinical evidence; observational evidence; animal/in-vitro results; traditional use. Laboratory findings about glucose-related enzymes are not proof that eating the plant treats diabetes.
+- Review allergies, toxicity, contamination, dose, and medicine interactions separately. A herb used as a normal culinary ingredient is not automatically equivalent to a medicinal dose or concentrated extract.
+- For the prototype, include only a small, source-traceable set of familiar edible plants. Do not label any plant “anti-diabetic” or recommend medicinal herbs to control glucose without a separate clinical evidence review.
+
+### Prototype boundary
+
+- Use synthetic profiles and sample foods only. Do not present the current regional or traditional-medicine examples as validated diabetes meal plans.
+- Add diabetes-specific nutrition values and rules only from reviewed, traceable sources; include serving assumptions and data limitations for every dish.
+- Do not calculate insulin doses, predict glucose, recommend medication changes, or promise glycaemic outcomes.
+- Before implementing safety logic, select the first diabetes cohort (type, age range, treatment/medication context, and any exclusions) with clinical reviewers.
+
 **ข้อสำคัญ:** “ไม่มีรายงานที่พบ” ไม่เท่ากับ “พิสูจน์แล้วว่าไม่มีปฏิกิริยา” โดยเฉพาะสมุนไพรที่ส่วนพืช วิธีสกัด ความเข้มข้น และคุณภาพผลิตภัณฑ์ต่างกันมาก [NCCIH](https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions), [WHO](https://www.who.int/publications/i/item/9789240019140)
 
 ## รูปแบบข้อมูลที่แนะนำ

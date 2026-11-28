@@ -5,6 +5,7 @@
   "created_date": "2026-11-28",
   "purpose": "ตัวอย่างข้อมูลเพื่อพัฒนาต้นแบบและทดสอบการแสดงผล ไม่ใช่ฐานข้อมูลทางการแพทย์ที่ผ่านการรับรอง",
   "data_policy": {
+    "prototype_data_mode": "sample_dataset_and_synthetic_profiles_only; no real personal or health data",
     "only_include_source_supported_relationships": true,
     "unknown_values": "ใช้ null หรือ [] แทนการเดา",
     "traditional_knowledge_label": "ความรู้/คำแนะนำตามกรอบแพทย์แผนไทย ไม่ใช่ข้อสรุปทางการแพทย์สมัยใหม่",
@@ -20,6 +21,15 @@
       "source_type": "peer_reviewed_intervention_study",
       "year": 2024,
       "scope_note": "งานศึกษาผู้มีภาวะไขมันในเลือดผิดปกติ 192 คน ใช้โภชนบำบัดแบบ TLC ร่วมกับเมนูตามธาตุเป็นเวลา 12 สัปดาห์ ผลของการแทรกแซงไม่ควรถูกอ้างว่าเกิดจากธาตุหรืออาหารตามธาตุเพียงอย่างเดียว"
+    },
+    {
+      "source_id": "siriraj_ttm_birth_element_2024",
+      "title": "ศาสตร์การแพทย์แผนไทยกับธาตุกำเนิด",
+      "url": "https://si.mahidol.ac.th/th/department/thaimed/admin/journal_files/10_29_lg3rf5.pdf",
+      "source_type": "institutional_traditional_medicine_guide",
+      "publisher": "Siriraj Center of Applied Thai Traditional Medicine, Faculty of Medicine Siriraj Hospital, Mahidol University",
+      "year": 2024,
+      "scope_note": "อธิบายธาตุกำเนิดโดยอ้างคัมภีร์ประถมจินดา พร้อมตารางเทียบเดือนเกิดและเดือนจันทรคติ (กำหนดเดือนธันวาคมเป็นเดือน 1); ใช้เป็นแหล่งอ้างอิงของกฎธาตุกำเนิดตัวอย่างเท่านั้น ไม่ใช่การวินิจฉัยหรือการประเมินสมดุลธาตุปัจจุบัน"
     },
     {
       "source_id": "mahidol_ttm_seasons",
@@ -158,6 +168,53 @@
       "source_ids": ["mahidol_ttm_constitutions_2024"],
       "evidence_label": "คำแนะนำตามกรอบแพทย์แผนไทยที่อธิบายในงานศึกษา",
       "limitations": ["ไม่ใช่แผนอาหารเฉพาะบุคคล", "ไม่ใช่คำแนะนำรักษาโรค", "พิจารณาโรคประจำตัวและโภชนาการร่วมด้วย"]
+    }
+  ],
+  "constitution_assessment_rules": [
+    {
+      "rule_set_id": "siriraj_prathom_chinda_birth_origin_v1",
+      "constitution_type": "birth_origin_element",
+      "label_th": "ธาตุกำเนิด",
+      "label_en": "Birth-origin element",
+      "input_required": "birth_month_gregorian",
+      "input_granularity": "month_only",
+      "month_to_element": {
+        "12": "fire",
+        "1": "fire",
+        "2": "fire",
+        "3": "wind",
+        "4": "wind",
+        "5": "wind",
+        "6": "water",
+        "7": "water",
+        "8": "water",
+        "9": "earth",
+        "10": "earth",
+        "11": "earth"
+      },
+      "thai_lunar_month_number": {
+        "12": 1,
+        "1": 2,
+        "2": 3,
+        "3": 4,
+        "4": 5,
+        "5": 6,
+        "6": 7,
+        "7": 8,
+        "8": 9,
+        "9": 10,
+        "10": 11,
+        "11": 12
+      },
+      "source_ids": ["siriraj_ttm_birth_element_2024"],
+      "status": "candidate_pending_applied_ttm_professional_review",
+      "evidence_label": "กฎตัวอย่างที่ถอดจากเอกสารภาควิชาแพทย์แผนไทยประยุกต์; ต้องตรวจทานก่อนใช้",
+      "limitations": [
+        "เป็นแนวคิดธาตุกำเนิดตามกรอบแพทย์แผนไทย ไม่ใช่การวินิจฉัย",
+        "ไม่ใช่การประเมินธาตุปัจจุบัน ลักษณะธาตุเจ้าเรือน หรือคำแนะนำอาหารโดยตัวมันเอง",
+        "เก็บเฉพาะเดือนเกิดที่จำเป็นต่อกฎนี้ ไม่เก็บวันหรือปีเกิด",
+        "การจับคู่เดือนปฏิทินสากลกับเลขธาตุและข้อความที่แสดงแก่ผู้ใช้ต้องให้ผู้เชี่ยวชาญตรวจเทียบต้นฉบับก่อนใช้งาน"
+      ]
     }
   ],
   "seasonal_food_examples": [
