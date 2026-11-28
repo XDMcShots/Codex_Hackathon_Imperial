@@ -1,0 +1,60 @@
+.page {
+  --resource-surface: #fff;
+  --resource-ink: #172138;
+  --resource-muted: #596780;
+  --resource-accent: #2d4ac4;
+  --resource-rule: #dae1ee;
+
+  min-block-size: 100dvh;
+  padding: clamp(1.25rem, 4vw, 3.5rem) 1rem 3.5rem;
+  background: #f5f7fa;
+  color: var(--resource-ink);
+}
+
+.container {
+  width: min(100%, 66rem);
+  margin-inline: auto;
+}
+
+.back {
+  display: inline-flex;
+  min-height: 2.75rem;
+  width: fit-content;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 0.25rem;
+  color: var(--resource-accent);
+  font-weight: 650;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.heading {
+  margin-block: clamp(1.4rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.heading h1 {
+  max-width: none;
+  margin-bottom: 0.5rem;
+  font-family: inherit;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.043em;
+  line-height: 1.05;
+}
+
+.heading p {
+  max-width: 56ch;
+  margin-bottom: 0;
+  color: var(--resource-muted);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.page :is(a, button):focus-visible {
+  outline: 3px solid var(--resource-accent);
+  outline-offset: 3px;
+}

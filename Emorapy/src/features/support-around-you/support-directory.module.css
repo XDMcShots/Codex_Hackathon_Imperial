@@ -1,0 +1,271 @@
+.directory {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.mapPanel {
+  overflow: hidden;
+  border: 1px solid var(--resource-rule);
+  border-radius: 1rem;
+  background: var(--resource-surface);
+}
+
+.mapHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--resource-rule);
+}
+
+.mapHeader > svg {
+  flex: none;
+  margin-top: 0.12rem;
+  color: var(--resource-accent);
+}
+
+.mapHeader h2,
+.resultsTitle {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mapHeader p {
+  margin: 0.18rem 0 0;
+  color: var(--resource-muted);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.map {
+  position: relative;
+  isolation: isolate;
+  min-height: 24rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 29%, #dae9e1 0 14%, transparent 15%),
+    radial-gradient(ellipse at 87% 81%, #dae9e1 0 13%, transparent 14%),
+    radial-gradient(ellipse at 78% 6%, #e1ebe3 0 15%, transparent 16%), #e8ecf2;
+}
+
+.streetGrid {
+  position: absolute;
+  inset: -24%;
+  transform: rotate(-22deg);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 4.85rem,
+      #f7f9fc 4.85rem 5.12rem,
+      transparent 5.12rem 6rem
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 1.65rem,
+      #f7f9fc 1.65rem 1.8rem,
+      transparent 1.8rem 2.65rem
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 1.8rem,
+      #f7f9fc 1.8rem 1.9rem,
+      transparent 1.9rem 2.5rem
+    );
+}
+
+.river {
+  position: absolute;
+  inset: 0;
+  background: #b8cdeb;
+  clip-path: polygon(
+    0 70%,
+    11% 66%,
+    22% 68%,
+    31% 73%,
+    39% 69%,
+    44% 58%,
+    44% 48%,
+    49% 43%,
+    57% 43%,
+    67% 48%,
+    75% 47%,
+    79% 39%,
+    78% 31%,
+    82% 23%,
+    89% 20%,
+    100% 23%,
+    100% 30%,
+    89% 26%,
+    85% 28%,
+    83% 33%,
+    84% 40%,
+    80% 51%,
+    74% 54%,
+    67% 55%,
+    57% 50%,
+    50% 49%,
+    49% 52%,
+    49% 60%,
+    44% 73%,
+    39% 77%,
+    31% 79%,
+    21% 74%,
+    11% 72%,
+    0 76%
+  );
+}
+
+.pin {
+  position: absolute;
+  display: grid;
+  min-width: 2.75rem;
+  justify-items: center;
+  gap: 0.35rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--resource-ink);
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.pin[data-resource="gp"] {
+  inset: 30% auto auto 27%;
+}
+
+.pin[data-resource="talking-therapies"] {
+  inset: 66% auto auto 64%;
+}
+
+.pin[data-resource="community"] {
+  inset: 27% auto auto 64%;
+}
+
+.pinHead {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 1px solid #8193cd;
+  border-radius: 50% 50% 50% 0.65rem;
+  background: var(--resource-surface);
+  color: var(--resource-accent);
+  box-shadow: 0 0.15rem 0.4rem #17213824;
+}
+
+.pinLabel {
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.3rem;
+  background: var(--resource-surface);
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.pin[aria-pressed="true"] .pinHead {
+  border-color: var(--resource-accent);
+  background: var(--resource-accent);
+  color: var(--resource-surface);
+}
+
+.pin:hover .pinLabel {
+  text-decoration: underline;
+}
+
+.resultsTitle {
+  margin-bottom: 0.6rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.filter {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--resource-rule);
+  border-radius: 1.4rem;
+  background: var(--resource-surface);
+  color: var(--resource-ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: var(--resource-accent);
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--resource-accent);
+  background: var(--resource-accent);
+  color: var(--resource-surface);
+}
+
+.results {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--resource-rule);
+  border-radius: 0.85rem;
+  background: var(--resource-surface);
+  list-style: none;
+}
+
+.result {
+  padding: 0.875rem 1rem 0.55rem;
+}
+
+.result + .result {
+  border-top: 1px solid var(--resource-rule);
+}
+
+.result h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.result p {
+  margin: 0;
+  color: var(--resource-muted);
+  line-height: 1.4;
+}
+
+.sourceLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  width: fit-content;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.2rem;
+  color: var(--resource-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sourceLink > svg {
+  flex: none;
+}
+
+.urgent {
+  margin-top: 0.8rem;
+}
+
+@media (max-width: 44rem) {
+  .directory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map {
+    min-height: clamp(12rem, 57vw, 19rem);
+  }
+}
