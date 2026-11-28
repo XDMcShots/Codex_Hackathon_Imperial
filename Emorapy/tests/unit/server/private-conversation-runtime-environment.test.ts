@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import { buildConversationResponseRequest } from "@/server/ai/conversation-runtime/openai-wire";
+import { privateProductOutputTextFormat } from "@/server/ai/conversation-runtime/private-product-output";
+import { createHardenedOpenAIResponsesRawBoundary } from "@/server/ai/openai/hardened-openai-responses-boundary";
 import { EnvironmentConfigurationError } from "@/server/config/environment";
+import type { OpenAIEnvironment } from "@/server/config/openai-environment";
 import { parsePrivateConversationRuntimeEnvironment } from "@/server/config/private-conversation-runtime-environment";
+import { createPrivateRuntimeProductPolicy } from "@/server/domain/private/private-runtime-product-policy";
+import { personalWireInput } from "../../fixtures/conversation-runtime/wire";
 
 function validPolicy() {
   return {
@@ -92,6 +98,73 @@ describe("private conversation runtime environment", () => {
       false,
     );
     expect(parsed.policy.revision).toBe("synthetic-personal-policy-v1");
+  });
+
+  it("sends the individual support role and typed reply format for ECR Chat", () => {
+    const runtime = parsePrivateConversationRuntimeEnvironment(
+      configuredEnvironment(validPolicy()),
+    );
+    if (runtime.mode !== "ecr_v1") {
+      throw new Error("Expected ECR runtime configuration.");
+    }
+    const openAI: OpenAIEnvironment = {
+      OPENAI_API_KEY: "synthetic-test-key",
+      OPENAI_CREDENTIAL_PROFILE_KEY: "openai_primary_v1",
+      OPENAI_ATTESTED_ORGANIZATION: "org_synthetic",
+      OPENAI_ATTESTED_PROJECT: "proj_synthetic",
+      OPENAI_SAFETY_IDENTIFIER_SECRET: "synthetic-safety-identifier-secret",
+      OPENAI_MODEL_PRIVATE: "gpt-5.6-luna",
+      OPENAI_MODEL_SHARED: "gpt-5.6-sol",
+      OPENAI_REASONING_EFFORT: "medium",
+      OPENAI_STORE: false,
+      MODEL_TIMEOUT_MS: 30_000,
+    };
+    const boundary = createHardenedOpenAIResponsesRawBoundary({
+      environment: {},
+      profile: {
+        apiKey: openAI.OPENAI_API_KEY,
+        credentialProfileKey: openAI.OPENAI_CREDENTIAL_PROFILE_KEY,
+        organization: openAI.OPENAI_ATTESTED_ORGANIZATION,
+        project: openAI.OPENAI_ATTESTED_PROJECT,
+        timeoutMs: openAI.MODEL_TIMEOUT_MS,
+      },
+      fetch: async () => {
+        throw new Error("Unexpected network request.");
+      },
+    });
+    const product = createPrivateRuntimeProductPolicy({
+      deployment: runtime.policy,
+      openAI,
+      boundary,
+    });
+    const input = personalWireInput();
+    const { revision, mode, instructionsRef } = product.policy;
+    const request = buildConversationResponseRequest({
+      ...input,
+      policy: product.policy,
+      profile: product.providerProfiles.reply.profile.modelProfile,
+      turn: {
+        ...input.turn,
+        runtimeRevision: product.runtimeRevision,
+        policyRevision: revision,
+      },
+      snapshot: {
+        ...input.snapshot,
+        policy: { revision, mode, instructionsRef },
+        budget: {
+          ...input.snapshot.budget,
+          modelProfileRevision: product.budgetProfile.modelProfileRevision,
+          outputReserve: product.budgetProfile.outputReserve,
+        },
+      },
+    });
+
+    expect(request.instructions).toContain(
+      "You are the Mental Support assistant for one person's private chat.",
+    );
+    expect(request.instructions).toContain("choose one small next step");
+    expect(request.instructions).not.toMatch(/EMORAPY|relationship-support/);
+    expect(request.text?.format).toEqual(privateProductOutputTextFormat());
   });
 
   it("reports missing or malformed policy without exposing its contents", () => {

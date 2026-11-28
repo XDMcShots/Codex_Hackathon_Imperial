@@ -153,7 +153,7 @@ describe("Private Conversation provider context", () => {
     );
   });
 
-  it("[EMO-MEM-C3B2-002] sends the p2 support plane without changing the p1 prompt", () => {
+  it("[EMO-MEM-C3B2-002] uses the individual support role with or without the p2 support plane", () => {
     const legacy = modelTaskRequestFixture("AI-PRI-CONVERSE-001");
     const parsed = modelTaskRequestSchema.parse({
       ...legacy,
@@ -193,6 +193,16 @@ describe("Private Conversation provider context", () => {
     );
     expect(candidateProviderRequest.instructions).not.toBe(
       legacyProviderRequest.instructions,
+    );
+    for (const request of [legacyProviderRequest, candidateProviderRequest]) {
+      expect(request.instructions).toContain(
+        "You are the Mental Support assistant for one person's private chat.",
+      );
+      expect(request.instructions).toContain("choose one small next step");
+      expect(request.instructions).not.toMatch(/EMORAPY|relationship-support/);
+    }
+    expect(candidateProviderRequest.text?.format).toEqual(
+      legacyProviderRequest.text?.format,
     );
     expect(candidateInput.personalSupportContext).toEqual(
       parsed.personalSupportContext,
