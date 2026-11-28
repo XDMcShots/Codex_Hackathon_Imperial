@@ -1,0 +1,318 @@
+{
+  "dataset_id": "thai_food_health_prototype_sample_v1",
+  "dataset_version": "1.0.0",
+  "language": "th-TH",
+  "created_date": "2026-11-28",
+  "purpose": "ตัวอย่างข้อมูลเพื่อพัฒนาต้นแบบและทดสอบการแสดงผล ไม่ใช่ฐานข้อมูลทางการแพทย์ที่ผ่านการรับรอง",
+  "data_policy": {
+    "only_include_source_supported_relationships": true,
+    "unknown_values": "ใช้ null หรือ [] แทนการเดา",
+    "traditional_knowledge_label": "ความรู้/คำแนะนำตามกรอบแพทย์แผนไทย ไม่ใช่ข้อสรุปทางการแพทย์สมัยใหม่",
+    "regional_menu_label": "ตัวอย่างเมนูที่แหล่งข้อมูลจัดหมวดตามภูมิภาค ไม่ได้ยืนยันฤดูกาลหรือสรรพคุณทางสุขภาพ",
+    "interaction_label": "ตัวอย่างเพื่อทดสอบ UX ต้องตรวจสอบโดยเภสัชกรก่อนใช้จริง",
+    "commercial_reuse": "ตรวจสิทธิ์รายแหล่งก่อนนำข้อมูลไปใช้ในผลิตภัณฑ์ โดยเฉพาะ Thai Food Composition Database และอาหารไทยพื้นถิ่นของกรมส่งเสริมวัฒนธรรม"
+  },
+  "sources": [
+    {
+      "source_id": "mahidol_ttm_constitutions_2024",
+      "title": "The effectiveness of homeopathic food according to the Thai traditional medicine combined with the therapeutic lifestyle changes diet intervention in people with dyslipidemia",
+      "url": "https://nopr.niscpr.res.in/bitstream/123456789/65088/1/IJTK%20Vol.23%2812%29%201135-1143.pdf",
+      "source_type": "peer_reviewed_intervention_study",
+      "year": 2024,
+      "scope_note": "งานศึกษาผู้มีภาวะไขมันในเลือดผิดปกติ 192 คน ใช้โภชนบำบัดแบบ TLC ร่วมกับเมนูตามธาตุเป็นเวลา 12 สัปดาห์ ผลของการแทรกแซงไม่ควรถูกอ้างว่าเกิดจากธาตุหรืออาหารตามธาตุเพียงอย่างเดียว"
+    },
+    {
+      "source_id": "mahidol_ttm_seasons",
+      "title": "Thai Traditional Medicine Theory in Relation to Seasons",
+      "url": "https://pharmacy.mahidol.ac.th/en/knowledge/article/65/th/index.php",
+      "source_type": "academic_explainer",
+      "year": 2011,
+      "scope_note": "อธิบายฤดูร้อน ฝน หนาวตามหลักฤดูกาลในแพทย์แผนไทย โดยการนับเดือนอิงปฏิทินจันทรคติ"
+    },
+    {
+      "source_id": "dtam_season_summer",
+      "title": "ศาสตร์แผนไทยและสมุนไพรไทย หนึ่งในวิธีดูแลสุขภาพช่วงฤดูร้อน",
+      "url": "https://www.thailand.go.th/public/guide-book-detail/001_07_038",
+      "source_type": "government_public_information",
+      "year": 2023,
+      "scope_note": "ข้อมูลประชาชนของรัฐบาลไทย อ้างคำแนะนำจากกรมการแพทย์แผนไทยและการแพทย์ทางเลือก"
+    },
+    {
+      "source_id": "dtam_season_rainy",
+      "title": "Thai traditional medicine and Thai herbs: Health care during the rainy season",
+      "url": "https://www.thailand.go.th/visit-thailand-detail/001_07_037",
+      "source_type": "government_public_information",
+      "year": 2023,
+      "scope_note": "ข้อมูลประชาชนของรัฐบาลไทย อ้างคำแนะนำจากกรมการแพทย์แผนไทยและการแพทย์ทางเลือก"
+    },
+    {
+      "source_id": "dtam_season_winter",
+      "title": "Thai traditional medicine and herbs: Taking care of health during winter",
+      "url": "https://thailand.go.th/issue-focus-detail/001_07_039?hl=en",
+      "source_type": "government_public_information",
+      "year": 2023,
+      "scope_note": "ข้อมูลประชาชนเกี่ยวกับฤดูหนาว/ช่วงเปลี่ยนฤดูและตัวอย่างอาหารตามกรอบแผนไทย"
+    },
+    {
+      "source_id": "inmu_region_north",
+      "title": "ตำรับอาหารไทย: หมวดอาหารภาคเหนือ",
+      "url": "https://inmu.mahidol.ac.th/gallery/inmucooking/North_food.html",
+      "source_type": "regional_recipe_catalog",
+      "year": 2011,
+      "license_note": "มีลิขสิทธิ์สถาบันโภชนาการ มหิดล; ตัวอย่างนี้เก็บชื่อเมนูและลิงก์แหล่งข้อมูลเท่านั้น ควรตรวจสิทธิ์ก่อนคัดลอกสูตรหรือภาพ"
+    },
+    {
+      "source_id": "inmu_region_central",
+      "title": "ตำรับอาหารไทย: หมวดอาหารภาคกลาง",
+      "url": "https://inmu.mahidol.ac.th/gallery/inmucooking/Central_Region_food.html",
+      "source_type": "regional_recipe_catalog",
+      "year": 2011,
+      "license_note": "มีลิขสิทธิ์สถาบันโภชนาการ มหิดล; ตัวอย่างนี้เก็บชื่อเมนูและลิงก์แหล่งข้อมูลเท่านั้น ควรตรวจสิทธิ์ก่อนคัดลอกสูตรหรือภาพ"
+    },
+    {
+      "source_id": "inmu_region_northeast",
+      "title": "ตำรับอาหารไทย: หมวดอาหารภาคตะวันออกเฉียงเหนือ",
+      "url": "https://inmu.mahidol.ac.th/gallery/inmucooking/northeast_food.html",
+      "source_type": "regional_recipe_catalog",
+      "year": 2011,
+      "license_note": "มีลิขสิทธิ์สถาบันโภชนาการ มหิดล; ตัวอย่างนี้เก็บชื่อเมนูและลิงก์แหล่งข้อมูลเท่านั้น ควรตรวจสิทธิ์ก่อนคัดลอกสูตรหรือภาพ"
+    },
+    {
+      "source_id": "inmu_region_south",
+      "title": "ตำรับอาหารไทย: หมวดอาหารภาคใต้",
+      "url": "https://inmu.mahidol.ac.th/gallery/inmucooking/South_food.html",
+      "source_type": "regional_recipe_catalog",
+      "year": 2011,
+      "license_note": "มีลิขสิทธิ์สถาบันโภชนาการ มหิดล; ตัวอย่างนี้เก็บชื่อเมนูและลิงก์แหล่งข้อมูลเท่านั้น ควรตรวจสิทธิ์ก่อนคัดลอกสูตรหรือภาพ"
+    },
+    {
+      "source_id": "inmu_region_east",
+      "title": "ตำรับอาหารไทย: หมวดอาหารภาคตะวันออก",
+      "url": "https://inmu.mahidol.ac.th/gallery/inmucooking/Eastern_food.html",
+      "source_type": "regional_recipe_catalog",
+      "year": 2011,
+      "license_note": "มีลิขสิทธิ์สถาบันโภชนาการ มหิดล; แหล่งข้อมูลแยกภาคตะวันออกไว้อีกหมวดหนึ่ง"
+    },
+    {
+      "source_id": "fda_grapefruit",
+      "title": "Grapefruit Juice and Some Drugs Don't Mix",
+      "url": "https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix",
+      "source_type": "regulatory_consumer_guidance",
+      "year": 2021,
+      "scope_note": "คำเตือนใช้กับยาบางตัวเท่านั้น ต้องจับคู่ด้วยชื่อยา/สารสำคัญ ไม่เหมารวมทั้งกลุ่มยา"
+    },
+    {
+      "source_id": "nccih_herb_drug",
+      "title": "Herb-Drug Interactions",
+      "url": "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions",
+      "source_type": "government_evidence_summary",
+      "year": 2024,
+      "scope_note": "ระบุทั้งตัวอย่างที่มีนัยสำคัญทางคลินิกและข้อจำกัดที่หลักฐานจำนวนมากยังเป็นการคาดการณ์หรือการทดลองก่อนคลินิก"
+    },
+    {
+      "source_id": "dailymed_warfarin",
+      "title": "Warfarin sodium label",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab98f729-31b4-2b6d-e053-2995a90afed7",
+      "source_type": "official_drug_label",
+      "year": 2020,
+      "scope_note": "ฉลากแนะนำอาหารสมดุลและปริมาณวิตามิน K ที่สม่ำเสมอ พร้อมติดตามการรักษาโดยผู้ดูแล"
+    }
+  ],
+  "ttm_constitutions": [
+    {
+      "constitution_id": "earth",
+      "name_th": "ธาตุดิน",
+      "name_en": "Earth",
+      "food_tastes_to_consider": ["ฝาด", "หวาน", "มัน", "เค็ม"],
+      "ingredient_examples": ["ถั่ว", "กล้วย", "ฝรั่ง"],
+      "source_ids": ["mahidol_ttm_constitutions_2024"],
+      "evidence_label": "คำแนะนำตามกรอบแพทย์แผนไทยที่อธิบายในงานศึกษา",
+      "limitations": ["ไม่ใช่แผนอาหารเฉพาะบุคคล", "ไม่ใช่คำแนะนำรักษาโรค", "พิจารณาโรคประจำตัวและโภชนาการร่วมด้วย"]
+    },
+    {
+      "constitution_id": "water",
+      "name_th": "ธาตุน้ำ",
+      "name_en": "Water (Apo)",
+      "food_tastes_to_consider": ["เปรี้ยว", "ขม"],
+      "ingredient_examples": ["สะเดา", "มะระ", "มะนาว"],
+      "source_ids": ["mahidol_ttm_constitutions_2024"],
+      "evidence_label": "คำแนะนำตามกรอบแพทย์แผนไทยที่อธิบายในงานศึกษา",
+      "limitations": ["ไม่ใช่แผนอาหารเฉพาะบุคคล", "ไม่ใช่คำแนะนำรักษาโรค", "พิจารณาโรคประจำตัวและโภชนาการร่วมด้วย"]
+    },
+    {
+      "constitution_id": "wind",
+      "name_th": "ธาตุลม",
+      "name_en": "Wind (Vayo)",
+      "food_tastes_to_consider": ["เผ็ด"],
+      "ingredient_examples": ["ขิง", "ข่า", "พริกไทย"],
+      "source_ids": ["mahidol_ttm_constitutions_2024"],
+      "evidence_label": "คำแนะนำตามกรอบแพทย์แผนไทยที่อธิบายในงานศึกษา",
+      "limitations": ["ไม่ใช่แผนอาหารเฉพาะบุคคล", "ผู้มีข้อจำกัดต่ออาหารเผ็ดหรือโรคทางเดินอาหารควรพิจารณาร่วมด้วย"]
+    },
+    {
+      "constitution_id": "fire",
+      "name_th": "ธาตุไฟ",
+      "name_en": "Fire (Techo)",
+      "food_tastes_to_consider": ["ขม", "จืด"],
+      "ingredient_examples": ["มะระ", "แตงโม", "มันเทศ"],
+      "source_ids": ["mahidol_ttm_constitutions_2024"],
+      "evidence_label": "คำแนะนำตามกรอบแพทย์แผนไทยที่อธิบายในงานศึกษา",
+      "limitations": ["ไม่ใช่แผนอาหารเฉพาะบุคคล", "ไม่ใช่คำแนะนำรักษาโรค", "พิจารณาโรคประจำตัวและโภชนาการร่วมด้วย"]
+    }
+  ],
+  "seasonal_food_examples": [
+    {
+      "season_id": "summer",
+      "name_th": "ฤดูร้อน",
+      "season_basis": "ฤดูกาลตามแนวคิดแพทย์แผนไทย; การนับเดือนตามคติจันทรคติ ไม่กำหนดช่วง Gregorian ในข้อมูลตัวอย่างนี้",
+      "traditional_context": "แหล่งอธิบายฤดูกาลของมหิดลเชื่อมฤดูร้อนกับธาตุไฟ (เตโช)",
+      "food_examples": ["แกงเลียงกุ้ง", "แกงจืดมะระ", "แกงจืดฟัก", "แกงจืดตำลึง", "แกงขี้เหล็ก"],
+      "source_ids": ["mahidol_ttm_seasons", "dtam_season_summer"],
+      "evidence_label": "ตัวอย่างอาหารตามคำแนะนำ/องค์ความรู้แพทย์แผนไทยที่เผยแพร่โดยหน่วยงานรัฐ",
+      "harvest_months": null,
+      "region_code": null
+    },
+    {
+      "season_id": "rainy",
+      "name_th": "ฤดูฝน",
+      "season_basis": "ฤดูกาลตามแนวคิดแพทย์แผนไทย; การนับเดือนตามคติจันทรคติ ไม่กำหนดช่วง Gregorian ในข้อมูลตัวอย่างนี้",
+      "traditional_context": "แหล่งอธิบายฤดูกาลของมหิดลเชื่อมฤดูฝนกับธาตุลม (วาโย); คำแนะนำประชาชนของรัฐยกตัวอย่างอาหารรสร้อน",
+      "food_examples": ["ไก่ผัดขิง", "แกงข่าไก่", "แกงส้ม", "ปลาราดน้ำพริก", "ต้มจืดกะเพรา"],
+      "source_ids": ["mahidol_ttm_seasons", "dtam_season_rainy"],
+      "evidence_label": "ตัวอย่างอาหารตามคำแนะนำ/องค์ความรู้แพทย์แผนไทยที่เผยแพร่โดยหน่วยงานรัฐ",
+      "harvest_months": null,
+      "region_code": null
+    },
+    {
+      "season_id": "winter_transition",
+      "name_th": "ช่วงเปลี่ยนจากฤดูฝนสู่ฤดูหนาว",
+      "season_basis": "เป็นตัวอย่างการเปลี่ยนฤดูตามแหล่งคำแนะนำ; ไม่ใช้เป็นปฏิทินเก็บเกี่ยว",
+      "traditional_context": "แหล่งคำแนะนำกล่าวถึงการปรับอาหารตามรสเปรี้ยว ขม และจืด; ยกแกงส้มดอกแคกับมะขามเป็นตัวอย่าง",
+      "food_examples": ["แกงส้มดอกแค", "ต้มปลาทู", "น้ำพริกมะขาม", "อาหารผัก"],
+      "source_ids": ["mahidol_ttm_seasons", "dtam_season_winter"],
+      "evidence_label": "ตัวอย่างอาหารตามคำแนะนำ/องค์ความรู้แพทย์แผนไทยที่เผยแพร่โดยหน่วยงานรัฐ",
+      "harvest_months": null,
+      "region_code": null
+    }
+  ],
+  "regional_food_examples": [
+    {
+      "food_id": "north_khao_soi_chicken_drumstick",
+      "name_th": "ข้าวซอยน่องไก่",
+      "region_code": "north",
+      "region_name_th": "ภาคเหนือ",
+      "province_code": null,
+      "ingredients": null,
+      "constitution_tags": [],
+      "season_code": null,
+      "source_ids": ["inmu_region_north"],
+      "classification_note": "แหล่งข้อมูลจัดเป็นเมนูตัวอย่างภาคเหนือ; ยังไม่ระบุธาตุเจ้าเรือน ฤดู หรือคุณค่าทางโภชนาการ"
+    },
+    {
+      "food_id": "northeast_som_tam_lao",
+      "name_th": "ส้มตำลาว",
+      "region_code": "northeast",
+      "region_name_th": "ภาคตะวันออกเฉียงเหนือ",
+      "province_code": null,
+      "ingredients": null,
+      "constitution_tags": [],
+      "season_code": null,
+      "source_ids": ["inmu_region_northeast"],
+      "classification_note": "แหล่งข้อมูลจัดเป็นเมนูตัวอย่างภาคอีสาน; ยังไม่ระบุธาตุเจ้าเรือน ฤดู หรือคุณค่าทางโภชนาการ"
+    },
+    {
+      "food_id": "central_kaeng_liang",
+      "name_th": "แกงเลียง",
+      "region_code": "central",
+      "region_name_th": "ภาคกลาง",
+      "province_code": null,
+      "ingredients": null,
+      "constitution_tags": [],
+      "season_code": null,
+      "source_ids": ["inmu_region_central"],
+      "classification_note": "แหล่งข้อมูลจัดเป็นเมนูตัวอย่างภาคกลาง; ยังไม่ระบุธาตุเจ้าเรือน ฤดู หรือคุณค่าทางโภชนาการ"
+    },
+    {
+      "food_id": "south_khao_yam",
+      "name_th": "ข้าวยำ",
+      "region_code": "south",
+      "region_name_th": "ภาคใต้",
+      "province_code": null,
+      "ingredients": null,
+      "constitution_tags": [],
+      "season_code": null,
+      "source_ids": ["inmu_region_south"],
+      "classification_note": "แหล่งข้อมูลจัดเป็นเมนูตัวอย่างภาคใต้; ยังไม่ระบุธาตุเจ้าเรือน ฤดู หรือคุณค่าทางโภชนาการ"
+    },
+    {
+      "food_id": "east_moo_chamuang",
+      "name_th": "หมูชะมวง",
+      "region_code": "east",
+      "region_name_th": "ภาคตะวันออก",
+      "province_code": null,
+      "ingredients": null,
+      "constitution_tags": [],
+      "season_code": null,
+      "source_ids": ["inmu_region_east"],
+      "classification_note": "แหล่งข้อมูลแยกภาคตะวันออกเป็นหมวดต่างหาก; ยังไม่ระบุธาตุเจ้าเรือน ฤดู หรือคุณค่าทางโภชนาการ"
+    }
+  ],
+  "interaction_examples": [
+    {
+      "interaction_id": "grapefruit_simvastatin",
+      "pair_type": "food-drug",
+      "entity_a": {"name_th": "เกรปฟรุต/น้ำเกรปฟรุต", "entity_type": "food"},
+      "entity_b": {"name_th": "simvastatin", "entity_type": "medicine", "active_ingredient": "simvastatin"},
+      "effect_summary_th": "เกรปฟรุตอาจเพิ่มระดับยาบางชนิดในเลือด แต่ผลและความรุนแรงขึ้นกับยาตัวนั้นและปริมาณที่บริโภค",
+      "mechanism_summary_th": "อาจยับยั้ง CYP3A4 ในลำไส้",
+      "evidence_type": "official_regulatory_guidance",
+      "evidence_strength": "official_warning_for_specific_drugs",
+      "severity": "ต้องให้ผู้ใช้ตรวจสอบฉลากยา/ถามเภสัชกร; ไม่เหมารวมยากลุ่ม statin ทั้งหมด",
+      "dose_context": null,
+      "source_ids": ["fda_grapefruit"],
+      "review_status": "pharmacist_review_required"
+    },
+    {
+      "interaction_id": "st_johns_wort_cyclosporine",
+      "pair_type": "herb-drug",
+      "entity_a": {"name_th": "St. John's wort", "entity_type": "herb", "scientific_name": "Hypericum perforatum"},
+      "entity_b": {"name_th": "cyclosporine", "entity_type": "medicine", "active_ingredient": "cyclosporine"},
+      "effect_summary_th": "มีรายงานปฏิกิริยาที่มีนัยสำคัญทางคลินิก อาจทำให้ประสิทธิภาพหรือความปลอดภัยของยาลดลง",
+      "mechanism_summary_th": "กระตุ้นเอนไซม์ CYP450 และตัวขนส่ง P-glycoprotein ตามสรุปของ NCCIH",
+      "evidence_type": "documented_clinically_significant_interaction_in_evidence_summary",
+      "evidence_strength": "documented_clinically_significant",
+      "severity": "สูง; ให้ปรึกษาแพทย์หรือเภสัชกรก่อนใช้ร่วมกัน",
+      "dose_context": null,
+      "source_ids": ["nccih_herb_drug"],
+      "review_status": "pharmacist_review_required"
+    },
+    {
+      "interaction_id": "ginkgo_warfarin",
+      "pair_type": "herb-drug",
+      "entity_a": {"name_th": "แปะก๊วย (ผลิตภัณฑ์สมุนไพร)", "entity_type": "herb", "scientific_name": "Ginkgo biloba"},
+      "entity_b": {"name_th": "warfarin", "entity_type": "medicine", "active_ingredient": "warfarin"},
+      "effect_summary_th": "NCCIH รายงานความสัมพันธ์กับความเสี่ยงเลือดออกรุนแรงที่สูงขึ้นเมื่อใช้ร่วมกับ warfarin",
+      "mechanism_summary_th": null,
+      "evidence_type": "government_evidence_summary",
+      "evidence_strength": "association_reported_in_evidence_summary",
+      "severity": "สูง; ให้ปรึกษาผู้ดูแลยาก่อนใช้ร่วมกัน",
+      "dose_context": null,
+      "source_ids": ["nccih_herb_drug"],
+      "review_status": "pharmacist_review_required"
+    },
+    {
+      "interaction_id": "vitamin_k_food_warfarin",
+      "pair_type": "food-drug",
+      "entity_a": {"name_th": "อาหารที่มีวิตามิน K", "entity_type": "nutrient_food_group", "examples": ["ผักใบเขียว"]},
+      "entity_b": {"name_th": "warfarin", "entity_type": "medicine", "active_ingredient": "warfarin"},
+      "effect_summary_th": "ปริมาณวิตามิน K ในอาหารอาจมีผลต่อการรักษา; ฉลากยาแนะนำให้รับประทานอาหารสมดุลและคงปริมาณวิตามิน K ให้สม่ำเสมอ",
+      "mechanism_summary_th": "วิตามิน K มีผลต่อฤทธิ์ต้านการแข็งตัวของเลือดของ warfarin",
+      "evidence_type": "official_drug_label",
+      "evidence_strength": "official_label_guidance",
+      "severity": "ต้องติดตามตามแผนของผู้รักษา; ห้ามแนะนำให้งดผักทั้งหมดหรือปรับยาเอง",
+      "dose_context": null,
+      "source_ids": ["dailymed_warfarin"],
+      "review_status": "pharmacist_review_required"
+    }
+  ]
+}
