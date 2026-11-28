@@ -30,10 +30,20 @@ session-token credential to the prototype process as
 loopback PostgreSQL fixture and publishes the fictional reply through the
 Personal Chat API and ECR with a synthetic model transport. In the printed
 loopback app, sign into the Maya fixture and open Chat Room. **Text** is the
-default. Select **AI Avatar · Mia**, read the Anam disclosure, and click
-**Play reply**. Click **Enable sound** if prompted, then **Stop** after the last
-word. The original reply stays visible. Use `--check --avatar-live` for the
-one-shot API checks without starting an Anam session.
+default. **AI Avatar · Mia** opens a fixed stage above the transcript. The
+stage shows the local Mia still even while the room is empty, a reply is
+pending, or playback is connecting. **Play reply** is enabled for an eligible
+published reply. The original text and companion stay in the transcript. Use
+`--check --avatar-live` for the one-shot API checks without starting an Anam
+session.
+
+The local [Mia studio still](../../../public/avatar-playback/mia-studio-standby.webp)
+is the landscape `imageUrl` returned by Anam's read-only avatar lookup for
+`edf6fdcb-acab-44b8-b974-ded72665ee26`. Its 1152 × 768 framing is used
+for the stage in this opt-in fixture. Anam documents this field as an
+in-app thumbnail and loading image where it will be replaced by the live
+stream. The image is served from the app, so standby needs no request to Anam.
+[Anam's avatar image reference](https://anam.ai/docs/api-reference/avatars/get-avatar)
 
 The live route is available only in the loopback ECR prototype to the selected
 fictional principal and allowlisted fictional turn. Play validates the owner,
@@ -43,6 +53,18 @@ before speech, the browser claims the same receipt once and reads its text
 again from the server. Anam's SDK speaks that text after checking it against
 the displayed reply. Loading the player, changing modes and stopping require
 no Harness run.
+
+The pinned JavaScript SDK's `talk()` resolves on command delivery. The
+stage reveals video when the current session has video frames and speech
+activity. For automatic return to standby, the app requires an uninterrupted
+final persona message event for the same message, observed speech on the
+received audio track, and a quiet period after both signals. Event text is
+discarded. This is a local playback heuristic. The SDK does not expose a
+separate browser audio-drained event. Without sufficient evidence, manual
+**Stop** and the playback deadline still return to standby. Switching to
+**Text**, selecting another conversation, losing the selected reply, or
+leaving the page stops the current playback.
+[Anam's SDK event reference](https://anam.ai/docs/javascript-sdk/reference/events)
 
 The runner reserves one mint attempt per server process, including uncertain
 requests. Confirm included allowance and concurrency before each authorized

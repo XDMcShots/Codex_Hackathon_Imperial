@@ -10,6 +10,7 @@ import {
 import {
   createAvatarPlayback,
   type AvatarPlaybackSession,
+  type CreateAvatarPlaybackSession,
 } from "@/features/avatar-playback/playback";
 import {
   canPlayPersonalAvatar,
@@ -30,7 +31,7 @@ function mockPlayback() {
     speak: vi.fn<AvatarPlaybackSession["speak"]>().mockResolvedValue(undefined),
     stop: vi.fn<AvatarPlaybackSession["stop"]>().mockResolvedValue(undefined),
   };
-  const createSession = vi.fn(() => session);
+  const createSession = vi.fn<CreateAvatarPlaybackSession>(() => session);
   const status = vi.fn();
   const playback = createAvatarPlayback(status);
   return {
@@ -184,6 +185,50 @@ describe("local Avatar playback", () => {
     );
     expect(session.stop).toHaveBeenCalledTimes(2);
     expect(session.speak).toHaveBeenCalledExactlyOnceWith(demoReply);
+  });
+
+  it("ends only a started, current attempt and clears its playback deadline", async () => {
+    vi.useFakeTimers();
+    try {
+      const { createSession, play, playback, session, status, video } =
+        mockPlayback();
+      play();
+      await vi.waitFor(() =>
+        expect(status).toHaveBeenLastCalledWith("submitted"),
+      );
+      const first = createSession.mock.calls[0]?.[1];
+      expect(first).toBeDefined();
+      first?.onSpeechEnded();
+      expect(session.stop).not.toHaveBeenCalled();
+      first?.onPlaying();
+      expect(status).toHaveBeenLastCalledWith("playing");
+      first?.onSpeechEnded();
+      expect(video.muted).toBe(true);
+      expect(session.stop).toHaveBeenCalledTimes(1);
+      await vi.waitFor(() => expect(status).toHaveBeenLastCalledWith("ended"));
+      expect(vi.getTimerCount()).toBe(0);
+
+      play();
+      await vi.waitFor(() =>
+        expect(status).toHaveBeenLastCalledWith("submitted"),
+      );
+      const second = createSession.mock.calls[1]?.[1];
+      expect(second).toBeDefined();
+      second?.onPlaying();
+      first?.onDisconnected();
+      first?.onPlaying();
+      first?.onSpeechEnded();
+      expect(status).toHaveBeenLastCalledWith("playing");
+      expect(session.stop).toHaveBeenCalledTimes(1);
+
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(status).toHaveBeenLastCalledWith("unconfirmed");
+      expect(session.stop).toHaveBeenCalledTimes(2);
+      playback.stop();
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("allows exactly one same-origin operator token request with no browser text", async () => {

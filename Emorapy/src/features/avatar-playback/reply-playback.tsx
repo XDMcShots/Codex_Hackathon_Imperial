@@ -1,6 +1,7 @@
 "use client";
 
 import { HeadphonesIcon, TextAaIcon } from "@phosphor-icons/react";
+import Image from "next/image";
 import { useLayoutEffect, useId, useRef, useState } from "react";
 
 import {
@@ -16,19 +17,22 @@ const statusText: Record<AvatarPlaybackStatus, string> = {
   "sound-blocked": "Enable sound to play this reply.",
   sending: "Sending the reply…",
   submitted: "Reply sent to the avatar.",
+  playing: "Playing reply…",
+  ended: "Playback ended.",
   stopping: "Stopping the avatar…",
   stopped: "Playback stopped.",
-  unavailable: "The avatar couldn’t start. You can read the reply above.",
-  unconfirmed: "Playback couldn’t be confirmed. You can read the reply above.",
+  unavailable: "The avatar couldn’t start. You can still read the reply.",
+  unconfirmed: "Playback couldn’t be confirmed. You can still read the reply.",
   "stop-unconfirmed": "Sound is off. The session end couldn’t be confirmed.",
 };
 
 type ReplyPlaybackProps = {
-  replyText: string;
+  replyText: string | undefined;
   createSession: CreateAvatarPlaybackSession;
   simulation?: boolean;
   showTranscript?: boolean;
   avatarName?: string;
+  standbyImage?: string;
 };
 
 export function ReplyPlayback({
@@ -37,6 +41,7 @@ export function ReplyPlayback({
   simulation = false,
   showTranscript = true,
   avatarName,
+  standbyImage,
 }: ReplyPlaybackProps) {
   const [mode, setMode] = useState<"text" | "avatar">("text");
   const [status, setStatus] = useState<AvatarPlaybackStatus>("idle");
@@ -48,9 +53,13 @@ export function ReplyPlayback({
     "sound-blocked",
     "sending",
     "submitted",
+    "playing",
   ].includes(status);
   const canPlay =
-    !canStop && !["stopping", "stop-unconfirmed"].includes(status);
+    !!replyText &&
+    !canStop &&
+    !["stopping", "stop-unconfirmed"].includes(status);
+  const showVideo = standbyImage ? status === "playing" : canStop;
 
   useLayoutEffect(() => {
     const stopWhenHidden = () => {
@@ -66,7 +75,10 @@ export function ReplyPlayback({
   }, [playback, replyText, createSession]);
 
   return (
-    <section className={styles.player} aria-label="Reply playback">
+    <section
+      className={standbyImage ? styles.roomPlayer : styles.player}
+      aria-label="Reply playback"
+    >
       <div className={styles.modes} role="group" aria-label="Reply mode">
         <button
           type="button"
@@ -92,51 +104,76 @@ export function ReplyPlayback({
         </button>
       </div>
       {showTranscript ? <p className={styles.reply}>{replyText}</p> : null}
-      <div className={styles.avatar} hidden={mode !== "avatar"}>
-        <p className={styles.disclosure}>
-          {simulation
-            ? "Simulation. No audio or video is streamed."
-            : "Anam will receive this reply to generate audio and video."}
-        </p>
+      <div
+        className={standbyImage ? styles.roomAvatar : styles.avatar}
+        hidden={mode !== "avatar"}
+      >
         {!simulation && (
-          <video
-            id={videoId}
-            ref={video}
-            autoPlay
-            muted
-            playsInline
-            aria-label="AI Avatar video"
-            className={styles.video}
-            hidden={!canStop}
-          />
+          <div className={standbyImage ? styles.stage : undefined}>
+            {standbyImage && mode === "avatar" && (
+              <Image
+                src={standbyImage}
+                alt={`${avatarName} on standby`}
+                fill
+                unoptimized
+                className={styles.stageMedia}
+                hidden={showVideo}
+              />
+            )}
+            <video
+              id={videoId}
+              ref={video}
+              autoPlay
+              muted
+              playsInline
+              aria-label="AI Avatar video"
+              className={
+                standbyImage
+                  ? `${styles.stageMedia} ${showVideo ? "" : styles.waitingVideo}`
+                  : styles.video
+              }
+              aria-hidden={standbyImage && !showVideo ? true : undefined}
+              hidden={!standbyImage && !showVideo}
+            />
+          </div>
         )}
         {simulation && <video ref={video} hidden />}
-        <div className={styles.controls}>
-          {status === "sound-blocked" ? (
-            <button type="button" onClick={playback.enableSound}>
-              Enable sound
+        <div>
+          <p className={styles.disclosure}>
+            {simulation
+              ? "Simulation. No audio or video is streamed."
+              : "Anam will receive this reply to generate audio and video."}
+          </p>
+          <div className={styles.controls}>
+            {status === "sound-blocked" ? (
+              <button type="button" onClick={playback.enableSound}>
+                Enable sound
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={!canPlay}
+                onClick={() => {
+                  if (video.current && replyText)
+                    playback.play(video.current, replyText, createSession);
+                }}
+              >
+                Play reply
+              </button>
+            )}
+            <button type="button" disabled={!canStop} onClick={playback.stop}>
+              Stop
             </button>
-          ) : (
-            <button
-              type="button"
-              disabled={!canPlay}
-              onClick={() => {
-                if (video.current)
-                  playback.play(video.current, replyText, createSession);
-              }}
-            >
-              Play reply
-            </button>
-          )}
-          <button type="button" disabled={!canStop} onClick={playback.stop}>
-            Stop
-          </button>
+          </div>
+          <p className={styles.status} role="status">
+            {simulation && status === "submitted"
+              ? "Simulated playback started."
+              : statusText[status] ||
+                (standbyImage && !replyText
+                  ? "No reply available to play."
+                  : "")}
+          </p>
         </div>
-        <p className={styles.status} role="status">
-          {simulation && status === "submitted"
-            ? "Simulated playback started."
-            : statusText[status]}
-        </p>
       </div>
     </section>
   );

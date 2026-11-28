@@ -97,3 +97,53 @@
   background: var(--ink);
   object-fit: contain;
 }
+
+.roomPlayer {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--rule);
+}
+
+.roomPlayer .modes {
+  padding: 0.4rem clamp(0.9rem, 3vw, 2.5rem);
+  border-bottom: 0;
+}
+
+.roomAvatar:not([hidden]) {
+  display: grid;
+  grid-template-columns: clamp(7.25rem, 25vw, 16rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.65rem, 2vw, 1.25rem);
+  padding: 0.35rem clamp(0.9rem, 3vw, 2.5rem) 0.85rem;
+}
+
+.roomAvatar .disclosure,
+.roomAvatar .status {
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.roomAvatar .controls button {
+  padding-inline: 0.6rem;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 0.65rem;
+  background: var(--ink);
+}
+
+.stageMedia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.waitingVideo {
+  opacity: 0;
+  pointer-events: none;
+}

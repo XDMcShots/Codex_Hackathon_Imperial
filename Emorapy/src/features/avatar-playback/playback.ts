@@ -7,7 +7,11 @@ export interface AvatarPlaybackSession {
 
 export type CreateAvatarPlaybackSession = (
   video: HTMLVideoElement,
-  onDisconnected: () => void,
+  events: {
+    onDisconnected: () => void;
+    onPlaying: () => void;
+    onSpeechEnded: () => void;
+  },
 ) => AvatarPlaybackSession;
 
 export type AvatarPlaybackStatus =
@@ -16,6 +20,8 @@ export type AvatarPlaybackStatus =
   | "sound-blocked"
   | "sending"
   | "submitted"
+  | "playing"
+  | "ended"
   | "stopping"
   | "stopped"
   | "unavailable"
@@ -35,7 +41,7 @@ export function createAvatarPlayback(
     text: string;
     timer: ReturnType<typeof setTimeout>;
     sent: boolean;
-    submitted: boolean;
+    playing: boolean;
   };
 
   let active: Attempt | undefined;
@@ -50,7 +56,11 @@ export function createAvatarPlayback(
     clearTimeout(attempt.timer);
     attempt.video.muted = true;
     attempt.video.pause();
+    const stream = attempt.video.srcObject;
     attempt.video.srcObject = null;
+    if (typeof MediaStream !== "undefined" && stream instanceof MediaStream) {
+      for (const track of stream.getTracks()) track.stop();
+    }
     attempt.abort.abort();
     onStatus("stopping");
     void attempt.session.stop().then(
@@ -78,12 +88,11 @@ export function createAvatarPlayback(
     attempt.sent = true;
     clearTimeout(attempt.timer);
     attempt.timer = setTimeout(() => {
-      finish(attempt, attempt.submitted ? "stopped" : "unconfirmed");
+      finish(attempt, "unconfirmed");
     }, playbackLimitMs);
     onStatus("sending");
     await attempt.session.speak(attempt.text);
-    if (active === attempt) {
-      attempt.submitted = true;
+    if (active === attempt && !attempt.playing) {
       onStatus("submitted");
     }
   }
@@ -97,8 +106,19 @@ export function createAvatarPlayback(
       if (active || closing) return;
       video.muted = true;
       const abort = new AbortController();
-      const session = createSession(video, () => {
-        if (active?.abort === abort) fail(active);
+      const session = createSession(video, {
+        onDisconnected() {
+          if (active?.abort === abort) fail(active);
+        },
+        onPlaying() {
+          if (active?.abort !== abort || !active.sent || active.playing) return;
+          active.playing = true;
+          onStatus("playing");
+        },
+        onSpeechEnded() {
+          if (active?.abort === abort && active.playing)
+            finish(active, "ended");
+        },
       });
       const attempt: Attempt = {
         video,
@@ -106,7 +126,7 @@ export function createAvatarPlayback(
         abort,
         text,
         sent: false,
-        submitted: false,
+        playing: false,
         timer: setTimeout(() => fail(attempt), startupLimitMs),
       };
       active = attempt;

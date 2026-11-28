@@ -2804,6 +2804,25 @@ export function PrivateChat({
       ? thread?.messages.findLast((message) => message.authorType !== "human")
           ?.id
       : undefined;
+  const latestMessage = thread?.messages.at(-1);
+  const avatarReply =
+    !isPrivateStopped?.() &&
+    status === "idle" &&
+    readStatus !== "thread" &&
+    !threadSelectionBlocked &&
+    thread?.status === "active" &&
+    thread.contextMode === "ordinary" &&
+    latestMessage?.authorType === "private_ai" &&
+    !latestMessage.personalChatModule
+      ? {
+          threadId: thread.id,
+          threadVersion: thread.version,
+          segmentId: thread.currentContextSegmentId,
+          messageId: latestMessage.id,
+          messageVersion: latestMessage.version,
+          text: latestMessage.content,
+        }
+      : undefined;
 
   const chat = (
     <div
@@ -3130,6 +3149,12 @@ export function PrivateChat({
           ) : null}
         </div>
 
+        {personal && personalAvatarMode === "live" ? (
+          <PersonalReplyAvatar
+            principalId={principal.id}
+            {...(avatarReply ? { reply: avatarReply } : {})}
+          />
+        ) : null}
         <div
           className={styles.transcript}
           ref={attachTranscriptRef}
@@ -3194,13 +3219,9 @@ export function PrivateChat({
               ) : null}
               {thread?.messages.map((message) => {
                 const own = message.authorType === "human";
-                const ReplyAvatar =
-                  personalAvatarMode === "live"
-                    ? PersonalReplyAvatar
-                    : PersonalReplySimulation;
-                const showAvatarPlayback =
+                const showAvatarSimulation =
                   personal &&
-                  personalAvatarMode &&
+                  personalAvatarMode === "simulation" &&
                   !own &&
                   !message.personalChatModule &&
                   thread.status === "active" &&
@@ -3245,8 +3266,8 @@ export function PrivateChat({
                         )}
                       </p>
                       <p className={styles.messageContent}>{message.content}</p>
-                      {showAvatarPlayback ? (
-                        <ReplyAvatar
+                      {showAvatarSimulation ? (
+                        <PersonalReplySimulation
                           key={`${principal.id}:${thread.id}:${thread.currentContextSegmentId}:${thread.version}:${message.id}:${message.version}`}
                           principalId={principal.id}
                           threadId={thread.id}

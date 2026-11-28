@@ -7,35 +7,38 @@ import { ReplyPlayback } from "./reply-playback";
 
 export function PersonalReplyAvatar({
   principalId,
-  threadId,
-  threadVersion,
-  segmentId,
-  messageId,
-  messageVersion,
-  replyText,
+  reply,
 }: Readonly<{
   principalId: string;
-  threadId: string;
-  threadVersion: number;
-  segmentId: string;
-  messageId: string;
-  messageVersion: number;
-  replyText: string;
+  reply?: Readonly<{
+    threadId: string;
+    threadVersion: number;
+    segmentId: string;
+    messageId: string;
+    messageVersion: number;
+    text: string;
+  }>;
 }>) {
+  const query = reply
+    ? new URLSearchParams({
+        threadVersion: String(reply.threadVersion),
+        segmentId: reply.segmentId,
+        messageId: reply.messageId,
+        messageVersion: String(reply.messageVersion),
+      })
+    : undefined;
+  const url = reply
+    ? `/api/private/threads/${reply.threadId}/avatar-playback?${query}`
+    : undefined;
   const [availableUrl, setAvailableUrl] = useState<string>();
-  const query = new URLSearchParams({
-    threadVersion: String(threadVersion),
-    segmentId,
-    messageId,
-    messageVersion: String(messageVersion),
-  });
-  const url = `/api/private/threads/${threadId}/avatar-playback?${query}`;
+  if (availableUrl && availableUrl !== url) setAvailableUrl(undefined);
   const headers = useMemo(
     () => ({ "X-Emorapy-Expected-Principal": principalId }),
     [principalId],
   );
 
   useEffect(() => {
+    if (!url) return;
     const controller = new AbortController();
     void fetch(url, { cache: "no-store", headers, signal: controller.signal })
       .then((response) => {
@@ -49,7 +52,9 @@ export function PersonalReplyAvatar({
   const createSession = useMemo(
     () =>
       createAnamPlaybackSession({
+        observeSpeech: true,
         async authorize(signal) {
+          if (!url) throw new Error("The published reply is unavailable.");
           const response = await fetch(url, {
             method: "POST",
             cache: "no-store",
@@ -83,12 +88,13 @@ export function PersonalReplyAvatar({
     [headers, url],
   );
 
-  return availableUrl === url ? (
+  return (
     <ReplyPlayback
-      replyText={replyText}
+      replyText={availableUrl === url ? reply?.text : undefined}
       createSession={createSession}
       avatarName="Mia"
+      standbyImage="/avatar-playback/mia-studio-standby.webp"
       showTranscript={false}
     />
-  ) : null;
+  );
 }
