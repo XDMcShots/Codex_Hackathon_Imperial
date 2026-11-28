@@ -13,13 +13,9 @@ export function MentalSupportHomepage() {
       </header>
       <section className={styles.hero} aria-labelledby="mission">
         <div className={styles.copy}>
-          <h1 id="mission">
-            A place to <br />
-            put it into words.
-          </h1>
+          <h1 id="mission">A place to talk it through.</h1>
           <p>
-            Talk things through with an AI companion. Our goal is to make mental
-            health support more accessible and more affordable.
+            AI-powered mental support, built to be easier to access and afford.
           </p>
           <Link href="/start" className={styles.getStarted} prefetch={false}>
             Get started
