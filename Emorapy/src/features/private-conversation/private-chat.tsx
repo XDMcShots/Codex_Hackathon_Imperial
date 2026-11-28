@@ -3705,6 +3705,16 @@ export function PrivateChat({
                   <p>Your message is saved. The AI response was stopped.</p>
                 </div>
               </aside>
+            ) : conversationRun?.taskId === "AI-PRI-CONVERSE-001" &&
+              conversationRun.status === "withheld" &&
+              conversationRun.failureKind === "runtime_not_dispatched" &&
+              !needsLatestReview ? (
+              <aside className={styles.recoveryPanel} role="status">
+                <div>
+                  <strong>Your message is saved.</strong>
+                  <p>The AI response did not start.</p>
+                </div>
+              </aside>
             ) : nonRetryableConversation && !needsLatestReview ? (
               <aside className={styles.recoveryPanel} role="status">
                 <div>

@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmdirSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
 
 import { parseDemoSessionEnvironment } from "@/server/config/demo-session-environment";
@@ -19,6 +19,11 @@ import {
   privateThreadContextAuthorities,
 } from "@/server/data/schema/private";
 import { privateModelMemoryDependencies } from "@/server/data/schema";
+import {
+  runtimeModelBudgetAttemptBindings,
+  runtimeModelBudgetCounters,
+  runtimeModelBudgetDecisions,
+} from "@/server/data/schema/runtime-budget";
 import { personalContextModelDependencies } from "@/server/data/schema/personal-context";
 import {
   privateRuntimeCheckpoints,
@@ -48,6 +53,8 @@ import {
 } from "@/server/runtime/conversation-runtime-attempt-service";
 import { createConversationRuntimeOperationService } from "@/server/runtime/conversation-runtime-operation-service";
 import { createProviderOperationService } from "@/server/runtime/provider-operation-service";
+import { standaloneAlphaV1BudgetProfile } from "@/server/runtime-budget/budget-profiles";
+import { runtimeBudgetScopeHash } from "@/server/runtime-budget/scope-hash";
 import {
   projectEcr001Wp15GenerationRequest,
   type Ecr001Wp15WireProjection,
@@ -240,6 +247,7 @@ type ConstructorFetchRequest = Ecr001Wp15NativeFetchRequest &
 
 type ConstructorFixtureOptions = Readonly<{
   policy?: ReturnType<typeof deploymentPolicy>;
+  environmentOverrides?: EnvironmentSource;
   semanticProfiles?: readonly ("reply" | "summary")[];
   lifecycleEnabled?: boolean;
   countTokensAt?: (index: number) => number;
@@ -332,13 +340,17 @@ async function createConstructorFixture(
   const { fetch, countBodies, generationBodies } =
     createConstructorFetch(options);
 
-  const runtime = createPrivateConversationRuntime({
-    environment: environmentFor(
+  const environment = {
+    ...environmentFor(
       fixtureNamespace,
       `ecr-factory-${randomUUID().replaceAll("-", "")}`,
       options.policy,
       options.lifecycleEnabled,
     ),
+    ...options.environmentOverrides,
+  };
+  const runtime = createPrivateConversationRuntime({
+    environment,
     database: connection.database,
     fetch,
   });
@@ -393,6 +405,7 @@ async function createConstructorFixture(
   const thread = await service.getOrCreateDailyThread(owner.id);
   return {
     fixtureNamespace,
+    environment,
     owner,
     runtime,
     descriptor,
@@ -502,6 +515,253 @@ describe("Personal conversation runtime constructor", () => {
   afterAll(async () => {
     for (const cleanup of temporaryReceiptCleanups.splice(0)) cleanup();
     await connection.close();
+  });
+
+  it("removes all four count ceilings only for opted-in Production Personal ECR while retaining spend and run safety", async () => {
+    let providerQuota = false;
+    let providerQuotaResponses = 0;
+    const fixture = await createConstructorFixture({
+      environmentOverrides: {
+        APP_ENV: "production",
+        AUTH_PROVIDER: "clerk",
+        APP_BASE_URL: "https://feeling-good.example",
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_live_synthetic",
+        CLERK_SECRET_KEY: "sk_live_synthetic",
+        DATABASE_TARGET: "production",
+        DATABASE_URL:
+          "postgresql://emorapy_production_runtime:synthetic@production.railway.internal:5432/emorapy_production",
+        DATABASE_CA_CERT:
+          "-----BEGIN CERTIFICATE-----\nsynthetic\n-----END CERTIFICATE-----",
+        FEELING_GOOD_PERSONAL_MODEL_REQUEST_COUNT_POLICY: "uncapped",
+      },
+      responseFor: (_request, index) =>
+        typedReplyResponse(index, "A synthetic reply.", index === 2),
+      async requestHandler({ url }, transport) {
+        if (!providerQuota || !url.endsWith("/v1/responses"))
+          return transport();
+        providerQuotaResponses++;
+        return Response.json(
+          {
+            error: {
+              code: "insufficient_quota",
+              type: "insufficient_quota",
+            },
+          },
+          {
+            status: 429,
+            headers: { "x-request-id": "req_synthetic_quota" },
+          },
+        );
+      },
+    });
+
+    const profile = standaloneAlphaV1BudgetProfile;
+    const environmentName = fixture.environment.RUNTIME_BUDGET_ENVIRONMENT;
+    const secret = fixture.environment.RUNTIME_BUDGET_HASH_SECRET;
+    if (!environmentName || !secret)
+      throw new Error("Expected fixture budget configuration.");
+    const hashes = { secret, profileVersion: profile.id, environmentName };
+    const ownerHash = runtimeBudgetScopeHash({
+      ...hashes,
+      scopeKind: "model",
+      scopeValue: `owner:${fixture.owner.id}`,
+    });
+    const environmentHash = runtimeBudgetScopeHash({
+      ...hashes,
+      scopeKind: "environment",
+      scopeValue: environmentName,
+    });
+    const [window] = (
+      await connection.database.execute<{
+        hour: string;
+        day: string;
+      }>(sql`
+      select date_trunc('hour', clock_timestamp(), 'UTC')::text as hour,
+             date_trunc('day', clock_timestamp(), 'UTC')::text as day
+    `)
+    ).rows;
+    if (!window) throw new Error("Expected test database clock.");
+    const hour = new Date(window.hour);
+    const day = new Date(window.day);
+    const countCounters = [
+      {
+        boundary: "scope_hour",
+        scopeHash: ownerHash,
+        windowStart: hour,
+        usedUnits: profile.model.scope.perUtcHour,
+      },
+      {
+        boundary: "scope_day",
+        scopeHash: ownerHash,
+        windowStart: day,
+        usedUnits: profile.model.scope.perUtcDay,
+      },
+      {
+        boundary: "environment_hour",
+        scopeHash: environmentHash,
+        windowStart: hour,
+        usedUnits: profile.model.environment.perUtcHour,
+      },
+      {
+        boundary: "environment_day",
+        scopeHash: environmentHash,
+        windowStart: day,
+        usedUnits: profile.model.environment.perUtcDay,
+      },
+    ];
+    await connection.database.insert(runtimeModelBudgetCounters).values(
+      countCounters.map((counter) => ({
+        ...counter,
+        profileVersion: profile.id,
+        environmentName,
+      })),
+    );
+
+    const capped = createPrivateConversationRuntime({
+      environment: {
+        ...fixture.environment,
+        FEELING_GOOD_PERSONAL_MODEL_REQUEST_COUNT_POLICY: undefined,
+      },
+      database: connection.database,
+      fetch: fixture.fetch,
+    });
+    expect(capped.ecrDescriptor).toEqual(fixture.descriptor);
+    async function saveAndRun(service = fixture.service) {
+      const saved = await appendHuman(
+        fixture,
+        "Please help me choose a small next step.",
+      );
+      const key = `fg_policy_${randomUUID()}`;
+      const result = await service.runPrivateConversation(
+        fixture.owner.id,
+        fixture.thread.id,
+        saved.messageId,
+        "success",
+        key,
+      );
+      return { saved, key, result };
+    }
+
+    const defaultRun = await saveAndRun(capped.service);
+    expect(defaultRun.result.latestRun).toMatchObject({
+      status: "withheld",
+      failureKind: "runtime_not_dispatched",
+    });
+    expect(fixture.generationBodies).toHaveLength(0);
+
+    const first = await saveAndRun();
+    const second = await saveAndRun();
+    for (const { result } of [first, second]) {
+      expect(result.latestRun).toMatchObject({
+        status: "validated",
+        failureKind: null,
+      });
+    }
+    expect(fixture.generationBodies).toHaveLength(2);
+    await expect(
+      fixture.service.runPrivateConversation(
+        randomUUID(),
+        fixture.thread.id,
+        first.saved.messageId,
+        "success",
+        first.key,
+      ),
+    ).rejects.toMatchObject({ code: "not_found" });
+    await expect(
+      fixture.service.runPrivateConversation(
+        fixture.owner.id,
+        fixture.thread.id,
+        first.saved.messageId,
+        "success",
+        first.key,
+      ),
+    ).resolves.toMatchObject({
+      runId: first.result.runId,
+      idempotencyStatus: "replayed",
+    });
+    expect(fixture.generationBodies).toHaveLength(2);
+
+    const safety = await saveAndRun();
+    expect(safety.result.latestRun).toMatchObject({
+      status: "withheld",
+      failureKind: "safety_signal",
+    });
+    expect(fixture.generationBodies).toHaveLength(3);
+
+    const counters = await connection.database
+      .select()
+      .from(runtimeModelBudgetCounters)
+      .where(eq(runtimeModelBudgetCounters.environmentName, environmentName));
+    expect(counters).toHaveLength(countCounters.length + 1);
+    expect(
+      counters.filter(({ boundary }) => boundary !== "environment_spend_day"),
+    ).toEqual(
+      expect.arrayContaining(
+        countCounters.map((counter) => expect.objectContaining(counter)),
+      ),
+    );
+    expect(
+      counters.find(({ boundary }) => boundary === "environment_spend_day")
+        ?.usedUnits,
+    ).toBeGreaterThan(0);
+    const reservations = await connection.database
+      .select({ operationId: runtimeModelBudgetDecisions.operationId })
+      .from(runtimeModelBudgetDecisions)
+      .innerJoin(
+        runtimeModelBudgetAttemptBindings,
+        eq(
+          runtimeModelBudgetDecisions.decisionId,
+          runtimeModelBudgetAttemptBindings.decisionId,
+        ),
+      )
+      .where(eq(runtimeModelBudgetDecisions.environmentName, environmentName));
+    expect(reservations.map(({ operationId }) => operationId).sort()).toEqual(
+      [first.result.runId, second.result.runId, safety.result.runId].sort(),
+    );
+
+    const reserveReplyUsageWithin = vi.fn(async () => ({
+      status: "denied" as const,
+    }));
+    const metered = createPrivateConversationRuntime({
+      environment: fixture.environment,
+      database: connection.database,
+      fetch: fixture.fetch,
+      reserveReplyUsageWithin,
+    });
+    const entitlement = await saveAndRun(metered.service);
+    expect(reserveReplyUsageWithin).toHaveBeenCalledOnce();
+    expect(entitlement.result.latestRun).toMatchObject({
+      status: "withheld",
+      failureKind: "runtime_not_dispatched",
+    });
+    expect(fixture.generationBodies).toHaveLength(3);
+
+    const spendScope = and(
+      eq(runtimeModelBudgetCounters.environmentName, environmentName),
+      eq(runtimeModelBudgetCounters.boundary, "environment_spend_day"),
+    );
+    await connection.database
+      .update(runtimeModelBudgetCounters)
+      .set({ usedUnits: profile.model.environment.nanoUsdPerUtcDay })
+      .where(spendScope);
+    const spending = await saveAndRun();
+    expect(spending.result.latestRun).toMatchObject({
+      status: "withheld",
+      failureKind: "runtime_not_dispatched",
+    });
+    expect(fixture.generationBodies).toHaveLength(3);
+
+    await connection.database
+      .update(runtimeModelBudgetCounters)
+      .set({ usedUnits: 0 })
+      .where(spendScope);
+    providerQuota = true;
+    const upstream = await saveAndRun();
+    expect(upstream.result.latestRun).toMatchObject({
+      status: "withheld",
+      failureKind: "provider_attempt_terminal",
+    });
+    expect(providerQuotaResponses).toBe(1);
   });
 
   it("includes only the current owner's Personal preference in constructor context", async () => {

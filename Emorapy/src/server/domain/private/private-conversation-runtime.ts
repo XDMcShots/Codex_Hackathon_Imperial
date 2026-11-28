@@ -159,6 +159,7 @@ function createEcrRuntime(
       ReturnType<typeof parsePrivateConversationRuntimeEnvironment>,
       { mode: "ecr_v1" }
     >["policy"];
+    modelRequestCountPolicy?: "uncapped";
     reserveReplyUsageWithin?: ConversationRuntimeReplyUsageDispatchPort;
   }>,
 ) {
@@ -182,6 +183,15 @@ function createEcrRuntime(
       mentalSupportIsLocalOpenAITurn?: () => boolean;
     }
   ).mentalSupportIsLocalOpenAITurn;
+  const omitModelRequestCountLimits =
+    input.modelRequestCountPolicy === "uncapped"
+      ? () => true
+      : input.environment.EMORAPY_PRIVATE_OPENAI_LIVE === "1" &&
+          input.environment.NODE_ENV === "development" &&
+          input.environment.APP_ENV === "test" &&
+          input.environment.AUTH_PROVIDER === "demo"
+        ? isLocalOpenAITurn
+        : undefined;
 
   const boundaryProfile = {
     credentialProfileKey: input.openAI.OPENAI_CREDENTIAL_PROFILE_KEY,
@@ -231,12 +241,8 @@ function createEcrRuntime(
     database: input.database,
     fixtureNamespace: input.applicationEnvironment.DEMO_FIXTURE_NAMESPACE,
     operationalBudget,
-    ...(input.environment.EMORAPY_PRIVATE_OPENAI_LIVE === "1" &&
-    input.environment.NODE_ENV === "development" &&
-    input.environment.APP_ENV === "test" &&
-    input.environment.AUTH_PROVIDER === "demo" &&
-    typeof isLocalOpenAITurn === "function"
-      ? { omitModelRequestCountLimits: isLocalOpenAITurn }
+    ...(typeof omitModelRequestCountLimits === "function"
+      ? { omitModelRequestCountLimits }
       : {}),
     leaseDurationMs: input.deployment.leaseDurationMs,
     sourceContentReadBatchSize: product.sourceContentReadBatchSize,
@@ -378,6 +384,9 @@ export function createPrivateConversationRuntime(
     modelRuntime,
     openAI,
     deployment: runtimeMode.policy,
+    ...(runtimeMode.modelRequestCountPolicy === undefined
+      ? {}
+      : { modelRequestCountPolicy: runtimeMode.modelRequestCountPolicy }),
     ...(reserveReplyUsageWithin === undefined
       ? {}
       : { reserveReplyUsageWithin }),

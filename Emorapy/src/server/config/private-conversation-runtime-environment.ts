@@ -174,6 +174,7 @@ export type PrivateConversationRuntimeEnvironment = Readonly<
   | {
       mode: "ecr_v1";
       policy: PrivateConversationRuntimeDeploymentPolicy;
+      modelRequestCountPolicy?: "uncapped";
     }
 >;
 
@@ -191,6 +192,17 @@ export function parsePrivateConversationRuntimeEnvironment(
   source: EnvironmentSource,
 ): PrivateConversationRuntimeEnvironment {
   const mode = source.PRIVATE_CONVERSATION_RUNTIME_MODE ?? "legacy";
+  const setting = "FEELING_GOOD_PERSONAL_MODEL_REQUEST_COUNT_POLICY";
+  const modelRequestCountPolicy = source[setting] ?? "profile";
+  if (
+    modelRequestCountPolicy !== "profile" &&
+    (modelRequestCountPolicy !== "uncapped" ||
+      source.APP_ENV !== "production" ||
+      source.AUTH_PROVIDER !== "clerk" ||
+      mode !== "ecr_v1")
+  ) {
+    throw new EnvironmentConfigurationError([setting]);
+  }
   if (mode === "legacy") return Object.freeze({ mode: "legacy" });
   if (mode !== "ecr_v1") {
     throw new EnvironmentConfigurationError([
@@ -214,5 +226,11 @@ export function parsePrivateConversationRuntimeEnvironment(
     ]);
   }
 
-  return freezeValue({ mode: "ecr_v1" as const, policy: parsed.data });
+  return freezeValue({
+    mode: "ecr_v1" as const,
+    policy: parsed.data,
+    ...(modelRequestCountPolicy === "uncapped"
+      ? { modelRequestCountPolicy }
+      : {}),
+  });
 }

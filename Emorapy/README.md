@@ -92,6 +92,10 @@ The Personal policy `ecr_personal_policy_v9` uses `emorapy_private_result_v3`, w
 
 Run `pnpm prototype:personal --check-save-todo-chat` for the isolated fictional fixture. Before hosted use, apply migration `0182_personal_chat_todo.sql` and qualify and approve both exact v9 reply and summary provider profiles. The reply qualification includes token counting, tool continuation, the new typed output, and safety handling. The local prototype uses synthetic approvals and replies.
 
+### Production Personal Chat request counts
+
+With Production Clerk and Personal ECR configured, set `FEELING_GOOD_PERSONAL_MODEL_REQUEST_COUNT_POLICY=uncapped` to remove the hourly and daily model request quotas for Personal Chat. The active runtime budget profile still controls spend and authenticated API rate limits. Provider usage records and reply entitlements continue to apply. Clear the setting to restore the profile's request quotas.
+
 ### Production To-do, Memory, Interview Profile, and companion storage
 
 Production Markdown storage is off by default. To enable it on the single-replica Linux service, attach a [Railway volume](https://docs.railway.com/volumes) at an absolute path outside the app checkout, such as `/data`. Railway supplies `RAILWAY_VOLUME_MOUNT_PATH` and mounts the volume at runtime. The application checks the actual Linux mount before accessing the workspace. [Railway's volume limits](https://docs.railway.com/volumes/reference#caveats) include a brief interruption during redeploys.

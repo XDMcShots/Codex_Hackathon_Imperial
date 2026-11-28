@@ -108,6 +108,44 @@ describe("private conversation runtime environment", () => {
     expect(parsed.policy.revision).toBe("synthetic-personal-policy-v1");
   });
 
+  it("opts into uncapped model request counts only for Feeling Good Production Personal ECR", () => {
+    const production = {
+      ...configuredEnvironment(validPolicy()),
+      APP_ENV: "production",
+      AUTH_PROVIDER: "clerk",
+    };
+    expect(
+      parsePrivateConversationRuntimeEnvironment(production),
+    ).not.toHaveProperty("modelRequestCountPolicy");
+    const enabled = {
+      ...production,
+      FEELING_GOOD_PERSONAL_MODEL_REQUEST_COUNT_POLICY: "uncapped",
+    };
+    expect(parsePrivateConversationRuntimeEnvironment(enabled)).toMatchObject({
+      mode: "ecr_v1",
+      modelRequestCountPolicy: "uncapped",
+    });
+
+    for (const change of [
+      { APP_ENV: "hosted_demo" },
+      { APP_ENV: "test" },
+      { AUTH_PROVIDER: "demo" },
+      { AUTH_PROVIDER: "disabled" },
+      { PRIVATE_CONVERSATION_RUNTIME_MODE: "legacy" },
+      { FEELING_GOOD_PERSONAL_MODEL_REQUEST_COUNT_POLICY: "unlimited" },
+    ]) {
+      expect(() =>
+        parsePrivateConversationRuntimeEnvironment({ ...enabled, ...change }),
+      ).toThrowError(
+        expect.objectContaining({
+          invalidVariables: [
+            "FEELING_GOOD_PERSONAL_MODEL_REQUEST_COUNT_POLICY",
+          ],
+        }),
+      );
+    }
+  });
+
   it("sends the individual support role and typed reply format for ECR Chat", () => {
     const runtime = parsePrivateConversationRuntimeEnvironment(
       configuredEnvironment(validPolicy()),
