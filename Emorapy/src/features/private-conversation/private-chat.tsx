@@ -2386,20 +2386,18 @@ export function PrivateChat({
             )?.id ?? null)
           : null
       : null;
+  const conversationPending =
+    conversationRun?.taskId === "AI-PRI-CONVERSE-001" &&
+    conversationRun.status === "withheld" &&
+    conversationRun.failureKind === "pending_execution";
   const claimedPending =
     hasRunConflict ||
-    (thread &&
-      conversationRun?.taskId === "AI-PRI-CONVERSE-001" &&
-      conversationRun.status === "withheld" &&
-      conversationRun.failureKind === "pending_execution" &&
-      conversationRun.pendingClaimed === true);
+    (conversationPending && conversationRun.pendingClaimed === true);
 
   const stoppableConversationRun =
     canStopPrivateRun &&
     thread?.status === "active" &&
-    conversationRun?.taskId === "AI-PRI-CONVERSE-001" &&
-    conversationRun.status === "withheld" &&
-    conversationRun.failureKind === "pending_execution" &&
+    conversationPending &&
     thread.messages.some(
       (message) =>
         message.id === conversationRun.sourceMessageId &&
@@ -2751,6 +2749,26 @@ export function PrivateChat({
     status === "reflecting" ||
     status === "stopping_run" ||
     status === "structuring";
+  const showPendingReply =
+    personal &&
+    conversationPending &&
+    (status === "reflecting" || status === "stopping_run") &&
+    !hasRunConflict &&
+    !stopUnconfirmedForCurrentRun;
+  const stopResponseAction = stoppableConversationRun ? (
+    <button
+      className={showPendingReply ? styles.inlineStopResponse : undefined}
+      type="button"
+      disabled={stoppingRun || readStatus !== "idle"}
+      onClick={() => void stopConversationRun(stoppableConversationRun)}
+    >
+      {stoppingRun
+        ? "Stopping…"
+        : stopUnconfirmedForCurrentRun
+          ? "Check stop status"
+          : "Stop response"}
+    </button>
+  ) : null;
   const latestCompanionMessageId =
     personal && !companionResponding
       ? thread?.messages.findLast((message) => message.authorType !== "human")
@@ -3447,6 +3465,7 @@ export function PrivateChat({
                           ? "Stopping this response…"
                           : "Responding to what you saved…"}
                     </p>
+                    {showPendingReply ? stopResponseAction : null}
                   </div>
                 </article>
               ) : null}
@@ -3483,7 +3502,7 @@ export function PrivateChat({
                   </p>
                 </div>
               </aside>
-            ) : needsLatestReview ||
+            ) : showPendingReply ? null : needsLatestReview ||
               claimedPending ||
               stoppableConversationRun ? (
               <aside className={styles.recoveryPanel}>
@@ -3518,21 +3537,7 @@ export function PrivateChat({
                     </p>
                   ) : null}
                 </div>
-                {stoppableConversationRun ? (
-                  <button
-                    type="button"
-                    disabled={stoppingRun || readStatus !== "idle"}
-                    onClick={() =>
-                      void stopConversationRun(stoppableConversationRun)
-                    }
-                  >
-                    {stoppingRun
-                      ? "Stopping…"
-                      : stopUnconfirmedForCurrentRun
-                        ? "Check stop status"
-                        : "Stop response"}
-                  </button>
-                ) : null}
+                {stopResponseAction}
                 <button
                   type="button"
                   disabled={status !== "idle" || readStatus !== "idle"}

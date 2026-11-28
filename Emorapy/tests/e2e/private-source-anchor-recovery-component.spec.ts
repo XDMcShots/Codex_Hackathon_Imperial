@@ -31,12 +31,116 @@ import { PrivateConversationWorkspace } from "@/features/chats/conversation-work
 const actor="${actor}", source="${source}", threadId="00000000-0000-4000-8000-000000000002";
 const message={id:source,version:1,authorType:"human",content:"Fictional saved source",createdAt:"2026-01-01T00:00:00.000Z",rememberedContext:[],futureModelUseState:"eligible",futureModelUseVersion:1,canStructure:true,canWithdrawFutureUse:true};
 const mode=window.__mode;
+const personal=mode==="personal-send";
 const failure=mode.startsWith("anchor")?"private_source_anchor_invalid":mode==="unknown"?"delivery_unknown":mode==="pending"?"pending_execution":mode==="safety"?"safety_signal":mode==="validated"?null:"claim_authority_violation";
 const run={id:"00000000-0000-4000-8000-000000000009",sourceMessageId:source,taskId:"AI-PRI-CONVERSE-001",status:mode==="validated"?"validated":"withheld",failureKind:failure,retryable:mode==="anchor-inconsistent"||mode==="claim"||mode==="late401"||mode==="same401",...(mode==="pending"?{pendingClaimed:true}:{})};
 const thread={id:threadId,purpose:"daily_reflection",status:"active",version:1,continuityEpoch:1,eligibilityEpoch:1,currentContextSegmentId:"00000000-0000-4000-8000-000000000003",contextMode:"ordinary",contextModeVersion:1,lifecycleCapabilities:{canStartNewConversation:true,canArchive:true,canReopen:false,canResetContinuity:true,canEnterCurrentSegmentOnly:true},messages:[message],latestRun:run,conversationStatusRun:run};
-window.__requests=[];window.__release=()=>{};
-window.fetch=(url,init)=>{const req={url:String(url),method:init?.method??"GET",actor:new Headers(init?.headers).get("X-Emorapy-Expected-Principal"),body:init?.body?JSON.parse(init.body):null};window.__requests.push(req);if(req.method!=="POST") throw Error("Unexpected GET");if(req.url.endsWith("/messages")){const id="00000000-0000-4000-8000-000000000010",next={...message,id,content:req.body.text};return Promise.resolve(Response.json({data:{thread:{...thread,version:2,messages:[message,next],latestRun:null,conversationStatusRun:null},messageId:id},receipt:{operationId:id,commandType:"private_message.create",targetId:id,resultingVersion:2,idempotencyStatus:"created",committedAt:"2026-01-01T00:00:00.000Z"}}));}return new Promise(resolve=>{window.__release=()=>resolve(Response.json({error:{code:"unauthenticated",message:"Sign in"}},{status:401}));});};
-function Harness(){const [mounted,setMounted]=React.useState(true);return <PrivateConversationWorkspace><button onClick={()=>setMounted(false)}>Leave test page</button><button onClick={()=>window.__release()}>Release test response</button>{mounted?<PrivateChat principal={{id:actor,displayName:"Fictional Maya"}} initialThread={thread} initialThreadList={{threads:[],olderCursor:null}} modelProvider="fake"/>:<p>Replacement page</p>}</PrivateConversationWorkspace>};
+window.__requests = [];
+window.__release = () => {};
+let savedThread;
+window.fetch = (url, init) => {
+  const request = {
+    url: String(url),
+    method: init?.method ?? "GET",
+    actor: new Headers(init?.headers).get("X-Emorapy-Expected-Principal"),
+    body: init?.body ? JSON.parse(init.body) : null,
+  };
+  window.__requests.push(request);
+  if (request.method !== "POST") throw Error("Unexpected GET");
+  if (request.url.endsWith("/messages")) {
+    const messageId = "00000000-0000-4000-8000-000000000010";
+    const nextMessage = { ...message, id: messageId, content: request.body.text };
+    const pendingRun = personal ? {
+      ...run,
+      sourceMessageId: messageId,
+      failureKind: "pending_execution",
+      pendingClaimed: false,
+      retryable: true,
+    } : null;
+    savedThread = {
+      ...thread,
+      version: 2,
+      messages: personal ? [nextMessage] : [message, nextMessage],
+      latestRun: pendingRun,
+      conversationStatusRun: pendingRun,
+    };
+    return Promise.resolve(Response.json({
+      data: { thread: savedThread, messageId },
+      receipt: {
+        operationId: messageId,
+        commandType: "private_message.create",
+        targetId: messageId,
+        resultingVersion: 2,
+        idempotencyStatus: "created",
+        committedAt: "2026-01-01T00:00:00.000Z",
+      },
+    }));
+  }
+  return new Promise((resolve) => {
+    window.__release = () => {
+      if (!personal) {
+        return resolve(Response.json(
+          { error: { code: "unauthenticated", message: "Sign in" } },
+          { status: 401 },
+        ));
+      }
+      const validated = {
+        ...run,
+        sourceMessageId: savedThread.latestRun.sourceMessageId,
+        status: "validated",
+        failureKind: null,
+        retryable: false,
+      };
+      const reply = {
+        ...message,
+        id: "00000000-0000-4000-8000-000000000011",
+        authorType: "private_ai",
+        content: "Fictional published reply",
+        canStructure: false,
+        canWithdrawFutureUse: false,
+      };
+      resolve(Response.json({
+        data: {
+          ...savedThread,
+          version: 3,
+          messages: [...savedThread.messages, reply],
+          latestRun: validated,
+          conversationStatusRun: validated,
+        },
+        receipt: {
+          operationId: validated.id,
+          commandType: "private_conversation.run",
+          targetId: threadId,
+          resultingVersion: 3,
+          idempotencyStatus: "created",
+          committedAt: "2026-01-01T00:00:00.000Z",
+        },
+      }));
+    };
+  });
+};
+function Harness() {
+  const [mounted, setMounted] = React.useState(true);
+  const initialThread = personal
+    ? { ...thread, messages: [], latestRun: null, conversationStatusRun: null }
+    : thread;
+  return (
+    <PrivateConversationWorkspace>
+      <button onClick={() => setMounted(false)}>Leave test page</button>
+      <button onClick={() => window.__release()}>Release test response</button>
+      {mounted ? (
+        <PrivateChat
+          principal={{ id: actor, displayName: "Fictional Maya" }}
+          initialThread={initialThread}
+          initialThreadList={{ threads: [], olderCursor: null }}
+          modelProvider="fake"
+          personal={personal}
+          canStopPrivateRun={personal}
+        />
+      ) : <p>Replacement page</p>}
+    </PrivateConversationWorkspace>
+  );
+}
 createRoot(document.getElementById("root")).render(<Harness/>);
 `;
 const plugin = {
@@ -89,7 +193,10 @@ async function setup(page: Page, mode: string) {
     },
     alias: { "@": path.join(process.cwd(), "src") },
     bundle: true,
-    define: { "process.env.NODE_ENV": '"development"' },
+    define: {
+      "process.env.NODE_ENV": '"development"',
+      "process.env.__NEXT_IMAGE_OPTS": "undefined",
+    },
     format: "iife",
     jsx: "automatic",
     platform: "browser",
@@ -113,6 +220,36 @@ async function setup(page: Page, mode: string) {
   await page.addScriptTag({ content: script });
   await page.locator("#private-message").fill("Fictional unsent draft B");
 }
+test("Personal Chat shows one pending response after saving a message", async ({
+  page,
+}) => {
+  await setup(page, "personal-send");
+  await expect(
+    page.getByRole("complementary", {
+      name: "Your companion AI processing disclosure",
+    }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+
+  const pendingReply = page.getByRole("article").filter({
+    hasText: "Responding to what you saved…",
+  });
+  await expect(pendingReply).toBeVisible();
+  await expect(
+    page.getByText("Your message is saved.", { exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Check for updates" }),
+  ).toHaveCount(0);
+  await expect(
+    pendingReply.getByRole("button", { name: "Stop response" }),
+  ).toBeEnabled();
+
+  await page.getByRole("button", { name: "Release test response" }).click();
+  await expect(page.getByText("Fictional published reply")).toBeVisible();
+  await expect(pendingReply).toHaveCount(0);
+});
+
 for (const mode of ["anchor", "anchor-inconsistent"] as const) {
   test(`[ACTIVE-036] ${mode} holds same-source retry`, async ({ page }) => {
     await setup(page, mode);

@@ -342,6 +342,7 @@
   color: var(--ink-soft);
 }
 .recoveryPanel button,
+.inlineStopResponse,
 .composer button {
   min-height: 2.75rem;
   padding: 0.65rem 1rem;
@@ -352,6 +353,9 @@
   cursor: pointer;
   font: inherit;
   font-weight: 650;
+}
+.inlineStopResponse {
+  margin-block-start: 0.5rem;
 }
 .processingBoundary {
   margin-block: 1rem;
@@ -523,6 +527,7 @@
   font-size: 0.76rem;
 }
 .composer button:disabled,
+.inlineStopResponse:disabled,
 .recoveryPanel button:disabled {
   cursor: wait;
   opacity: 0.55;
