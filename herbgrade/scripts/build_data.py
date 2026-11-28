@@ -107,7 +107,18 @@ def build_plants(rows: list[dict[str, str]], extra: dict) -> list[dict]:
         antiviral = clean(r.get("Antiviral activity"))
         ai_model = clean(r.get("Anti-inflammatory: assay/model"))
 
-        refs = sorted({ref for col in REF_COLUMNS for ref in split_refs(clean(r.get(col)))})
+        ref_group_labels = {
+            "Refs (phytochemicals)": "Phytochemistry",
+            "Refs (medicinal uses)": "Traditional use & pharmacology",
+            "Refs (anti-inflammatory)": "Anti-inflammatory assays",
+            "Refs (antibacterial)": "Antibacterial tests",
+            "Refs (antiviral)": "Antiviral tests",
+        }
+        reference_groups = {
+            ref_group_labels[col]: sorted(set(split_refs(clean(r.get(col)))))
+            for col in REF_COLUMNS
+        }
+        refs = sorted({ref for group in reference_groups.values() for ref in group})
 
         plants.append({
             "id": pid,
@@ -146,6 +157,7 @@ def build_plants(rows: list[dict[str, str]], extra: dict) -> list[dict]:
                 "referenceCount": len(refs),
             },
             "references": refs,
+            "referenceGroups": reference_groups,
             "marker": ex.get("marker"),
             "supply": ex.get("supply"),
             "hero": bool(ex.get("hero")),

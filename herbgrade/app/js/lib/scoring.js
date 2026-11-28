@@ -1,8 +1,6 @@
 // Potency Index scoring. Pure functions: no DOM, so they run in Node tests too.
 
 export const DEFAULT_WEIGHTS = { evidence: 40, heritage: 20, marker: 20, supply: 20 };
-export const UNKNOWN_SUPPLY = 0.5;
-
 /** Evidence score 0-7: antibacterial strains positive (0-4) + 2 if antiviral data + 1 if anti-inflammatory assay. */
 export function evidenceScore(plant) {
   const e = plant.evidence;
@@ -26,16 +24,17 @@ export function components(plant, maxCount, includeInferred = true) {
     evidence: evidenceScore(plant) / 7,
     heritage: heritageScore(dishCount(plant, includeInferred), maxCount),
     marker: plant.marker ? 1 : 0,
-    supply: plant.supply ?? UNKNOWN_SUPPLY,
+    // Missing supply is unknown, not an average estimate. It is excluded from the score.
+    supply: plant.supply ?? null,
   };
 }
 
 /** Weighted index 0-100. Weights are relative: they need not sum to 100. */
 export function potencyIndex(comp, weights = DEFAULT_WEIGHTS) {
-  const total = weights.evidence + weights.heritage + weights.marker + weights.supply;
+  const included = Object.keys(weights).filter((key) => comp[key] != null && weights[key] > 0);
+  const total = included.reduce((sum, key) => sum + weights[key], 0);
   if (total <= 0) return 0;
-  const sum = weights.evidence * comp.evidence + weights.heritage * comp.heritage
-    + weights.marker * comp.marker + weights.supply * comp.supply;
+  const sum = included.reduce((score, key) => score + weights[key] * comp[key], 0);
   return Math.round((100 * sum) / total);
 }
 

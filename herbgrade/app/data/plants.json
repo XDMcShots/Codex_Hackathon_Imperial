@@ -37,7 +37,22 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Nayak et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Bilal & Hossain (2019)",
+    "Nayak et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Bilal & Hossain (2019)",
+    "Nayak et al. (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "allium-ascalonicum",
@@ -297,7 +312,20 @@
     "source": "ingredient",
     "detail": "shallots"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Ounjaijean et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Ounjaijean et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Ounjaijean et al. (2018)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "allium-cepa",
@@ -345,7 +373,23 @@
     "source": "ingredient",
     "detail": "onion"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kothari, Lee & Kim (2020)",
+    "Marefati et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Kothari, Lee & Kim (2020)",
+    "Marefati et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Anyaegbunam et al. (2019)",
+    "Enejiyon et al. (2020)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "allium-cepa-aggregatum",
@@ -405,7 +449,16 @@
     "source": "ingredient",
     "detail": "chives"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Saraswathi et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "allium-sativum",
@@ -898,7 +951,25 @@
     "source": "ingredient",
     "detail": "garlic"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Rouf et al. (2020)",
+    "Shao et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Hussein, Hameed & Hadi (2017)",
+    "Rouf et al. (2020)",
+    "Shao et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Shao et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Magryś, Olender & Tchórzewska (2021)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "apium-graveolens",
@@ -945,7 +1016,27 @@
   "marker": "Apigenin",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Emad et al. (2020)",
+    "Khairullah et al. (2021)",
+    "Salehi et al. (2019b)"
+   ],
+   "Traditional use & pharmacology": [
+    "Emad et al. (2020)",
+    "Khairullah et al. (2021)",
+    "Salehi et al. (2019b)"
+   ],
+   "Anti-inflammatory assays": [
+    "Emad et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Aboody (2021)",
+    "Salehi et al. (2019b)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "centella-asiatica",
@@ -997,7 +1088,27 @@
   "marker": "Asiaticoside",
   "supply": null,
   "hero": true,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Hafiz et al. (2020)",
+    "Sun et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Hafiz et al. (2020)",
+    "Ramli, Xian & Mutalib (2020)",
+    "Sun et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Hafiz et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Soyingbe, Mongalo & Makhafola (2018)"
+   ],
+   "Antiviral tests": [
+    "Garber, Barnard & Pickrell (2021)"
+   ]
+  }
  },
  {
   "id": "coriandrum-sativum",
@@ -1179,7 +1290,26 @@
     "source": "ingredient",
     "detail": "coriander"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kothalawala et al. (2020)",
+    "Sari, Bellatasie & Ifora (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Kothalawala et al. (2020)",
+    "Sari, Bellatasie & Ifora (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kothalawala et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Ali & Malik (2020)"
+   ],
+   "Antiviral tests": [
+    "Fayyad, Ibrahim & Yaakob (2017)"
+   ]
+  }
  },
  {
   "id": "cuminum-cyminum",
@@ -1346,7 +1476,23 @@
     "source": "paste",
     "detail": "Red/green curry paste"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kang et al. (2019)",
+    "Srinivasan (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Srinivasan (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kang et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Wongkattiya et al. (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "eryngium-foetidum",
@@ -1398,7 +1544,23 @@
     "source": "ingredient",
     "detail": "culantro"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Thomas et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Prabha, Athoibi & Dsouza (2019)",
+    "Thomas et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Prabha, Athoibi & Dsouza (2019)"
+   ],
+   "Antibacterial tests": [
+    "Dalukdeniya & Rathnayaka (2017)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "telosma-cordata",
@@ -1437,7 +1599,18 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Nguyen (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Nguyen (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "basella-alba",
@@ -1483,7 +1656,22 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Chaurasiya et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chaurasiya et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Arokoyo et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Deka et al. (2017)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "carica-papaya",
@@ -1552,7 +1740,27 @@
     "source": "ingredient",
     "detail": "papaya"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Sharma et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Haddad et al. (2020)",
+    "Kong et al. (2021)",
+    "Sharma et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Norahmad et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Ukaegbu-Obi, Anyaegbunam & Enya (2018)"
+   ],
+   "Antiviral tests": [
+    "Haddad et al. (2020)",
+    "Sathyapalan et al. (2020)"
+   ]
+  }
  },
  {
   "id": "cleome-gynandra",
@@ -1593,7 +1801,22 @@
   "marker": "Glucocapparin",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Adhikari & Paul (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Adhikari & Paul (2018)",
+    "Kanimathi et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Ganesh, Muthusamy & Jaganathan (2018)",
+    "Kanimathi et al. (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "garcinia-cowa",
@@ -1638,7 +1861,18 @@
     "source": "ingredient",
     "detail": "garcinia"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Santo et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Santo et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "garcinia-schomburgkiana",
@@ -1677,7 +1911,18 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Do et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Do et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "coccinia-grandis",
@@ -1723,7 +1968,22 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Harshitha, Prasanthi & Ramarao (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Laboni et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Namchaiw et al. (2021)"
+   ],
+   "Antibacterial tests": [
+    "Laboni et al. (2017)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "cucurbita-moschata",
@@ -1779,7 +2039,26 @@
     "source": "ingredient",
     "detail": "pumpkin"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kulczynski & Gramza-Michałowska (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Bahramsoltani et al. (2017)",
+    "Kulczynski & Gramza-Michałowska (2019)",
+    "Salehi et al. (2019a)",
+    "Shaban & Sahu (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Dong et al. (2021)",
+    "Park et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Dash & Ghosh (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "momordica-charantia",
@@ -1830,7 +2109,26 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Villarreal-La Torre et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Villarreal-La Torre et al. (2020)",
+    "Ünal et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Ünal et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Villarreal-La Torre et al. (2020)"
+   ],
+   "Antiviral tests": [
+    "Angamuthu et al. (2019)",
+    "Vista et al. (2020)"
+   ]
+  }
  },
  {
   "id": "lagenaria-siceraria",
@@ -1871,7 +2169,21 @@
   "marker": "Cucurbitacin B",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Tyagi, Sharma & Shrivastava (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Tyagi, Sharma & Shrivastava (2017)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Ahmed & Ashiq (2018)",
+    "Dash & Ghosh (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "luffa-acutangula",
@@ -1917,7 +2229,21 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Shendge & Belemkar (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Panicker (2020)",
+    "Shendge & Belemkar (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Palash et al. (2017)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "dillenia-indica",
@@ -1964,7 +2290,23 @@
   "marker": "Betulinic acid",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Barua, Yasmin & Buragohain (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Kviecinski et al. (2017)",
+    "Sen, Chakraborty & Kalita (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kviecinski et al. (2017)"
+   ],
+   "Antibacterial tests": [
+    "Meeprathom, Jongrattanavit & Kooprasertying (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "phyllanthus-emblica",
@@ -2010,7 +2352,23 @@
   "marker": "Gallic acid",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Jantan et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Jantan et al. (2019)",
+    "Li et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Li et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Ashalatha, Hemalatha & Raveesha (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "acacia-pennata",
@@ -2055,7 +2413,22 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Aye et al. (2019)",
+    "El-Taher et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Aye et al. (2019)",
+    "El-Taher et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": [
+    "Thongwat, Ganranoo & Chokchaisiri (2017)"
+   ]
+  }
  },
  {
   "id": "clitoria-ternatea",
@@ -2102,7 +2475,24 @@
   "marker": "Ternatins (anthocyanins)",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Gollen, Mehla & Gupta (2018)",
+    "Oguis et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Gollen, Mehla & Gupta (2018)",
+    "Oguis et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Yanti et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Mahmad et al. (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "neptunia-prostrata",
@@ -2143,7 +2533,22 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Lee et al. (2019)",
+    "Sagolshemcha & Singh (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Lee et al. (2019)",
+    "Sagolshemcha & Singh (2017)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Chakraverty et al. (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "leucaena-leucocephala",
@@ -2196,7 +2601,26 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Xu et al. (2018)",
+    "Zayed, Wu & Sallam (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Zayed, Sallam & Shetta (2018)",
+    "Zayed, Wu & Sallam (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Chatchanayuenyong, Sujayanont & Vuttivirojana (2018)"
+   ],
+   "Antibacterial tests": [
+    "Umaru, Samling & Umaru (2018)"
+   ],
+   "Antiviral tests": [
+    "Kaushik et al. (2018)"
+   ]
+  }
  },
  {
   "id": "parkia-speciosa",
@@ -2245,7 +2669,26 @@
   "marker": "1,2,4-trithiolane",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Chhikara et al. (2018)",
+    "Saleh et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chhikara et al. (2018)",
+    "Saleh et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Gui et al. (2019)",
+    "Sevindik (2018)"
+   ],
+   "Antibacterial tests": [
+    "Ghasemzadeh et al. (2018)",
+    "Muhialdin, Abdul Rani & Hussin (2020)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "sesbania-grandiflora",
@@ -2293,7 +2736,24 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Mohiuddin (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Aye et al. (2019)",
+    "Mohiuddin (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Karale et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Anantaworasakul et al. (2017)",
+    "Noviany et al. (2020)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "senna-siamea",
@@ -2344,7 +2804,23 @@
     "source": "ingredient",
     "detail": "senna"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Ntandou et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Nas, Oyeyi & Ali (2018)",
+    "Ntandou et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Ntandou et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Nas, Oyeyi & Ali (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "tamarindus-indica",
@@ -2452,7 +2928,26 @@
     "source": "ingredient",
     "detail": "tamarind"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Komakech et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Borquaye et al. (2020)",
+    "Komakech et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Borquaye et al. (2020)",
+    "Leya & Anitha (2019)"
+   ],
+   "Antibacterial tests": [
+    "Adeniyi et al. (2017)"
+   ],
+   "Antiviral tests": [
+    "Okoh et al. (2017)"
+   ]
+  }
  },
  {
   "id": "gnetum-gnemon",
@@ -2500,7 +2995,25 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Dutta et al. (2018)",
+    "Le et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Dutta et al. (2018)",
+    "Le et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Yoneshiro et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Dayoh & Rahayu (2021)",
+    "Parhusip et al. (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "cratoxylum-formosum",
@@ -2546,7 +3059,23 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Juanda et al. (2019)",
+    "Rodanant et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Juanda et al. (2019)",
+    "Rodanant et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Potue et al. (2020)",
+    "Rodanant et al. (2017)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "mentha-cordifolia",
@@ -2601,7 +3130,18 @@
     "source": "recipe",
     "detail": "Typical Nam Tok recipe"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Sevindik (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Sevindik (2018)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "ocimum-sanctum",
@@ -2658,7 +3198,23 @@
     "source": "ingredient",
     "detail": "holy basil"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kaur et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Almatroodi et al. (2020)",
+    "Kaur et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Mittal, Kumar & Chahal (2018)"
+   ],
+   "Antiviral tests": [
+    "Ghoke et al. (2018)"
+   ]
+  }
  },
  {
   "id": "ocimum-gratissimum",
@@ -2705,7 +3261,24 @@
   "marker": "Rosmarinic acid",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Ajayi et al. (2017)",
+    "Alabi et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Alabi et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Alabi et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Jesuwenu & Michael (2017)",
+    "Melo et al. (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "ocimum-africanum",
@@ -2751,7 +3324,21 @@
     "source": "recipe",
     "detail": "Typical Kaeng Liang recipe"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Marrelli et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chetia et al. (2021)",
+    "Marrelli et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Chetia et al. (2021)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "ocimum-basilicum",
@@ -2803,7 +3390,22 @@
     "source": "ingredient",
     "detail": "basil"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Shahrajabian, Sun & Cheng (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Shahrajabian, Sun & Cheng (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Takeuchi et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Juliet et al. (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "cinnamomum-verum",
@@ -2870,7 +3472,25 @@
     "source": "ingredient",
     "detail": "cinnamon"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Parham et al. (2020)",
+    "Schink et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Parham et al. (2020)",
+    "Schink et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Schink et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Kwak, Kim & Kim (2017)",
+    "Parham et al. (2020)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "azadirachta-indica-siamensis",
@@ -2916,7 +3536,22 @@
   "marker": "Nimbin",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Islas et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Islas et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Lee et al. (2017a)"
+   ],
+   "Antibacterial tests": [
+    "Maleki et al. (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "cissampelos-pareira",
@@ -2963,7 +3598,24 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Iram et al. (2017)",
+    "Kumari et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Iram et al. (2017)",
+    "Kumari et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Wisidsri & Thungmungmee (2019)"
+   ],
+   "Antibacterial tests": [
+    "Uthpala & Raveesha (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "tiliacora-triandra",
@@ -3014,7 +3666,27 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Pasachan et al. (2021)",
+    "Weerawatanakorn et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Makinde et al. (2019)",
+    "Pasachan et al. (2021)",
+    "Weerawatanakorn et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Weerawatanakorn et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Makinde et al. (2019)"
+   ],
+   "Antiviral tests": [
+    "Arjin et al. (2020)"
+   ]
+  }
  },
  {
   "id": "moringa-oleifera",
@@ -3068,7 +3740,29 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Jaja-Chimedza et al. (2017)",
+    "Saleem, Saleem & Akhtar (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Jaja-Chimedza et al. (2017)",
+    "Saleem, Saleem & Akhtar (2020)",
+    "Xu, Chen & Guo (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Saleem, Saleem & Akhtar (2020)"
+   ],
+   "Antibacterial tests": [
+    "Bancessi et al. (2020)"
+   ],
+   "Antiviral tests": [
+    "Adamu et al. (2020)",
+    "Ashraf et al. (2017)",
+    "Nasr-Eldin, Abdelhamid & Baraka (2017)"
+   ]
+  }
  },
  {
   "id": "musa-paradisiaca",
@@ -3118,7 +3812,18 @@
     "source": "ingredient",
     "detail": "banana blossom"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Shubham et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Shubham et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "myristica-fragrans",
@@ -3171,7 +3876,24 @@
     "source": "plant_db",
     "detail": "Plants file: \"Mussaman\""
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Matulyte et al. (2020)",
+    "Suthisamphat et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Suthisamphat et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Suthisamphat et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Dzotam et al. (2018)",
+    "Kiarsi et al. (2020)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "syzygium-aromaticum",
@@ -3238,7 +3960,24 @@
     "source": "ingredient",
     "detail": "clove"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Batiha et al. (2020a)"
+   ],
+   "Traditional use & pharmacology": [
+    "Batiha et al. (2020a)"
+   ],
+   "Anti-inflammatory assays": [
+    "Sugihartini et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Moemenbellah-Fard et al. (2020)"
+   ],
+   "Antiviral tests": [
+    "Mehmood, Farooq & Youusaf (2020)"
+   ]
+  }
  },
  {
   "id": "syzygium-cumini",
@@ -3284,7 +4023,24 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Abdin et al. (2020)",
+    "Qamar et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Abdin et al. (2020)",
+    "Qamar et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Abdin et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Sharma et al. (2017)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "nymphaea-pubescens",
@@ -3324,7 +4080,20 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Aimvijarn et al. (2018)",
+    "Rivas-García et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Aimvijarn et al. (2018)",
+    "Rivas-García et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "pandanus-amaryllifolius",
@@ -3395,7 +4164,21 @@
     "source": "ingredient",
     "detail": "pandan"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Reshidan, Abd Muid & Mamikutty (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Reshidan, Abd Muid & Mamikutty (2019)",
+    "Shukor et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Reshidan, Abd Muid & Mamikutty (2019)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "sesamum-indicum",
@@ -3452,7 +4235,23 @@
     "source": "plant_db",
     "detail": "Plants file: \"Thong Muan\""
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Deme, Narasimhulu & Parthasarathy (2018)",
+    "Wu et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Afroz et al. (2019)",
+    "Deme, Narasimhulu & Parthasarathy (2018)",
+    "Wu et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Deme, Narasimhulu & Parthasarathy (2018)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "sauropus-androgynus",
@@ -3499,7 +4298,23 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Arif & Shetty (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Arif & Shetty (2020)",
+    "Fikri & Purnama (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Desnita et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Kuttinath, Haritha & Rammohan (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "piper-nigrum",
@@ -3690,7 +4505,29 @@
     "source": "paste",
     "detail": "Red/green curry paste"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Joshi, Shrestha & Adhikari (2018)",
+    "Tiwari, Mahadik & Gabhe (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Joshi, Shrestha & Adhikari (2018)",
+    "Stojanović-Radić et al. (2019)",
+    "Tiwari, Mahadik & Gabhe (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kim et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Hikal (2018)",
+    "Reshmi & Raj (2020)"
+   ],
+   "Antiviral tests": [
+    "Nag & Chowdhury (2020)",
+    "Priya & Kumari (2017)"
+   ]
+  }
  },
  {
   "id": "piper-sarmentosum",
@@ -3744,7 +4581,24 @@
     "source": "plant_db",
     "detail": "Plants file: \"Miang Kham\""
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Junairiah & Zuraidassanaaz (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Bactiar & Fahami (2019)",
+    "Fauzy et al. (2019)",
+    "Sundar et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Sundar et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Ibrahim & Nazir (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "limnophila-aromatica",
@@ -3783,7 +4637,18 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Dai et al. (2015)"
+   ],
+   "Traditional use & pharmacology": [
+    "Dai et al. (2015)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "cymbopogon-citratus",
@@ -3989,7 +4854,22 @@
     "source": "ingredient",
     "detail": "lemongrass"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Oladeji et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Oladeji et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Subramaniam, Yew & Sivasamugham (2020)"
+   ],
+   "Antiviral tests": [
+    "Rosmalena et al. (2019)"
+   ]
+  }
  },
  {
   "id": "persicaria-odorata",
@@ -4030,7 +4910,23 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Chansiw et al. (2018)",
+    "Ridzuan & Wan Salleh (2019)",
+    "Řebíčková et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chansiw et al. (2018)",
+    "Ridzuan & Wan Salleh (2019)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Chansiw et al. (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "citrus-aurantium",
@@ -4075,7 +4971,21 @@
   "marker": "Linalool",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Azhdarzadeh & Hojjati (2016)",
+    "Shen et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Shen et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Shen et al. (2017)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "citrus-hystrix",
@@ -4260,7 +5170,28 @@
     "source": "recipe",
     "detail": "Typical Tom Yam recipe"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Anuchapreeda et al. (2020)",
+    "Kidarn et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Anuchapreeda et al. (2020)",
+    "Kidarn et al. (2018)",
+    "Pattarachotanant & Tencomnao (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Anuchapreeda et al. (2020)",
+    "Buakaew et al. (2021)",
+    "Kidarn et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Sreepian et al. (2019)",
+    "Srifuengfung et al. (2020)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "citrus-aurantifolia",
@@ -4367,7 +5298,22 @@
     "source": "ingredient",
     "detail": "lime"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Jain, Arora & Popli (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Jain, Arora & Popli (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kasim et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Zage, Tajo & Ali (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "zanthoxylum-rhetsa",
@@ -4414,7 +5360,23 @@
   "marker": "Sabinene",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Duangyod et al. (2020)",
+    "Maduka & Ikpa (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Duangyod et al. (2020)",
+    "Maduka & Ikpa (2021)",
+    "Soonwera & Phasomkusolsil (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Imphat et al. (2021)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "capsicum-frutescens",
@@ -4724,7 +5686,18 @@
     "source": "ingredient",
     "detail": "chilies"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Batiha et al. (2020b)"
+   ],
+   "Traditional use & pharmacology": [
+    "Batiha et al. (2020b)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "capsicum-annuum",
@@ -4767,7 +5740,16 @@
   "marker": "Capsaicin",
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [],
+   "Traditional use & pharmacology": [],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": [
+    "Hafiz et al. (2017)"
+   ]
+  }
  },
  {
   "id": "lycopersicon-esculentum",
@@ -4814,7 +5796,20 @@
     "source": "ingredient",
     "detail": "tomato"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Ali et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Mozos et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Shamshirgaran et al. (2020)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "solanum-stramoniifolium",
@@ -4858,7 +5853,22 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Svobodova et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Svobodova et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Svobodova et al. (2017)"
+   ],
+   "Antibacterial tests": [
+    "Svobodova et al. (2017)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "solanum-torvum",
@@ -4906,7 +5916,25 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Darkwah et al. (2020)",
+    "Lacmago et al. (2021)",
+    "Lee et al. (2017b)"
+   ],
+   "Traditional use & pharmacology": [
+    "Darkwah et al. (2020)",
+    "Innih, Agu & Eze (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Lee et al. (2017b)"
+   ],
+   "Antibacterial tests": [
+    "Obiang et al. (2019)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "alpinia-galanga",
@@ -5081,7 +6109,18 @@
     "source": "ingredient",
     "detail": "galangal"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Khairullah et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Khairullah et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "boesenbergia-rotunda",
@@ -5143,7 +6182,28 @@
     "source": "recipe",
     "detail": "Typical Kaeng Paa recipe"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kanjanasirirat et al. (2020)",
+    "Mohan et al. (2020a)",
+    "Rosdianto et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Kanjanasirirat et al. (2020)",
+    "Mohan et al. (2020a)",
+    "Rosdianto et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Mohan et al. (2020a)"
+   ],
+   "Antibacterial tests": [
+    "Atun, Handayani & Rakhmawati (2018)"
+   ],
+   "Antiviral tests": [
+    "Kanjanasirirat et al. (2020)"
+   ]
+  }
  },
  {
   "id": "curcuma-longa",
@@ -5256,7 +6316,26 @@
     "source": "paste",
     "detail": "Curry powder"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Hewlings & Kalman (2017)",
+    "Rahaman et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Hewlings & Kalman (2017)",
+    "Rahaman et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Lee et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Praditya et al. (2019)"
+   ],
+   "Antiviral tests": [
+    "Ichsyani et al. (2017)"
+   ]
+  }
  },
  {
   "id": "zingiber-cassumunar",
@@ -5304,7 +6383,25 @@
   "marker": null,
   "supply": null,
   "hero": false,
-  "dishes": []
+  "dishes": [],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Han et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chongmelaxme et al. (2017)",
+    "Han et al. (2021)",
+    "Li et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Leelarungrayub, Manorsoi & Manorsoi (2017)",
+    "Li et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Taechowisan, Suttichokthanakorn & Phutdhawong (2018)"
+   ],
+   "Antiviral tests": []
+  }
  },
  {
   "id": "zingiber-officinale",
@@ -5378,6 +6475,25 @@
     "source": "ingredient",
     "detail": "ginger"
    }
-  ]
+  ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Karunakaran & Sadanandan (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Dissanayake, Waliwita & Liyanage (2020)",
+    "Mutthuraj et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Mutthuraj et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Beristain-Bauza et al. (2019)"
+   ],
+   "Antiviral tests": [
+    "Kaushik et al. (2020)",
+    "Wang et al. (2020)"
+   ]
+  }
  }
 ]

@@ -1,5 +1,5 @@
 {
-  "_about": "Fields the plants file does not hold. 'english' = common English name. 'marker' = the single compound a batch would be graded on (null = no single assayable marker yet; set M = 0 in the Potency Index). 'supply' = Thai cultivation scale 0-1 (null = unknown, the app uses 0.5 and labels it). 'hero' = proposed hero herb.",
+  "_about": "Fields the plants file does not hold. 'english' = common English name. 'marker' = a proposed candidate compound for assay exploration, not a validated quality marker or proof of potency (null = none proposed). 'supply' = Thai cultivation scale 0-1 (null = unknown; unknown supply is excluded from the pilot shortlist score). 'hero' = proposed hero herb.",
   "plants": {
     "suaeda-maritima":          {"english": "Sea blite", "marker": null},
     "allium-ascalonicum":       {"english": "Shallot", "marker": null},

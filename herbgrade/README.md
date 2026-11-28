@@ -1,6 +1,6 @@
 # HerbGrade prototype
 
-HerbGrade takes the manuka honey model (one measurable marker compound, graded on every batch) and applies it to Thai herbs. It links Thai dishes to their herbs, the herbs to their compounds and lab evidence, and the resulting products to export markets.
+HerbGrade explores whether a lot-by-lot marker grading approach could help Thai herb products. It links Thai dishes to their herbs, candidate compounds and recorded lab evidence, then provides early planning tools for batch checks and export markets. Candidate markers and grade cutoffs still need validation.
 
 This prototype is built from four datasets:
 
@@ -44,8 +44,8 @@ The npm script shortcuts (`npm run build:data`, `npm start`, `npm test`) run the
 1. **Herb Explorer**: all 70 plants. Filter by hero herbs, antibacterial 4/4, antiviral data, anti-inflammatory assay, marker or dish use. Search by name, Thai name, compound or use. Each plant shows the full evidence from the plants file, its references, and the dishes that use it.
 2. **Dishes**: all 324 dishes. Filter by course, region and how herbs are linked. Each dish shows its ingredients, whether it was filled in after the draft, and its linked herbs with their evidence scores.
 3. **Research**: pick a herb (or type anything, e.g. "black seed oil"), write a hypothesis ("manuka honey is good for the lungs"), and get a verdict weighed from published studies. See *Research engine* below.
-4. **Potency Index**: ranks all 70 plants for a grading programme. Four sliders weight evidence, heritage, marker and supply.
-5. **Grade a batch**: pick a hero herb, enter a lab result and see the grade and the consumer QR page.
+4. **Pilot shortlist**: compares all 70 plants for a possible grading pilot using a rough, adjustable planning score. It is not a measure of potency, efficacy or quality.
+5. **Batch grading**: enter a lab result for one product lot and see which illustrative concentration band it falls into. The marker choices and thresholds are demo values, not validated specifications.
 6. **Market Matcher**: pick a herb and a product form to see the fit, regulatory route and evidence for 8 markets.
 7. **Data quality**: what the build script found in the four files.
 
@@ -118,14 +118,14 @@ tests/fixtures/           INVENTED API responses for offline tests; never real r
   - `paste`: *inferred.* A curry paste is expanded into its usual herbs. **193 links.**
   - `recipe`: *inferred.* The typical herbs of a dish whose ingredients just say "herbs" (for example Tom Yam). **31 links.**
 
-  Inferred links can be switched off in the Herb Explorer and the Potency Index.
+  Inferred links can be switched off in the Herb Explorer and the Pilot shortlist.
 - Writes `quality.json`, which records gaps: 77 dishes list only "herbs", 180 dishes (mostly desserts) link to no herb, and supply data is missing for every plant.
 
 ## What is real and what is demo
 
 - **Real:** everything taken from the four CSVs, the dish–herb links that come from named ingredients or the plants file, and the market figures in `config/markets.json`, each with a source link.
 - **Judgement, to check:** the marker compound chosen for each plant (picked from the plants file's phytochemicals column), the curry paste and recipe expansions, and the market fit rules.
-- **Demo only:** the grade bands in `config/grading.json`, the default lot result, and supply (set to 0.5 for every plant until real data is added).
+- **Demo only:** the grade bands in `config/grading.json` and the default lot result. Supply is unknown for every plant and is excluded from the pilot shortlist score until real sourcing data is added.
 
 The lab evidence is in-vitro and animal work from the cited studies, not clinical proof. The grade states a measured compound level, never a health effect.
 
