@@ -115,3 +115,11 @@ above apply. The isolated database registers the exact reply and summary
 profiles for this fictional run. These approvals are local and do not qualify
 any hosted environment. Transport receipts record statuses and provider IDs in
 a private temporary directory without request text or credentials.
+
+## Personal Interview voice
+
+In an approved fictional loopback workspace, run `pnpm prototype:personal --adaptive-interview --interview-voice` with the existing Anam development binding. Interview can also use the separately approved local OpenAI binding with `--openai-live`.
+
+Start an Interview without a saved Profile excerpt. Select **Enable voice** to let Mia read the current question in Dana’s voice. Anam receives only the current authorized question. Its wording may refer to earlier answers. Questions generated with a saved Profile excerpt are ineligible. Continue typing to answer, and use **Stop** to silence the stream and pause later playback. **Resume voice** can play an eligible question that has not already been attempted. The app stops the stream when the question changes, the Interview ends, or the page is left or hidden. Submit an editable Profile note separately with **Save to Profile**.
+
+The preview keeps the local fictional-owner gate, no microphone input, a 30-second provider session limit, and recording and transcripts disabled. Each question allows one token mint. The provider’s plan and concurrency limits still apply. This uses the same local-only SDK token boundary described above.

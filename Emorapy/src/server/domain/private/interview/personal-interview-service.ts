@@ -36,6 +36,12 @@ type Draft = {
   latestProfile?: string;
   correctionUnavailable?: boolean;
 };
+type VoiceAttempt = {
+  id: string;
+  expiresAt: number;
+  claimed: boolean;
+};
+
 type InterviewSession = {
   sessionId: string;
   version: number;
@@ -46,7 +52,13 @@ type InterviewSession = {
   goal: string;
   excerpt?: Excerpt | undefined;
   rounds: readonly InterviewRound[];
-  question?: { ask: InterviewAsk; profileRevision: string | null } | undefined;
+  question?:
+    | {
+        ask: InterviewAsk;
+        profileRevision: string | null;
+        voiceAttempt?: VoiceAttempt;
+      }
+    | undefined;
   draft?: Draft | undefined;
   last?: { requestId: string; digest: string; view: InterviewView };
 };
@@ -125,7 +137,7 @@ export function createInterviewService(options: {
   const sessions = new Map<string, InterviewSession>();
   const getWorkspace = options.getWorkspace ?? getSupportWorkspace;
 
-  return async function command(
+  async function command(
     auth: CurrentSession,
     input: InterviewCommand,
   ): Promise<InterviewView> {
@@ -209,7 +221,27 @@ export function createInterviewService(options: {
     } finally {
       active.busy = false;
     }
-  };
+  }
+
+  function readVoiceQuestion(
+    auth: CurrentSession,
+    selection: { sessionId: string; version: number; questionNumber: number },
+  ) {
+    const session = sessions.get(selection.sessionId);
+    if (
+      !session ||
+      session.ownerId !== auth.principal.id ||
+      session.authenticationSessionId !== auth.sessionId ||
+      session.expiresAt <= Date.now() ||
+      session.busy ||
+      session.version !== selection.version ||
+      session.rounds.length + 1 !== selection.questionNumber ||
+      session.question?.profileRevision !== null
+    ) {
+      return undefined;
+    }
+    return session.question;
+  }
 
   async function progress(
     session: InterviewSession,
@@ -400,4 +432,6 @@ export function createInterviewService(options: {
     };
     return reviewView(session.draft, rounds);
   }
+
+  return Object.assign(command, { readVoiceQuestion });
 }

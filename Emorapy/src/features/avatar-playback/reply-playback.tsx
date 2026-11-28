@@ -38,12 +38,13 @@ type ReplyPlaybackProps = {
   createSession: CreateAvatarPlaybackSession;
   simulation?: boolean;
   showTranscript?: boolean;
+  interviewQuestion?: boolean;
   avatarName?: string;
   standbyImage?: string;
   standbyVideo?: string;
   autoplay?: Readonly<{
     replySequence: number | undefined;
-    sendSequence: Readonly<RefObject<number>>;
+    sendSequence?: Readonly<RefObject<number>>;
   }>;
 };
 
@@ -52,6 +53,7 @@ export function ReplyPlayback({
   createSession,
   simulation = false,
   showTranscript = true,
+  interviewQuestion = false,
   avatarName,
   standbyImage,
   standbyVideo,
@@ -86,7 +88,8 @@ export function ReplyPlayback({
   function enableAutoplay() {
     if (!autoplay || autoplayEnabled) return;
     // Include sends already in progress when the user opts in or resumes.
-    attemptedThrough.current = autoplay.sendSequence.current;
+    if (autoplay.sendSequence)
+      attemptedThrough.current = autoplay.sendSequence.current;
     if (typeof AudioContext !== "undefined") {
       try {
         output.current = new AudioContext();
@@ -157,11 +160,19 @@ export function ReplyPlayback({
 
   return (
     <section
-      className={standbyImage ? styles.roomPlayer : styles.player}
+      className={
+        interviewQuestion
+          ? `${styles.roomPlayer} ${styles.interviewPlayer}`
+          : standbyImage
+            ? styles.roomPlayer
+            : styles.player
+      }
       data-reply-mode={standbyImage ? mode : undefined}
-      aria-label="Reply playback"
+      aria-label={
+        interviewQuestion ? "Interview question playback" : "Reply playback"
+      }
     >
-      {autoplay ? (
+      {interviewQuestion ? null : autoplay ? (
         <div className={styles.stageBar}>
           <button
             type="button"
@@ -215,7 +226,10 @@ export function ReplyPlayback({
         hidden={mode !== "avatar"}
       >
         {!simulation && (
-          <div className={standbyImage ? styles.stage : undefined}>
+          <div
+            className={standbyImage ? styles.stage : undefined}
+            hidden={interviewQuestion && !autoplayEnabled && !canStop}
+          >
             {standbyImage && mode === "avatar" && (
               <Image
                 src={standbyImage}
@@ -271,6 +285,12 @@ export function ReplyPlayback({
                 : "Anam will receive this reply to generate audio and video."}
             </p>
           )}
+          {interviewQuestion && (
+            <p className={styles.disclosure} id={disclosureId}>
+              Enable voice to send the current question to Anam for audio and
+              video. It may refer to earlier answers.
+            </p>
+          )}
           <div className={styles.controls}>
             {status === "sound-blocked" ? (
               <button type="button" onClick={playback.enableSound}>
@@ -308,12 +328,24 @@ export function ReplyPlayback({
               </button>
             )}
           </div>
-          <p id={disclosureId} className={styles.status} role="status">
+          <p
+            id={interviewQuestion ? undefined : disclosureId}
+            className={styles.status}
+            role="status"
+          >
             {simulation && status === "submitted"
               ? "Simulated playback started."
               : showVoiceAction
-                ? "New eligible replies go to Anam for audio and video."
-                : statusText[status] ||
+                ? interviewQuestion
+                  ? ""
+                  : "New eligible replies go to Anam for audio and video."
+                : (interviewQuestion && status === "unavailable"
+                    ? "Mia couldn’t start. You can still read the question."
+                    : interviewQuestion
+                      ? statusText[status]
+                          .replace("reply", "question")
+                          .replace("Reply", "Question")
+                      : statusText[status]) ||
                   (standbyImage && !replyText
                     ? autoplay
                       ? "Ready for your next message."

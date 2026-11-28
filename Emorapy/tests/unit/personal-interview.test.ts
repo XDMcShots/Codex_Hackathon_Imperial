@@ -69,10 +69,83 @@ function setup(actions: InterviewTurnResult[]) {
       : never,
     auth = owner,
   ) => send(auth, { ...fields, requestId: randomUUID(), sessionId });
-  return { note, runTurn, workspace, command };
+  return {
+    note,
+    runTurn,
+    workspace,
+    command,
+    readVoiceQuestion: send.readVoiceQuestion,
+  };
 }
 
 describe("adaptive Personal Interview", () => {
+  it("authorizes only the current question for the same owner and authentication session", async () => {
+    const question = "When would you like a check-in?";
+    const { command, readVoiceQuestion } = setup([
+      { kind: "ask", topic: "check_ins", question },
+      { kind: "finish" },
+    ]);
+    const started = await command({ operation: "start", goal: "" });
+    const selection = {
+      sessionId: started.sessionId,
+      version: started.version,
+      questionNumber: 1,
+    };
+    expect(readVoiceQuestion(owner, selection)?.ask.question).toBe(question);
+    expect(
+      readVoiceQuestion({ ...owner, sessionId: randomUUID() }, selection),
+    ).toBeUndefined();
+    expect(
+      readVoiceQuestion(
+        {
+          ...owner,
+          principal: { ...owner.principal, id: randomUUID() },
+        },
+        selection,
+      ),
+    ).toBeUndefined();
+    expect(
+      readVoiceQuestion(owner, { ...selection, questionNumber: 2 }),
+    ).toBeUndefined();
+    expect(
+      readVoiceQuestion(owner, { ...selection, version: started.version + 1 }),
+    ).toBeUndefined();
+    await command({
+      operation: "answer",
+      version: started.version,
+      answer: "Tomorrow morning.",
+    });
+    expect(readVoiceQuestion(owner, selection)).toBeUndefined();
+  });
+
+  it("withholds questions generated with an approved saved Profile excerpt", async () => {
+    const { command, readVoiceQuestion, workspace, note } = setup([
+      {
+        kind: "ask",
+        topic: "check_ins",
+        question: "When would a short check-in help?",
+      },
+    ]);
+    const profile = await workspace.readMemory();
+    const started = await command({
+      operation: "start",
+      goal: "",
+      excerpt: {
+        profileRevision: profile.revision,
+        start: 0,
+        text: note,
+      },
+    });
+    expect(started.stage.kind).toBe("ask");
+    expect(
+      readVoiceQuestion(owner, {
+        sessionId: started.sessionId,
+        version: started.version,
+        questionNumber: 1,
+      }),
+    ).toBeUndefined();
+  });
+
   it("accepts an answered topic follow-up and closes it after a skip", async () => {
     const { command, runTurn, workspace } = setup([
       {

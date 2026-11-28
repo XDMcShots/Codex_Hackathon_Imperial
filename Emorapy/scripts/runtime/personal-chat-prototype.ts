@@ -54,6 +54,7 @@ const { values } = parseArgs({
     "check-profile-chat": { type: "boolean" },
     "check-adaptive-interview": { type: "boolean" },
     "adaptive-interview": { type: "boolean" },
+    "interview-voice": { type: "boolean" },
     "check-todo-chat": { type: "boolean" },
     "check-workspace-chat": { type: "boolean" },
     "check-companion-chat": { type: "boolean" },
@@ -82,6 +83,8 @@ assert(
       (focusedChecks.length === 0 && !adaptiveInterview)),
   "Choose one Avatar mode with the ordinary Personal Chat fixture.",
 );
+const interviewVoice = Boolean(values["interview-voice"]);
+assert(!interviewVoice || values["adaptive-interview"], "Use --interview-voice with --adaptive-interview.");
 const useOpenAI = Boolean(values["openai-live"]);
 const liveInterview = useOpenAI && values["adaptive-interview"];
 assert(
@@ -99,11 +102,11 @@ assert(
   !localOpenAI || (localOpenAI.apiKey && localOpenAI.organization && localOpenAI.project),
   "The live prototype requires the approved OpenAI project credential and attestation.",
 );
-const liveApiKey = values["avatar-live"]
+const liveApiKey = (values["avatar-live"] || interviewVoice)
   ? process.env.ANAM_AVATAR_PLAYBACK_DEV_API_KEY?.trim()
   : undefined;
 assert(
-  !values["avatar-live"] || liveApiKey,
+  (!values["avatar-live"] && !interviewVoice) || liveApiKey,
   "The live Personal Chat fixture requires the Anam development credential.",
 );
 
@@ -722,6 +725,7 @@ async function main() {
             ? { EMORAPY_PRIVATE_OPENAI_LIVE: "1" }
             : { EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1" }),
           EMORAPY_PRIVATE_BROWSER_RECEIPT_DIR: receipts,
+          ...(interviewVoice ? { EMORAPY_INTERVIEW_ANAM_VOICE: "1" } : {}),
           ...(values["avatar-simulation"]
             ? { PERSONAL_CHAT_AVATAR_SIMULATION_PRINCIPAL_ID: fixture.owner.id }
             : {}),

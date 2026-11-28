@@ -25,6 +25,7 @@ import {
 } from "@/shared/contracts/personal-interview";
 import { profileChatSelectionSchema } from "@/shared/contracts/profile-chat";
 
+import { InterviewVoice } from "./interview-voice";
 import styles from "./personal-interview.module.css";
 
 type Excerpt = InterviewStart["excerpt"];
@@ -146,7 +147,13 @@ function errorFeedback(code: ApplicationErrorCode, intent: Intent): Feedback {
   };
 }
 
-export function AdaptiveInterview({ principalId }: { principalId: string }) {
+export function AdaptiveInterview({
+  principalId,
+  voiceAvailable = false,
+}: {
+  principalId: string;
+  voiceAvailable?: boolean;
+}) {
   const [view, setView] = useState<DialogueView>();
   const [goal, setGoal] = useState("");
   const [answer, setAnswer] = useState("");
@@ -269,6 +276,7 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
         }
       }
       setView({ ...next, turns: confirmedTurns });
+      if ("dropProfile" in intent && intent.dropProfile) setUseProfile(false);
       setAnswer("");
       if (next.stage.kind === "review") {
         if (intent.operation !== "review_latest") setNote(next.stage.note);
@@ -538,6 +546,21 @@ export function AdaptiveInterview({ principalId }: { principalId: string }) {
     const actionsDisabled = working || retryPending || feedback?.restart;
     return (
       <div className={styles.conversation}>
+        {voiceAvailable && !useProfile && (
+          <InterviewVoice
+            principalId={principalId}
+            question={
+              view && !actionsDisabled
+                ? {
+                    sessionId: view.sessionId,
+                    version: view.version,
+                    questionNumber: stage.questionNumber,
+                    text: stage.question,
+                  }
+                : undefined
+            }
+          />
+        )}
         {conversation}
         <form
           className={styles.composer}

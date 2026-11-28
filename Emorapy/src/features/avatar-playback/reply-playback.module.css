@@ -261,3 +261,14 @@
     display: none;
   }
 }
+
+.interviewPlayer .roomAvatar:not([hidden]) {
+  grid-template-rows: auto auto;
+}
+
+.interviewPlayer .stage:not([hidden]) {
+  inline-size: min(100%, 22rem);
+  block-size: auto;
+  min-block-size: 0;
+  aspect-ratio: 3 / 2;
+}

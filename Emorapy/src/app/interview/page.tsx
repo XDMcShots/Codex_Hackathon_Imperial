@@ -9,6 +9,7 @@ import styles from "@/features/personal-interview/personal-interview.module.css"
 import { AuthenticatedPageFreshnessGuard } from "@/features/session/authenticated-page-freshness-guard";
 import { resolveCurrentPrincipal } from "@/server/auth/current-principal";
 import { sessionCookieName } from "@/server/auth/session-cookie";
+import { canPlayInterviewVoice } from "@/features/avatar-playback/interview-voice-access";
 import { localInterviewAccessForPrincipal } from "@/server/domain/private/interview/personal-interview-policy";
 
 export const dynamic = "force-dynamic";
@@ -25,8 +26,9 @@ export default async function InterviewPage({
     cookieStore.get(sessionCookieName)?.value,
   );
   if (!principal) redirect("/start");
+  const requestHeaders = await headers();
   const adaptiveEnabled = localInterviewAccessForPrincipal(
-    await headers(),
+    requestHeaders,
     principal,
   );
   const { from } = await searchParams;
@@ -45,7 +47,11 @@ export default async function InterviewPage({
       <div className={styles.frame}>
         <h1>Personal Interview</h1>
         {adaptiveEnabled ? (
-          <AdaptiveInterview key={principal.id} principalId={principal.id} />
+          <AdaptiveInterview
+            key={principal.id}
+            principalId={principal.id}
+            voiceAvailable={canPlayInterviewVoice(requestHeaders, principal)}
+          />
         ) : (
           <PersonalInterview key={principal.id} principalId={principal.id} />
         )}
