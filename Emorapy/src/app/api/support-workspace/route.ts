@@ -21,11 +21,12 @@ import {
 import { assertExpectedPrincipal } from "@/server/http/expected-principal";
 import { ApplicationError } from "@/shared/contracts/application-error";
 import { profileChatChangeSchema } from "@/shared/contracts/profile-chat";
+import { workspaceChatChangeSchema } from "@/shared/contracts/workspace-chat";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-function profileChatAvailable() {
+function personalChatAvailable() {
   try {
     return (
       parsePrivateConversationRuntimeEnvironment(process.env).mode === "ecr_v1"
@@ -68,7 +69,13 @@ export async function GET(request: NextRequest) {
       if (view === "profile-chat") {
         return {
           ...(await workspace.readProfileChatPermission()),
-          chatAvailable: profileChatAvailable(),
+          chatAvailable: personalChatAvailable(),
+        };
+      }
+      if (view === "workspace-chat") {
+        return {
+          ...(await workspace.readWorkspaceChatPermission()),
+          chatAvailable: personalChatAvailable(),
         };
       }
       if (view === "todo") return workspace.readTodo();
@@ -105,12 +112,26 @@ export async function POST(request: NextRequest) {
           request,
           profileChatChangeSchema,
         );
-        const chatAvailable = profileChatAvailable();
+        const chatAvailable = personalChatAvailable();
         if (change.operation === "allow" && !chatAvailable) {
           throw new ApplicationError("forbidden");
         }
         return {
           ...(await workspace.changeProfileChatPermission(change)),
+          chatAvailable,
+        };
+      }
+      if (view === "workspace-chat") {
+        const change = await parseAuthenticatedRequest(
+          request,
+          workspaceChatChangeSchema,
+        );
+        const chatAvailable = personalChatAvailable();
+        if (change.operation === "allow" && !chatAvailable) {
+          throw new ApplicationError("forbidden");
+        }
+        return {
+          ...(await workspace.changeWorkspaceChatPermission(change)),
           chatAvailable,
         };
       }

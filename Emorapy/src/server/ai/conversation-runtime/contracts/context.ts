@@ -14,6 +14,7 @@ import {
 } from "@/shared/contracts/memory";
 import { sharedFixedPreferencesPolicySchema } from "@/shared/contracts/shared-fixed-preferences";
 import { personalProfileNoteSchema } from "@/shared/contracts/profile-chat";
+import { personalWorkspaceExcerptSchema } from "@/shared/contracts/workspace-chat";
 
 const idSchema = z.string().min(1);
 const decimalStringSchema = z.string().regex(/^(0|[1-9][0-9]*)$/);
@@ -197,6 +198,7 @@ export const scopeProjectionSchema = z
     profileProjections: z.array(profileProjectionSchema),
     memoryProjections: privateMemoryProjectionsSchema.optional(),
     personalProfileNote: personalProfileNoteSchema.optional(),
+    personalWorkspaceExcerpt: personalWorkspaceExcerptSchema.optional(),
     personalTodoRead: z.literal(true).optional(),
     sharedCaseMemory: sharedCaseMemoryProjectionsSchema.optional(),
     relationshipSupportPolicyDigest: digestSchema.optional(),
@@ -235,20 +237,26 @@ export const scopeProjectionSchema = z
       });
     }
 
-    if (
-      scope.personalProfileNote !== undefined &&
-      (scope.result !== "allowed" ||
-        scope.purpose !== "conversation" ||
-        scope.relationshipId !== null ||
-        scope.audience.length !== 1 ||
-        scope.audience[0] !== scope.personalProfileNote.ownerId)
-    ) {
-      context.addIssue({
-        code: "custom",
-        path: ["personalProfileNote"],
-        message:
-          "A saved Profile note requires its owner's Personal conversation scope.",
-      });
+    for (const key of [
+      "personalProfileNote",
+      "personalWorkspaceExcerpt",
+    ] as const) {
+      const source = scope[key];
+      if (
+        source &&
+        (scope.result !== "allowed" ||
+          scope.purpose !== "conversation" ||
+          scope.relationshipId !== null ||
+          scope.audience.length !== 1 ||
+          scope.audience[0] !== source.ownerId)
+      ) {
+        context.addIssue({
+          code: "custom",
+          path: [key],
+          message:
+            "An approved excerpt requires its owner's Personal conversation scope.",
+        });
+      }
     }
 
     if (
@@ -448,6 +456,7 @@ export const contextSnapshotSchema = z
         caseBrief: caseBriefSchema.nullable(),
         memories: privateMemoryProjectionsSchema,
         personalProfileNote: personalProfileNoteSchema.optional(),
+        personalWorkspaceExcerpt: personalWorkspaceExcerptSchema.optional(),
         sharedCaseMemory: sharedCaseMemoryProjectionsSchema.optional(),
         relationshipSupportPolicy: relationshipSupportPolicySchema.optional(),
       })

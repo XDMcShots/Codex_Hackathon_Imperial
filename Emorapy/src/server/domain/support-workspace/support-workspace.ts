@@ -7,12 +7,21 @@ import type { CurrentPrincipal } from "@/server/auth/current-principal-contract"
 import { ApplicationError } from "@/shared/contracts/application-error";
 import type { CompanionPreference } from "@/shared/contracts/companion";
 import {
+  personalChatExcerptLengthSchema,
+  personalChatExcerptStartSchema,
+} from "@/shared/contracts/personal-chat-excerpt";
+import {
   profileChatChangeSchema,
-  profileChatNoteLimit,
   profileChatRevisionSchema,
   profileChatSelectionSchema,
   type ProfileChatPermission,
 } from "@/shared/contracts/profile-chat";
+import {
+  sameWorkspaceChatRef,
+  workspaceChatChangeSchema,
+  workspaceChatSelectionSchema,
+  type WorkspaceChatPermission,
+} from "@/shared/contracts/workspace-chat";
 
 import {
   caseTitleFromMarkdown,
@@ -46,18 +55,31 @@ const companionFilename = "COMPANION.md";
 const profileRef = { kind: "profile" } as const;
 const profileChatFilename = "PROFILE-CHAT.md";
 const profileChatHeading = "# Personal Chat Profile permission\n\n";
+const workspaceChatFilename = "WORKSPACE-CHAT.md";
+const workspaceChatHeading = "# Personal Chat workspace permission\n\n";
 const storedProfileChatPermissionSchema = z.strictObject({
   id: z.uuidv4(),
   selection: z
     .strictObject({
       profileRevision: profileChatRevisionSchema,
-      start: z.number().int().nonnegative(),
-      length: z.number().int().min(1).max(profileChatNoteLimit),
+      start: personalChatExcerptStartSchema,
+      length: personalChatExcerptLengthSchema,
     })
     .nullable(),
 });
 type StoredProfileChatPermission = z.infer<
   typeof storedProfileChatPermissionSchema
+>;
+
+const storedWorkspaceChatPermissionSchema = z.strictObject({
+  id: z.uuidv4(),
+  selection: workspaceChatSelectionSchema
+    .omit({ text: true })
+    .extend({ length: personalChatExcerptLengthSchema })
+    .nullable(),
+});
+type StoredWorkspaceChatPermission = z.infer<
+  typeof storedWorkspaceChatPermissionSchema
 >;
 
 function revision(markdown: string | null) {
@@ -194,6 +216,68 @@ function profileChatPermission(
   };
 }
 
+async function readStoredWorkspaceChatPermission(directory: string) {
+  const markdown = await readPrivateMarkdown(
+    path.join(directory, workspaceChatFilename),
+  );
+  if (markdown === null) return null;
+  if (!markdown.startsWith(workspaceChatHeading))
+    throw new ApplicationError("retryable_failure");
+  return storedWorkspaceChatPermissionSchema.parse(
+    JSON.parse(markdown.slice(workspaceChatHeading.length)),
+  );
+}
+
+async function writeWorkspaceChatPermission(
+  directory: string,
+  selection: StoredWorkspaceChatPermission["selection"],
+) {
+  const id = randomUUID();
+  await replacePrivateMarkdown(
+    path.join(directory, workspaceChatFilename),
+    `${workspaceChatHeading}${JSON.stringify({ id, selection })}\n`,
+  );
+  return id;
+}
+
+async function readWorkspaceChatPermission(
+  directory: string,
+): Promise<WorkspaceChatPermission> {
+  const stored = await readStoredWorkspaceChatPermission(directory);
+  const range = stored?.selection;
+  if (!range) return { revision: stored?.id ?? "missing", selection: null };
+
+  const document = await readDocument(directory, range.ref).catch(
+    (error: unknown) => {
+      if (error instanceof ApplicationError && error.code === "not_found")
+        return null;
+      throw error;
+    },
+  );
+  const after = await readStoredWorkspaceChatPermission(directory);
+  if (stored.id !== after?.id) throw new ApplicationError("retryable_failure");
+  if (document?.revision !== range.documentRevision)
+    return { revision: stored.id, selection: null };
+
+  const { ref, documentRevision, start, length } = range;
+  const text = document.markdown.slice(start, start + length);
+  const selection = workspaceChatSelectionSchema.safeParse({
+    ref,
+    documentRevision,
+    start,
+    text,
+  });
+  return {
+    revision: stored.id,
+    selection:
+      selection.success &&
+      text.length === length &&
+      text !== document.markdown.trim()
+        ? { ...selection.data, title: document.title }
+        : null,
+  };
+}
+
 async function readCatalog(directory: string): Promise<MemoryCatalog> {
   const folder = path.join(directory, "cases");
   const caseIds = (await checkDirectory(folder))
@@ -297,6 +381,42 @@ export function getSupportWorkspace(principal: Pick<CurrentPrincipal, "id">) {
         );
       }, true);
     },
+    readWorkspaceChatPermission: () => access(readWorkspaceChatPermission),
+    async changeWorkspaceChatPermission(
+      input: unknown,
+    ): Promise<WorkspaceChatPermission> {
+      const change = validated(workspaceChatChangeSchema, input);
+      return await access(async (directory) => {
+        const stored = await readStoredWorkspaceChatPermission(directory);
+        assertRevision(change.revision, stored?.id ?? "missing");
+        if (change.operation === "revoke") {
+          return {
+            revision: await writeWorkspaceChatPermission(directory, null),
+            selection: null,
+          };
+        }
+
+        const { ref, documentRevision, start, text } = change.selection;
+        const document = await readDocument(directory, ref);
+        assertRevision(documentRevision, document.revision);
+        if (
+          document.markdown.slice(start, start + text.length) !== text ||
+          text === document.markdown.trim()
+        ) {
+          throw new ApplicationError("invalid_request");
+        }
+        const revision = await writeWorkspaceChatPermission(directory, {
+          ref,
+          documentRevision,
+          start,
+          length: text.length,
+        });
+        return {
+          revision,
+          selection: { ...change.selection, title: document.title },
+        };
+      }, true);
+    },
     readCompanion: () => access(readCompanion),
     async changeCompanion(input: unknown): Promise<CompanionPreference> {
       const { pet } = validated(companionChangeSchema, input);
@@ -387,16 +507,26 @@ export function getSupportWorkspace(principal: Pick<CurrentPrincipal, "id">) {
                 directory,
                 ref.kind === "memory" ? "MEMORY.md" : "PROFILE.md",
               );
-        if (ref.kind === "profile" && current.revision !== revision(markdown)) {
-          const permission = await readStoredProfileChatPermission(directory);
-          if (permission?.selection) {
-            // Invalidate before the edit so restoring identical Markdown later cannot restore permission.
-            await writeProfileChatPermission(directory, null);
+        const nextRevision = revision(markdown);
+        if (current.revision !== nextRevision) {
+          // Invalidate before the edit so restoring identical Markdown cannot restore permission.
+          if (ref.kind === "profile") {
+            const permission = await readStoredProfileChatPermission(directory);
+            if (permission?.selection)
+              await writeProfileChatPermission(directory, null);
+          } else {
+            const permission =
+              await readStoredWorkspaceChatPermission(directory);
+            if (
+              permission?.selection &&
+              sameWorkspaceChatRef(permission.selection.ref, ref)
+            )
+              await writeWorkspaceChatPermission(directory, null);
           }
         }
         await replacePrivateMarkdown(file, markdown);
         return {
-          document: { ref, title, markdown, revision: revision(markdown) },
+          document: { ref, title, markdown, revision: nextRevision },
         };
       }, true);
     },

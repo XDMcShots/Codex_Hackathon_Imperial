@@ -1,6 +1,11 @@
 "use client";
 
-import { type FormEvent, useEffect, useState } from "react";
+import {
+  type FormEvent,
+  type SyntheticEvent,
+  useEffect,
+  useState,
+} from "react";
 
 import {
   caseTitleFromMarkdown,
@@ -12,11 +17,17 @@ import {
   type MemoryMutation,
   type MemoryRef,
 } from "@/server/domain/support-workspace/contracts";
+import { personalChatExcerptLimit } from "@/shared/contracts/personal-chat-excerpt";
+import {
+  workspaceChatSelectionSchema,
+  type WorkspaceChatSelection,
+} from "@/shared/contracts/workspace-chat";
 import { ProfileChatPermission } from "./profile-chat-permission";
 import {
   requestWorkspace,
   WorkspaceRequestError,
 } from "./support-workspace-client";
+import { WorkspaceChatPermission } from "./workspace-chat-permission";
 import styles from "./support-workspace.module.css";
 
 const memoryRef = { kind: "memory" } as const;
@@ -42,6 +53,15 @@ function readDocument(principalId: string, ref: MemoryRef) {
   });
 }
 
+function savedMarkdownOffset(markdown: string, offset: number) {
+  // A textarea represents CRLF as LF. Map its offsets to the saved text.
+  for (const match of markdown.matchAll(/\r\n/g)) {
+    if (match.index >= offset) break;
+    offset += 1;
+  }
+  return offset;
+}
+
 export function SupportMemory({ principalId }: { principalId: string }) {
   const [catalog, setCatalog] = useState<MemoryCatalog>();
   const [document, setDocument] = useState<MemoryDocument>();
@@ -52,6 +72,8 @@ export function SupportMemory({ principalId }: { principalId: string }) {
   const [conflict, setConflict] = useState<"document" | "catalog">();
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [candidate, setCandidate] = useState<WorkspaceChatSelection>();
+  const [selectionError, setSelectionError] = useState("");
   const dirty = document !== undefined && document.markdown !== draft;
   const busy = pending.length > 0;
 
@@ -90,6 +112,36 @@ export function SupportMemory({ principalId }: { principalId: string }) {
   function selectDocument(file: MemoryDocument) {
     setDocument(file);
     setDraft(file.markdown);
+    setCandidate(undefined);
+    setSelectionError("");
+  }
+
+  function selectExcerpt(event: SyntheticEvent<HTMLTextAreaElement>) {
+    if (!document || document.ref.kind === "profile" || dirty) return;
+    const { selectionStart, selectionEnd } = event.currentTarget;
+    // Clicking the approval button or tabbing to it should keep the preview visible.
+    if (selectionStart === selectionEnd) return;
+
+    const markdown = document.markdown;
+    const start = savedMarkdownOffset(markdown, selectionStart);
+    const end = savedMarkdownOffset(markdown, selectionEnd);
+    const selected = markdown.slice(start, end);
+    const text = selected.trim();
+    const isEntireFile = text.length > 0 && text === markdown.trim();
+    const parsed = workspaceChatSelectionSchema.safeParse({
+      ref: document.ref,
+      documentRevision: document.revision,
+      start: start + selected.length - selected.trimStart().length,
+      text,
+    });
+    setCandidate(!isEntireFile && parsed.success ? parsed.data : undefined);
+    setSelectionError(
+      isEntireFile
+        ? "Select part of the file to share an excerpt."
+        : text.length > personalChatExcerptLimit
+          ? `Select up to ${personalChatExcerptLimit} characters.`
+          : "",
+    );
   }
 
   async function reload() {
@@ -321,7 +373,12 @@ export function SupportMemory({ principalId }: { principalId: string }) {
               aria-labelledby="support-memory-document"
               aria-describedby={dirty ? "support-memory-dirty" : undefined}
               value={draft}
-              onChange={(event) => setDraft(event.target.value)}
+              onChange={(event) => {
+                setDraft(event.target.value);
+                setCandidate(undefined);
+                setSelectionError("");
+              }}
+              onSelect={selectExcerpt}
               maxLength={memoryCharacterLimit}
               placeholder={placeholders[document.ref.kind]}
               readOnly={busy}
@@ -367,11 +424,20 @@ export function SupportMemory({ principalId }: { principalId: string }) {
                 Save or discard your changes to switch files.
               </p>
             )}
-            {document.ref.kind === "profile" && (
+            {document.ref.kind === "profile" ? (
               <ProfileChatPermission
                 key={`${principalId}:${document.revision}`}
                 principalId={principalId}
                 disabled={busy}
+              />
+            ) : (
+              <WorkspaceChatPermission
+                key={`${principalId}:${document.ref.kind === "case" ? document.ref.id : "memory"}:${document.revision}`}
+                principalId={principalId}
+                candidate={candidate}
+                selectionError={selectionError}
+                disabled={busy}
+                dirty={dirty}
               />
             )}
           </form>

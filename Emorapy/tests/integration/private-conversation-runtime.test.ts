@@ -740,7 +740,7 @@ describe("Personal conversation runtime constructor", () => {
       "ecr_personal_runtime_v3",
     );
     expect(fixture.runtime.ecrDescriptor?.policyRevision).toMatch(
-      /^ecr_personal_policy_v6_/,
+      /^ecr_personal_policy_v7_/,
     );
     const instructions = fixture.generationBodies[0]?.instructions;
     expect(instructions).toContain(

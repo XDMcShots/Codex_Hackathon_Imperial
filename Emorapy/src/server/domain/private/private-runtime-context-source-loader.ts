@@ -25,6 +25,10 @@ import {
   personalProfileNoteSchema,
   type PersonalProfileNote,
 } from "@/shared/contracts/profile-chat";
+import {
+  personalWorkspaceExcerptSchema,
+  type PersonalWorkspaceExcerpt,
+} from "@/shared/contracts/workspace-chat";
 import { createPrivateRuntimeCheckpointStore } from "./private-runtime-checkpoint-store";
 import type { PrivateRuntimeCheckpointGenerationProof } from "./private-runtime-compaction-contract";
 import {
@@ -42,7 +46,10 @@ import {
 } from "./private-runtime-capabilities";
 import { createPrivateRuntimeSourceReadPort } from "./private-runtime-source-read-port";
 import { loadPrivateRuntimeProfileNote } from "./private-runtime-profile-note";
-import { allowsPrivateRuntimeWorkspaceRead } from "./private-runtime-workspace-authority";
+import {
+  allowsPrivateRuntimeWorkspaceRead,
+  loadPrivateRuntimeWorkspaceExcerpt,
+} from "./private-runtime-workspace-authority";
 
 const uuidSchema = z.string().uuid();
 const positiveSafeIntegerSchema = z
@@ -78,6 +85,9 @@ const contextSourceLoadInputSchema = z
     scopeId: z.string().min(1),
     capturedMemoryProjections: memoryProjectionsSchema.optional(),
     capturedProfileNote: personalProfileNoteSchema.nullable().optional(),
+    capturedWorkspaceExcerpt: personalWorkspaceExcerptSchema
+      .nullable()
+      .optional(),
   })
   .strict();
 
@@ -195,6 +205,7 @@ function scopeFor(
   personalTodoRead: boolean,
   memoryProjections?: readonly PrivateMemoryProjection[],
   personalProfileNote?: PersonalProfileNote,
+  personalWorkspaceExcerpt?: PersonalWorkspaceExcerpt,
 ): ScopeProjection | null {
   const scope = scopeProjectionSchema.safeParse({
     schemaVersion: "scope/1",
@@ -215,6 +226,9 @@ function scopeFor(
       (projection) => structuredClone(projection),
     ),
     ...(personalProfileNote === undefined ? {} : { personalProfileNote }),
+    ...(personalWorkspaceExcerpt === undefined
+      ? {}
+      : { personalWorkspaceExcerpt }),
     ...(personalTodoRead ? { personalTodoRead: true } : {}),
     ...(memoryProjections === undefined
       ? {}
@@ -559,6 +573,25 @@ export function createPrivateRuntimeContextSourceLoader(
       return { status: "authority_changed" };
     }
 
+    const personalWorkspaceExcerpt =
+      input.capturedWorkspaceExcerpt === null
+        ? undefined
+        : await loadPrivateRuntimeWorkspaceExcerpt(
+            database,
+            fixtureNamespace,
+            input.principalId,
+            input.turn,
+          );
+    if (
+      input.capturedWorkspaceExcerpt &&
+      !isDeepStrictEqual(
+        input.capturedWorkspaceExcerpt,
+        personalWorkspaceExcerpt,
+      )
+    ) {
+      return { status: "authority_changed" };
+    }
+
     const scope = scopeFor(
       input.scopeId,
       input.turn,
@@ -575,6 +608,7 @@ export function createPrivateRuntimeContextSourceLoader(
         ).catch(() => false)),
       memoryProjections,
       personalProfileNote,
+      personalWorkspaceExcerpt,
     );
     if (scope === null) return unavailable("invalid_read");
 

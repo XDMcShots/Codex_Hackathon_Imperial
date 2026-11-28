@@ -461,6 +461,13 @@ function makeSnapshot(
               input.scope.personalProfileNote,
             ),
           }),
+      ...(input.scope.personalWorkspaceExcerpt === undefined
+        ? {}
+        : {
+            personalWorkspaceExcerpt: structuredClone(
+              input.scope.personalWorkspaceExcerpt,
+            ),
+          }),
       ...(input.scope.sharedCaseMemory === undefined
         ? {}
         : {

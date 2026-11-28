@@ -855,16 +855,18 @@ function validateCrossContract(
   if (!isSameJsonValue(snapshot.blocks.profiles, scope.profileProjections)) {
     invalid(["snapshot", "blocks", "profiles"]);
   }
-  if (
-    (scope.personalProfileNote !== undefined &&
-      (turn.mode !== "personal" ||
-        scope.personalProfileNote.ownerId !== turn.actorId)) ||
-    !isSameJsonValue(
-      snapshot.blocks.personalProfileNote,
-      scope.personalProfileNote,
-    )
-  ) {
-    invalid(["snapshot", "blocks", "personalProfileNote"]);
+  for (const key of [
+    "personalProfileNote",
+    "personalWorkspaceExcerpt",
+  ] as const) {
+    const source = scope[key];
+    if (
+      (source &&
+        (turn.mode !== "personal" || source.ownerId !== turn.actorId)) ||
+      !isSameJsonValue(snapshot.blocks[key], source)
+    ) {
+      invalid(["snapshot", "blocks", key]);
+    }
   }
   validateMemoryCrossContract(turn, scope, snapshot);
   const sharedCaseMemory = validateSharedCaseMemoryCrossContract(
@@ -1102,7 +1104,8 @@ function runtimeContextEnvelope(
   snapshot: ContextSnapshot,
   sharedProjection: SharedConversationWireProjection | null,
 ) {
-  const { personalProfileNote, ...contextBlocks } = snapshot.blocks;
+  const { personalProfileNote, personalWorkspaceExcerpt, ...contextBlocks } =
+    snapshot.blocks;
   const baseBlocks =
     sharedProjection === null || contextBlocks.sharedCaseMemory === undefined
       ? contextBlocks
@@ -1132,17 +1135,30 @@ function runtimeContextEnvelope(
             throughSeq: snapshot.checkpoint.throughSeq,
             summary: snapshot.checkpoint.summary,
           },
-    blocks:
-      personalProfileNote === undefined
-        ? blocks
+    blocks: {
+      ...blocks,
+      ...(personalProfileNote === undefined
+        ? {}
         : {
-            ...blocks,
             personalProfileNote: {
               purpose: personalProfileNote.purpose,
               source: personalProfileNote.source,
               text: personalProfileNote.text,
             },
-          },
+          }),
+      ...(personalWorkspaceExcerpt === undefined
+        ? {}
+        : {
+            personalWorkspaceExcerpt: {
+              purpose: personalWorkspaceExcerpt.purpose,
+              source:
+                personalWorkspaceExcerpt.ref.kind === "memory"
+                  ? "saved_long_term_memory_excerpt"
+                  : "saved_personal_case_excerpt",
+              text: personalWorkspaceExcerpt.text,
+            },
+          }),
+    },
     replyToTrigger: { sourceId: turn.trigger.source.sourceId },
   };
 }

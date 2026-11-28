@@ -44,6 +44,16 @@ After saving an Interview note, review the excerpt and allow Personal Chat to us
 
 This connection changes the Personal prompt and the exact reply and summary provider profile digests. The local prototype registers synthetic approvals for the active digests. A hosted rollout requires qualification for both new digests in the target environment and an enabled private support workspace volume.
 
+### Long-term memory and topics in Personal Chat
+
+Open **Memory**, choose **Long-term memory** or a personal topic, then select part of the saved Markdown to preview it. Choose **Allow Personal Chat to use this excerpt** to approve up to 800 characters. Personal Chat can use one Memory or topic excerpt at a time, alongside any separately approved Profile note. **Stop using this excerpt** revokes access. Editing the approved file also ends its grant. Earlier conversation records remain available.
+
+The account-scoped `GET` and `POST /api/support-workspace?view=workspace-chat` manage the grant. `WORKSPACE-CHAT.md` stores the approved file identity, saved revision, and range in the account's private volume. An eligible Personal ECR turn includes the approved excerpt and its source type even when the current request concerns a different topic. **Current conversation only** excludes it.
+
+The system instructions prioritize the current request and the latest explicit correction. Profile can tailor support. Long-term memory supplies background across conversations when relevant. A personal topic excerpt describes earlier work on that topic. The instructions tell Chat to leave that excerpt out of the reply when the topic does not fit the current request. Checkpoint summaries orient Chat, and scoped history tools provide exact earlier details when needed.
+
+Run `pnpm prototype:personal --check-workspace-chat` for the isolated, fictional Next/Postgres check. This connection changes the Personal policy to `ecr_personal_policy_v7`. The configuration digest changes the exact **reply and summary** provider profile digests and their capacity revisions. Before hosted use, qualify and approve both exact provider profiles in the target environment, including reply token counting and generation. The prototype supplies synthetic approvals for its own profiles.
+
 ### Companion appearance
 
 Open **Companion settings** from the dashboard to choose the Cat or Capybara for your Chat Room. The choice is optional. Chat Room uses the Cat until you save a preference. You can change it from the same settings page. The avatar moves briefly when it appears and stays still if reduced motion is enabled.

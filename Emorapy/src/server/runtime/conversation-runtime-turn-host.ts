@@ -641,6 +641,7 @@ function createDispatchBoundaryRouter(
     handle.consumed = true;
     if (
       (handle.scope.personalProfileNote ||
+        handle.scope.personalWorkspaceExcerpt ||
         handle.snapshot.messages.some((message) =>
           message.toolCalls.some((call) => call.name === "read_todo"),
         )) &&

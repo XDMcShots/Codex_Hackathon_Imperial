@@ -1,9 +1,15 @@
 import { z } from "zod";
 
 import { companionPets } from "@/shared/contracts/companion";
+import {
+  longTermMemoryRefSchema,
+  personalCaseRefSchema,
+} from "@/shared/contracts/workspace-chat";
 
 export const companionPetSchema = z.enum(companionPets);
-export const companionChangeSchema = z.strictObject({ pet: companionPetSchema });
+export const companionChangeSchema = z.strictObject({
+  pet: companionPetSchema,
+});
 
 export const taskTitleLimit = 160;
 export const caseTitleLimit = 120;
@@ -27,9 +33,9 @@ function singleLine(limit: number) {
 }
 
 export const memoryRefSchema = z.discriminatedUnion("kind", [
-  z.strictObject({ kind: z.literal("memory") }),
+  longTermMemoryRefSchema,
   z.strictObject({ kind: z.literal("profile") }),
-  z.strictObject({ kind: z.literal("case"), id: idSchema }),
+  personalCaseRefSchema,
 ]);
 
 const taskTitleSchema = singleLine(taskTitleLimit);

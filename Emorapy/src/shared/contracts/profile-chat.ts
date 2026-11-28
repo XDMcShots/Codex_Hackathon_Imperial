@@ -1,35 +1,34 @@
 import { z } from "zod";
 
-export const profileChatNoteLimit = 800;
+import {
+  personalChatDocumentRevisionSchema as profileChatRevisionSchema,
+  personalChatExcerptLimit as profileChatNoteLimit,
+  personalChatExcerptStartSchema,
+  personalChatExcerptTextSchema as profileChatNoteTextSchema,
+  personalChatGrantRevisionSchema,
+} from "./personal-chat-excerpt";
 
-export const profileChatNoteTextSchema = z
-  .string()
-  .min(1)
-  .max(profileChatNoteLimit)
-  .refine(
-    (text) =>
-      text === text.trim() && !text.includes("\0") && text.isWellFormed(),
-  );
-
-export const profileChatRevisionSchema = z.string().regex(/^[a-f0-9]{64}$/);
+export {
+  profileChatNoteLimit,
+  profileChatNoteTextSchema,
+  profileChatRevisionSchema,
+};
 
 export const profileChatSelectionSchema = z.strictObject({
   profileRevision: profileChatRevisionSchema,
-  start: z.number().int().nonnegative(),
+  start: personalChatExcerptStartSchema,
   text: profileChatNoteTextSchema,
 });
-
-const permissionRevisionSchema = z.union([z.literal("missing"), z.uuidv4()]);
 
 export const profileChatChangeSchema = z.discriminatedUnion("operation", [
   z.strictObject({
     operation: z.literal("allow"),
-    revision: permissionRevisionSchema,
+    revision: personalChatGrantRevisionSchema,
     selection: profileChatSelectionSchema,
   }),
   z.strictObject({
     operation: z.literal("revoke"),
-    revision: permissionRevisionSchema,
+    revision: personalChatGrantRevisionSchema,
   }),
 ]);
 
@@ -37,7 +36,7 @@ export type ProfileChatSelection = z.infer<typeof profileChatSelectionSchema>;
 export type ProfileChatChange = z.infer<typeof profileChatChangeSchema>;
 
 export type ProfileChatPermission = Readonly<{
-  revision: z.infer<typeof permissionRevisionSchema>;
+  revision: z.infer<typeof personalChatGrantRevisionSchema>;
   profileRevision: string;
   selection: ProfileChatSelection | null;
 }>;

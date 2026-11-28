@@ -10,6 +10,10 @@ import {
   personalProfileNoteSchema,
   type PersonalProfileNote,
 } from "@/shared/contracts/profile-chat";
+import {
+  personalWorkspaceExcerptSchema,
+  type PersonalWorkspaceExcerpt,
+} from "@/shared/contracts/workspace-chat";
 import { checkPrivateRuntimeMemoryProjection } from "@/server/domain/private/private-runtime-memory-authority";
 import {
   supportsPrivateRuntimeMemory,
@@ -22,7 +26,10 @@ import {
 import { createPrivateRuntimeContextSourceLoader } from "@/server/domain/private/private-runtime-context-source-loader";
 import { createPrivateRuntimeSourceReadPort } from "@/server/domain/private/private-runtime-source-read-port";
 import { loadPrivateRuntimeProfileNote } from "./private-runtime-profile-note";
-import { allowsPrivateRuntimeWorkspaceRead } from "./private-runtime-workspace-authority";
+import {
+  allowsPrivateRuntimeWorkspaceRead,
+  loadPrivateRuntimeWorkspaceExcerpt,
+} from "./private-runtime-workspace-authority";
 import type {
   ConversationRuntimeContextLoadResult,
   ConversationRuntimeContextPort,
@@ -31,6 +38,7 @@ import type {
 type PrivateCapturedContext = Readonly<{
   memoryProjections: readonly PrivateMemoryProjection[] | undefined;
   profileNote: PersonalProfileNote | null;
+  workspaceExcerpt: PersonalWorkspaceExcerpt | null;
 }>;
 
 type CreatePrivateRuntimeContextPortOptions = Readonly<{
@@ -103,6 +111,7 @@ export function createPrivateRuntimeContextPort(
     let capturedMemoryProjections:
       readonly PrivateMemoryProjection[] | undefined;
     let capturedProfileNote: PersonalProfileNote | null | undefined;
+    let capturedWorkspaceExcerpt: PersonalWorkspaceExcerpt | null | undefined;
     if (hasCapturedContext) {
       const captureResult = parsePrivateCapturedContext(
         capturedContextSnapshot,
@@ -110,6 +119,7 @@ export function createPrivateRuntimeContextPort(
       if (captureResult === null) return { status: "invalid_input" };
       capturedMemoryProjections = captureResult.memoryProjections;
       capturedProfileNote = captureResult.profileNote;
+      capturedWorkspaceExcerpt = captureResult.workspaceExcerpt;
       if (
         supportsPrivateRuntimeMemory(turn.runtimeRevision) &&
         capturedMemoryProjections === undefined
@@ -126,6 +136,9 @@ export function createPrivateRuntimeContextPort(
         ? { capturedMemoryProjections }
         : {}),
       ...(capturedProfileNote === undefined ? {} : { capturedProfileNote }),
+      ...(capturedWorkspaceExcerpt === undefined
+        ? {}
+        : { capturedWorkspaceExcerpt }),
     });
     if (loaded.status !== "allowed") return loaded;
     return Object.freeze({
@@ -177,6 +190,7 @@ export function createPrivateRuntimeContextPort(
         structuredClone({
           memoryProjections,
           profileNote: input.scope.personalProfileNote ?? null,
+          workspaceExcerpt: input.scope.personalWorkspaceExcerpt ?? null,
         }),
       );
     } catch {
@@ -270,6 +284,20 @@ export function createPrivateRuntimeContextPort(
       )
     )
       return { status: "changed" };
+    if (
+      scope.personalWorkspaceExcerpt !== undefined &&
+      !isDeepStrictEqual(
+        scope.personalWorkspaceExcerpt,
+        await loadPrivateRuntimeWorkspaceExcerpt(
+          database,
+          fixtureNamespace,
+          principalId,
+          turn,
+        ),
+      )
+    ) {
+      return { status: "changed" };
+    }
     return { status: "current" };
   }
 
@@ -291,6 +319,9 @@ function parsePrivateCapturedContext(
     !Object.hasOwn(input, "memoryProjections") ||
     (input.profileNote !== null &&
       !personalProfileNoteSchema.safeParse(input.profileNote).success) ||
+    (input.workspaceExcerpt !== null &&
+      !personalWorkspaceExcerptSchema.safeParse(input.workspaceExcerpt)
+        .success) ||
     (input.memoryProjections !== undefined &&
       !Array.isArray(input.memoryProjections))
   ) {

@@ -21,6 +21,8 @@ if (enabled) {
     localPrototype && process.env.EMORAPY_PRIVATE_PROFILE_CHAT_CHECK === "1";
   const todoChatCheck =
     localPrototype && process.env.EMORAPY_PRIVATE_TODO_CHAT_CHECK === "1";
+  const workspaceChatCheck =
+    localPrototype && process.env.EMORAPY_PRIVATE_WORKSPACE_CHAT_CHECK === "1";
   if (
     !["127.0.0.1", "localhost", "[::1]"].includes(
       applicationUrl.hostname.toLowerCase(),
@@ -189,7 +191,7 @@ if (enabled) {
 
     if (url.pathname === "/v1/responses/input_tokens") {
       const ordinal = ++state.countRequests;
-      if (ordinal > (profileChatCheck ? 7 : 3)) {
+      if (ordinal > (workspaceChatCheck ? 8 : profileChatCheck ? 7 : 3)) {
         await recordBlocked("count", ordinal, "request_limit_exceeded");
         throw new Error("Personal synthetic count limit was exceeded.");
       }
@@ -207,11 +209,17 @@ if (enabled) {
         inputDigest: sha256(serializedInput),
         request: projection,
       });
-      if (profileChatCheck && ordinal === 4) {
+      const checkAtCount =
+        workspaceChatCheck && ordinal === 6
+          ? "workspace-chat"
+          : profileChatCheck && ordinal === 4
+            ? "profile-chat"
+            : null;
+      if (checkAtCount) {
         const deadline = Date.now() + 4000;
         for (;;) {
           const released = await access(
-            join(receiptDirectory, "release-profile-chat-count"),
+            join(receiptDirectory, `release-${checkAtCount}-count`),
           ).then(
             () => true,
             () => false,
@@ -221,10 +229,10 @@ if (enabled) {
             await recordBlocked(
               "count",
               ordinal,
-              "profile_chat_check_gate_timed_out",
+              "personal_chat_check_gate_timed_out",
             );
             throw new Error(
-              "The synthetic Profile Chat check did not release token counting.",
+              "The synthetic Personal Chat check did not release token counting.",
             );
           }
           await delay(25);
@@ -242,7 +250,7 @@ if (enabled) {
     }
 
     const ordinal = ++state.generationRequests;
-    if (ordinal > (profileChatCheck ? 6 : 3)) {
+    if (ordinal > (workspaceChatCheck ? 7 : profileChatCheck ? 6 : 3)) {
       await recordBlocked("generation", ordinal, "request_limit_exceeded");
       throw new Error("Personal synthetic generation limit was exceeded.");
     }
@@ -257,7 +265,9 @@ if (enabled) {
       replies[ordinal - 1] ??
       (profileChatCheck
         ? "Synthetic Personal reply for the Profile Chat check."
-        : undefined);
+        : workspaceChatCheck
+          ? "Synthetic Personal reply for the approved excerpt check."
+          : undefined);
     let toolCall;
     if (todoChatCheck && ordinal === 1) {
       if (!projection.tools?.some(({ name }) => name === "read_todo")) {

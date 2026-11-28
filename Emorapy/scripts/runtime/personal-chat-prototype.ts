@@ -23,6 +23,7 @@ import {
 } from "../../tests/e2e/support/private-runtime-application-fixture";
 import { verifyProfileChatConnection } from "../../tests/e2e/support/private-runtime-profile-chat-check";
 import { verifyTodoChatConnection } from "../../tests/e2e/support/private-runtime-todo-chat-check";
+import { verifyWorkspaceChatConnection } from "../../tests/e2e/support/private-runtime-workspace-chat-check";
 
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 const baseEnvironment: NodeJS.ProcessEnv = {
@@ -37,11 +38,16 @@ const { values } = parseArgs({
     check: { type: "boolean" },
     "check-profile-chat": { type: "boolean" },
     "check-todo-chat": { type: "boolean" },
+    "check-workspace-chat": { type: "boolean" },
   },
 });
 const checkProfileChat = values["check-profile-chat"];
 const checkTodoChat = values["check-todo-chat"];
-assert(!(checkProfileChat && checkTodoChat), "Choose one focused Chat check.");
+const checkWorkspaceChat = values["check-workspace-chat"];
+const focusedChecks = [checkProfileChat, checkTodoChat, checkWorkspaceChat].filter(
+  Boolean,
+);
+assert(focusedChecks.length <= 1, "Choose one focused Chat check.");
 
 function docker(args: string[], password?: string) {
   return execFileSync("docker", args, {
@@ -509,6 +515,9 @@ async function main() {
           EMORAPY_PRIVATE_BROWSER_RECEIPT_DIR: receipts,
           ...(checkProfileChat ? { EMORAPY_PRIVATE_PROFILE_CHAT_CHECK: "1" } : {}),
           ...(checkTodoChat ? { EMORAPY_PRIVATE_TODO_CHAT_CHECK: "1" } : {}),
+          ...(checkWorkspaceChat
+            ? { EMORAPY_PRIVATE_WORKSPACE_CHAT_CHECK: "1" }
+            : {}),
         },
         stdio: ["ignore", "inherit", "inherit"],
       },
@@ -542,10 +551,12 @@ async function main() {
       await verifyProfileChatConnection(origin, fixture, receipts);
     } else if (checkTodoChat) {
       await verifyTodoChatConnection(origin, fixture, receipts);
+    } else if (checkWorkspaceChat) {
+      await verifyWorkspaceChatConnection(origin, fixture, receipts);
     } else {
       await verifyPersonalTurn(origin, fixture, receipts);
     }
-    if (!values.check && !checkProfileChat && !checkTodoChat && !shutdown.signal.aborted) {
+    if (!values.check && !focusedChecks.length && !shutdown.signal.aborted) {
       console.log(
         `Personal Chat prototype: ${origin}/start · fictional accounts and replies only · Ctrl+C to stop`,
       );
