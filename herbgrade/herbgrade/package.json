@@ -1,9 +1,9 @@
 {
   "name": "herbgrade",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "HerbGrade prototype: Thai herb potency grading and market matching",
+  "description": "HerbGrade prototype: Thai herb opportunity finding, evidence, potency grading and market matching",
   "scripts": {
     "build:data": "python3 scripts/build_data.py",
     "start": "python3 server.py",

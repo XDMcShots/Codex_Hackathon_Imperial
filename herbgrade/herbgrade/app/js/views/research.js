@@ -1,10 +1,12 @@
 // Research: search published studies on a herb (or anything) and weigh them against a hypothesis.
 import { esc, join, chip, plantName } from '../lib/dom.js';
-import { getHealth, runResearch } from '../lib/api.js';
+import { getHealth, runResearch, checkAI } from '../lib/api.js';
 import {
   DESIGN_ORDER, DIRECTIONS, DIRECTION_LABEL, DIRECTION_TONE, VERDICT_TONE, EXAMPLES,
   routeLabel, filterPapers, sortPapers, supportShare, toCSV, summaryText,
 } from '../lib/research.js';
+
+import { evidenceCard } from '../lib/evidence.js';
 
 export const title = 'Research';
 
@@ -42,7 +44,7 @@ function subjectSelect(c) {
   return `<select class="select" data-change="subject" aria-label="Herb or product" style="width:100%">
     <optgroup label="Hero herbs">${join(heroes, (p) => opt(p.id, plantName(p)))}</optgroup>
     <optgroup label="Bee products">${join(lex, ([id, x]) => opt(id, x.label))}</optgroup>
-    <optgroup label="All plants in the database">${join(rest, (p) => opt(p.id, `${plantName(p)} · ${p.binomial}`))}</optgroup>
+    <optgroup label="All plants in the database">${join(rest, (p) => opt(p.id, `${plantName(p)} (${p.binomial})`))}</optgroup>
   </select>`;
 }
 
@@ -55,7 +57,7 @@ function formHtml(c) {
     <div class="form-grid">
       <label class="field-label">Herb or product
         ${subjectSelect(c)}
-        <input class="input" type="text" placeholder="…or type anything, e.g. black seed oil" value="${esc(s.subjectText)}" data-input="subjectText" style="margin-top:6px">
+        <input class="input" type="text" placeholder="Or type anything, for example black seed oil" value="${esc(s.subjectText)}" data-input="subjectText" style="margin-top:6px">
       </label>
       <label class="field-label">Your hypothesis
         <textarea class="input" rows="3" data-input="hypothesis" placeholder="e.g. ${esc(label)} is good for the lungs">${esc(s.hypothesis)}</textarea>
@@ -74,13 +76,15 @@ function formHtml(c) {
         <label class="toggle">Papers per source
           <select class="select" data-change="perSource">${join([20, 40, 80], (n) => `<option ${s.perSource === n ? 'selected' : ''}>${n}</option>`)}</select></label>
         <label class="toggle">From year <input class="input" type="number" min="1950" max="2100" placeholder="any" value="${esc(s.yearFrom)}" data-input="yearFrom" style="width:100px"></label>
-        <label class="toggle" title="${h && h.ai ? `Uses ${esc(h.model)}` : 'Set ANTHROPIC_API_KEY before starting server.py'}">
+        <label class="toggle" title="${h && h.ai ? `Uses OpenAI ${esc(h.model)}` : 'Set OPENAI_API_KEY before starting server.py'}">
           <input type="checkbox" data-action="useAI" ${s.useAI && h && h.ai ? 'checked' : ''} ${h && h.ai ? '' : 'disabled'}>
-          AI reading and summary ${h && h.ai ? '' : '<span class="note">(off: no API key)</span>'}</label>
+          AI reading and summary ${h && h.ai ? '' : '<span class="note">(off: no OpenAI key)</span>'}</label>
+        ${h && h.ai ? `<button class="btn ghost small" data-action="checkAI">Test the OpenAI key</button>
+          <span class="note" id="ai-check" aria-live="polite">${esc(s.aiCheck || '')}</span>` : ''}
       </div>
     </details>
     <div class="row" style="justify-content:space-between;margin-top:14px">
-      <button class="btn" data-action="run" ${s.loading || noServer ? 'disabled' : ''}>${s.loading ? 'Searching…' : 'Search the research'}</button>
+      <button class="btn" data-action="run" ${s.loading || noServer ? 'disabled' : ''}>${s.loading ? 'Searching' : 'Search the research'}</button>
       ${s.loading ? '<button class="btn ghost" data-action="cancel">Cancel</button>' : ''}
     </div>
     ${noServer ? `<div class="callout" style="margin-top:12px">The research search needs the HerbGrade server. Stop the plain web server and run
@@ -103,12 +107,12 @@ function verdictHtml(r) {
   const tone = VERDICT_TONE[v.key];
   const outcome = r.hypothesis.outcomes.map((o) => o.label).join(', ') || (r.hypothesis.terms.join(', ') || 'any outcome');
   return `<section class="card pad verdict ${tone}">
-    <div class="eyebrow">Verdict on: ${esc(r.hypothesis.text || `research on ${r.subject.label}`)}</div>
+    <p class="sub">Verdict on “${esc(r.hypothesis.text || `research on ${r.subject.label}`)}”</p>
     <h2 class="verdict-label">${esc(v.label)}</h2>
     <div class="row" style="margin:6px 0 12px">
       <span class="badge ${v.confidence === 'moderate' ? 'green' : v.confidence === 'low' ? 'amber' : 'red'}">Confidence: ${esc(v.confidence)}</span>
       <span class="badge">${esc(v.method)}</span>
-      <span class="note">Searched ${esc(r.subject.terms.join(' / '))} × ${esc(outcome)} · ${r.seconds}s</span>
+      <span class="note">Searched ${esc(r.subject.terms.join(' or '))} with ${esc(outcome)} in ${r.seconds} seconds</span>
     </div>
     ${meter(v)}
     <div class="kpis" style="margin-top:16px">
@@ -128,7 +132,7 @@ function pharmHtml(c, r) {
   const outcomes = r.hypothesis.outcomes.map((o) => o.label).join(', ');
   return `<section class="card pad">
     <div class="row" style="justify-content:space-between"><h3>Already in the Mahidol PHARM database</h3>
-      <a class="note" href="${esc(ph.records[0].url)}" target="_blank" rel="noopener">${esc(ph.records[0].heading)} ↗</a></div>
+      <a class="note" href="${esc(ph.records[0].url)}" target="_blank" rel="noopener">Open ${esc(ph.records[0].heading)} in PHARM</a></div>
     <p style="margin:0 0 10px">${ph.healthRefs.toLocaleString()} health references in total${outcomes ? `; <strong>${ph.outcomeRefs.toLocaleString()}</strong> on ${esc(outcomes.toLowerCase())}` : ''}.
       PHARM indexes Thai and international studies the web search may miss.</p>
     ${ph.matched.length ? `<div class="table-wrap"><table style="min-width:420px"><thead><tr><th>Activity</th><th>References</th></tr></thead><tbody>
@@ -139,9 +143,20 @@ function pharmHtml(c, r) {
   </section>`;
 }
 
+function curatedHtml(c, r) {
+  const list = (r.curated || []).map((x) => (c.data.evidenceById && c.data.evidenceById.get(x.id)) || { ...x, recordId: x.id, core: [], atlas: [] });
+  if (!list.length) return '';
+  return `<section class="card pad" style="display:flex;flex-direction:column;gap:12px">
+    <div class="panel-head"><h3>Hand-checked Thai evidence</h3><a class="note" href="#/evidence">Open the Evidence library</a></div>
+    <p class="note">${list.length} record${list.length === 1 ? '' : 's'} from the curated Thai evidence file. They are listed with their limits and do not change the automated verdict above.</p>
+    <div class="ev-list">${join(list.slice(0, 4), (x) => evidenceCard(x, { compact: true, data: c.data }))}</div>
+    ${list.length > 4 ? `<p class="note">${list.length - 4} more in the Evidence library.</p>` : ''}
+  </section>`;
+}
+
 function aiHtml(r) {
   const a = r.ai;
-  if (!a.available) return `<p class="note">Tip: set <code>ANTHROPIC_API_KEY</code> before starting server.py to add an AI reading of the abstracts and a plain-English summary with citations.</p>`;
+  if (!a.available) return `<p class="note">Set <code>OPENAI_API_KEY</code> in <code>.env</code> and restart server.py to add an AI reading of the abstracts and a plain-English summary with citations.</p>`;
   if (a.error) return `<div class="callout">AI summary unavailable (${esc(a.error)}). The verdict uses the keyword rules only.</div>`;
   if (!a.used) return '';
   return `<section class="card pad">
@@ -151,7 +166,7 @@ function aiHtml(r) {
     ${a.keyFindings.length ? `<ul class="findings">${join(a.keyFindings, (f) => `<li>${esc(f.text)} ${join(f.cite, (id) => `<a class="cite" href="#p-${esc(id)}" data-action="jump" data-value="${esc(id)}">${esc(id)}</a>`)}</li>`)}</ul>` : ''}
     ${a.gaps.length ? `<div class="field"><div class="k">Gaps in the evidence</div><ul class="caveats">${join(a.gaps, (g) => `<li>${esc(g)}</li>`)}</ul></div>` : ''}
     ${a.bestNextStudy ? `<div class="field"><div class="k">Study that would settle it</div><p>${esc(a.bestNextStudy)}</p></div>` : ''}
-    <p class="note">Written by ${esc(a.model)} from the abstracts below. Check the cited papers before relying on it.</p>
+    <p class="note">Written by OpenAI ${esc(a.model)} from the abstracts below. Check the cited papers before relying on it.</p>
   </section>`;
 }
 
@@ -183,7 +198,7 @@ function sourcesHtml(r) {
 }
 
 function paperHtml(p) {
-  const meta = [p.authors, p.journal, p.year].filter(Boolean).join(' · ');
+  const meta = [p.authors, p.journal, p.year].filter(Boolean).join(', ');
   return `<article class="paper ${p.onTopic ? '' : 'off'}" id="p-${esc(p.id)}">
     <div class="row" style="gap:6px">
       <span class="badge ${p.human ? 'green' : ''}">${esc(p.designLabel)}</span>
@@ -193,7 +208,7 @@ function paperHtml(p) {
       ${p.onTopic ? '' : '<span class="badge">Background</span>'}
     </div>
     <h4><a href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.title)}</a></h4>
-    <div class="note">${esc(meta)}${p.citedBy ? ` · cited ${p.citedBy}×` : ''} · ${esc(p.sources.join(', '))}${p.openAccess ? ' · open access' : ''}</div>
+    <div class="note">${esc(meta)}.${p.citedBy ? ` Cited ${p.citedBy} times.` : ''} Found in ${esc(p.sources.join(', '))}.${p.openAccess ? ' Open access.' : ''}</div>
     ${p.aiNote ? `<p class="ai-note">${esc(p.aiNote)}</p>` : ''}
     ${p.keySentence ? `<blockquote>${esc(p.keySentence)}</blockquote>` : p.noAbstract ? '<p class="note">No abstract available; classified from the title only.</p>' : ''}
     <details><summary class="note">Why it was classified this way</summary>
@@ -217,7 +232,7 @@ function trialsHtml(r) {
   return `<section class="card pad table-wrap"><h3>Registered human trials (${r.trials.length})</h3>
     <table style="min-width:600px"><thead><tr><th>Trial</th><th>Status</th><th>Type / phase</th><th>Size</th><th>Results</th></tr></thead>
     <tbody>${join(r.trials, (t) => `<tr>
-      <td><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a><div class="note">${esc(t.nct)} · ${esc(t.conditions.join(', '))}</div></td>
+      <td><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a><div class="note">${esc(t.nct)}${t.conditions.length ? `, ${esc(t.conditions.join(', '))}` : ''}</div></td>
       <td>${esc(t.status.replace(/_/g, ' ').toLowerCase())}</td><td>${esc([t.studyType, ...t.phases].filter(Boolean).join(', ').toLowerCase())}</td>
       <td>${t.enrollment ?? ''}</td><td>${t.hasResults ? '<span class="badge green">Posted</span>' : '<span class="note">None</span>'}</td></tr>`)}</tbody></table></section>`;
 }
@@ -227,13 +242,14 @@ function resultsHtml(c) {
   const r = s.result;
   if (s.loading) {
     return `<section class="card pad loading-card"><div class="spinner" aria-hidden="true"></div>
-      <div><strong>Searching ${esc(SOURCES.filter(([k]) => s.sources[k]).map(([, l]) => l).join(', '))}…</strong>
+      <div><strong>Searching ${esc(SOURCES.filter(([k]) => s.sources[k]).map(([, l]) => l).join(', '))}</strong>
       <div class="note">Reading abstracts and classifying each study${s.useAI && s.health && s.health.ai ? ', then asking the AI to review the top papers' : ''}. First searches take 10–40 seconds; repeats are cached.</div></div></section>`;
   }
   if (!r) return '';
   const f = s.filter;
   return `
     ${verdictHtml(r)}
+    ${curatedHtml(c, r)}
     ${pharmHtml(c, r)}
     ${aiHtml(r)}
     <div class="row" style="justify-content:space-between">${sourcesHtml(r)}
@@ -270,6 +286,7 @@ export function render(c) {
   if (c.route.id && c.route.id !== s.routeSubject) {
     // arrived from "Research this herb/plant" or the Opportunity Finder: preselect it (id~area)
     s.routeSubject = c.route.id;
+    const before = subjectLabel(c);
     const [sid, area] = c.route.id.split('~');
     const atlasRec = c.data.atlasById && c.data.atlasById.get(sid);
     if (c.data.plantById.has(sid) || c.data.research_lexicon.subjects[sid]) {
@@ -281,6 +298,9 @@ export function render(c) {
     }
     if (area && c.data.areaLabel && c.data.areaLabel[area]) {
       s.hypothesis = `${subjectLabel(c)} helps ${c.data.areaLabel[area].toLowerCase()}`;
+    } else if (s.hypothesis.startsWith(before)) {
+      // keep the claim, swap in the new subject
+      s.hypothesis = `${subjectLabel(c)}${s.hypothesis.slice(before.length)}`;
     }
     s.result = null;
   }
@@ -289,7 +309,7 @@ export function render(c) {
     getHealth().then((h) => { s.health = h; if (!h.ai) s.useAI = false; c.rerender(); });
   }
   return `
-    <header class="page-head"><h1>Research a hypothesis</h1>
+    <header class="page-head"><h1>Research a hypothesis<span class="th" lang="th">ตรวจสอบสมมติฐานกับงานวิจัยทั่วโลก</span></h1>
       <p>Searches published studies and trial registries for a herb or product, classifies each study (design, direction, how it was taken),
       and weighs them into a verdict on your hypothesis.</p></header>
     ${formHtml(c)}
@@ -342,6 +362,14 @@ async function run(c) {
 
 export const actions = {
   run: (el, c) => run(c),
+  checkAI: async (el, c) => {
+    const out = document.getElementById('ai-check');
+    if (out) out.textContent = 'Checking the key';
+    const r = await checkAI();
+    rs(c).aiCheck = r.ok ? `Working: ${r.model} answered.` : `Not working: ${r.error || 'no answer'}. Check OPENAI_API_KEY and OPENAI_MODEL in .env.`;
+    const el2 = document.getElementById('ai-check');
+    if (el2) el2.textContent = rs(c).aiCheck;
+  },
   cancel: () => { if (controller) controller.abort(); },
   example: (el, c) => { rs(c).hypothesis = `${subjectLabel(c)} ${el.dataset.value}`; c.rerender(); },
   toggleAdvanced: (el, c, e) => { e.preventDefault(); rs(c).showAdvanced = !rs(c).showAdvanced; c.rerender(); },

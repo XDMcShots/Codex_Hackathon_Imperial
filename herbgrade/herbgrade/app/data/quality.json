@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T15:21:31+00:00",
+ "generatedAt": "2026-11-28T15:58:31+00:00",
  "files": {
   "plants": {
    "rows": 70
@@ -64,7 +64,7 @@
  "plants": {
   "linkedToDishes": 33,
   "notLinked": 37,
-  "withMarker": 36,
+  "withMarker": 37,
   "withAntiviral": 17,
   "withAntiInflammatoryAssay": 48,
   "antibacterialAllFour": 14,
@@ -329,5 +329,50 @@
     "persicaria-odorata"
    ]
   }
+ },
+ "evidence": {
+  "records": 107,
+  "byType": {
+   "source_catalog": 21,
+   "herb_record": 31,
+   "dataset_note": 1,
+   "clinical_trial": 3,
+   "product_formula": 6,
+   "analytical_chemistry": 8,
+   "bioactivity_evidence": 11,
+   "interaction_evidence": 25,
+   "research_gap": 1
+  },
+  "byTier": {
+   "Source or database": 21,
+   "Official standard or listing": 2,
+   "Evidence synthesis": 29,
+   "Animal study": 3,
+   "Evidence gap": 3,
+   "Traditional use": 5,
+   "Other": 2,
+   "Human controlled study": 5,
+   "Human randomised trial": 8,
+   "Analytical chemistry": 11,
+   "Lab study": 14,
+   "Systematic review": 3,
+   "Clinical guidance": 1
+  },
+  "humanRecords": 14,
+  "linkedToCore": 24,
+  "mentionsCore": 7,
+  "linkedToAtlas": 51,
+  "coreHerbsWithEvidence": 13,
+  "atlasPlantsWithEvidence": 51,
+  "interactions": 26,
+  "drugsOrAgents": 22,
+  "accessDates": [
+   "2026-11-28"
+  ],
+  "unlinkedHerbRecords": [
+   "HERB-014",
+   "HERB-015",
+   "HERB-016"
+  ]
  }
 }

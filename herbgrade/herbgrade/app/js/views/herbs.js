@@ -1,8 +1,10 @@
 // Herb Explorer: all 70 plants with their compounds, lab evidence and linked dishes.
 import { esc, join, chip, options, SOURCE_LABEL, isInferred, plantName } from '../lib/dom.js';
 import { evidenceScore, dishCount } from '../lib/scoring.js';
+import { fingerprintSVG, fingerprintLabels, fingerprintSummary } from '../lib/fingerprint.js';
+import { curatedPanel } from '../lib/evidence.js';
 
-export const title = 'Herb Explorer';
+export const title = 'Core herbs';
 
 const FILTERS = [
   ['all', 'All'],
@@ -48,8 +50,9 @@ function listHtml(c) {
   return `<div class="count">${list.length} of ${c.data.plants.length} plants</div>
     <div class="scroll-list">${join(list, (p) => `
       <a class="item ${p.id === selected ? 'on' : ''}" href="#/herbs/${esc(p.id)}">
-        <span><span class="t">${esc(plantName(p))}</span><span class="s">${esc(p.thai)} · ${esc(p.binomial)}</span></span>
+        <span><span class="t">${esc(plantName(p))}</span><span class="s"><span lang="th">${esc(p.thai)}</span>, <i>${esc(p.binomial)}</i></span></span>
         <span class="score" title="Evidence score out of 7">${evidenceScore(p)}/7</span>
+        ${p.pharm ? fingerprintSVG(p.pharm.areaRefs, { w: 300, h: 22, baseline: false, label: `Research fingerprint for ${plantName(p)}` }) : ''}
       </a>`) || '<p class="note">No plants match.</p>'}</div>`;
 }
 
@@ -78,11 +81,11 @@ function dishesHtml(p, { data, state }) {
 function pharmHtml(p, c) {
   const ph = p.pharm;
   if (!ph) return `<div class="field"><div class="k">Mahidol PHARM database</div><p class="note">Not found in PHARM under this Latin name or a known synonym.</p></div>`;
-  const top = Object.entries(ph.areaRefs).slice(0, 6);
+  const top = Object.entries(ph.areaRefs).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const max = top.length ? top[0][1] : 1;
   return `<div class="field"><div class="row" style="justify-content:space-between">
       <div class="k">Mahidol PHARM database: ${ph.healthRefs.toLocaleString()} health references, ${ph.activityCount} activities</div>
-      <a class="note" href="#/atlas/pharm-${esc(ph.records[0])}">Open in Plant Atlas →</a></div>
+      <a class="note" href="#/atlas/pharm-${esc(ph.records[0])}">Open in the plant atlas</a></div>
     <div class="hbars">${join(top, ([k, v]) => `<div class="hbar-row static"><span class="hbar-label">${esc(c.data.areaLabel[k] || k)}</span>
       <span class="hbar-track"><span class="hbar" style="width:${(100 * v) / max}%"></span></span><span class="hbar-val">${v}</span></div>`)}</div>
     ${ph.safetySevere.length ? `<p class="note" style="margin-top:6px">Safety topics studied: ${esc(ph.safetySevere.map((s) => s.toLowerCase()).join(', '))}.</p>` : ''}
@@ -95,16 +98,22 @@ function detailHtml(c) {
   const e = p.evidence;
   const s = c.state.herbs;
   return `<article class="card detail">
-    <div>
-      <div class="eyebrow">${esc(p.thai)} · ${esc(p.local)} · ${esc(p.family)}</div>
-      <h2>${esc(plantName(p))} <span class="latin" style="font-family:Inter;font-size:15px;font-weight:400">${esc(p.botanical)}</span></h2>
-      <div class="row" style="margin-top:8px">
+    <div class="detail-head">
+      <h2>${esc(plantName(p))}<span class="latin">${esc(p.botanical)}</span></h2>
+      <p class="sub"><span lang="th">${esc(p.thai)}</span>, known locally as ${esc(p.local)}. ${esc(p.family)} family.</p>
+      <div class="row" style="margin-top:4px">
         ${p.hero ? '<span class="badge green">Hero herb</span>' : ''}
         ${p.marker ? `<span class="badge amber">Marker: ${esc(p.marker)}</span>` : '<span class="badge">No single marker yet</span>'}
         <span class="badge">${e.referenceCount} references</span>
+        ${p.curated && p.curated.human ? `<span class="badge green">${p.curated.human} human ${p.curated.human === 1 ? 'study' : 'studies'} on file</span>` : ''}
+        ${p.curated && p.curated.interactions ? `<span class="badge amber">${p.curated.interactions} drug ${p.curated.interactions === 1 ? 'interaction' : 'interactions'}</span>` : ''}
         <a class="btn small" href="#/research/${esc(p.id)}" style="margin-left:auto">Research this herb</a>
       </div>
     </div>
+    ${p.pharm ? `<div class="detail-fp">
+      <div class="row" style="justify-content:space-between"><span class="note">Research fingerprint, PHARM references by health area</span><span class="note">${esc(fingerprintSummary(p.pharm.areaRefs, c.data.areaLabel))}</span></div>
+      ${fingerprintSVG(p.pharm.areaRefs, { w: 600, h: 70 })}
+      ${fingerprintLabels(p.pharm.areaRefs)}</div>` : ''}
     <div class="stats">
       <div class="stat"><div class="k">Antibacterial</div><div class="v">${e.antibacterialPositive}/4 strains</div>${strainsHtml(p)}</div>
       <div class="stat"><div class="k">Antiviral data</div>
@@ -117,7 +126,7 @@ function detailHtml(c) {
     ${field('Phytochemicals', p.phytochemicals)}
     ${field('Pharmacological properties', p.pharmacology)}
     ${field('Ethnomedicinal uses', p.ethnomedicinalUses)}
-    ${field('Food preparation', p.foodPreparation ? `${p.foodPreparation}${p.partUsedAsFood ? ` · Part eaten: ${p.partUsedAsFood}` : ''}` : null)}
+    ${field('Food preparation', p.foodPreparation ? `${p.foodPreparation}${p.partUsedAsFood ? `. Part eaten: ${p.partUsedAsFood}` : ''}` : null)}
     <div class="field">
       <div class="row" style="justify-content:space-between">
         <div class="k">In ${dishCount(p, s.inferred)} of ${c.data.dishes.length} dishes</div>
@@ -126,6 +135,7 @@ function detailHtml(c) {
       ${dishesHtml(p, c)}
     </div>
     ${pharmHtml(p, c)}
+    ${curatedPanel(c.data, { core: p.id, atlas: p.pharm ? `pharm-${p.pharm.records[0]}` : null })}
     ${p.references.length ? `<details><summary class="note">References (${p.references.length})</summary><ul class="refs">${join(p.references, (r) => `<li>${esc(r)}</li>`)}</ul></details>` : ''}
     <p class="note">Lab and animal evidence as recorded in thai_food_plants_database.csv. Not clinical proof.</p>
   </article>`;
@@ -134,12 +144,12 @@ function detailHtml(c) {
 export function render(c) {
   const s = c.state.herbs;
   return `
-    <header class="page-head"><h1>Herb Explorer</h1>
+    <header class="page-head"><h1>Core herbs<span class="th" lang="th">สมุนไพรหลัก ${c.data.plants.length} ชนิด</span></h1>
       <p>All ${c.data.plants.length} plants from the plants file, with compounds, lab evidence and the dishes they appear in.</p></header>
     <div class="row">${join(FILTERS, ([v, l]) => chip(l, s.filter === v, 'filter', v))}</div>
     <div class="split">
       <div class="list-col">
-        <input class="input" type="search" placeholder="Search name, Thai name, compound, use…" value="${esc(s.q)}" data-input="q" aria-label="Search plants">
+        <input class="input" type="search" placeholder="Search a name, Thai name, compound or use" value="${esc(s.q)}" data-input="q" aria-label="Search plants">
         <div class="row">
           <select class="select" data-change="family" aria-label="Family"><option value="">All families</option>${options(c.data.families.map((f) => [f, f]), s.family)}</select>
           <select class="select" data-change="sort" aria-label="Sort">${options(SORTS, s.sort)}</select>

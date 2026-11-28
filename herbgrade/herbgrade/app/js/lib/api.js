@@ -22,3 +22,13 @@ export async function runResearch(params, signal) {
   if (!res.ok) throw new Error(body.error || `Server returned ${res.status}`);
   return body;
 }
+
+/** One tiny OpenAI call through the server, to confirm the key and model work. */
+export async function checkAI() {
+  try {
+    const res = await fetch('/api/ai/check');
+    return await res.json();
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+}

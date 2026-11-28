@@ -8,10 +8,12 @@ API
     GET  /api/health                  {"ok": true, "ai": bool, "sources": [...]}
     POST /api/research                body: {"subject", "hypothesis", "sources"?, "perSource"?, "yearFrom"?, "useAI"?}
     GET  /api/research?subject=..&hypothesis=..   same, for quick tests in a browser
+    GET  /api/ai/check                {"ok": bool, "model", "error"?}: one tiny OpenAI call to test the key
 
-Environment
-    ANTHROPIC_API_KEY        optional: enables AI reading and summaries
-    HERBGRADE_LLM_MODEL      optional: model id (default claude-sonnet-5-5)
+Environment (or put them in a .env file next to this script; see .env.example)
+    OPENAI_API_KEY           optional: enables AI reading and summaries (OpenAI API)
+    OPENAI_MODEL             optional: model id (default gpt-6.2-sol)
+    OPENAI_BASE_URL          optional: OpenAI-compatible endpoint (default https://api.openai.com/v1)
     NCBI_API_KEY             optional: raises PubMed's rate limit
     HERBGRADE_CONTACT_EMAIL  optional: sent to PubMed/OpenAlex as polite-pool contact
 """
@@ -19,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import traceback
 import urllib.parse
@@ -28,6 +31,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+
+
+def load_dotenv(path: Path) -> list[str]:
+    """Read KEY=VALUE lines from .env into the environment (existing variables win)."""
+    loaded = []
+    if not path.exists():
+        return loaded
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = key.strip().removeprefix("export ").strip()
+        value = value.strip()
+        if value[:1] in "\"'" and value.count(value[0]) >= 2:
+            value = value[1:value.index(value[0], 1)]  # quoted: keep everything inside the quotes
+        else:
+            value = value.split(" #")[0].split("\t#")[0].strip()  # unquoted: drop an inline comment
+        if key and key not in os.environ:
+            os.environ[key] = value
+            loaded.append(key)
+    return loaded
+
+
+LOADED_FROM_DOTENV = load_dotenv(ROOT / ".env")
 
 from research import llm  # noqa: E402
 from research.pipeline import run_research  # noqa: E402
@@ -86,11 +114,16 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):  # noqa: N802
         url = urllib.parse.urlparse(self.path)
         if url.path == "/api/health":
-            return self._json(200, {"ok": True, "ai": llm.available(), "model": llm._model() if llm.available() else None,
+            return self._json(200, {"ok": True, "ai": llm.available(), "provider": "OpenAI" if llm.available() else None,
+                                    "model": llm._model() if llm.available() else None,
                                     "sources": [*PAPER_SOURCES, "trials"]})
         if url.path == "/api/research":
             params = {k: v[0] for k, v in urllib.parse.parse_qs(url.query).items()}
             return self._research(params)
+        if url.path == "/api/ai/check":
+            from research.cache import NullCache
+            from research.http import Http
+            return self._json(200, llm.check(RUN_EXTRA.get("http") or Http(NullCache())))
         if url.path.startswith("/api/"):
             return self._json(404, {"error": "Unknown endpoint"})
         return super().do_GET()
@@ -128,7 +161,9 @@ def main() -> None:
         sys.exit(1)
     handler = partial(Handler, directory=str(ROOT / "app"))
     httpd = ThreadingHTTPServer((args.host, args.port), handler)
-    print(f"HerbGrade on http://{args.host}:{args.port}  (AI reading: {'on' if llm.available() else 'off, set ANTHROPIC_API_KEY to enable'})")
+    if LOADED_FROM_DOTENV:
+        print(f"Loaded {', '.join(LOADED_FROM_DOTENV)} from .env")
+    print(f"HerbGrade on http://{args.host}:{args.port}  (AI reading: {f'on, OpenAI {llm._model()}' if llm.available() else 'off, set OPENAI_API_KEY to enable'})")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

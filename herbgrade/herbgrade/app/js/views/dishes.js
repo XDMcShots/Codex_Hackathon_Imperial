@@ -25,7 +25,7 @@ function listHtml(c) {
   return `<div class="count">${list.length} of ${c.data.dishes.length} dishes</div>
     <div class="scroll-list">${join(list, (d) => `
       <a class="item ${d.id === c.route.id ? 'on' : ''}" href="#/dishes/${esc(d.id)}">
-        <span><span class="t">${esc(d.name)}</span><span class="s">${esc(d.thai)} · ${esc(d.course)} · ${esc(d.region)}</span></span>
+        <span><span class="t">${esc(d.name)}</span><span class="s"><span lang="th">${esc(d.thai)}</span>, ${esc(d.course.toLowerCase())}, ${esc(d.region)}</span></span>
         <span class="badge ${d.plants.length ? 'green' : ''}" title="Linked herbs">${d.plants.length} ${d.plants.length === 1 ? 'herb' : 'herbs'}</span>
       </a>`) || '<p class="note">No dishes match.</p>'}</div>`;
 }
@@ -35,9 +35,9 @@ function detailHtml(c) {
   const prov = d.provenance.filledFields;
   const sorted = [...d.plants].sort((a, b) => Number(isInferred(a.source)) - Number(isInferred(b.source)));
   return `<article class="card detail">
-    <div>
-      <div class="eyebrow">${esc(d.course)} · ${esc(d.province)} · ${esc(d.region)}${d.regionRaw !== d.region ? ` (listed as "${esc(d.regionRaw)}")` : ''}</div>
-      <h2>${esc(d.name)} <span class="latin" style="font-family:Inter;font-size:18px;font-style:normal">${esc(d.thai)}</span></h2>
+    <div class="detail-head">
+      <h2>${esc(d.name)}<span class="latin" lang="th" style="font-style:normal">${esc(d.thai)}</span></h2>
+      <p class="sub">A ${esc(d.course.toLowerCase())} from ${esc(d.province)}, ${esc(d.region)}${d.regionRaw !== d.region ? ` (listed as "${esc(d.regionRaw)}")` : ''}.</p>
     </div>
     <div class="field"><div class="k">Ingredients</div>
       <div class="links">${join(d.ingredients, (i) => `<span class="link-chip">${esc(i)}</span>`)}</div></div>
@@ -61,7 +61,7 @@ function detailHtml(c) {
 export function render(c) {
   const s = c.state.dishes;
   return `
-    <header class="page-head"><h1>Dishes</h1>
+    <header class="page-head"><h1>Dishes<span class="th" lang="th">อาหารไทยและสมุนไพรในจาน</span></h1>
       <p>All ${c.data.dishes.length} dishes from the cleaned dish table, linked to the plants they use. Inferred links come from curry pastes and typical recipes.</p></header>
     <div class="row">${join(LINK_FILTERS, ([v, l]) => chip(l, s.linked === v, 'linked', v))}</div>
     <div class="split">

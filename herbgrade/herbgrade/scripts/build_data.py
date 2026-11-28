@@ -335,6 +335,7 @@ def build(write_pharm: bool = False) -> dict:
 
     # PHARM database (Mahidol University): plant atlas + research profile for the core plants
     pharm_quality = None
+    ph = {"atlas": []}
     import build_pharm
     if build_pharm.PROFILES.exists():
         ph = build_pharm.build_atlas(plants, write=write_pharm)
@@ -344,9 +345,35 @@ def build(write_pharm: bool = False) -> dict:
     else:
         print("  note: data/raw/pharm_profiles.jsonl not found; skipping the PHARM atlas", file=sys.stderr)
 
+    # Curated Thai traditional medicine evidence index: trials, formulas, marker chemistry, interactions
+    evidence_quality = None
+    import build_evidence
+    if build_evidence.RAW.exists():
+        atlas_plants = ph["atlas"] if build_pharm.PROFILES.exists() else []
+        ev = build_evidence.build_evidence(plants, atlas_plants, write=write_pharm)
+        by_id = {r["id"]: r for r in ev["records"]}
+        for p in plants:
+            refs = ev["byCore"].get(p["id"], [])
+            subject = [by_id[x["id"]] for x in refs if x["role"] == "subject"]
+            p["curated"] = {
+                "records": len(refs),
+                "subject": len(subject),
+                "human": sum(1 for r in subject if r["human"]),
+                "interactions": sum(1 for r in subject if r["recordType"] == "interaction_evidence"),
+                "markerEvidence": ev["markers"].get(p["id"], []),
+            } if refs else None
+            # A published assay method gives a herb without a configured marker its marker
+            if not p["marker"] and ev["markers"].get(p["id"]):
+                first = ev["markers"][p["id"]][0]
+                items = [x.strip() for x in first["markers"].split(";") if x.strip() and "artifact" not in x.lower()]
+                p["marker"] = " / ".join(items[:2])
+                p["markerSource"] = first["record"]
+        evidence_quality = ev["quality"]
+
     copy_identical = COPY_CSV.exists() and sha256(COPY_CSV) == sha256(DISHES_CSV)
     quality = build_quality(dishes, draft_rows, plants, links, unknown, copy_identical)
     quality["pharm"] = pharm_quality
+    quality["evidence"] = evidence_quality
     return {
         "plants": plants,
         "dishes": dishes,

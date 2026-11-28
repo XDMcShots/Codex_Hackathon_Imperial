@@ -2,7 +2,7 @@
 import { esc, join, chip, options, plantName } from '../lib/dom.js';
 import { rankMarkets } from '../lib/markets.js';
 
-export const title = 'Market Matcher';
+export const title = 'Markets';
 
 const BADGE = { Strong: 'green', Possible: 'amber', 'Check first': 'red', Later: '' };
 
@@ -26,7 +26,7 @@ export function render(c) {
   const others = c.data.plants.filter((p) => !p.hero).sort((a, b) => plantName(a).localeCompare(plantName(b)));
   const isHero = heroes.some((p) => p.id === s.herb);
   return `
-    <header class="page-head"><h1>Market Matcher</h1>
+    <header class="page-head"><h1>Markets<span class="th" lang="th">ตลาดที่เหมาะกับผลิตภัณฑ์</span></h1>
       <p>Choose a herb and a product form. Rules live in config/markets.json: edit them as regulatory advice comes in.</p></header>
     <div class="row">
       ${join(heroes, (p) => chip(plantName(p), s.herb === p.id, 'herb', p.id))}

@@ -46,6 +46,15 @@
     150,
     300
    ]
+  },
+  "zingiber-cassumunar": {
+   "product": "Plai balm",
+   "code": "CD",
+   "bands": [
+    500,
+    1500,
+    3000
+   ]
   }
  }
 }

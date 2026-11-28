@@ -2,7 +2,7 @@
 and how was the subject given (eaten, applied, inhaled, lab only)?
 
 Rules are transparent on purpose: each decision records the words that triggered it, which the
-app shows under "why". With an Anthropic API key, research/llm.py can re-read the top papers and
+app shows under "why". With an OpenAI API key, research/llm.py can re-read the top papers and
 override these heuristics.
 """
 from __future__ import annotations

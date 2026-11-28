@@ -10,6 +10,25 @@ function countTable(obj, head) {
     <tbody>${join(Object.entries(obj).sort((a, b) => b[1] - a[1]), ([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`)}</tbody></table>`;
 }
 
+function evidenceQualityHtml(data) {
+  const ev = data.evidence;
+  if (!ev) return '';
+  const q = ev.quality;
+  return `<section class="card pad">
+    <h3>Curated Thai evidence file</h3>
+    <p class="note" style="margin-bottom:12px">thai_traditional_medicine_herb_evidence.csv, accessed ${esc(q.accessDates.join(', '))}. ${esc(ev.note)}.</p>
+    <div class="kpis">
+      <div class="kpi-sm"><b>${q.records}</b> records</div>
+      <div class="kpi-sm"><b>${q.humanRecords}</b> in people</div>
+      <div class="kpi-sm"><b>${q.interactions}</b> interactions</div>
+      <div class="kpi-sm"><b>${q.coreHerbsWithEvidence}</b> of 70 core herbs covered</div>
+      <div class="kpi-sm"><b>${q.atlasPlantsWithEvidence}</b> atlas plants covered</div>
+    </div>
+    <div class="row" style="margin-top:12px">${join(Object.entries(q.byTier).sort((a, b) => b[1] - a[1]), ([k, v]) => `<span class="badge">${esc(k)}: ${v}</span>`)}</div>
+    ${q.unlinkedHerbRecords.length ? `<p class="note" style="margin-top:10px">Herb records not matched to any plant: ${join(q.unlinkedHerbRecords, (id) => `<a href="#/evidence/${esc(id)}">${esc(id)}</a>`).replace(/<\/a><a/g, '</a>, <a')}. Add a synonym in scripts/build_evidence.py to link them.</p>` : ''}
+  </section>`;
+}
+
 function pharmHtml(data) {
   const p = data.pharm_quality;
   if (!p) return '';
@@ -48,7 +67,7 @@ export function render({ data }) {
   const q = data.quality;
   const f = q.files;
   return `
-    <header class="page-head"><h1>Data quality</h1>
+    <header class="page-head"><h1>Data quality<span class="th" lang="th">คุณภาพข้อมูล</span></h1>
       <p>What scripts/build_data.py and scripts/build_pharm.py found in the source files. Built ${esc(new Date(q.generatedAt).toLocaleString())}.</p></header>
 
     <div class="kpis">
@@ -91,6 +110,7 @@ export function render({ data }) {
     </div>
 
     ${pharmHtml(data)}
+    ${evidenceQualityHtml(data)}
 
     <div class="split">
       <section class="card pad table-wrap" style="flex:1 1 280px"><h3>Regions as listed</h3>${countTable(q.dishes.regionLabelsRaw, 'Raw label')}</section>

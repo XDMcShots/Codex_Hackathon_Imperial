@@ -1,6 +1,6 @@
 // Loads the JSON built by scripts/build_data.py and adds lookup maps.
 
-const FILES = ['plants', 'dishes', 'quality', 'markets', 'grading', 'research_lexicon', 'atlas', 'pharm_quality'];
+const FILES = ['plants', 'dishes', 'quality', 'markets', 'grading', 'research_lexicon', 'atlas', 'pharm_quality', 'evidence'];
 
 export async function loadData(base = 'data') {
   const entries = await Promise.all(FILES.map(async (name) => {
@@ -18,6 +18,7 @@ export async function loadData(base = 'data') {
   data.atlasById = new Map(data.atlas.plants.map((r) => [r.id, r]));
   data.atlasFamilies = [...new Set(data.atlas.plants.map((r) => r.family))].sort();
   data.areaLabel = Object.fromEntries(data.atlas.areas.map((a) => [a.id, a.label]));
+  data.evidenceById = new Map(data.evidence.records.map((r) => [r.id, r]));
   return data;
 }
 

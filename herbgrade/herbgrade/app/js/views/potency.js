@@ -2,7 +2,7 @@
 import { esc, join, chip, plantName } from '../lib/dom.js';
 import { rankPlants, UNKNOWN_SUPPLY } from '../lib/scoring.js';
 
-export const title = 'Potency Index';
+export const title = 'Potency index';
 
 const WEIGHTS = [['evidence', 'Evidence'], ['heritage', 'Heritage'], ['marker', 'Measurable marker'], ['supply', 'Supply'], ['depth', 'Research depth']];
 const FILTERS = [['all', 'All plants'], ['hero', 'Hero herbs'], ['marker', 'With a marker']];
@@ -30,10 +30,10 @@ function tableHtml({ data, state }) {
 export function render(c) {
   const s = c.state.potency;
   return `
-    <header class="page-head"><h1>Potency Index</h1>
+    <header class="page-head"><h1>Potency index<span class="th" lang="th">ดัชนีศักยภาพสมุนไพร</span></h1>
       <p>Which herbs are worth a manuka-style grade? Each plant scores on evidence, kitchen heritage, a measurable marker and supply. Move the weights to re-rank.</p></header>
     <div class="card weights">${join(WEIGHTS, ([k, label]) => `
-      <label><span>${label} · <strong id="w-${k}">${s.weights[k]}</strong></span>
+      <label><span>${label}: <strong id="w-${k}">${s.weights[k]}</strong></span>
         <input type="range" min="0" max="60" step="5" value="${s.weights[k]}" data-input="weight" data-key="${k}"></label>`)}
     </div>
     <div class="row" style="justify-content:space-between">

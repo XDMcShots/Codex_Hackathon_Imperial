@@ -21,6 +21,30 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CACHE = ROOT / ".cache" / "research.sqlite"
 MAX_OUTCOME_TERMS = 10
 PHARM_DIR = ROOT / "app" / "data" / "pharm"
+EVIDENCE_FILE = ROOT / "app" / "data" / "evidence.json"
+_evidence_cache: dict = {}
+
+
+def curated_evidence(subject_id: str, pharm_records: list[str], path: Path = EVIDENCE_FILE) -> list[dict]:
+    """Records from the curated Thai evidence index that are ABOUT this subject, strongest first."""
+    if not path.exists():
+        return []
+    key = str(path)
+    if key not in _evidence_cache:
+        _evidence_cache[key] = json.loads(path.read_text(encoding="utf-8"))
+    ev = _evidence_cache[key]
+    ids = [x["id"] for x in ev["byCore"].get(subject_id, []) if x["role"] == "subject"]
+    for rid in pharm_records:
+        ids += [x["id"] for x in ev["byAtlas"].get(f"pharm-{rid}", []) if x["role"] == "subject"]
+    order = ["human-rct", "human-controlled", "review", "clinical-guidance", "synthesis", "animal", "in-vitro",
+             "analytical", "traditional", "official", "gap", "catalogue", "other"]
+    by_id = {r["id"]: r for r in ev["records"]}
+    recs = [by_id[i] for i in dict.fromkeys(ids) if i in by_id]
+    recs.sort(key=lambda r: order.index(r["tier"]) if r["tier"] in order else 99)
+    keep = ("id", "recordType", "typeLabel", "tier", "tierLabel", "human", "title", "studyOrDataType", "populationOrModel",
+            "keyFindingOrCoverage", "limitationsOrInterpretation", "evidenceLevel", "sourceTitle", "sourceUrls",
+            "doiOrIdentifier", "interactingAgentB", "interactionDirection", "interactionStatus", "clinicalTrialIdStatus")
+    return [{k: r[k] for k in keep if k in r} for r in recs]
 
 
 def pharm_prior(record_ids: list[str], outcome_ids: list[str], shard_dir: Path = PHARM_DIR) -> dict | None:
@@ -184,11 +208,13 @@ def run_research(subject: str, hypothesis: str = "", sources: list[str] | None =
             ai["error"] = str(e)[:300]
 
     prior = pharm_prior(subj.pharm_records, [o["id"] for o in hyp.outcomes]) if subj.pharm_records else None
+    curated = curated_evidence(subj.id, subj.pharm_records)
 
     return {
         "subject": {"id": subj.id, "label": subj.label, "terms": subj.terms, "markers": subj.markers,
                     "source": subj.source, "usedMarkerFallback": used_marker},
         "pharm": prior,
+        "curated": curated,
         "hypothesis": {"text": hypothesis, "claim": hyp.claim, "terms": outcome_terms,
                        "outcomes": [{"id": o["id"], "label": o["label"]} for o in hyp.outcomes]},
         "options": {"sources": sources, "perSource": per_source, "yearFrom": year_from},

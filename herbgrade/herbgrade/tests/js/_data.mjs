@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const load = (n) => JSON.parse(readFileSync(new URL(`../../app/data/${n}.json`, import.meta.url)));
 
 export function loadTestData() {
-  const data = Object.fromEntries(['plants', 'dishes', 'quality', 'markets', 'grading', 'research_lexicon', 'atlas', 'pharm_quality']
+  const data = Object.fromEntries(['plants', 'dishes', 'quality', 'markets', 'grading', 'research_lexicon', 'atlas', 'pharm_quality', 'evidence']
     .map((n) => [n, load(n)]));
   data.plantById = new Map(data.plants.map((p) => [p.id, p]));
   data.dishById = new Map(data.dishes.map((d) => [d.id, d]));
@@ -14,5 +14,6 @@ export function loadTestData() {
   data.atlasById = new Map(data.atlas.plants.map((r) => [r.id, r]));
   data.atlasFamilies = [...new Set(data.atlas.plants.map((r) => r.family))].sort();
   data.areaLabel = Object.fromEntries(data.atlas.areas.map((a) => [a.id, a.label]));
+  data.evidenceById = new Map(data.evidence.records.map((r) => [r.id, r]));
   return data;
 }

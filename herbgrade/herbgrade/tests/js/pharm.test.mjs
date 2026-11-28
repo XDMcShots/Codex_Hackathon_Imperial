@@ -98,6 +98,6 @@ test('opportunity finder renders for every area', () => {
   for (const a of data.atlas.areas) {
     const s = state(); s.opportunity.area = a.id;
     const html = opportunity.render(ctx('opportunity', null, s));
-    assert.ok(html.includes('Opportunity Finder'));
+    assert.ok(html.includes('next manuka'));
   }
 });

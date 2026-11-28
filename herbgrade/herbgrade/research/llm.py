@@ -1,4 +1,4 @@
-"""Optional AI reading with Claude. Used only when ANTHROPIC_API_KEY is set.
+"""Optional AI reading with the OpenAI API. Used only when OPENAI_API_KEY is set.
 
 Two calls:
   1. review_papers: re-classifies the top abstracts (design, direction, route) more accurately
@@ -7,6 +7,12 @@ Two calls:
      Citations are checked against the paper ids sent; unknown ids are dropped.
 
 The rule-based verdict is always computed too, so the app works without a key.
+
+Environment
+  OPENAI_API_KEY    required to switch the AI layer on
+  OPENAI_MODEL      model id (default gpt-6.2-sol; gpt-6-luna is cheaper, gpt-6.2-astra stronger)
+  OPENAI_BASE_URL   optional, for an OpenAI-compatible endpoint or proxy (default https://api.openai.com/v1)
+  OPENAI_ORG_ID / OPENAI_PROJECT_ID   optional, sent as OpenAI-Organization / OpenAI-Project headers
 """
 from __future__ import annotations
 
@@ -14,33 +20,82 @@ import json
 import os
 import re
 
-API_URL = "https://api.anthropic.com/v1/messages"
-DEFAULT_MODEL = "claude-sonnet-5-5"
+from .http import FetchError
+
+DEFAULT_BASE_URL = "https://api.openai.com/v1"
+DEFAULT_MODEL = "gpt-6.2-sol"
 MAX_ABSTRACT_CHARS = 1400
 
 SYSTEM = (
     "You are a careful evidence reviewer for herbal and natural products. You read study abstracts "
     "and judge what they show about a specific hypothesis. Be strict: lab and animal findings are not "
     "evidence in humans; topical use is not oral use; a narrative review is not new evidence. Use only "
-    "the abstracts provided. Reply with JSON only, no prose around it."
+    "the abstracts provided. Reply with a single JSON object only, no prose around it."
 )
 
 
 def available() -> bool:
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return bool(os.environ.get("OPENAI_API_KEY"))
 
 
 def _model() -> str:
-    return os.environ.get("HERBGRADE_LLM_MODEL", DEFAULT_MODEL)
+    # HERBGRADE_LLM_MODEL still works as an override for older setups
+    return os.environ.get("OPENAI_MODEL") or os.environ.get("HERBGRADE_LLM_MODEL") or DEFAULT_MODEL
+
+
+def _endpoint() -> str:
+    base = (os.environ.get("OPENAI_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+    return f"{base}/chat/completions"
+
+
+def _headers() -> dict:
+    h = {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}
+    if os.environ.get("OPENAI_ORG_ID"):
+        h["OpenAI-Organization"] = os.environ["OPENAI_ORG_ID"]
+    if os.environ.get("OPENAI_PROJECT_ID"):
+        h["OpenAI-Project"] = os.environ["OPENAI_PROJECT_ID"]
+    return h
 
 
 def _call(http, prompt: str, max_tokens: int = 4000) -> dict:
-    res = http.post_json(API_URL, {
-        "model": _model(), "max_tokens": max_tokens, "system": SYSTEM,
-        "messages": [{"role": "user", "content": prompt}],
-    }, headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"})
-    text = "".join(block.get("text", "") for block in res.get("content", []) if block.get("type") == "text")
-    return parse_json(text)
+    """One Chat Completions call that must return a JSON object.
+
+    Asks for JSON mode (response_format json_object). If the endpoint or model rejects that
+    parameter, retries once without it; parse_json still extracts the object from plain text.
+    """
+    payload = {
+        "model": _model(),
+        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
+        "max_completion_tokens": max_tokens,
+        "response_format": {"type": "json_object"},
+    }
+    try:
+        res = http.post_json(_endpoint(), payload, headers=_headers())
+    except FetchError as e:
+        if "response_format" not in str(e) and "json_object" not in str(e):
+            raise
+        payload.pop("response_format")
+        res = http.post_json(_endpoint(), payload, headers=_headers())
+    choices = res.get("choices") or []
+    if not choices:
+        raise ValueError(f"OpenAI reply had no choices: {str(res)[:200]}")
+    msg = choices[0].get("message") or {}
+    if msg.get("refusal"):
+        raise ValueError(f"Model declined: {msg['refusal'][:200]}")
+    if choices[0].get("finish_reason") == "length":
+        raise ValueError("Reply was cut off (max tokens reached); try fewer papers or a larger limit")
+    return parse_json(msg.get("content") or "")
+
+
+def check(http) -> dict:
+    """Tiny round trip to confirm the key, model and endpoint work. Costs a few tokens."""
+    if not available():
+        return {"ok": False, "error": "OPENAI_API_KEY is not set"}
+    try:
+        data = _call(http, 'Reply with exactly this JSON: {"ok": true}', max_tokens=50)
+        return {"ok": bool(data.get("ok")), "model": _model(), "endpoint": _endpoint()}
+    except Exception as e:  # report, never raise
+        return {"ok": False, "model": _model(), "endpoint": _endpoint(), "error": str(e)[:300]}
 
 
 def parse_json(text: str) -> dict:

@@ -250,28 +250,63 @@ class LlmTests(unittest.TestCase):
 
     def test_ai_overrides_and_citation_check(self):
         http = FakeHttp()
+        def chat(obj):  # OpenAI Chat Completions response shape
+            return {"choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": json.dumps(obj)}}]}
+        sent = []
         replies = iter([
-            {"content": [{"type": "text", "text": json.dumps({"papers": [
+            chat({"papers": [
                 {"id": "PMID:90000002", "relevant": True, "design": "in-vitro", "direction": "supports", "route": "lab-only", "note": "biofilm"},
-                {"id": "PMID:99999999", "relevant": True, "design": "rct", "direction": "supports"}]})}]},
-            {"content": [{"type": "text", "text": json.dumps({"verdict": "lab-only", "answer": "Lab only.",
-                "keyFindings": [{"text": "x", "cite": ["PMID:90000002", "PMID:12345"]}], "gaps": ["no RCTs of eating it"]})}]},
+                {"id": "PMID:99999999", "relevant": True, "design": "rct", "direction": "supports"}]}),
+            chat({"verdict": "lab-only", "answer": "Lab only.",
+                "keyFindings": [{"text": "x", "cite": ["PMID:90000002", "PMID:12345"]}], "gaps": ["no RCTs of eating it"]}),
         ])
-        http.post_json = lambda url, payload, headers, timeout=120: next(replies)
-        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "test"}):
+        def fake_post(url, payload, headers, timeout=120):
+            sent.append((url, payload, headers))
+            return next(replies)
+        http.post_json = fake_post
+        with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "sk-test", "OPENAI_MODEL": "gpt-6-luna"}):
             r = run_research("manuka honey", "good for the lungs", http=http, plants=PLANTS, lexicon=LEX, use_ai=True)
         self.assertTrue(r["ai"]["used"])
         self.assertEqual(r["ai"]["verdictLabel"], verdict.VERDICTS["lab-only"])
         self.assertEqual(r["ai"]["keyFindings"][0]["cite"], ["PMID:90000002"])  # invented id dropped
         p = next(p for p in r["papers"] if p["id"] == "PMID:90000002")
         self.assertEqual((p["method"], p["aiNote"]), ("ai", "biofilm"))
+        url, payload, headers = sent[0]
+        self.assertEqual(url, "https://api.openai.com/v1/chat/completions")
+        self.assertEqual(headers["Authorization"], "Bearer sk-test")
+        self.assertEqual(payload["model"], "gpt-6-luna")
+        self.assertEqual(payload["response_format"], {"type": "json_object"})
+        self.assertEqual(payload["messages"][0]["role"], "system")
+        self.assertEqual(r["ai"]["model"], "gpt-6-luna")
+
+    def test_json_mode_rejected_falls_back(self):
+        calls = []
+        def post(url, payload, headers, timeout=120):
+            calls.append(dict(payload))
+            if "response_format" in payload:
+                raise FetchError("HTTP 400: Invalid parameter: 'response_format' of type 'json_object' is not supported")
+            return {"choices": [{"finish_reason": "stop", "message": {"content": 'Here: {"papers": []}'}}]}
+        http = FakeHttp()
+        http.post_json = post
+        with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "k", "OPENAI_BASE_URL": "https://proxy.example/v1/"}):
+            out = llm.review_papers(http, [{"id": "PMID:1", "title": "t", "abstract": "a"}], "x", "y")
+        self.assertEqual(out, {})
+        self.assertEqual(len(calls), 2)
+        self.assertNotIn("response_format", calls[1])
+
+    def test_truncated_reply_is_an_error(self):
+        http = FakeHttp()
+        http.post_json = lambda *a, **k: {"choices": [{"finish_reason": "length", "message": {"content": '{"pap'}}]}
+        with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "k"}):
+            with self.assertRaises(ValueError):
+                llm.review_papers(http, [{"id": "PMID:1", "title": "t", "abstract": "a"}], "x", "y")
 
     def test_ai_failure_keeps_rule_verdict(self):
         http = FakeHttp()
         def boom(*a, **k):
             raise FetchError("HTTP 401")
         http.post_json = boom
-        with mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "bad"}):
+        with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "bad"}):
             r = run_research("manuka honey", "good for the lungs", http=http, plants=PLANTS, lexicon=LEX, use_ai=True)
         self.assertFalse(r["ai"]["used"])
         self.assertIn("401", r["ai"]["error"])

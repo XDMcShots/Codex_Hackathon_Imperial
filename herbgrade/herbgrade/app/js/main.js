@@ -19,10 +19,17 @@ import * as quality from './views/quality.js';
 import * as research from './views/research.js';
 import * as atlas from './views/atlas.js';
 import * as opportunity from './views/opportunity.js';
+import * as evidence from './views/evidence.js';
 import { DEFAULT_OPP_WEIGHTS } from './lib/opportunity.js';
 
-const VIEWS = { herbs, dishes, atlas, opportunity, research, potency, grade, markets, data: quality };
-const NAV = ['opportunity', 'atlas', 'herbs', 'dishes', 'research', 'potency', 'grade', 'markets', 'data'];
+const VIEWS = { herbs, dishes, atlas, opportunity, evidence, research, potency, grade, markets, data: quality };
+
+// The rail follows the real workflow, so its stages are numbered.
+const NAV = [
+  { step: 1, label: 'Discover', thai: 'ค้นหา', items: [['opportunity', 'Opportunities', 'โอกาส'], ['atlas', 'Plant atlas', 'แผนที่พืช'], ['herbs', 'Core herbs', 'สมุนไพรหลัก'], ['dishes', 'Dishes', 'อาหาร']] },
+  { step: 2, label: 'Prove', thai: 'พิสูจน์', items: [['evidence', 'Evidence', 'หลักฐาน'], ['research', 'Research', 'งานวิจัย'], ['potency', 'Potency', 'ศักยภาพ']] },
+  { step: 3, label: 'Make', thai: 'ผลิต', items: [['grade', 'Grade a batch', 'ให้เกรด'], ['markets', 'Markets', 'ตลาด']] },
+];
 
 const state = {
   herbs: { q: '', filter: 'all', family: '', sort: 'evidence', inferred: true },
@@ -32,6 +39,7 @@ const state = {
   markets: { herb: 'boesenbergia-rotunda', form: 'honey' },
   atlas: { q: '', filter: 'all', family: '', area: '', sort: 'refs', limit: 80, shards: {}, loading: {}, actQ: '', actArea: '', showNonMedical: false },
   opportunity: { area: 'respiratory', weights: { ...DEFAULT_OPP_WEIGHTS }, minRefs: 5, foodOnly: false, coreOnly: false, hideSevere: false, penalise: true, q: '', limit: 30 },
+  evidence: { q: '', group: '', herb: '', drug: '' },
   shortlist: [],
   shortlistLoaded: false,
   research: {
@@ -60,17 +68,26 @@ function go(hash) {
   else location.hash = hash;
 }
 
+function navLink([id, label, th], current) {
+  const on = id === current;
+  return `<a class="nav-link ${on ? 'on' : ''}" href="#/${id}" ${on ? 'aria-current="page"' : ''}><span class="en">${label}</span><span class="th" lang="th">${th}</span></a>`;
+}
+
 function renderNav(current) {
-  navEl.innerHTML = NAV.map((n) =>
-    `<a class="nav-link ${n === current ? 'on' : ''}" href="#/${n}" ${n === current ? 'aria-current="page"' : ''}>${VIEWS[n].title}</a>`
-  ).join('');
+  navEl.innerHTML = NAV.map((g) => `<div class="nav-group">
+      <div class="nav-stage"><span class="nav-step">${g.step}</span>${g.label}<span class="th" lang="th">${g.thai}</span></div>
+      ${g.items.map((it) => navLink(it, current)).join('')}
+    </div>`).join('') + `<div class="nav-group nav-end">${navLink(['data', 'Data quality', 'คุณภาพข้อมูล'], current)}</div>`;
+  // on phones the rail is a horizontal strip: keep the current screen in view
+  const on = navEl.querySelector('.nav-link.on');
+  if (on && window.matchMedia('(max-width: 860px)').matches) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 
 function render() {
   const r = route();
   renderNav(r.name);
   viewEl.innerHTML = VIEWS[r.name].render(ctx());
-  document.title = `${VIEWS[r.name].title} · HerbGrade`;
+  document.title = `${VIEWS[r.name].title} | HerbGrade`;
 }
 
 /** Re-render one region (by element id) without touching inputs elsewhere on the page. */

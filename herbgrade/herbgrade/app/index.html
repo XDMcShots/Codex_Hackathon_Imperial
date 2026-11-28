@@ -3,24 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1D2C55">
   <title>HerbGrade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Bai+Jamjuree:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D2C55'/%3E%3Cpath d='M4 24h4l3-12 3 9 3-15 3 18 3-6h5' fill='none' stroke='%23E3A21A' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip" href="#view">Skip to content</a>
   <div class="app">
-    <nav class="sidebar" aria-label="Main">
-      <a class="brand" href="#/opportunity">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8B04A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg>
-        <span>HerbGrade</span>
+    <nav class="rail" aria-label="Main">
+      <a class="brand" href="#/opportunity" aria-label="HerbGrade home">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#E3A21A"/>
+          <path d="M5 30h5l3.5-13 3.5 9 4-18 4 22 3-7h7" fill="none" stroke="#1D2C55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">HerbGrade<span class="th" lang="th">เฮิร์บเกรด</span></span>
       </a>
       <div id="nav-links" class="nav-links"></div>
-      <p class="nav-note">Prototype built from the Thai food datasets and the Mahidol PHARM database. Lot results, grade bands and supply are demo values.</p>
+      <p class="rail-note">Built from the Thai food datasets, the Mahidol PHARM database and a curated Thai evidence file. Lot results, grade bands and supply are demo values.</p>
     </nav>
     <main id="view" class="view" tabindex="-1">
-      <p class="loading">Loading data…</p>
+      <p class="loading">Loading the data</p>
     </main>
   </div>
   <script type="module" src="js/main.js"></script>
