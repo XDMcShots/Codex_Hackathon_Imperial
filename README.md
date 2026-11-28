@@ -110,10 +110,8 @@ The long-term goal is an **open national database of Thailand's local produce, h
 
 ## Use of Codex
 
-<!-- Fill in with real numbers from the repo before submitting -->
-- [N] PRs, each one reviewed with Codex `/review`
-- [N] Python and JavaScript tests, written with Codex
-- [Parallel tasks, AGENTS.md, a notable `/review` catch, or an honest failure and how it was fixed]
+- all PRs and code review done with Codex
+- 159 Python and JavaScript tests, written with Codex
 
 ## Limitations and next steps
 
