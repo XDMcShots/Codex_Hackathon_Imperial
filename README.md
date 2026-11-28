@@ -1,6 +1,41 @@
-# HerbGrade: from Thai herbs to trusted products
+# HepatoSense AI and HerbGrade
 
 *Health Team 1 (Eu Jun, Pushkal, Swarit, Supasan) · Codex x TSIN Hackathon, Health & Wellness track · Imperial College London · 28 November 2026*
+
+This workspace brings together two health research prototypes: HepatoSense AI explores liver fibrosis prediction, while HerbGrade helps producers and researchers assess Thai herbs, trace evidence and grade batches. Together, they connect the study of a health problem with the evaluation of local ingredients and the research needed to develop trusted products. Their shared focus is making evidence, limitations and next research steps visible; the integration does not establish that any herb treats liver fibrosis.
+
+## Run both projects
+
+Requires Node.js 20+ and Python 3.9 or later.
+
+```sh
+npm start
+# HerbGrade: http://localhost:3000
+# HepatoSense AI: http://localhost:3000/liver/
+npm test
+```
+
+The launcher starts both backends. Use **Open liver research** and **Open HerbGrade** to move between the interfaces. Set `PORT`, `RESEARCH_PORT` or `PYTHON` to override defaults. Optional research credentials belong in `herbgrade/herbgrade/.env`. Charts in HepatoSense load Plotly from its CDN. `npm test` runs both projects’ JavaScript checks; Python checks are listed below.
+
+## HepatoSense AI: liver fibrosis research
+
+HepatoSense AI provides a research interface for exploring advanced liver fibrosis predictions and experiment results across discovery and external cohorts.
+
+- `public/index.html`: interface and visualizations
+- `server/index.js`: HTTP server, `/api/predict` and `/api/results`
+- `server/inference.js`: JavaScript model inference and input validation
+- `server/model.json`: exported trained regression/classification parameters
+- `server/results.json`: actual experiment results and chart data
+- `server/parity.json`: reference predictions for numerical parity tests
+- `data/raw`: original research CSVs, ignored by Git; retained for provenance
+
+Training used discovery-only preprocessing, nested GGT cross-fitting, and fold-local categorical-aware SMOTE (SMOTENC). The active classifier is logistic regression with estimated GGT. External cohorts are never resampled. Python training sources and legacy UI were moved out of this npm project to `/tmp/hepatosense-legacy` for recovery; the npm app requires none of them. This temporary archive is not durable training provenance.
+
+China discovery n=540; Malaysia external n=147; India external n=97. Advanced fibrosis is S34 (F3–F4); S0_2 is F0–F2. Original source: https://github.com/chentianlu/LiveFbr and https://pmc.ncbi.nlm.nih.gov/articles/PMC7940822/ . No explicit dataset redistribution license was found.
+
+Research prototype only. Estimated GGT adds no independent patient information. No Thai validation, diagnostic use, or safe test-omission claim. Conditional development CV does not fully nest regression model selection. SMOTE probabilities require further calibration. The interval uses a separate split-conformal model.
+
+## HerbGrade: from Thai herbs to trusted products
 
 > Manuka honey took 37 years to go from the first lab tests (1981) to a New Zealand government standard (2018), and manuka exports reached NZ$387m in 2024. Thailand has hundreds of herbs. Where's our manuka?
 
@@ -33,19 +68,16 @@ The workflow has three steps:
 
 Opportunity scores show **where research exists**. They don't claim that a herb works.
 
-## Run the demo
+## Run HerbGrade on its own
 
-From the repository root, start the full prototype with Python 3.9 or later. The datasets are already built, and the server only uses the Python standard library.
+The combined launcher above runs both projects. To run only HerbGrade with Python 3.9 or later:
 
 ```sh
 cd herbgrade/herbgrade
 python3 server.py
 ```
 
-Open [localhost:8000](http://localhost:8000). The app opens on **Grade a batch**.
-
-- **Offline mode:** run `python3 server.py --fixtures` for a demo without live literature searches. In this mode, research results are fictional examples.
-- **Live searches** work without an OpenAI key. Adding a key turns on optional AI analysis of abstracts.
+Open http://localhost:8000. Use `python3 server.py --fixtures` for fictional offline research examples. Live literature searches work without an OpenAI key; adding a key enables optional AI analysis of abstracts.
 
 ## Try one batch
 
@@ -103,3 +135,9 @@ node --test tests/js/*.test.mjs
 ```
 
 For source files, scoring rules, optional API settings and the project layout, see the [full prototype guide](herbgrade/herbgrade/README.md).
+
+## Bringing the research together
+
+HepatoSense AI starts with liver health data and asks how well a predictive model performs. HerbGrade starts with Thai ingredients and asks what evidence supports further research and consistent product development. Linking the interfaces gives the team a shared workspace for exploring these complementary questions while preserving each project's methods and limitations.
+
+The next step is stronger validation on both sides: appropriate external evaluation for liver prediction, validated marker assays for herb grading, and research partnerships that can turn evidence gaps into focused studies. Together, the projects aim to make health research easier to inspect and translate into responsible, testable next steps.
