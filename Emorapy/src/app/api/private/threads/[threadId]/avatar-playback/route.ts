@@ -37,6 +37,9 @@ const selection = z.object({
 
 type Attempt = {
   id: string;
+  threadVersion: number;
+  messageId: string;
+  messageVersion: number;
   selectionKey: string;
   receiptId: string;
   speechDeadline: number;
@@ -44,7 +47,7 @@ type Attempt = {
 };
 
 const devProcess = globalThis as typeof globalThis & {
-  mentalSupportPersonalAvatarAttempt?: Attempt;
+  mentalSupportPersonalAvatarAttempts?: Map<string, Attempt>;
 };
 
 async function handle(
@@ -103,8 +106,10 @@ async function handle(
 
     if (method === "GET") return status(204);
 
-    const selectionKey = JSON.stringify([namespace, input]);
-    const existing = devProcess.mentalSupportPersonalAvatarAttempt;
+    const attempts = (devProcess.mentalSupportPersonalAvatarAttempts ??= new Map());
+    const threadKey = JSON.stringify([namespace, principal.id, input.threadId]);
+    const selectionKey = JSON.stringify(input);
+    const existing = attempts.get(threadKey);
     if (method === "PATCH") {
       if (
         !existing ||
@@ -120,16 +125,27 @@ async function handle(
       return privateNoStore(NextResponse.json({ text: reply.content }));
     }
 
-    if (existing) return status(429);
+    if (
+      existing &&
+      (input.threadVersion <= existing.threadVersion ||
+        (input.messageId === existing.messageId &&
+          input.messageVersion === existing.messageVersion))
+    ) {
+      return status(429);
+    }
     const attempt: Attempt = {
       id: randomUUID(),
+      threadVersion: input.threadVersion,
+      messageId: input.messageId,
+      messageVersion: input.messageVersion,
       selectionKey,
       receiptId: reply.receiptId,
       speechDeadline: 0,
       speechClaimed: false,
     };
-    // Reserve the only trial for this process even when mint delivery is unknown.
-    devProcess.mentalSupportPersonalAvatarAttempt = attempt;
+    // Reserve synchronously before minting. The newest reservation also fences
+    // any older lookup that finished after a new reply, including on reload.
+    attempts.set(threadKey, attempt);
     const sessionToken = await mintAnamAvatarToken(
       {
         apiKey,
@@ -140,6 +156,7 @@ async function handle(
       request.signal,
     );
     if (!sessionToken) return status(502);
+    if (attempts.get(threadKey) !== attempt) return status(404);
     attempt.speechDeadline = Date.now() + 30_000;
     return privateNoStore(
       NextResponse.json({ sessionToken, attemptId: attempt.id }),

@@ -1698,6 +1698,7 @@ export function PrivateChat({
           result.data.id,
           result.data.currentContextSegmentId,
           result.data.continuityEpoch,
+          result.data.eligibilityEpoch,
         ]),
       );
     }
@@ -2901,6 +2902,7 @@ export function PrivateChat({
         thread.id,
         thread.currentContextSegmentId,
         thread.continuityEpoch,
+        thread.eligibilityEpoch,
       ])
     : undefined;
   const avatarReply =
@@ -2927,6 +2929,13 @@ export function PrivateChat({
           sendSequence: avatarPublication.sendSequence,
         }
       : undefined;
+  const keepCurrentAvatarReply =
+    !isPrivateStopped?.() &&
+    thread?.status === "active" &&
+    thread.contextMode === "ordinary" &&
+    readStatus !== "thread" &&
+    !threadSelectionBlocked &&
+    (status === "idle" || status === "saving" || status === "reflecting");
 
   const chat = (
     <div
@@ -3266,6 +3275,7 @@ export function PrivateChat({
             ])}
             principalId={principal.id}
             sendSequence={avatarSendSequence}
+            keepCurrentReply={keepCurrentAvatarReply}
             {...(avatarReply ? { reply: avatarReply } : {})}
           />
         ) : null}

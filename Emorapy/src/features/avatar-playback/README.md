@@ -32,8 +32,9 @@ printed loopback app, sign into the Maya fixture and open Chat Room. The
 **Avatar** switch starts on and shows Mia in standby. Select **Enable voice**,
 then send the allowlisted fictional
 message `Fictional Personal prototype: help me plan a quiet weekend walk.` The
-first eligible reply to a message sent while auto-play is enabled plays
-automatically. The activation also unlocks audio where supported. Use **Enable
+eligible reply to each new message sent while auto-play is enabled plays
+automatically. Reloading opens the room with voice off, and enabling voice
+applies to future sends only. The activation also unlocks audio where supported. Use **Enable
 sound** if the browser asks. **Stop** silences playback and pauses auto-play.
 **Resume voice** applies to future sends only. Turning Avatar off, leaving
 the room, changing conversations or hiding the tab stops playback. The stage
@@ -69,13 +70,15 @@ received audio track, and a quiet period after both signals. Event text is
 discarded. This is a local playback heuristic. The SDK does not expose a
 separate browser audio-drained event. Without sufficient evidence, manual
 **Stop** and the playback deadline still return to standby. Turning **Avatar**
-off, selecting another conversation, losing the selected reply, or
-leaving the page stops the current playback.
+off, selecting another conversation, losing its context authority, or
+leaving the page stops the current playback. In the same ordinary conversation,
+an already playing reply can finish before a newer eligible reply starts.
 [Anam's SDK event reference](https://anam.ai/docs/javascript-sdk/reference/events)
 
-The runner reserves one mint attempt per server process, including uncertain
-requests. Further Chat replies stay readable. Confirm included allowance and
-concurrency before each authorized trial. Anam's token allows one session and expires after 120 seconds, its
+The local server remembers the latest reserved reply for each conversation
+in process memory, including uncertain requests. A duplicate or older reply
+cannot reserve another token. Confirm included allowance and concurrency before
+each authorized trial. Anam's token allows one session and expires after 120 seconds, its
 documented minimum. The provider session is capped at 30 seconds. Greeting,
 microphone input, recording and transcripts are disabled. The provider can
 still retain session metadata. The SDK stops
@@ -103,15 +106,14 @@ URL. Sign into Maya’s fictional account, open **Chat Room**, and type a short
 fictional message. The ordinary Personal ECR run uses OpenAI `gpt-5.6-luna` for
 input token counting and for the reply, with its typed output and publication
 checks. Use fictional content throughout, including any context brought into
-Chat Room. The launcher skips the startup turn and caps the process at six
-count requests and four generations.
+Chat Room. The launcher skips the startup turn.
 
 Select **Enable voice** before sending the message. The newly published
 reply is sent to Anam for Mia to read in Dana’s voice. Text remains in the
 conversation. Confirm included allowance and that no Anam session is active
 before enabling auto-play. The same one-attempt limit,
 30-second session cap, and local and remote termination checks described
-above apply. The isolated database registers the exact reply and summary
+above apply per eligible reply. The isolated database registers the exact reply and summary
 profiles for this fictional run. These approvals are local and do not qualify
 any hosted environment. Transport receipts record statuses and provider IDs in
 a private temporary directory without request text or credentials.

@@ -8,10 +8,12 @@ import { ReplyPlayback } from "./reply-playback";
 export function PersonalReplyAvatar({
   principalId,
   sendSequence,
+  keepCurrentReply,
   reply,
 }: Readonly<{
   principalId: string;
   sendSequence: Readonly<RefObject<number>>;
+  keepCurrentReply: boolean;
   reply?: Readonly<{
     threadId: string;
     threadVersion: number;
@@ -85,7 +87,7 @@ export function PersonalReplyAvatar({
       standbyImage="/avatar-playback/mia-studio-standby.webp"
       standbyVideo="/avatar-playback/mia-studio-standby.mp4"
       showTranscript={false}
-      autoplay={{ sendSequence, replySequence: reply?.sendSequence }}
+      autoplay={{ sendSequence, replySequence: reply?.sendSequence, keepCurrentReply }}
     />
   );
 }

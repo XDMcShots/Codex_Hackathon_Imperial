@@ -45,6 +45,7 @@ type ReplyPlaybackProps = {
   autoplay?: Readonly<{
     replySequence: number | undefined;
     sendSequence?: Readonly<RefObject<number>>;
+    keepCurrentReply?: boolean;
   }>;
 };
 
@@ -73,6 +74,7 @@ export function ReplyPlayback({
   const attemptedThrough = useRef(0);
   const output = useRef<AudioContext>(null);
   const replySequence = autoplay?.replySequence;
+  const keepCurrentReply = autoplay?.keepCurrentReply;
   const canStop = [
     "connecting",
     "sound-blocked",
@@ -126,12 +128,16 @@ export function ReplyPlayback({
     };
   }, [pauseAutoplay, stopPlayback]);
 
-  useLayoutEffect(() => playback.stop, [playback, replyText, createSession]);
+  useLayoutEffect(() => {
+    if (keepCurrentReply === undefined) return playback.stop;
+    if (!keepCurrentReply) playback.stop();
+  }, [playback, replyText, createSession, keepCurrentReply]);
 
   useLayoutEffect(() => {
     if (
       mode !== "avatar" ||
       !autoplayEnabled ||
+      keepCurrentReply === false ||
       document.hidden ||
       !available ||
       replySequence === undefined ||
@@ -152,6 +158,7 @@ export function ReplyPlayback({
     autoplayEnabled,
     available,
     createSession,
+    keepCurrentReply,
     mode,
     playback,
     replySequence,
