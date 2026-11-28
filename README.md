@@ -1,3 +1,13 @@
+# Health & Discovery — combined workspace
+
+Run `npm start` and open http://localhost:3000. Requires Node.js 20+ and Python 3 (standard library only).
+
+The overview brings together HerbGrade from main and the liver fibrosis research tools from liver_damage_predictor. Shared navigation provides access to batch grading, botanical evidence, the plant atlas, research, markets and liver model evaluation. The liver tools retain all original tabs in an embedded workspace.
+
+One Node server serves the interface and liver APIs and starts the Python research service automatically on port 8001. Set `PORT`, `RESEARCH_PORT` or `PYTHON` to override defaults. Optional research credentials remain in `herbgrade/herbgrade/.env` (see its `.env.example`). Without credentials, the existing non-AI research mode remains available. No credentials are needed for the local model or botanical datasets.
+
+Run `npm test` for liver inference and HerbGrade JavaScript checks. The original HerbGrade implementations and their documentation remain under `herbgrade/`; the richer nested application is the active one. This is a local integration, not a hosted deployment.
+
 # HepatoSense AI
 
 ```sh
