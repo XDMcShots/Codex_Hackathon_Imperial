@@ -1,0 +1,149 @@
+"""Language functions preserve the boundary between prose and database facts."""
+
+import pytest
+
+from tamra import llm
+from tamra.models import Herb
+
+
+@pytest.fixture
+def pandan() -> Herb:
+    return Herb(
+        herb_id="pandan",
+        name_en="Bai tei",
+        name_th="ใบเตย",
+        scientific_name="Pandanus amaryllifolius Roxb.",
+        part_used="Leaves",
+        traditional_uses="",
+    )
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Can we say our pandan extract helps control blood sugar?",
+        "สารสกัดใบเตยช่วยควบคุมน้ำตาลในเลือดได้ไหม",
+    ],
+)
+def test_parse_bilingual(question: str, pandan: Herb) -> None:
+    parsed = llm.parse_question(
+        question, [pandan], iter(["blood_glucose"]), offline=True
+    )
+    assert (parsed.herb_id, parsed.outcome, parsed.product_type) == (
+        "pandan",
+        "blood_glucose",
+        "extract",
+    )
+
+
+def test_only_known_entities(pandan: Herb) -> None:
+    parsed = llm.parse_question(
+        "pandanorama and sleep", [pandan], ["obesity"], offline=True
+    )
+    assert parsed.herb_id is None
+    assert parsed.outcome is None
+
+
+def test_extract_canned_excerpt() -> None:
+    draft = llm.extract_study(
+        "LPS-stimulated human vascular endothelial cells. "
+        "Significantly attenuated the level of IL-6 released",
+        offline=True,
+    )
+    assert (draft.design, draft.population, draft.effect) == (
+        "in_vitro",
+        "non_human",
+        "positive",
+    )
+    assert draft.n is None and draft.country is None
+
+
+def test_unknown_excerpt() -> None:
+    assert all(
+        value is None
+        for value in llm.extract_study("Unlabelled abstract", offline=True)
+        .model_dump()
+        .values()
+    )
+
+
+def test_offline_protocol() -> None:
+    result = llm.draft_protocol("Pilot", "30 participants", "Mock Lab", offline=True)
+    for language in (result.en, result.th):
+        assert "30 participants" in language and "Mock Lab" in language
+    assert "การวิจัย" in result.th
+
+
+@pytest.mark.parametrize("translation", ["", "30 plus 90", "300", "30%", "๓๐"])
+def test_live_number_guard(translation: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        llm, "_structured", lambda *_: llm.ProtocolText(en="30", th=translation)
+    )
+    with pytest.raises(ValueError, match="preserve"):
+        llm.draft_protocol("Pilot", "30", "Mock Lab", offline=False)
+
+
+@pytest.mark.parametrize(
+    ("term", "expected"),
+    [
+        ("blood sugar", "postprandial blood glucose"),
+        ("น้ำตาลในเลือด", "postprandial blood glucose"),
+        ("fasting blood sugar", "fasting plasma glucose"),
+        ("น้ำตาลในเลือดขณะอดอาหาร", "fasting plasma glucose"),
+    ],
+)
+def test_resolve_glucose_endpoint(term: str, expected: str, pandan: Herb) -> None:
+    parsed = llm.parse_question(
+        f"pandan extract {term}",
+        [pandan],
+        ["blood sugar", "postprandial blood glucose", "fasting plasma glucose"],
+        offline=True,
+    )
+    assert parsed.outcome == expected
+
+
+def test_live_schema_and_catalogue_boundary(
+    pandan: Herb, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import json
+
+    import httpx
+    import openai
+
+    def reply(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        assert body["response_format"]["type"] == "json_schema"
+        assert body["response_format"]["json_schema"]["strict"]
+        return httpx.Response(
+            200,
+            json={
+                "id": "offline-test",
+                "object": "chat.completion",
+                "created": 0,
+                "model": body["model"],
+                "choices": [
+                    {
+                        "index": 0,
+                        "finish_reason": "stop",
+                        "message": {
+                            "role": "assistant",
+                            "content": json.dumps(
+                                {
+                                    "herb_id": "not-in-catalogue",
+                                    "outcome": "not-in-catalogue",
+                                    "product_type": "extract",
+                                }
+                            ),
+                        },
+                    }
+                ],
+            },
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(reply)) as http:
+        sdk = openai.OpenAI(api_key="offline-test", http_client=http)
+        monkeypatch.setattr(openai, "OpenAI", lambda: sdk)
+        parsed = llm.parse_question(
+            "pandan extract", [pandan], ["inflammation"], offline=False
+        )
+    assert parsed.herb_id is None and parsed.outcome is None
