@@ -1,6 +1,15 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse, type NextFetchEvent } from "next/server";
 
+import {
+  avatarPreviewPath,
+  avatarTokenPath,
+} from "@/features/avatar-playback/demo-fixture";
+import {
+  avatarDevAccess,
+  avatarDevDenied,
+  avatarNoStore,
+} from "@/features/avatar-playback/dev-access";
 import { isJudgeAccessAuthorized } from "@/server/auth/judge-access-gate";
 import { parseAuthEnvironment } from "@/server/config/auth-environment";
 import { parseJudgeAccessEnvironment } from "@/server/config/judge-access-environment";
@@ -114,6 +123,15 @@ export function proxy(
   event: NextFetchEvent,
 ): NextResponse | ReturnType<typeof clerkProxy>;
 export function proxy(request: NextRequest, event?: NextFetchEvent) {
+  if (
+    request.nextUrl.pathname === avatarPreviewPath ||
+    request.nextUrl.pathname === avatarTokenPath
+  ) {
+    const { status } = avatarDevAccess(request.headers);
+    return status === 200
+      ? NextResponse.next({ headers: avatarNoStore })
+      : avatarDevDenied(status);
+  }
   schedulePublicDocumentRequest(request, event);
   if (
     (request.method === "GET" || request.method === "PUT") &&

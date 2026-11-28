@@ -89,6 +89,7 @@
     "verify": "pnpm verify:product"
   },
   "dependencies": {
+    "@anam-ai/js-sdk": "4.29.3",
     "@clerk/nextjs": "7.5.22",
     "@phosphor-icons/react": "^2.1.10",
     "drizzle-orm": "0.45.2",
