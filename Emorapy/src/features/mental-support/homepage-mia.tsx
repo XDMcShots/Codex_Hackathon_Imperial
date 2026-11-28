@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import standby from "../../../public/avatar-playback/mia-studio-standby.webp";
+import { productName } from "./brand";
 import { homepageMiaSessionPath } from "./homepage-mia-access";
 import styles from "./homepage.module.css";
 
@@ -210,7 +211,7 @@ export function HomepageMia() {
       <div className={styles.miaContent}>
         <h2 id={`${id}-title`}>Mia, your AI product guide</h2>
         <p id={`${id}-disclosure`}>
-          Ask in English about Mental Support. Starting a call sends your
+          Ask in English about {productName}. Starting a call sends your
           microphone audio to Anam. Please keep questions about the demo.
         </p>
         <div className={styles.miaActions}>

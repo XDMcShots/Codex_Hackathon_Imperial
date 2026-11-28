@@ -1,31 +1,28 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
+import { productMission, productName } from "@/features/mental-support/brand";
 import { MentalSupportHomepage } from "@/features/mental-support/homepage";
 import {
   canUseHomepageMia,
   homepageMiaOrigin,
 } from "@/features/mental-support/homepage-mia-access";
-import {
-  mentalSupportMission,
-  mentalSupportName,
-} from "@/features/mental-support/identity";
 
 export const metadata: Metadata = {
-  title: mentalSupportName,
-  description: mentalSupportMission,
+  title: productName,
+  description: productMission,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: mentalSupportName,
-    title: mentalSupportName,
-    description: mentalSupportMission,
+    siteName: productName,
+    title: productName,
+    description: productMission,
   },
   twitter: {
     card: "summary",
-    title: mentalSupportName,
-    description: mentalSupportMission,
+    title: productName,
+    description: productMission,
   },
 };
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { productName } from "@/features/mental-support/brand";
 import supportStyles from "@/features/mental-support/mental-support.module.css";
 import { clearRoomDraftsAfterSessionChange } from "@/features/room/room-draft-storage";
 
@@ -90,8 +91,7 @@ export function DemoSessionChooser({
         <h1>Try the demo</h1>
         <p>
           Use the demo account to explore{" "}
-          {dashboardDemo ? "Mental Support" : "the Chat Room"} with fictional
-          text.
+          {dashboardDemo ? productName : "the Chat Room"} with fictional text.
         </p>
         <button
           className={supportStyles.primary}

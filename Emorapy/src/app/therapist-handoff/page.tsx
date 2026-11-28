@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { productName } from "@/features/mental-support/brand";
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
 import theme from "@/features/mental-support/mental-support.module.css";
 import { TherapistHandoffPanel } from "@/features/therapist-handoff/therapist-handoff-panel";
@@ -12,7 +13,7 @@ import { therapistHandoffSessionBinding } from "@/server/domain/therapist-handof
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Therapist Handoff | Mental Support" };
+export const metadata = { title: `Therapist Handoff | ${productName}` };
 
 export default async function TherapistHandoffPage() {
   const cookieStore = await cookies();

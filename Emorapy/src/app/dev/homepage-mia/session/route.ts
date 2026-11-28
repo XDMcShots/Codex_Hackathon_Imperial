@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { requestHasBody } from "@/features/avatar-playback/anam-session-token";
+import { productName } from "@/features/mental-support/brand";
 import {
   canUseHomepageMia,
   homepageMiaOrigin,
@@ -58,7 +59,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        clientLabel: `Mental Support homepage Mia ${randomUUID()}`,
+        clientLabel: `${productName} homepage Mia ${randomUUID()}`,
         maxSessions: 1,
         expiresInSeconds: 120,
         personaConfig: {

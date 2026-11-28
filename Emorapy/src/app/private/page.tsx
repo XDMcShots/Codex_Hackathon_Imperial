@@ -3,6 +3,7 @@ import type { Viewport } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
+import { productName } from "@/features/mental-support/brand";
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
 import {
   canPlayPersonalAvatar,
@@ -31,7 +32,7 @@ import { getModelProcessingProvider } from "@/server/runtime/model-runtime";
 export const dynamic = "force-dynamic";
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 export const metadata = {
-  title: "Chat Room | Mental Support",
+  title: `Chat Room | ${productName}`,
   description: "Your personal Chat Room.",
 };
 

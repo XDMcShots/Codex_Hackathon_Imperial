@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { CompanionSettings } from "@/features/companion/companion-settings";
 import styles from "@/features/companion/companion.module.css";
+import { productName } from "@/features/mental-support/brand";
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
 import theme from "@/features/mental-support/mental-support.module.css";
 import { AuthenticatedPageFreshnessGuard } from "@/features/session/authenticated-page-freshness-guard";
@@ -12,7 +13,7 @@ import { sessionCookieName } from "@/server/auth/session-cookie";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Companion Settings | Mental Support" };
+export const metadata = { title: `Companion Settings | ${productName}` };
 
 export default async function CompanionSettingsPage() {
   const cookieStore = await cookies();

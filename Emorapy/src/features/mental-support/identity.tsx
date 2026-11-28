@@ -1,11 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { productName } from "./brand";
 import styles from "./mental-support.module.css";
-
-export const mentalSupportName = "Mental Support";
-export const mentalSupportMission =
-  "Make mental health support more accessible and more affordable.";
 
 export function MentalSupportIdentity({
   fullPage = false,
@@ -15,7 +12,7 @@ export function MentalSupportIdentity({
   const wordmark = (
     <>
       <span className={styles.mark} aria-hidden="true" />
-      {mentalSupportName}
+      {productName}
     </>
   );
   if (fullPage) {

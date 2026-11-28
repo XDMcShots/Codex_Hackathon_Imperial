@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import { productName } from "@/features/mental-support/brand";
 import theme from "@/features/mental-support/mental-support.module.css";
 import {
   handoffSectionTitles,
@@ -180,7 +181,7 @@ export function TherapistHandoffPanel({
       >
         <h2 id="handoff-consent">Prepare a brief for your therapist</h2>
         <p id="handoff-consent-purpose">
-          By agreeing, you allow Mental Support to use the following information
+          By agreeing, you allow {productName} to use the following information
           from your account, which may include sensitive personal or health
           details, to prepare a brief for your therapist.
         </p>

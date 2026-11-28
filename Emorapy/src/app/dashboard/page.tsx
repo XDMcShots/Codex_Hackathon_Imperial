@@ -9,6 +9,7 @@ import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { productName } from "@/features/mental-support/brand";
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
 import styles from "@/features/mental-support/mental-support.module.css";
 import { mentalSupportTools } from "@/features/mental-support/tool-links";
@@ -22,7 +23,7 @@ import { getAuthEnvironment } from "@/server/config/auth-environment";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Dashboard | Mental Support" };
+export const metadata = { title: `Dashboard | ${productName}` };
 
 const features = [
   { href: "/private", label: "Chat Room", Icon: ChatCircle },

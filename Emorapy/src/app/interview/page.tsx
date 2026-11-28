@@ -1,6 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
+import { productName } from "@/features/mental-support/brand";
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
 import theme from "@/features/mental-support/mental-support.module.css";
 import { AdaptiveInterview } from "@/features/personal-interview/adaptive-interview";
@@ -14,7 +15,7 @@ import { localInterviewAccessForPrincipal } from "@/server/domain/private/interv
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Personal Interview | Mental Support" };
+export const metadata = { title: `Personal Interview | ${productName}` };
 
 export default async function InterviewPage({
   searchParams,

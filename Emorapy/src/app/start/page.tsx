@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { ProductAccountAction } from "@/features/brand/product-account-action";
+import { productName } from "@/features/mental-support/brand";
 import { MentalSupportAccountShell } from "@/features/mental-support/identity";
 import styles from "@/features/mental-support/mental-support.module.css";
 import { resolveCurrentPrincipal } from "@/server/auth/current-principal";
@@ -11,8 +12,8 @@ import { getAuthEnvironment } from "@/server/config/auth-environment";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Sign in | Mental Support",
-  description: "Sign in to your Mental Support dashboard.",
+  title: `Sign in | ${productName}`,
+  description: `Sign in to your ${productName} dashboard.`,
   alternates: { canonical: "/start" },
 };
 
@@ -39,7 +40,7 @@ export default async function ProductEntryPage() {
       <h1>Sign in</h1>
       <p>
         {account.provider === "demo"
-          ? "Explore Mental Support with a demo account."
+          ? `Explore ${productName} with a demo account.`
           : "Continue to your dashboard."}
       </p>
       <div className={styles.accountActions}>

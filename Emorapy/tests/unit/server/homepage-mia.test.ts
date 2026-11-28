@@ -91,20 +91,44 @@ it("mints one bounded turnkey session using only the approved brief sections", a
   expect(url).toBe("https://api.anam.ai/v1/auth/session-token");
   const payload = JSON.parse(String(init?.body));
   expect(payload).toMatchObject({
+    clientLabel: expect.stringMatching(/^Feeling Good homepage Mia [\da-f-]+$/),
     maxSessions: 1,
     expiresInSeconds: 120,
-    personaConfig: { name: "Mia", maxSessionLengthSeconds: 120 },
+    personaConfig: {
+      name: "Mia",
+      maxSessionLengthSeconds: 120,
+      initialMessage:
+        "Hi, I’m Mia, the AI guide for Feeling Good. Ask me what we built, who it’s for, or how to try the demo.",
+    },
     sessionOptions: { dataRetention: { recording: false, transcripts: false } },
   });
   expect(payload.personaConfig.systemPrompt).toMatch(
     /^## Product facts for the avatar/,
   );
   expect(payload.personaConfig.systemPrompt).toContain("## Presenter behavior");
-  expect(payload.personaConfig.systemPrompt).not.toMatch(
-    /Draft for team review|## Maintenance|docs\.google\.com/,
+  expect(payload.personaConfig.systemPrompt).toContain(
+    "### What is Feeling Good?",
   );
-  expect(payload.personaConfig.initialMessage).toContain(
-    "the AI guide for Mental Support",
+  expect(payload.personaConfig.systemPrompt).toContain(
+    "audience hypothesis is adults in Thailand",
+  );
+  expect(payload.personaConfig.systemPrompt).toContain(
+    "The current demo uses an England resource directory and an illustrative London map.",
+  );
+  expect(payload.personaConfig.systemPrompt).toContain(
+    "Thailand-specific listings still need verification.",
+  );
+  expect(payload.personaConfig.systemPrompt).toContain(
+    "The homepage Mia demo has been verified locally in English and is currently local-only.",
+  );
+  expect(payload.personaConfig.systemPrompt).toContain(
+    "Mia’s product Q&A runs separately from Chat Room",
+  );
+  expect(payload.personaConfig.systemPrompt).toContain(
+    "The team has not announced pricing or established cost savings or clinical outcomes.",
+  );
+  expect(payload.personaConfig.systemPrompt).not.toMatch(
+    /Mental Support|Homepage Avatar Product Brief|## Maintenance|docs\.google\.com/,
   );
   expect(payload.personaConfig).not.toHaveProperty("tools");
 });
