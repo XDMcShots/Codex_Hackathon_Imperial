@@ -1,0 +1,9661 @@
+[
+ {
+  "id": "koi",
+  "name": "Koi",
+  "thai": "ก้อย",
+  "ingredientsRaw": "Beef+lime juice+fish sauce+chili+herbs",
+  "ingredients": [
+   "Beef",
+   "lime juice",
+   "fish sauce",
+   "chili",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Ubon Ratchathani",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "ingredient",
+    "detail": "lime"
+   }
+  ]
+ },
+ {
+  "id": "kuai-chap",
+  "name": "Kuai Chap",
+  "thai": "กวยจั๊บ",
+  "ingredientsRaw": "Pork belly+rice noodles+soy sauce+garlic",
+  "ingredients": [
+   "Pork belly",
+   "rice noodles",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kuai-tiao",
+  "name": "Kuai Tiao",
+  "thai": "ก๋วยเตี๋ยว",
+  "ingredientsRaw": "Rice noodles+pork+bean sprouts+garlic+fish sauce",
+  "ingredients": [
+   "Rice noodles",
+   "pork",
+   "bean sprouts",
+   "garlic",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kuai-tiao-khaek",
+  "name": "Kuai Tiao Khaek",
+  "thai": "ก๋วยเตี๋ยวแขก",
+  "ingredientsRaw": "Beef+noodles+curry powder+coconut milk",
+  "ingredients": [
+   "Beef",
+   "noodles",
+   "curry powder",
+   "coconut milk"
+  ],
+  "course": "main dish",
+  "province": "Ayutthaya",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "curcuma-longa",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Curry powder"
+   }
+  ]
+ },
+ {
+  "id": "kuai-tiao-kua-kai",
+  "name": "Kuai Tiao Kua Kai",
+  "thai": "ก๋วยเตี๋ยวคั่วไก่",
+  "ingredientsRaw": "Chicken+noodles+soy sauce+garlic",
+  "ingredients": [
+   "Chicken",
+   "noodles",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kuai-tiao-pak-mo",
+  "name": "Kuai Tiao Pak Mo",
+  "thai": "ก๋วยเตี๋ยวปากหม้อ",
+  "ingredientsRaw": "Pork+herbs+rice flour+garlic",
+  "ingredients": [
+   "Pork",
+   "herbs",
+   "rice flour",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Nakhon Pathom",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kuai-tiao-mon",
+  "name": "Kuai Tiao Mon",
+  "thai": "ก๋วยเตี๋ยวมอญ",
+  "ingredientsRaw": "Rice noodles+pork+fish sauce+herbs",
+  "ingredients": [
+   "Rice noodles",
+   "pork",
+   "fish sauce",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Nonthaburi",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kuai-tiao-ruea",
+  "name": "Kuai Tiao Ruea",
+  "thai": "ก๋วยเตี๋ยวเรือ",
+  "ingredientsRaw": "Rice noodles+pork+blood broth+bean sprouts",
+  "ingredients": [
+   "Rice noodles",
+   "pork",
+   "blood broth",
+   "bean sprouts"
+  ],
+  "course": "main dish",
+  "province": "Ayutthaya",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kung-chae-nam-pla",
+  "name": "Kung Chae Nam Pla",
+  "thai": "กุ้งแช่น้ำปลา",
+  "ingredientsRaw": "Shrimp+fish sauce+garlic+chili",
+  "ingredients": [
+   "Shrimp",
+   "fish sauce",
+   "garlic",
+   "chili"
+  ],
+  "course": "main dish",
+  "province": "Coastal provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   }
+  ]
+ },
+ {
+  "id": "koey-yeung-kok-siang-bi",
+  "name": "Koey Yeung Kok Siang Bi",
+  "thai": "เกยย้งก๊กเซียงบี๊",
+  "ingredientsRaw": "Herbs+pork+soy sauce",
+  "ingredients": [
+   "Herbs",
+   "pork",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kao-lao",
+  "name": "Kao Lao",
+  "thai": "เกาเหลา",
+  "ingredientsRaw": "Beef broth+vegetables+garlic+fish sauce",
+  "ingredients": [
+   "Beef broth",
+   "vegetables",
+   "garlic",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kiem-ee",
+  "name": "Kiem Ee",
+  "thai": "เกี้ยมอี๋",
+  "ingredientsRaw": "Rice noodles+pork+garlic+fish sauce",
+  "ingredients": [
+   "Rice noodles",
+   "pork",
+   "garlic",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kai-koa-lae",
+  "name": "Kai Koa Lae",
+  "thai": "ไก่กอและ",
+  "ingredientsRaw": "Chicken+spices+coconut milk+turmeric",
+  "ingredients": [
+   "Chicken",
+   "spices",
+   "coconut milk",
+   "turmeric"
+  ],
+  "course": "main dish",
+  "province": "Pattani",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "curcuma-longa",
+    "source": "ingredient",
+    "detail": "turmeric"
+   }
+  ]
+ },
+ {
+  "id": "kai-katet",
+  "name": "Kai Katet",
+  "thai": "ไก่กะเต็ด",
+  "ingredientsRaw": "Chicken+spices+soy sauce+garlic",
+  "ingredients": [
+   "Chicken",
+   "spices",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "Northern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kai-tai-nam",
+  "name": "Kai Tai Nam",
+  "thai": "ไก่ใต้น้ำ",
+  "ingredientsRaw": "Chicken+herbs+soy sauce+garlic",
+  "ingredients": [
+   "Chicken",
+   "herbs",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kai-yang",
+  "name": "Kai Yang",
+  "thai": "ไก่ย่าง",
+  "ingredientsRaw": "Grilled chicken+soy sauce+garlic",
+  "ingredients": [
+   "Grilled chicken",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Khon Kaen",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kai-ob-fang",
+  "name": "Kai Ob Fang",
+  "thai": "ไก่อบฟาง",
+  "ingredientsRaw": "Chicken+straw+soy sauce+garlic",
+  "ingredients": [
+   "Chicken",
+   "straw",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Rural areas",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "khanom-chin",
+  "name": "Khanom Chin",
+  "thai": "ขนมจีน",
+  "ingredientsRaw": "Fermented rice noodles+curry+coconut milk",
+  "ingredients": [
+   "Fermented rice noodles",
+   "curry",
+   "coconut milk"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khanom-chin-kaeng-kai-kua",
+  "name": "Khanom Chin Kaeng Kai Kua",
+  "thai": "ขนมจีนแกงไก่คั่ว",
+  "ingredientsRaw": "Rice noodles+chicken curry+coconut milk",
+  "ingredients": [
+   "Rice noodles",
+   "chicken curry",
+   "coconut milk"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kao-kan-jin",
+  "name": "Kao Kan Jin",
+  "thai": "ข้าวกั๊นจิ๊น",
+  "ingredientsRaw": "Rice+pork blood+garlic+fish sauce",
+  "ingredients": [
+   "Rice",
+   "pork blood",
+   "garlic",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-kha-mu",
+  "name": "Kao Kha Mu",
+  "thai": "ข้าวขาหมู",
+  "ingredientsRaw": "Pork leg+rice+garlic+soy sauce",
+  "ingredients": [
+   "Pork leg",
+   "rice",
+   "garlic",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-khluk-kapi",
+  "name": "Kao Khluk Kapi",
+  "thai": "ข้าวคลุกกะปิ",
+  "ingredientsRaw": "Rice+shrimp paste+garlic+chili",
+  "ingredients": [
+   "Rice",
+   "shrimp paste",
+   "garlic",
+   "chili"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   }
+  ]
+ },
+ {
+  "id": "kao-chi",
+  "name": "Kao Chi",
+  "thai": "ข้าวจี่",
+  "ingredientsRaw": "Grilled sticky rice+soy sauce+garlic",
+  "ingredients": [
+   "Grilled sticky rice",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Rural areas",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-chae",
+  "name": "Kao Chae",
+  "thai": "ข้าวแช่",
+  "ingredientsRaw": "Rice in jasmine-scented water+shrimp paste balls+garlic",
+  "ingredients": [
+   "Rice in jasmine-scented water",
+   "shrimp paste balls",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-soi",
+  "name": "Kao Soi",
+  "thai": "ข้าวซอย",
+  "ingredientsRaw": "Curry noodles+chicken+coconut milk",
+  "ingredients": [
+   "Curry noodles",
+   "chicken",
+   "coconut milk"
+  ],
+  "course": "main dish",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kao-dok-rai",
+  "name": "Kao Dok Rai",
+  "thai": "ข้าวดอกราย",
+  "ingredientsRaw": "Rice+shrimp paste+fish+herbs+garlic+shallots",
+  "ingredients": [
+   "Rice",
+   "shrimp paste",
+   "fish",
+   "herbs",
+   "garlic",
+   "shallots"
+  ],
+  "course": "main dish",
+  "province": "Songkhla",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-tom",
+  "name": "Kao Tom",
+  "thai": "ข้าวต้ม",
+  "ingredientsRaw": "Rice porridge+pork+garlic+fish sauce",
+  "ingredients": [
+   "Rice porridge",
+   "pork",
+   "garlic",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-pheup",
+  "name": "Kao Pheup",
+  "thai": "ข้าวเปิ๊บ",
+  "ingredientsRaw": "Steamed rice‑flour crepe+egg+bean sprouts+chives+minced pork+soy sauce",
+  "ingredients": [
+   "Steamed rice‑flour crepe",
+   "egg",
+   "bean sprouts",
+   "chives",
+   "minced pork",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Uttaradit",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-cepa-aggregatum",
+    "source": "ingredient",
+    "detail": "chives"
+   }
+  ]
+ },
+ {
+  "id": "kao-phat",
+  "name": "Kao Phat",
+  "thai": "ข้าวผัด",
+  "ingredientsRaw": "Fried rice+soy sauce+garlic",
+  "ingredients": [
+   "Fried rice",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-phat-sapparot",
+  "name": "Kao Phat Sapparot",
+  "thai": "ข้าวผัดสับปะรด",
+  "ingredientsRaw": "Pineapple fried rice+soy sauce+garlic",
+  "ingredients": [
+   "Pineapple fried rice",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Coastal provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-phat-american",
+  "name": "Kao Phat American",
+  "thai": "ข้าวผัดอเมริกัน",
+  "ingredientsRaw": "American-style fried rice+soy sauce+garlic",
+  "ingredients": [
+   "American-style fried rice",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-man-kaeng-kai",
+  "name": "Kao Man Kaeng Kai",
+  "thai": "ข้าวมันแกงไก่",
+  "ingredientsRaw": "Chicken curry with rice+garlic+soy sauce",
+  "ingredients": [
+   "Chicken curry with rice",
+   "garlic",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-man-kai",
+  "name": "Kao Man Kai",
+  "thai": "ข้าวมันไก่",
+  "ingredientsRaw": "Chicken with rice+garlic+soy sauce",
+  "ingredients": [
+   "Chicken with rice",
+   "garlic",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-man-somtam",
+  "name": "Kao Man Somtam",
+  "thai": "ข้าวมันส้มตำ",
+  "ingredientsRaw": "Rice with papaya salad+garlic+chili",
+  "ingredients": [
+   "Rice with papaya salad",
+   "garlic",
+   "chili"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "carica-papaya",
+    "source": "ingredient",
+    "detail": "papaya"
+   }
+  ]
+ },
+ {
+  "id": "kao-maew",
+  "name": "Kao Maew",
+  "thai": "ข้าวแมว",
+  "ingredientsRaw": "Rice+Mackerel+Fish Sauce",
+  "ingredients": [
+   "Rice",
+   "Mackerel",
+   "Fish Sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kao-yam",
+  "name": "Kao Yam",
+  "thai": "ข้าวยำ",
+  "ingredientsRaw": "Rice salad+vegetables+herbs",
+  "ingredients": [
+   "Rice salad",
+   "vegetables",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kao-rad-na-kai",
+  "name": "Kao Rad Na Kai",
+  "thai": "ข้าวราดหน้าไก่",
+  "ingredientsRaw": "Rice topped with chicken+garlic+soy sauce",
+  "ingredients": [
+   "Rice topped with chicken",
+   "garlic",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-raem-fuen",
+  "name": "Kao Raem Fuen",
+  "thai": "ข้าวแรมฟืน",
+  "ingredientsRaw": "Rice/chickpea jelly+tomato pork sauce+shallots+chili+herbs",
+  "ingredients": [
+   "Rice/chickpea jelly",
+   "tomato pork sauce",
+   "shallots",
+   "chili",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "lycopersicon-esculentum",
+    "source": "ingredient",
+    "detail": "tomato"
+   }
+  ]
+ },
+ {
+  "id": "kao-sia-po",
+  "name": "Kao Sia Po",
+  "thai": "ข้าวเสียโป",
+  "ingredientsRaw": "Rice+Roasted Duck+Crispy Pork Belly+Red Sauce+Egg",
+  "ingredients": [
+   "Rice",
+   "Roasted Duck",
+   "Crispy Pork Belly",
+   "Red Sauce",
+   "Egg"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kao-na-ped",
+  "name": "Kao Na Ped",
+  "thai": "ข้าวหน้าเป็ด",
+  "ingredientsRaw": "Rice with duck+garlic+soy sauce",
+  "ingredients": [
+   "Rice with duck",
+   "garlic",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kao-mok",
+  "name": "Kao Mok",
+  "thai": "ข้าวหมก",
+  "ingredientsRaw": "Biryani rice+chicken+spices",
+  "ingredients": [
+   "Biryani rice",
+   "chicken",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kai-paam",
+  "name": "Kai Paam",
+  "thai": "ไข่ป่าม",
+  "ingredientsRaw": "Egg grilled in banana leaf+garlic+herbs",
+  "ingredients": [
+   "Egg grilled in banana leaf",
+   "garlic",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "jok",
+  "name": "Jok",
+  "thai": "โจ๊ก",
+  "ingredientsRaw": "Rice porridge+pork+garlic+fish sauce",
+  "ingredients": [
+   "Rice porridge",
+   "pork",
+   "garlic",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "soi-ju",
+  "name": "Soi Ju",
+  "thai": "ซอยจุ๊",
+  "ingredientsRaw": "Raw beef salad+herbs+garlic",
+  "ingredients": [
+   "Raw beef salad",
+   "herbs",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Northeast provinces",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "sup",
+  "name": "Sup",
+  "thai": "ซุบ",
+  "ingredientsRaw": "Bamboo shoot salad+roasted rice+lime+chilies+fish sauce+herbs",
+  "ingredients": [
+   "Bamboo shoot salad",
+   "roasted rice",
+   "lime",
+   "chilies",
+   "fish sauce",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Ubon Ratchathani",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "ingredient",
+    "detail": "lime"
+   }
+  ]
+ },
+ {
+  "id": "tam-tang",
+  "name": "Tam Tang",
+  "thai": "ตำแตง",
+  "ingredientsRaw": "Cucumber salad+chili+garlic",
+  "ingredients": [
+   "Cucumber salad",
+   "chili",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   }
+  ]
+ },
+ {
+  "id": "nam-tok",
+  "name": "Nam Tok",
+  "thai": "น้ำตก",
+  "ingredientsRaw": "Grilled meat salad+chili+garlic",
+  "ingredients": [
+   "Grilled meat salad",
+   "chili",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "recipe",
+    "detail": "Typical Nam Tok recipe"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "recipe",
+    "detail": "Typical Nam Tok recipe"
+   },
+   {
+    "plant": "mentha-cordifolia",
+    "source": "recipe",
+    "detail": "Typical Nam Tok recipe"
+   }
+  ]
+ },
+ {
+  "id": "phat-khi-mao",
+  "name": "Phat Khi Mao",
+  "thai": "ผัดขี้เมา",
+  "ingredientsRaw": "Drunken noodles+chili+garlic",
+  "ingredients": [
+   "Drunken noodles",
+   "chili",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   }
+  ]
+ },
+ {
+  "id": "phat-see-ew",
+  "name": "Phat See Ew",
+  "thai": "ผัดซีอิ๊ว",
+  "ingredientsRaw": "Stir-fried noodles+soy sauce+garlic",
+  "ingredients": [
+   "Stir-fried noodles",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "phat-thai",
+  "name": "Phat Thai",
+  "thai": "ผัดไทย",
+  "ingredientsRaw": "Thai stir-fried noodles+fish sauce+garlic",
+  "ingredients": [
+   "Thai stir-fried noodles",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "musa-paradisiaca",
+    "source": "plant_db",
+    "detail": "Plants file: \"Pad Thai\""
+   },
+   {
+    "plant": "tamarindus-indica",
+    "source": "plant_db",
+    "detail": "Plants file: \"Pad Thai\""
+   }
+  ]
+ },
+ {
+  "id": "phra-ram-long-song",
+  "name": "Phra Ram Long Song",
+  "thai": "พระรามลงสรง",
+  "ingredientsRaw": "Blanched pork or chicken+water spinach+peanut sauce+coconut milk",
+  "ingredients": [
+   "Blanched pork or chicken",
+   "water spinach",
+   "peanut sauce",
+   "coconut milk"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "yam-tawai",
+  "name": "Yam Tawai",
+  "thai": "ยำทวาย",
+  "ingredientsRaw": "Blanched mixed vegetables+grated coconut dressing+shrimp+herbs",
+  "ingredients": [
+   "Blanched mixed vegetables",
+   "grated coconut dressing",
+   "shrimp",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "yam-pla-duk-fu",
+  "name": "Yam Pla Duk Fu",
+  "thai": "ยำปลาดุกฟู",
+  "ingredientsRaw": "Crispy catfish salad+fish sauce+garlic",
+  "ingredients": [
+   "Crispy catfish salad",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "yam-sam-krob",
+  "name": "Yam Sam Krob",
+  "thai": "ยำสามกรอบ",
+  "ingredientsRaw": "Three crispy salad+fish sauce+garlic",
+  "ingredients": [
+   "Three crispy salad",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "yam-yai",
+  "name": "Yam Yai",
+  "thai": "ยำใหญ่",
+  "ingredientsRaw": "Mixed salad+fish sauce+garlic",
+  "ingredients": [
+   "Mixed salad",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "yen-ta-fo",
+  "name": "Yen Ta Fo",
+  "thai": "เย็นตาโฟ",
+  "ingredientsRaw": "Pink noodle soup+fish sauce+garlic",
+  "ingredients": [
+   "Pink noodle soup",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "ro-yor",
+  "name": "Ro Yor",
+  "thai": "รอเยาะ",
+  "ingredientsRaw": "Green Mango+Cucumber+Fried Tofu+Shrimp Paste Sauce+Roasted Peanuts",
+  "ingredients": [
+   "Green Mango",
+   "Cucumber",
+   "Fried Tofu",
+   "Shrimp Paste Sauce",
+   "Roasted Peanuts"
+  ],
+  "course": "main dish",
+  "province": "Yala",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "rad-na",
+  "name": "Rad Na",
+  "thai": "ราดหน้า",
+  "ingredientsRaw": "Stir-fried noodles with gravy+soy sauce+garlic",
+  "ingredients": [
+   "Stir-fried noodles with gravy",
+   "soy sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "la-sao",
+  "name": "La Sao",
+  "thai": "ละซอ",
+  "ingredientsRaw": "Rice Noodles+Coconut Milk+Ground Fish+Bean Sprouts+Long Beans+Cucumber",
+  "ingredients": [
+   "Rice Noodles",
+   "Coconut Milk",
+   "Ground Fish",
+   "Bean Sprouts",
+   "Long Beans",
+   "Cucumber"
+  ],
+  "course": "main dish",
+  "province": "Pattani",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "lab",
+  "name": "Lab",
+  "thai": "ลาบ",
+  "ingredientsRaw": "Minced meat salad+fish sauce+garlic",
+  "ingredients": [
+   "Minced meat salad",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Northeast provinces",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "recipe",
+    "detail": "Typical Lab recipe"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "recipe",
+    "detail": "Typical Lab recipe"
+   },
+   {
+    "plant": "mentha-cordifolia",
+    "source": "recipe",
+    "detail": "Typical Lab recipe"
+   }
+  ]
+ },
+ {
+  "id": "som-tam",
+  "name": "Som Tam",
+  "thai": "ส้มตำ",
+  "ingredientsRaw": "Papaya salad+fish sauce+garlic",
+  "ingredients": [
+   "Papaya salad",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "carica-papaya",
+    "source": "ingredient",
+    "detail": "papaya"
+   }
+  ]
+ },
+ {
+  "id": "sa-uh",
+  "name": "Sa Uh",
+  "thai": "สะเออะ",
+  "ingredientsRaw": "fermented fish, herbs, chili, lime, fish sauce",
+  "ingredients": [
+   "fermented fish",
+   "herbs",
+   "chili",
+   "lime",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "Northern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "ingredient",
+    "detail": "lime"
+   }
+  ]
+ },
+ {
+  "id": "suea-rong-hai",
+  "name": "Suea Rong Hai",
+  "thai": "เสือร้องไห้",
+  "ingredientsRaw": "Grilled beef salad+fish sauce+garlic",
+  "ingredients": [
+   "Grilled beef salad",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Northeast provinces",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "sai-krok-isan",
+  "name": "Sai Krok Isan",
+  "thai": "ไส้กรอกอีสาน",
+  "ingredientsRaw": "Isan sausage+garlic+chili",
+  "ingredients": [
+   "Isan sausage",
+   "garlic",
+   "chili"
+  ],
+  "course": "main dish",
+  "province": "Northeast provinces",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   }
+  ]
+ },
+ {
+  "id": "sai-ua",
+  "name": "Sai Ua",
+  "thai": "ไส้อั่ว",
+  "ingredientsRaw": "Northern sausage+garlic+chili",
+  "ingredients": [
+   "Northern sausage",
+   "garlic",
+   "chili"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   }
+  ]
+ },
+ {
+  "id": "mam",
+  "name": "Mam",
+  "thai": "หม่ำ",
+  "ingredientsRaw": "Fermented beef/pork sausage+roasted rice+garlic+salt",
+  "ingredients": [
+   "Fermented beef/pork sausage",
+   "roasted rice",
+   "garlic",
+   "salt"
+  ],
+  "course": "main dish",
+  "province": "Kalasin",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "mee-krob",
+  "name": "Mee Krob",
+  "thai": "หมี่กรอบ",
+  "ingredientsRaw": "Crispy noodles+fish sauce+garlic",
+  "ingredients": [
+   "Crispy noodles",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "mee-kati",
+  "name": "Mee Kati",
+  "thai": "หมี่กะทิ",
+  "ingredientsRaw": "Coconut milk noodles+fish sauce+garlic",
+  "ingredients": [
+   "Coconut milk noodles",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "moo-manao",
+  "name": "Moo Manao",
+  "thai": "หมูมะนาว",
+  "ingredientsRaw": "Pork with lime+garlic+chili",
+  "ingredients": [
+   "Pork with lime",
+   "garlic",
+   "chili"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "ingredient",
+    "detail": "lime"
+   }
+  ]
+ },
+ {
+  "id": "hoi-tod",
+  "name": "Hoi Tod",
+  "thai": "หอยทอด",
+  "ingredientsRaw": "Oyster omelette+fish sauce+garlic",
+  "ingredients": [
+   "Oyster omelette",
+   "fish sauce",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Coastal provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "ang-kab-bob",
+  "name": "Ang Kab Bob",
+  "thai": "อังแกบบอบ",
+  "ingredientsRaw": "Rice+Salt+Coconut Milk",
+  "ingredients": [
+   "Rice",
+   "Salt",
+   "Coconut Milk"
+  ],
+  "course": "main dish",
+  "province": "Surin",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "karaang",
+  "name": "Karaang",
+  "thai": "กะราง",
+  "ingredientsRaw": "pork or beef, garlic, herbs, spices",
+  "ingredients": [
+   "pork or beef",
+   "garlic",
+   "herbs",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-kradang",
+  "name": "Kaeng Kradang",
+  "thai": "แกงกระด้าง",
+  "ingredientsRaw": "Pork+gelatin+herbs",
+  "ingredients": [
+   "Pork",
+   "gelatin",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kaeng-kari",
+  "name": "Kaeng Kari",
+  "thai": "แกงกะหรี่",
+  "ingredientsRaw": "Curry powder+coconut milk+meat",
+  "ingredients": [
+   "Curry powder",
+   "coconut milk",
+   "meat"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "curcuma-longa",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Curry powder"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-khanun",
+  "name": "Kaeng Khanun",
+  "thai": "แกงขนุน",
+  "ingredientsRaw": "Jackfruit+pork+herbs",
+  "ingredients": [
+   "Jackfruit",
+   "pork",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kaeng-khee-lek",
+  "name": "Kaeng Khee Lek",
+  "thai": "แกงขี้เหล็ก",
+  "ingredientsRaw": "Senna siamea leaves+pork+herbs",
+  "ingredients": [
+   "Senna siamea leaves",
+   "pork",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "senna-siamea",
+    "source": "ingredient",
+    "detail": "senna"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-khiao-wan",
+  "name": "Kaeng Khiao Wan",
+  "thai": "แกงเขียวหวาน",
+  "ingredientsRaw": "Green curry paste+coconut milk+meat",
+  "ingredients": [
+   "Green curry paste",
+   "coconut milk",
+   "meat"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-kua",
+  "name": "Kaeng Kua",
+  "thai": "แกงคั่ว",
+  "ingredientsRaw": "Curry paste+coconut milk+meat",
+  "ingredients": [
+   "Curry paste",
+   "coconut milk",
+   "meat"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-khae",
+  "name": "Kaeng Khae",
+  "thai": "แกงแค",
+  "ingredientsRaw": "Herbs+meat+vegetables",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kaeng-chin-chuan",
+  "name": "Kaeng Chin Chuan",
+  "thai": "แกงจีนจ๊วน",
+  "ingredientsRaw": "Herbs+pork+fermented fish",
+  "ingredients": [
+   "Herbs",
+   "pork",
+   "fermented fish"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kaeng-chuet",
+  "name": "Kaeng Chuet",
+  "thai": "แกงจืด",
+  "ingredientsRaw": "Clear soup+meat+vegetables",
+  "ingredients": [
+   "Clear soup",
+   "meat",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kaeng-chuek-som",
+  "name": "Kaeng Chuek Som",
+  "thai": "แกงชักส้ม",
+  "ingredientsRaw": "Tamarind paste+fish+herbs",
+  "ingredients": [
+   "Tamarind paste",
+   "fish",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "tamarindus-indica",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-to-mae-ha",
+  "name": "Kaeng To Mae Ha",
+  "thai": "แกงตอแมะฮ",
+  "ingredientsRaw": "Beef+Coconut Milk+Dried Chilies+Lemongrass+Coriander Seeds+Cumin",
+  "ingredients": [
+   "Beef",
+   "Coconut Milk",
+   "Dried Chilies",
+   "Lemongrass",
+   "Coriander Seeds",
+   "Cumin"
+  ],
+  "course": "main dish",
+  "province": "Pattani",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "ingredient",
+    "detail": "coriander"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "ingredient",
+    "detail": "cumin"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-tumi",
+  "name": "Kaeng Tumi",
+  "thai": "แกงตูมี้",
+  "ingredientsRaw": "Turmeric sour curry+fish or squid+tamarind+lemongrass",
+  "ingredients": [
+   "Turmeric sour curry",
+   "fish or squid",
+   "tamarind",
+   "lemongrass"
+  ],
+  "course": "main dish",
+  "province": "Pattani",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "curcuma-longa",
+    "source": "ingredient",
+    "detail": "turmeric"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "plant": "tamarindus-indica",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-thepho",
+  "name": "Kaeng Thepho",
+  "thai": "แกงเทโพ",
+  "ingredientsRaw": "Pork belly+curry paste+vegetables",
+  "ingredients": [
+   "Pork belly",
+   "curry paste",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-noppakao",
+  "name": "Kaeng Noppakao",
+  "thai": "แกงนพเก้า",
+  "ingredientsRaw": "Mixed vegetables (nine kinds)+pork+shrimp paste+coconut milk",
+  "ingredients": [
+   "Mixed vegetables (nine kinds)",
+   "pork",
+   "shrimp paste",
+   "coconut milk"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kaeng-nok-mo",
+  "name": "Kaeng Nok Mo",
+  "thai": "แกงนอกหม้อ",
+  "ingredientsRaw": "Pork+Red Curry Paste+Coconut Cream+Kaffir Lime Leaves+Fish Sauce",
+  "ingredients": [
+   "Pork",
+   "Red Curry Paste",
+   "Coconut Cream",
+   "Kaffir Lime Leaves",
+   "Fish Sauce"
+  ],
+  "course": "main dish",
+  "province": "Chachoengsao",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-nang-loy",
+  "name": "Kaeng Nang Loy",
+  "thai": "แกงนางลอย",
+  "ingredientsRaw": "Minced Fish+Minced Shrimp+Coconut Milk+Shallots+Tamarind Paste+Palm Sugar",
+  "ingredients": [
+   "Minced Fish",
+   "Minced Shrimp",
+   "Coconut Milk",
+   "Shallots",
+   "Tamarind Paste",
+   "Palm Sugar"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "tamarindus-indica",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-buan",
+  "name": "Kaeng Buan",
+  "thai": "แกงบวน",
+  "ingredientsRaw": "Herbs+pork blood+vegetables",
+  "ingredients": [
+   "Herbs",
+   "pork blood",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kaeng-bon",
+  "name": "Kaeng Bon",
+  "thai": "แกงบอน",
+  "ingredientsRaw": "Taro stems+curry paste+meat",
+  "ingredients": [
+   "Taro stems",
+   "curry paste",
+   "meat"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-bum-bai",
+  "name": "Kaeng Bum Bai",
+  "thai": "แกงบุ่มไบ่",
+  "ingredientsRaw": "Curry paste+coconut milk+chicken",
+  "ingredients": [
+   "Curry paste",
+   "coconut milk",
+   "chicken"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-patcharee",
+  "name": "Kaeng Patcharee",
+  "thai": "แกงปัจรี",
+  "ingredientsRaw": "Fish+Coconut Milk+Turmeric+Shallots+Pineapple+Palm Sugar",
+  "ingredients": [
+   "Fish",
+   "Coconut Milk",
+   "Turmeric",
+   "Shallots",
+   "Pineapple",
+   "Palm Sugar"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "curcuma-longa",
+    "source": "ingredient",
+    "detail": "turmeric"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-paa",
+  "name": "Kaeng Paa",
+  "thai": "แกงป่า",
+  "ingredientsRaw": "Herbs+meat+vegetables",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "boesenbergia-rotunda",
+    "source": "recipe",
+    "detail": "Typical Kaeng Paa recipe"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "recipe",
+    "detail": "Typical Kaeng Paa recipe"
+   },
+   {
+    "plant": "ocimum-sanctum",
+    "source": "recipe",
+    "detail": "Typical Kaeng Paa recipe"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-poe",
+  "name": "Kaeng Poe",
+  "thai": "แกงเปอะ",
+  "ingredientsRaw": "Fermented fish+curry paste+vegetables",
+  "ingredients": [
+   "Fermented fish",
+   "curry paste",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Northeast provinces",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-phet",
+  "name": "Kaeng Phet",
+  "thai": "แกงเผ็ด",
+  "ingredientsRaw": "Red curry paste+coconut milk+meat",
+  "ingredients": [
+   "Red curry paste",
+   "coconut milk",
+   "meat"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-matsaman",
+  "name": "Kaeng Matsaman",
+  "thai": "แกงมัสมั่น",
+  "ingredientsRaw": "Massaman curry paste+coconut milk+meat",
+  "ingredients": [
+   "Massaman curry paste",
+   "coconut milk",
+   "meat"
+  ],
+  "course": "main dish",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "plant": "cinnamomum-verum",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "plant": "myristica-fragrans",
+    "source": "plant_db",
+    "detail": "Plants file: \"Mussaman\""
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "plant": "syzygium-aromaticum",
+    "source": "plant_db",
+    "detail": "Plants file: \"Mussaman\""
+   }
+  ]
+ },
+ {
+  "id": "kaeng-ron",
+  "name": "Kaeng Ron",
+  "thai": "แกงร้อน",
+  "ingredientsRaw": "coconut milk, noodles, pork or shrimp, shallots, garlic, palm sugar, fish sauce",
+  "ingredients": [
+   "coconut milk",
+   "noodles",
+   "pork or shrimp",
+   "shallots",
+   "garlic",
+   "palm sugar",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "Northern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-rawaeng",
+  "name": "Kaeng Rawaeng",
+  "thai": "แกงระแวง",
+  "ingredientsRaw": "Curry paste+coconut milk+meat",
+  "ingredients": [
+   "Curry paste",
+   "coconut milk",
+   "meat"
+  ],
+  "course": "main dish",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-runjuan",
+  "name": "Kaeng Runjuan",
+  "thai": "แกงรัญจวน",
+  "ingredientsRaw": "Herbs+pork+shrimp paste",
+  "ingredients": [
+   "Herbs",
+   "pork",
+   "shrimp paste"
+  ],
+  "course": "main dish",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kaeng-liang",
+  "name": "Kaeng Liang",
+  "thai": "แกงเลียง",
+  "ingredientsRaw": "Herbs+shrimp+vegetables",
+  "ingredients": [
+   "Herbs",
+   "shrimp",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "recipe",
+    "detail": "Typical Kaeng Liang recipe"
+   },
+   {
+    "plant": "boesenbergia-rotunda",
+    "source": "recipe",
+    "detail": "Typical Kaeng Liang recipe"
+   },
+   {
+    "plant": "ocimum-africanum",
+    "source": "recipe",
+    "detail": "Typical Kaeng Liang recipe"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "recipe",
+    "detail": "Typical Kaeng Liang recipe"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-somrom",
+  "name": "Kaeng Somrom",
+  "thai": "แกงสมรม",
+  "ingredientsRaw": "Sour curry with mixed vegetables+fish+turmeric",
+  "ingredients": [
+   "Sour curry with mixed vegetables",
+   "fish",
+   "turmeric"
+  ],
+  "course": "main dish",
+  "province": "Phuket",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "curcuma-longa",
+    "source": "ingredient",
+    "detail": "turmeric"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-som",
+  "name": "Kaeng Som",
+  "thai": "แกงส้ม",
+  "ingredientsRaw": "Sour curry paste+fish+vegetables",
+  "ingredients": [
+   "Sour curry paste",
+   "fish",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Sour curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Sour curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Sour curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-salae",
+  "name": "Kaeng Salae",
+  "thai": "แกงสะแล",
+  "ingredientsRaw": "Herbs+meat+vegetables",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kaeng-sap-nok",
+  "name": "Kaeng Sap Nok",
+  "thai": "แกงสับนก",
+  "ingredientsRaw": "minced small fish, red curry paste, local greens, kaffir lime, basil",
+  "ingredients": [
+   "minced small fish",
+   "red curry paste",
+   "local greens",
+   "kaffir lime",
+   "basil"
+  ],
+  "course": "main dish",
+  "province": "Ayutthaya",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "ocimum-basilicum",
+    "source": "ingredient",
+    "detail": "basil"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-singhon",
+  "name": "Kaeng Singhon",
+  "thai": "แกงสิงหล",
+  "ingredientsRaw": "Southern Singora-style curry+fish+turmeric+chilies",
+  "ingredients": [
+   "Southern Singora-style curry",
+   "fish",
+   "turmeric",
+   "chilies"
+  ],
+  "course": "main dish",
+  "province": "Songkhla",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "curcuma-longa",
+    "source": "ingredient",
+    "detail": "turmeric"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-hong",
+  "name": "Kaeng Hong",
+  "thai": "แกงหอง",
+  "ingredientsRaw": "fish or meat, herbs, spices, coconut or clear broth",
+  "ingredients": [
+   "fish or meat",
+   "herbs",
+   "spices",
+   "coconut or clear broth"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kaeng-ngao-ngod",
+  "name": "Kaeng Ngao Ngod",
+  "thai": "แกงเหงาหงอด",
+  "ingredientsRaw": "fish, dried chilies, garlic, shallot, galangal, kaffir lime, tamarind, shrimp paste",
+  "ingredients": [
+   "fish",
+   "dried chilies",
+   "garlic",
+   "shallot",
+   "galangal",
+   "kaffir lime",
+   "tamarind",
+   "shrimp paste"
+  ],
+  "course": "main dish",
+  "province": "Ayutthaya",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "ingredient",
+    "detail": "galangal"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "plant": "tamarindus-indica",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-lueang",
+  "name": "Kaeng Lueang",
+  "thai": "แกงเหลือง",
+  "ingredientsRaw": "Yellow curry paste+fish+vegetables",
+  "ingredients": [
+   "Yellow curry paste",
+   "fish",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "plant": "cinnamomum-verum",
+    "source": "plant_db",
+    "detail": "Plants file: \"Yellow curry\""
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "plant": "curcuma-longa",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-hang-le",
+  "name": "Kaeng Hang Le",
+  "thai": "แกงฮังเล",
+  "ingredientsRaw": "Hang Lay curry paste+pork+ginger",
+  "ingredients": [
+   "Hang Lay curry paste",
+   "pork",
+   "ginger"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "plant": "curcuma-longa",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "plant": "zingiber-officinale",
+    "source": "ingredient",
+    "detail": "ginger"
+   }
+  ]
+ },
+ {
+  "id": "kaeng-ho",
+  "name": "Kaeng Ho",
+  "thai": "แกงโฮะ",
+  "ingredientsRaw": "Mixed leftover curry stir-fry+glass noodles+naem (fermented pork)+kaffir lime leaves",
+  "ingredients": [
+   "Mixed leftover curry stir-fry",
+   "glass noodles",
+   "naem (fermented pork)",
+   "kaffir lime leaves"
+  ],
+  "course": "main dish",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "citrus-hystrix",
+    "source": "ingredient",
+    "detail": "kaffir"
+   }
+  ]
+ },
+ {
+  "id": "kai-hor-bai-toey",
+  "name": "Kai Hor Bai Toey",
+  "thai": "ไก่ห่อใบเตย",
+  "ingredientsRaw": "Chicken+pandan leaves+soy sauce",
+  "ingredients": [
+   "Chicken",
+   "pandan leaves",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "pandanus-amaryllifolius",
+    "source": "ingredient",
+    "detail": "pandan"
+   }
+  ]
+ },
+ {
+  "id": "kha-kai-super",
+  "name": "Kha Kai Super",
+  "thai": "ขาไก่ซุปเปอร์",
+  "ingredientsRaw": "Chicken feet+herbs+spices",
+  "ingredients": [
+   "Chicken feet",
+   "herbs",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kai-jeow",
+  "name": "Kai Jeow",
+  "thai": "ไข่เจียว",
+  "ingredientsRaw": "Eggs+oil+fish sauce",
+  "ingredients": [
+   "Eggs",
+   "oil",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kai-dao",
+  "name": "Kai Dao",
+  "thai": "ไข่ดาว",
+  "ingredientsRaw": "Eggs+oil",
+  "ingredients": [
+   "Eggs",
+   "oil"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kai-nam",
+  "name": "Kai Nam",
+  "thai": "ไข่น้ำ",
+  "ingredientsRaw": "Eggs+broth+vegetables",
+  "ingredients": [
+   "Eggs",
+   "broth",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kai-yat-sai",
+  "name": "Kai Yat Sai",
+  "thai": "ไข่ยัดไส้",
+  "ingredientsRaw": "Eggs+vegetables+meat",
+  "ingredients": [
+   "Eggs",
+   "vegetables",
+   "meat"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kai-raberd",
+  "name": "Kai Raberd",
+  "thai": "ไข่ระเบิด",
+  "ingredientsRaw": "Deep-fried egg balls+tamarind‑chili syrup+fried shallots",
+  "ingredients": [
+   "Deep-fried egg balls",
+   "tamarind‑chili syrup",
+   "fried shallots"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "tamarindus-indica",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "kai-look-kheuy",
+  "name": "Kai Look Kheuy",
+  "thai": "ไข่ลูกเขย",
+  "ingredientsRaw": "Hard-boiled eggs+tamarind sauce",
+  "ingredients": [
+   "Hard-boiled eggs",
+   "tamarind sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "tamarindus-indica",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "kua-kling",
+  "name": "Kua Kling",
+  "thai": "คั่วกลิ้ง",
+  "ingredientsRaw": "Ground pork+curry paste",
+  "ingredients": [
+   "Ground pork",
+   "curry paste"
+  ],
+  "course": "main dish",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "ngob",
+  "name": "Ngob",
+  "thai": "งบ",
+  "ingredientsRaw": "Fish+red curry paste+coconut milk+banana leaf wrap (grilled)",
+  "ingredients": [
+   "Fish",
+   "red curry paste",
+   "coconut milk",
+   "banana leaf wrap (grilled)"
+  ],
+  "course": "main dish",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "cho-phak-kat",
+  "name": "Cho Phak Kat",
+  "thai": "จอผักกาด",
+  "ingredientsRaw": "Pickled mustard greens+pork+herbs",
+  "ingredients": [
+   "Pickled mustard greens",
+   "pork",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "cho-hraeng",
+  "name": "Cho Hraeng",
+  "thai": "จอแหร้ง",
+  "ingredientsRaw": "prawns or seafood, coconut milk, lemongrass, shallots, turmeric, shrimp paste, tamarind, palm sugar",
+  "ingredients": [
+   "prawns or seafood",
+   "coconut milk",
+   "lemongrass",
+   "shallots",
+   "turmeric",
+   "shrimp paste",
+   "tamarind",
+   "palm sugar"
+  ],
+  "course": "main dish",
+  "province": "Phang Nga",
+  "region": "South",
+  "regionRaw": "Southern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "curcuma-longa",
+    "source": "ingredient",
+    "detail": "turmeric"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "plant": "tamarindus-indica",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "jub-chai",
+  "name": "Jub Chai",
+  "thai": "จับฉ่าย",
+  "ingredientsRaw": "Mixed vegetables+meat+soy sauce",
+  "ingredients": [
+   "Mixed vegetables",
+   "meat",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "chu-chi",
+  "name": "Chu Chi",
+  "thai": "ฉู่ฉี่",
+  "ingredientsRaw": "Herbs+curry paste+fish",
+  "ingredients": [
+   "Herbs",
+   "curry paste",
+   "fish"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "sup-khreung-nai",
+  "name": "Sup Khreung Nai",
+  "thai": "ซุปเครื่องใน",
+  "ingredientsRaw": "Offal+herbs+spices",
+  "ingredients": [
+   "Offal",
+   "herbs",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "sup-singapore",
+  "name": "Sup Singapore",
+  "thai": "ซุปสิงคโปร์",
+  "ingredientsRaw": "Herbs+meat+spices",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "san-mo",
+  "name": "San Mo",
+  "thai": "แซนโม",
+  "ingredientsRaw": "braised beef or pork, soy sauce, cardamom, clove, cinnamon, shallot, pepper",
+  "ingredients": [
+   "braised beef or pork",
+   "soy sauce",
+   "cardamom",
+   "clove",
+   "cinnamon",
+   "shallot",
+   "pepper"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "plant": "cinnamomum-verum",
+    "source": "ingredient",
+    "detail": "cinnamon"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "ingredient",
+    "detail": "pepper"
+   },
+   {
+    "plant": "syzygium-aromaticum",
+    "source": "ingredient",
+    "detail": "clove"
+   }
+  ]
+ },
+ {
+  "id": "tom-kati",
+  "name": "Tom Kati",
+  "thai": "ต้มกะทิ",
+  "ingredientsRaw": "Coconut milk+meat+herbs",
+  "ingredients": [
+   "Coconut milk",
+   "meat",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "tom-kha-kai",
+  "name": "Tom Kha Kai",
+  "thai": "ต้มข่าไก่",
+  "ingredientsRaw": "Coconut milk+chicken+galangal",
+  "ingredients": [
+   "Coconut milk",
+   "chicken",
+   "galangal"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "alpinia-galanga",
+    "source": "ingredient",
+    "detail": "galangal"
+   }
+  ]
+ },
+ {
+  "id": "tom-khreung-nai-moo",
+  "name": "Tom Khreung Nai Moo",
+  "thai": "ต้มเครื่องในหมู",
+  "ingredientsRaw": "Pork offal+herbs",
+  "ingredients": [
+   "Pork offal",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "tom-kloang",
+  "name": "Tom Kloang",
+  "thai": "ต้มโคล้ง",
+  "ingredientsRaw": "Herbs+fish+spices",
+  "ingredients": [
+   "Herbs",
+   "fish",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   },
+   {
+    "plant": "tamarindus-indica",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   }
+  ]
+ },
+ {
+  "id": "tom-jiw",
+  "name": "Tom Jiw",
+  "thai": "ต้มจิ๋ว",
+  "ingredientsRaw": "Herbs+meat+spices",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "tom-saep",
+  "name": "Tom Saep",
+  "thai": "ต้มแซ่บ",
+  "ingredientsRaw": "Herbs+meat+spices",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Northeast provinces",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "alpinia-galanga",
+    "source": "recipe",
+    "detail": "Typical Tom Saep recipe"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "recipe",
+    "detail": "Typical Tom Saep recipe"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "recipe",
+    "detail": "Typical Tom Saep recipe"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "recipe",
+    "detail": "Typical Tom Saep recipe"
+   }
+  ]
+ },
+ {
+  "id": "tom-pret",
+  "name": "Tom Pret",
+  "thai": "ต้มเปรต",
+  "ingredientsRaw": "Spicy Isan beef/offal soup+lemongrass+kaffir lime leaves+chilies",
+  "ingredients": [
+   "Spicy Isan beef/offal soup",
+   "lemongrass",
+   "kaffir lime leaves",
+   "chilies"
+  ],
+  "course": "main dish",
+  "province": "Ubon Ratchathani",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   }
+  ]
+ },
+ {
+  "id": "tom-yam",
+  "name": "Tom Yam",
+  "thai": "ต้มยำ",
+  "ingredientsRaw": "Herbs+shrimp+spices",
+  "ingredients": [
+   "Herbs",
+   "shrimp",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "alpinia-galanga",
+    "source": "plant_db",
+    "detail": "Plants file: \"Tom Yum\""
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "recipe",
+    "detail": "Typical Tom Yam recipe"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "recipe",
+    "detail": "Typical Tom Yam recipe"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "recipe",
+    "detail": "Typical Tom Yam recipe"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "plant_db",
+    "detail": "Plants file: \"Tom Yum\""
+   }
+  ]
+ },
+ {
+  "id": "tom-som",
+  "name": "Tom Som",
+  "thai": "ต้มส้ม",
+  "ingredientsRaw": "Sour broth+fish+herbs",
+  "ingredients": [
+   "Sour broth",
+   "fish",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "tupa-sutong",
+  "name": "Tupa Sutong",
+  "thai": "ตูปะซูตง",
+  "ingredientsRaw": "Squid stew+coconut milk+Malay spices+tamarind",
+  "ingredients": [
+   "Squid stew",
+   "coconut milk",
+   "Malay spices",
+   "tamarind"
+  ],
+  "course": "main dish",
+  "province": "Pattani",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "tamarindus-indica",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "tai-pla",
+  "name": "Tai Pla",
+  "thai": "ไตปลา",
+  "ingredientsRaw": "Fermented fish entrails+curry paste+vegetables",
+  "ingredients": [
+   "Fermented fish entrails",
+   "curry paste",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "tod-mun",
+  "name": "Tod Mun",
+  "thai": "ทอดมัน",
+  "ingredientsRaw": "Fish paste+herbs+spices",
+  "ingredients": [
+   "Fish paste",
+   "herbs",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "recipe",
+    "detail": "Typical Tod Mun recipe"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "recipe",
+    "detail": "Typical Tod Mun recipe"
+   }
+  ]
+ },
+ {
+  "id": "nam-ngiao",
+  "name": "Nam Ngiao",
+  "thai": "น้ำเงี้ยว",
+  "ingredientsRaw": "Rice noodles+blood tofu+herbs",
+  "ingredients": [
+   "Rice noodles",
+   "blood tofu",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "nua-nang-phao",
+  "name": "Nua Nang Phao",
+  "thai": "เนื้อนางเพา",
+  "ingredientsRaw": "beef or pork, coconut cream, red curry paste, fish sauce, palm sugar",
+  "ingredients": [
+   "beef or pork",
+   "coconut cream",
+   "red curry paste",
+   "fish sauce",
+   "palm sugar"
+  ],
+  "course": "main dish",
+  "province": "Phuket",
+  "region": "South",
+  "regionRaw": "Southern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "bo-toa",
+  "name": "Bo Toa",
+  "thai": "บอเตาะ",
+  "ingredientsRaw": "minced fish or shrimp, grated coconut, garlic, shallot, kaffir lime, egg, seasonings",
+  "ingredients": [
+   "minced fish or shrimp",
+   "grated coconut",
+   "garlic",
+   "shallot",
+   "kaffir lime",
+   "egg",
+   "seasonings"
+  ],
+  "course": "main dish",
+  "province": "Songkhla",
+  "region": "South",
+  "regionRaw": "Southern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "ingredient",
+    "detail": "kaffir"
+   }
+  ]
+ },
+ {
+  "id": "pla-kok",
+  "name": "Pla Kok",
+  "thai": "ปลาคก",
+  "ingredientsRaw": "small fish, pickled greens, lemongrass, garlic, dried chili, salt, soy sauce",
+  "ingredients": [
+   "small fish",
+   "pickled greens",
+   "lemongrass",
+   "garlic",
+   "dried chili",
+   "salt",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Chonburi",
+  "region": "Eastern",
+  "regionRaw": "Eastern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   }
+  ]
+ },
+ {
+  "id": "poo-ja",
+  "name": "Poo Ja",
+  "thai": "ปูจ๋า",
+  "ingredientsRaw": "Crab meat+herbs+spices",
+  "ingredients": [
+   "Crab meat",
+   "herbs",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "phat-kaphrao",
+  "name": "Phat Kaphrao",
+  "thai": "ผัดกะเพรา",
+  "ingredientsRaw": "Holy basil+meat+garlic",
+  "ingredients": [
+   "Holy basil",
+   "meat",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "ocimum-sanctum",
+    "source": "ingredient",
+    "detail": "holy basil"
+   }
+  ]
+ },
+ {
+  "id": "phat-khing",
+  "name": "Phat Khing",
+  "thai": "ผัดขิง",
+  "ingredientsRaw": "Ginger+meat+garlic",
+  "ingredients": [
+   "Ginger",
+   "meat",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "zingiber-officinale",
+    "source": "ingredient",
+    "detail": "ginger"
+   }
+  ]
+ },
+ {
+  "id": "phat-cha",
+  "name": "Phat Cha",
+  "thai": "ผัดฉ่า",
+  "ingredientsRaw": "Herbs+meat+spices",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "phat-priao-wan",
+  "name": "Phat Priao Wan",
+  "thai": "ผัดเปรี้ยวหวาน",
+  "ingredientsRaw": "Sweet and sour sauce+meat+vegetables",
+  "ingredients": [
+   "Sweet and sour sauce",
+   "meat",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "phat-phong-kari",
+  "name": "Phat Phong Kari",
+  "thai": "ผัดผงกะหรี่",
+  "ingredientsRaw": "Curry powder+meat+vegetables",
+  "ingredients": [
+   "Curry powder",
+   "meat",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "curcuma-longa",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Curry powder"
+   }
+  ]
+ },
+ {
+  "id": "phat-phak-bung",
+  "name": "Phat Phak Bung",
+  "thai": "ผัดผักบุ้ง",
+  "ingredientsRaw": "Morning glory+garlic+soy sauce",
+  "ingredients": [
+   "Morning glory",
+   "garlic",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "phat-prik-khing",
+  "name": "Phat Prik Khing",
+  "thai": "ผัดพริกขิง",
+  "ingredientsRaw": "Herbs+meat+spices",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "phat-sam-muen",
+  "name": "Phat Sam Muen",
+  "thai": "ผัดสามเหม็น",
+  "ingredientsRaw": "Herbs+meat+garlic",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "garlic"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "pla",
+  "name": "Pla",
+  "thai": "พล่า",
+  "ingredientsRaw": "Herbs+meat+spices",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "panaeng",
+  "name": "Panaeng",
+  "thai": "พะแนง",
+  "ingredientsRaw": "Panaeng curry paste+coconut milk+meat",
+  "ingredients": [
+   "Panaeng curry paste",
+   "coconut milk",
+   "meat"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "pa-lo",
+  "name": "Pa Lo",
+  "thai": "พะโล้",
+  "ingredientsRaw": "Chinese five-spice+meat+soy sauce",
+  "ingredients": [
+   "Chinese five-spice",
+   "meat",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "cinnamomum-verum",
+    "source": "ingredient",
+    "detail": "five-spice"
+   },
+   {
+    "plant": "syzygium-aromaticum",
+    "source": "ingredient",
+    "detail": "five-spice"
+   }
+  ]
+ },
+ {
+  "id": "yam-kai-yang-tao",
+  "name": "Yam Kai Yang Tao",
+  "thai": "ยำไก่อย่างเต่า",
+  "ingredientsRaw": "roasted chicken, chicken offal, coconut milk, chili paste, galangal, lemongrass, lime, fish sauce, sugar",
+  "ingredients": [
+   "roasted chicken",
+   "chicken offal",
+   "coconut milk",
+   "chili paste",
+   "galangal",
+   "lemongrass",
+   "lime",
+   "fish sauce",
+   "sugar"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "alpinia-galanga",
+    "source": "ingredient",
+    "detail": "galangal"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   }
+  ]
+ },
+ {
+  "id": "yam-kai-dao",
+  "name": "Yam Kai Dao",
+  "thai": "ยำไข่ดาว",
+  "ingredientsRaw": "Fried eggs+fish sauce+herbs",
+  "ingredients": [
+   "Fried eggs",
+   "fish sauce",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "yam-sanat",
+  "name": "Yam Sanat",
+  "thai": "ยำสะนัด",
+  "ingredientsRaw": "pork or shrimp, dried chilies, garlic, shallots, long beans, banana blossom, roasted rice, fish sauce",
+  "ingredients": [
+   "pork or shrimp",
+   "dried chilies",
+   "garlic",
+   "shallots",
+   "long beans",
+   "banana blossom",
+   "roasted rice",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "Northern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "musa-paradisiaca",
+    "source": "ingredient",
+    "detail": "banana blossom"
+   }
+  ]
+ },
+ {
+  "id": "la-we-kadam",
+  "name": "La We Kadam",
+  "thai": "ละแวกะดาม",
+  "ingredientsRaw": "freshwater crab, garlic, galangal, lemongrass, shrimp paste, chilies, tamarind, fish sauce, herbs",
+  "ingredients": [
+   "freshwater crab",
+   "garlic",
+   "galangal",
+   "lemongrass",
+   "shrimp paste",
+   "chilies",
+   "tamarind",
+   "fish sauce",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Nakhon Ratchasima",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "ingredient",
+    "detail": "galangal"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "plant": "tamarindus-indica",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "leng-saep",
+  "name": "Leng Saep",
+  "thai": "เล้งแซ่บ",
+  "ingredientsRaw": "Pork spine+herbs+spices",
+  "ingredients": [
+   "Pork spine",
+   "herbs",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "sap-yaek",
+  "name": "Sap Yaek",
+  "thai": "สัพแหยก",
+  "ingredientsRaw": "Isan mixed meat salad+lime+chilies+roasted rice+pla ra",
+  "ingredients": [
+   "Isan mixed meat salad",
+   "lime",
+   "chilies",
+   "roasted rice",
+   "pla ra"
+  ],
+  "course": "main dish",
+  "province": "Udon Thani",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "ingredient",
+    "detail": "lime"
+   }
+  ]
+ },
+ {
+  "id": "mok",
+  "name": "Mok",
+  "thai": "หมก",
+  "ingredientsRaw": "Isan steamed curry in banana leaf+fish+herbs+chilies",
+  "ingredients": [
+   "Isan steamed curry in banana leaf",
+   "fish",
+   "herbs",
+   "chilies"
+  ],
+  "course": "main dish",
+  "province": "Ubon Ratchathani",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   }
+  ]
+ },
+ {
+  "id": "lon",
+  "name": "Lon",
+  "thai": "หลน",
+  "ingredientsRaw": "Coconut milk dip+shrimp paste+minced pork+shallots+chilies",
+  "ingredients": [
+   "Coconut milk dip",
+   "shrimp paste",
+   "minced pork",
+   "shallots",
+   "chilies"
+  ],
+  "course": "main dish",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   }
+  ]
+ },
+ {
+  "id": "moo-cha-muang",
+  "name": "Moo Cha Muang",
+  "thai": "หมูชะมวง",
+  "ingredientsRaw": "Pork+Garcinia cowa+herbs",
+  "ingredients": [
+   "Pork",
+   "Garcinia cowa",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "garcinia-cowa",
+    "source": "ingredient",
+    "detail": "garcinia"
+   }
+  ]
+ },
+ {
+  "id": "moo-wan",
+  "name": "Moo Wan",
+  "thai": "หมูหวาน",
+  "ingredientsRaw": "Sweetened pork+soy sauce",
+  "ingredients": [
+   "Sweetened pork",
+   "soy sauce"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "moo-hong",
+  "name": "Moo Hong",
+  "thai": "หมูฮ้อง",
+  "ingredientsRaw": "Stewed pork belly+herbs+spices",
+  "ingredients": [
+   "Stewed pork belly",
+   "herbs",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "om",
+  "name": "Om",
+  "thai": "อ่อม",
+  "ingredientsRaw": "Herbs+meat+vegetables",
+  "ingredients": [
+   "Herbs",
+   "meat",
+   "vegetables"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "oo",
+  "name": "Oo",
+  "thai": "อู๋",
+  "ingredientsRaw": "beef or fish, chilies, lemongrass, kaffir lime, shallot, garlic, fish sauce",
+  "ingredients": [
+   "beef or fish",
+   "chilies",
+   "lemongrass",
+   "kaffir lime",
+   "shallot",
+   "garlic",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Khon Kaen",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   }
+  ]
+ },
+ {
+  "id": "aeb",
+  "name": "Aeb",
+  "thai": "แอ็บ",
+  "ingredientsRaw": "Northern banana‑leaf grilled curry parcel+minced pork or fish+curry paste+herbs",
+  "ingredients": [
+   "Northern banana‑leaf grilled curry parcel",
+   "minced pork or fish",
+   "curry paste",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "alpinia-galanga",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "citrus-hystrix",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "gruay-thip",
+  "name": "Gruay Thip",
+  "thai": "กรวยทิพย์",
+  "ingredientsRaw": "batter of flour, coconut milk, egg, fried into cones with curry or sweet filling",
+  "ingredients": [
+   "batter of flour",
+   "coconut milk",
+   "egg",
+   "fried into cones with curry or sweet filling"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "krob-kem",
+  "name": "Krob Kem",
+  "thai": "กรอบเค็ม",
+  "ingredientsRaw": "Rice flour+fish sauce+herbs",
+  "ingredients": [
+   "Rice flour",
+   "fish sauce",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kratong-thong",
+  "name": "Kratong Thong",
+  "thai": "กระทงทอง",
+  "ingredientsRaw": "Rice flour+fish+vegetables",
+  "ingredients": [
+   "Rice flour",
+   "fish",
+   "vegetables"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "krabong",
+  "name": "Krabong",
+  "thai": "กระบอง",
+  "ingredientsRaw": "Deep‑fried pumpkin sticks+batter+sugar",
+  "ingredients": [
+   "Deep‑fried pumpkin sticks",
+   "batter",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "cucurbita-moschata",
+    "source": "ingredient",
+    "detail": "pumpkin"
+   }
+  ]
+ },
+ {
+  "id": "kuay-teow-lord",
+  "name": "Kuay Teow Lord",
+  "thai": "ก๋วยเตี๋ยวหลอด",
+  "ingredientsRaw": "Rice noodles+soy sauce+herbs",
+  "ingredients": [
+   "Rice noodles",
+   "soy sauce",
+   "herbs"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kari-puff",
+  "name": "Kari Puff",
+  "thai": "กะหรี่ปั๊บ",
+  "ingredientsRaw": "Flour+curry powder+potato",
+  "ingredients": [
+   "Flour",
+   "curry powder",
+   "potato"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "coriandrum-sativum",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "cuminum-cyminum",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "curcuma-longa",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "paste",
+    "detail": "Curry powder"
+   }
+  ]
+ },
+ {
+  "id": "karawek-sod-si",
+  "name": "Karawek Sod Si",
+  "thai": "การเวกสอดสี",
+  "ingredientsRaw": "minced pork, minced shrimp, Chinese sausage, egg, rice flour, seasoning",
+  "ingredients": [
+   "minced pork",
+   "minced shrimp",
+   "Chinese sausage",
+   "egg",
+   "rice flour",
+   "seasoning"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kung-ten",
+  "name": "Kung Ten",
+  "thai": "กุ้งเต้น",
+  "ingredientsRaw": "Live shrimp salad+lime+chilies+mint+fish sauce",
+  "ingredients": [
+   "Live shrimp salad",
+   "lime",
+   "chilies",
+   "mint",
+   "fish sauce"
+  ],
+  "course": "snack",
+  "province": "Nong Khai",
+  "region": "Northeast",
+  "regionRaw": "Northeast",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "plant": "mentha-cordifolia",
+    "source": "ingredient",
+    "detail": "mint"
+   }
+  ]
+ },
+ {
+  "id": "ko-kae",
+  "name": "Ko Kae",
+  "thai": "โก๋แก่",
+  "ingredientsRaw": "peanuts, flour, sugar, coconut flavor, oil, salt",
+  "ingredients": [
+   "peanuts",
+   "flour",
+   "sugar",
+   "coconut flavor",
+   "oil",
+   "salt"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kai-sam-yang",
+  "name": "Kai Sam Yang",
+  "thai": "ไก่สามอย่าง",
+  "ingredientsRaw": "dried shrimp, peanuts, lemongrass, shallots, ginger, chili, lime, fish sauce",
+  "ingredients": [
+   "dried shrimp",
+   "peanuts",
+   "lemongrass",
+   "shallots",
+   "ginger",
+   "chili",
+   "lime",
+   "fish sauce"
+  ],
+  "course": "main dish",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "plant": "cymbopogon-citratus",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "plant": "zingiber-officinale",
+    "source": "ingredient",
+    "detail": "ginger"
+   }
+  ]
+ },
+ {
+  "id": "kanom-kui-chai",
+  "name": "Kanom Kui Chai",
+  "thai": "ขนมกุยช่าย",
+  "ingredientsRaw": "Flour+chives+soy sauce",
+  "ingredients": [
+   "Flour",
+   "chives",
+   "soy sauce"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-cepa-aggregatum",
+    "source": "ingredient",
+    "detail": "chives"
+   }
+  ]
+ },
+ {
+  "id": "kanom-kheng",
+  "name": "Kanom Kheng",
+  "thai": "ขนมเข่ง",
+  "ingredientsRaw": "Glutinous rice flour+sugar",
+  "ingredients": [
+   "Glutinous rice flour",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-jeeb",
+  "name": "Kanom Jeeb",
+  "thai": "ขนมจีบ",
+  "ingredientsRaw": "Flour+pork+herbs",
+  "ingredients": [
+   "Flour",
+   "pork",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kanom-tokyo",
+  "name": "Kanom Tokyo",
+  "thai": "ขนมโตเกียว",
+  "ingredientsRaw": "Flour+custard+sugar",
+  "ingredients": [
+   "Flour",
+   "custard",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-pang-ka-kai",
+  "name": "Kanom Pang Ka Kai",
+  "thai": "ขนมปังขาไก่",
+  "ingredientsRaw": "Flour+sugar+butter",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "butter"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-pang-na-moo",
+  "name": "Kanom Pang Na Moo",
+  "thai": "ขนมปังหน้าหมู",
+  "ingredientsRaw": "Pork+flour+herbs",
+  "ingredients": [
+   "Pork",
+   "flour",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kanom-pak-kad",
+  "name": "Kanom Pak Kad",
+  "thai": "ขนมผักกาด",
+  "ingredientsRaw": "Rice flour+vegetables+soy sauce",
+  "ingredients": [
+   "Rice flour",
+   "vegetables",
+   "soy sauce"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-puang-pratad",
+  "name": "Kanom Puang Pratad",
+  "thai": "ขนมพวงประทัด",
+  "ingredientsRaw": "spring roll skin, minced shrimp and pork, garlic, shallot, egg, deep-fried",
+  "ingredients": [
+   "spring roll skin",
+   "minced shrimp and pork",
+   "garlic",
+   "shallot",
+   "egg",
+   "deep-fried"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "khao-kriap-kung",
+  "name": "Khao Kriap Kung",
+  "thai": "ข้าวเกรียบกุ้ง",
+  "ingredientsRaw": "Shrimp paste+flour+herbs",
+  "ingredients": [
+   "Shrimp paste",
+   "flour",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "khao-kriap-pak-mo",
+  "name": "Khao Kriap Pak Mo",
+  "thai": "ข้าวเกรียบปากหม้อ",
+  "ingredientsRaw": "Rice flour+pork+herbs",
+  "ingredients": [
+   "Rice flour",
+   "pork",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "khao-kriap-ya-na",
+  "name": "Khao Kriap Ya Na",
+  "thai": "ข้าวเกรียบยาหน้า",
+  "ingredientsRaw": "Rice flour+vegetables+herbs",
+  "ingredients": [
+   "Rice flour",
+   "vegetables",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "khao-tom-bai-kapho",
+  "name": "Khao Tom Bai Kapho",
+  "thai": "ข้าวต้มใบกะพ้อ",
+  "ingredientsRaw": "Glutinous rice+banana+coconut milk",
+  "ingredients": [
+   "Glutinous rice",
+   "banana",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-tom-mat",
+  "name": "Khao Tom Mat",
+  "thai": "ข้าวต้มมัด",
+  "ingredientsRaw": "Glutinous rice+banana+coconut milk",
+  "ingredients": [
+   "Glutinous rice",
+   "banana",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-tang-na-tang",
+  "name": "Khao Tang Na Tang",
+  "thai": "ข้าวตังหน้าตั้ง",
+  "ingredientsRaw": "Rice crackers+coconut milk+pork",
+  "ingredients": [
+   "Rice crackers",
+   "coconut milk",
+   "pork"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-pan",
+  "name": "Khao Pan",
+  "thai": "ข้าวพัน",
+  "ingredientsRaw": "Steamed rice‑flour sheet wrap+egg+bean sprouts+chives+minced pork",
+  "ingredients": [
+   "Steamed rice‑flour sheet wrap",
+   "egg",
+   "bean sprouts",
+   "chives",
+   "minced pork"
+  ],
+  "course": "snack",
+  "province": "Phrae",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-cepa-aggregatum",
+    "source": "ingredient",
+    "detail": "chives"
+   }
+  ]
+ },
+ {
+  "id": "khao-mao",
+  "name": "Khao Mao",
+  "thai": "ข้าวเม่า",
+  "ingredientsRaw": "Glutinous rice+banana+coconut milk",
+  "ingredients": [
+   "Glutinous rice",
+   "banana",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-ho-tod",
+  "name": "Khao Ho Tod",
+  "thai": "ข้าวห่อทอด",
+  "ingredientsRaw": "sticky rice parcels, pork or shrimp filling, coconut, deep-fried",
+  "ingredients": [
+   "sticky rice parcels",
+   "pork or shrimp filling",
+   "coconut",
+   "deep-fried"
+  ],
+  "course": "snack",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "Northern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-niao-ping",
+  "name": "Khao Niao Ping",
+  "thai": "ข้าวเหนียวปิ้ง",
+  "ingredientsRaw": "Glutinous rice+coconut milk",
+  "ingredients": [
+   "Glutinous rice",
+   "coconut milk"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kai-kwam",
+  "name": "Kai Kwam",
+  "thai": "ไข่คว่ำ",
+  "ingredientsRaw": "Eggs+herbs+spices",
+  "ingredients": [
+   "Eggs",
+   "herbs",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "khrong-khrang-krop",
+  "name": "Khrong Khrang Krop",
+  "thai": "ครองแครงกรอบ",
+  "ingredientsRaw": "Rice flour+sugar+herbs",
+  "ingredients": [
+   "Rice flour",
+   "sugar",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "khang-khao-pueak",
+  "name": "Khang Khao Pueak",
+  "thai": "ค้างคาวเผือก",
+  "ingredientsRaw": "Taro+flour+sugar",
+  "ingredients": [
+   "Taro",
+   "flour",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kaep-moo",
+  "name": "Kaep Moo",
+  "thai": "แคบหมู",
+  "ingredientsRaw": "Pork skin+salt+spices",
+  "ingredients": [
+   "Pork skin",
+   "salt",
+   "spices"
+  ],
+  "course": "snack",
+  "province": "Northern provinces",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "cho-muang",
+  "name": "Cho Muang",
+  "thai": "ช่อม่วง",
+  "ingredientsRaw": "Purple flower dumplings+minced pork+peanuts+aromatic herbs",
+  "ingredients": [
+   "Purple flower dumplings",
+   "minced pork",
+   "peanuts",
+   "aromatic herbs"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "chun-pia",
+  "name": "Chun Pia",
+  "thai": "ชุนเปี๊ยะ",
+  "ingredientsRaw": "Teochew spring roll wrapper+vegetable/pork filling",
+  "ingredients": [
+   "Teochew spring roll wrapper",
+   "vegetable/pork filling"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "salapao",
+  "name": "Salapao",
+  "thai": "ซาลาเปา",
+  "ingredientsRaw": "Flour+pork+sugar",
+  "ingredients": [
+   "Flour",
+   "pork",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "soup-asa-ren",
+  "name": "Soup Asa Ren",
+  "thai": "ซุปอาสาเรน",
+  "ingredientsRaw": "Herbs+vegetables+egg",
+  "ingredients": [
+   "Herbs",
+   "vegetables",
+   "egg"
+  ],
+  "course": "soup",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "dok-kung",
+  "name": "Dok Kung",
+  "thai": "ดอกกุ้ง",
+  "ingredientsRaw": "bread or dough base, minced shrimp, garlic, fish sauce, seasoning, fried",
+  "ingredients": [
+   "bread or dough base",
+   "minced shrimp",
+   "garlic",
+   "fish sauce",
+   "seasoning",
+   "fried"
+  ],
+  "course": "snack",
+  "province": "Pattani",
+  "region": "South",
+  "regionRaw": "Southern",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "dok-kai",
+  "name": "Dok Kai",
+  "thai": "ดอกไข่",
+  "ingredientsRaw": "flour, egg, coconut, shaped into flower form, fried or baked",
+  "ingredients": [
+   "flour",
+   "egg",
+   "coconut",
+   "shaped into flower form",
+   "fried or baked"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "thung-thong",
+  "name": "Thung Thong",
+  "thai": "ถุงทอง",
+  "ingredientsRaw": "Flour+pork+vegetables",
+  "ingredients": [
+   "Flour",
+   "pork",
+   "vegetables"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "nam-nang",
+  "name": "Nam Nang",
+  "thai": "น้ำหนัง",
+  "ingredientsRaw": "Buffalo Skin+Dried Chilies+Shallots+Garlic+Fermented Shrimp Paste+Culantro",
+  "ingredients": [
+   "Buffalo Skin",
+   "Dried Chilies",
+   "Shallots",
+   "Garlic",
+   "Fermented Shrimp Paste",
+   "Culantro"
+  ],
+  "course": "snack",
+  "province": "Chiang Mai",
+  "region": "North",
+  "regionRaw": "North",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "plant": "eryngium-foetidum",
+    "source": "ingredient",
+    "detail": "culantro"
+   }
+  ]
+ },
+ {
+  "id": "pla-nam",
+  "name": "Pla Nam",
+  "thai": "ปลาแนม",
+  "ingredientsRaw": "Fish salad with toasted rice+coconut+herbs (served with rice crackers)",
+  "ingredients": [
+   "Fish salad with toasted rice",
+   "coconut",
+   "herbs (served with rice crackers)"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "pla-haeng-tang-mo",
+  "name": "Pla Haeng Tang Mo",
+  "thai": "ปลาแห้งแตงโม",
+  "ingredientsRaw": "Watermelon+dried fish floss+shallots+sugar",
+  "ingredients": [
+   "Watermelon",
+   "dried fish floss",
+   "shallots",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "ingredient",
+    "detail": "shallots"
+   }
+  ]
+ },
+ {
+  "id": "pan-sip",
+  "name": "Pan Sip",
+  "thai": "ปั้นสิบ",
+  "ingredientsRaw": "Southern fried pastry+fish or shrimp filling",
+  "ingredients": [
+   "Southern fried pastry",
+   "fish or shrimp filling"
+  ],
+  "course": "snack",
+  "province": "Narathiwat",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "pa-thong-ko",
+  "name": "Pa Thong Ko",
+  "thai": "ปาท่องโก๋",
+  "ingredientsRaw": "Flour+sugar+oil",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "oil"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "poh-pia",
+  "name": "Poh Pia",
+  "thai": "เปาะเปี๊ยะ",
+  "ingredientsRaw": "Flour+pork+vegetables",
+  "ingredients": [
+   "Flour",
+   "pork",
+   "vegetables"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "mata-ba",
+  "name": "Mata Ba",
+  "thai": "มะตะบะ",
+  "ingredientsRaw": "Flour+egg+vegetables",
+  "ingredients": [
+   "Flour",
+   "egg",
+   "vegetables"
+  ],
+  "course": "snack",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "ma-uan",
+  "name": "Ma Uan",
+  "thai": "ม้าอ้วน",
+  "ingredientsRaw": "Minced Pork+Eggs+Onion+Water Chestnuts+Glass Noodles+Fish Sauce",
+  "ingredients": [
+   "Minced Pork",
+   "Eggs",
+   "Onion",
+   "Water Chestnuts",
+   "Glass Noodles",
+   "Fish Sauce"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-cepa",
+    "source": "ingredient",
+    "detail": "onion"
+   }
+  ]
+ },
+ {
+  "id": "ma-ho",
+  "name": "Ma Ho",
+  "thai": "ม้าฮ่อ",
+  "ingredientsRaw": "Flour+sugar+pineapple",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "pineapple"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "miang-kham",
+  "name": "Miang Kham",
+  "thai": "เมี่ยงคำ",
+  "ingredientsRaw": "Herbs+coconut+shrimp",
+  "ingredients": [
+   "Herbs",
+   "coconut",
+   "shrimp"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": [
+   {
+    "plant": "allium-ascalonicum",
+    "source": "recipe",
+    "detail": "Typical Miang Kham recipe"
+   },
+   {
+    "plant": "capsicum-frutescens",
+    "source": "recipe",
+    "detail": "Typical Miang Kham recipe"
+   },
+   {
+    "plant": "citrus-aurantifolia",
+    "source": "recipe",
+    "detail": "Typical Miang Kham recipe"
+   },
+   {
+    "plant": "piper-sarmentosum",
+    "source": "plant_db",
+    "detail": "Plants file: \"Miang Kham\""
+   },
+   {
+    "plant": "zingiber-officinale",
+    "source": "recipe",
+    "detail": "Typical Miang Kham recipe"
+   }
+  ]
+ },
+ {
+  "id": "la-tiang",
+  "name": "La Tiang",
+  "thai": "ล่าเตียง",
+  "ingredientsRaw": "Minced Pork+Shrimp+Roasted Peanuts+Eggs+Palm Sugar",
+  "ingredients": [
+   "Minced Pork",
+   "Shrimp",
+   "Roasted Peanuts",
+   "Eggs",
+   "Palm Sugar"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "roti",
+  "name": "Roti",
+  "thai": "โรตี",
+  "ingredientsRaw": "Flour+sugar+oil",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "oil"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "loba",
+  "name": "Loba",
+  "thai": "โลบะ",
+  "ingredientsRaw": "Pork+herbs+spices",
+  "ingredients": [
+   "Pork",
+   "herbs",
+   "spices"
+  ],
+  "course": "main dish",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "vihok-long-rang",
+  "name": "Vihok Long Rang",
+  "thai": "วิหคหลงรัง",
+  "ingredientsRaw": "Taro+Minced Pork+Quail Eggs+Garlic+Coriander Root",
+  "ingredients": [
+   "Taro",
+   "Minced Pork",
+   "Quail Eggs",
+   "Garlic",
+   "Coriander Root"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "ingredient",
+    "detail": "coriander"
+   }
+  ]
+ },
+ {
+  "id": "som-choon-yam",
+  "name": "Som Choon Yam",
+  "thai": "ส้มฉุน (ยำ)",
+  "ingredientsRaw": "Herbs+fruit+fish sauce",
+  "ingredients": [
+   "Herbs",
+   "fruit",
+   "fish sauce"
+  ],
+  "course": "salad",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "srong",
+  "name": "Srong",
+  "thai": "สร่ง",
+  "ingredientsRaw": "minced pork or chicken, garlic, pepper, seasoning, wrapped in noodles, deep-fried",
+  "ingredients": [
+   "minced pork or chicken",
+   "garlic",
+   "pepper",
+   "seasoning",
+   "wrapped in noodles",
+   "deep-fried"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "ingredient",
+    "detail": "pepper"
+   }
+  ]
+ },
+ {
+  "id": "sate",
+  "name": "Sate",
+  "thai": "สะเต๊ะ",
+  "ingredientsRaw": "Meat+spices+peanut sauce",
+  "ingredients": [
+   "Meat",
+   "spices",
+   "peanut sauce"
+  ],
+  "course": "snack",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "saku",
+  "name": "Saku",
+  "thai": "สาคู",
+  "ingredientsRaw": "Tapioca Pearls+Minced Pork+Sweet Preserved Radish+Peanuts+Palm Sugar",
+  "ingredients": [
+   "Tapioca Pearls",
+   "Minced Pork",
+   "Sweet Preserved Radish",
+   "Peanuts",
+   "Palm Sugar"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "moo-takro",
+  "name": "Moo Takro",
+  "thai": "หมูตะกร้อ",
+  "ingredientsRaw": "Minced Pork+Rice Vermicelli+Garlic+Coriander Root+Fish Sauce",
+  "ingredients": [
+   "Minced Pork",
+   "Rice Vermicelli",
+   "Garlic",
+   "Coriander Root",
+   "Fish Sauce"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "coriandrum-sativum",
+    "source": "ingredient",
+    "detail": "coriander"
+   }
+  ]
+ },
+ {
+  "id": "moo-ping",
+  "name": "Moo Ping",
+  "thai": "หมูปิ้ง",
+  "ingredientsRaw": "Pork+soy sauce+herbs",
+  "ingredients": [
+   "Pork",
+   "soy sauce",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "rum",
+  "name": "Rum",
+  "thai": "หรุ่ม",
+  "ingredientsRaw": "Royal egg‑net wraps+minced pork/shrimp filling+herbs",
+  "ingredients": [
+   "Royal egg‑net wraps",
+   "minced pork/shrimp filling",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "hoi-tak",
+  "name": "Hoi Tak",
+  "thai": "หอยตาก",
+  "ingredientsRaw": "Small Clams+Salt",
+  "ingredients": [
+   "Small Clams",
+   "Salt"
+  ],
+  "course": "snack",
+  "province": "Phetchaburi",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "hoi-siab-jim-malakor",
+  "name": "Hoi Siab Jim Malakor",
+  "thai": "หอยเสียบจิ้มมะละกอ",
+  "ingredientsRaw": "Skewered clams with spicy papaya dip",
+  "ingredients": [
+   "Skewered clams with spicy papaya dip"
+  ],
+  "course": "snack",
+  "province": "Songkhla",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "carica-papaya",
+    "source": "ingredient",
+    "detail": "papaya"
+   }
+  ]
+ },
+ {
+  "id": "a-pong",
+  "name": "A Pong",
+  "thai": "อาโป้ง",
+  "ingredientsRaw": "Phuket coconut crêpe+ripened batter+palm sugar",
+  "ingredients": [
+   "Phuket coconut crêpe",
+   "ripened batter",
+   "palm sugar"
+  ],
+  "course": "snack",
+  "province": "Phuket",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "otao",
+  "name": "Otao",
+  "thai": "โอต้าว",
+  "ingredientsRaw": "Phuket oyster omelette+taro+starch batter+bean sprouts",
+  "ingredients": [
+   "Phuket oyster omelette",
+   "taro",
+   "starch batter",
+   "bean sprouts"
+  ],
+  "course": "snack",
+  "province": "Phuket",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "hoi-jo",
+  "name": "Hoi Jo",
+  "thai": "ฮ่อยจ๊อ",
+  "ingredientsRaw": "Crab+flour+herbs",
+  "ingredients": [
+   "Crab",
+   "flour",
+   "herbs"
+  ],
+  "course": "snack",
+  "province": "Southern provinces",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "ha-kun",
+  "name": "Ha Kun",
+  "thai": "แฮ่กึ๊น",
+  "ingredientsRaw": "Teochew crab/pork rolls (hae‑guen)+bean curd skin",
+  "ingredients": [
+   "Teochew crab/pork rolls (hae‑guen)",
+   "bean curd skin"
+  ],
+  "course": "snack",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kraya-sadt",
+  "name": "Kraya Sadt",
+  "thai": "กระยาสารท",
+  "ingredientsRaw": "Rice+peanuts+sugar",
+  "ingredients": [
+   "Rice",
+   "peanuts",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kluay-kaek",
+  "name": "Kluay Kaek",
+  "thai": "กล้วยแขก",
+  "ingredientsRaw": "Flour+banana+sugar",
+  "ingredients": [
+   "Flour",
+   "banana",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kluay-buat-chi",
+  "name": "Kluay Buat Chi",
+  "thai": "กล้วยบวชชี",
+  "ingredientsRaw": "Banana+coconut milk+sugar",
+  "ingredients": [
+   "Banana",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "klub-lamduan",
+  "name": "Klub Lamduan",
+  "thai": "กลีบลำดวน",
+  "ingredientsRaw": "Rice flour+sugar+coconut milk",
+  "ingredients": [
+   "Rice flour",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kalamae",
+  "name": "Kalamae",
+  "thai": "กะละแม",
+  "ingredientsRaw": "Glutinous rice flour+coconut milk+sugar",
+  "ingredients": [
+   "Glutinous rice flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kaeng-buat",
+  "name": "Kaeng Buat",
+  "thai": "แกงบวด",
+  "ingredientsRaw": "Herbs+coconut milk+sugar",
+  "ingredients": [
+   "Herbs",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kanom-gong",
+  "name": "Kanom Gong",
+  "thai": "ขนมกง",
+  "ingredientsRaw": "Rice flour+sugar",
+  "ingredients": [
+   "Rice flour",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-grok",
+  "name": "Kanom Grok",
+  "thai": "ขนมกรอก",
+  "ingredientsRaw": "Coconut+flour+sugar",
+  "ingredients": [
+   "Coconut",
+   "flour",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-ko",
+  "name": "Kanom Ko",
+  "thai": "ขนมก้อ",
+  "ingredientsRaw": "Rice flour+coconut+sugar",
+  "ingredients": [
+   "Rice flour",
+   "coconut",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-kusarang",
+  "name": "Kanom Kusarang",
+  "thai": "ขนมกุสรัง",
+  "ingredientsRaw": "Rice flour+herbs+coconut milk",
+  "ingredients": [
+   "Rice flour",
+   "herbs",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kanom-geson-lam-chiek",
+  "name": "Kanom Geson Lam Chiek",
+  "thai": "ขนมเกสรลำเจียก",
+  "ingredientsRaw": "Fragrant screwpine flower dessert+rice flour+coconut milk+sugar",
+  "ingredients": [
+   "Fragrant screwpine flower dessert",
+   "rice flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "pandanus-amaryllifolius",
+    "source": "ingredient",
+    "detail": "screwpine"
+   }
+  ]
+ },
+ {
+  "id": "kanom-kae-aam",
+  "name": "Kanom Kae Aam",
+  "thai": "ขนมแก้อาม",
+  "ingredientsRaw": "Rice Flour+Coconut Milk+Fresh Shrimp+Salt+Spring Onions+Pepper",
+  "ingredients": [
+   "Rice Flour",
+   "Coconut Milk",
+   "Fresh Shrimp",
+   "Salt",
+   "Spring Onions",
+   "Pepper"
+  ],
+  "course": "dessert",
+  "province": "Satun",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-cepa-aggregatum",
+    "source": "ingredient",
+    "detail": "spring onions"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "ingredient",
+    "detail": "pepper"
+   }
+  ]
+ },
+ {
+  "id": "kanom-kee-nu",
+  "name": "Kanom Kee Nu",
+  "thai": "ขนมขี้หนู",
+  "ingredientsRaw": "Flour+sugar+coconut milk",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-kheaw",
+  "name": "Kanom Kheaw",
+  "thai": "ขนมเขียว",
+  "ingredientsRaw": "Pandan+coconut milk+sugar",
+  "ingredients": [
+   "Pandan",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "pandanus-amaryllifolius",
+    "source": "ingredient",
+    "detail": "pandan"
+   }
+  ]
+ },
+ {
+  "id": "kanom-khai",
+  "name": "Kanom Khai",
+  "thai": "ขนมไข่",
+  "ingredientsRaw": "Eggs+flour+sugar",
+  "ingredients": [
+   "Eggs",
+   "flour",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-khai-nok-krata",
+  "name": "Kanom Khai Nok Krata",
+  "thai": "ขนมไข่นกกระทา",
+  "ingredientsRaw": "Pandan+flour+sugar",
+  "ingredients": [
+   "Pandan",
+   "flour",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "pandanus-amaryllifolius",
+    "source": "ingredient",
+    "detail": "pandan"
+   }
+  ]
+ },
+ {
+  "id": "kanom-khai-hong",
+  "name": "Kanom Khai Hong",
+  "thai": "ขนมไข่หงส์",
+  "ingredientsRaw": "Glutinous rice flour+sugar+coconut milk",
+  "ingredients": [
+   "Glutinous rice flour",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-krok",
+  "name": "Kanom Krok",
+  "thai": "ขนมครก",
+  "ingredientsRaw": "Rice flour+coconut milk+sugar",
+  "ingredients": [
+   "Rice flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-kui-ling",
+  "name": "Kanom Kui Ling",
+  "thai": "ขนมควยลิง",
+  "ingredientsRaw": "Rice flour+coconut+sugar",
+  "ingredients": [
+   "Rice flour",
+   "coconut",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-chak",
+  "name": "Kanom Chak",
+  "thai": "ขนมจาก",
+  "ingredientsRaw": "Rice flour+sugar+coconut",
+  "ingredients": [
+   "Rice flour",
+   "sugar",
+   "coconut"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-jor-hu",
+  "name": "Kanom Jor Hu",
+  "thai": "ขนมเจาะหู",
+  "ingredientsRaw": "Traditional ring cookie+flour+sugar+egg yolk",
+  "ingredients": [
+   "Traditional ring cookie",
+   "flour",
+   "sugar",
+   "egg yolk"
+  ],
+  "course": "dessert",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-chamod",
+  "name": "Kanom Chamod",
+  "thai": "ขนมชะมด",
+  "ingredientsRaw": "Rice Flour+Mung Bean Paste+Garlic+White Pepper+Sugar",
+  "ingredients": [
+   "Rice Flour",
+   "Mung Bean Paste",
+   "Garlic",
+   "White Pepper",
+   "Sugar"
+  ],
+  "course": "dessert",
+  "province": "Phetchaburi",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "allium-sativum",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "plant": "piper-nigrum",
+    "source": "ingredient",
+    "detail": "pepper"
+   }
+  ]
+ },
+ {
+  "id": "kanom-chan",
+  "name": "Kanom Chan",
+  "thai": "ขนมชั้น",
+  "ingredientsRaw": "Rice flour+coconut milk+sugar",
+  "ingredients": [
+   "Rice flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-chang-ma",
+  "name": "Kanom Chang Ma",
+  "thai": "ขนมแชงม้า",
+  "ingredientsRaw": "Rice Flour+Shredded Coconut+Palm Sugar+Coconut Husk Ash",
+  "ingredients": [
+   "Rice Flour",
+   "Shredded Coconut",
+   "Palm Sugar",
+   "Coconut Husk Ash"
+  ],
+  "course": "dessert",
+  "province": "Samut Songkhram",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-tom",
+  "name": "Kanom Tom",
+  "thai": "ขนมต้ม",
+  "ingredientsRaw": "Glutinous rice flour+coconut+sugar",
+  "ingredients": [
+   "Glutinous rice flour",
+   "coconut",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-tan",
+  "name": "Kanom Tan",
+  "thai": "ขนมตาล",
+  "ingredientsRaw": "Palm sugar+flour+coconut milk",
+  "ingredients": [
+   "Palm sugar",
+   "flour",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-thuai",
+  "name": "Kanom Thuai",
+  "thai": "ขนมถ้วย",
+  "ingredientsRaw": "Rice flour+coconut milk+sugar",
+  "ingredients": [
+   "Rice flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-thuai-fu",
+  "name": "Kanom Thuai Fu",
+  "thai": "ขนมถ้วยฟู",
+  "ingredientsRaw": "Rice flour+yeast+coconut milk",
+  "ingredients": [
+   "Rice flour",
+   "yeast",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-thang-taek",
+  "name": "Kanom Thang Taek",
+  "thai": "ขนมถังแตก",
+  "ingredientsRaw": "Rice flour+coconut milk+sugar",
+  "ingredients": [
+   "Rice flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-tua-paeb",
+  "name": "Kanom Tua Paeb",
+  "thai": "ขนมถั่วแปบ",
+  "ingredientsRaw": "Rice flour+herbs+sugar",
+  "ingredients": [
+   "Rice flour",
+   "herbs",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "kanom-thien",
+  "name": "Kanom Thien",
+  "thai": "ขนมเทียน",
+  "ingredientsRaw": "Glutinous rice flour+coconut milk+sugar",
+  "ingredients": [
+   "Glutinous rice flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-nam-dok-mai",
+  "name": "Kanom Nam Dok Mai",
+  "thai": "ขนมน้ำดอกไม้",
+  "ingredientsRaw": "Jasmine‑scented rice‑flour dessert+coconut milk+sugar",
+  "ingredients": [
+   "Jasmine‑scented rice‑flour dessert",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-nian",
+  "name": "Kanom Nian",
+  "thai": "ขนมเนียล",
+  "ingredientsRaw": "Rice Flour+Palm Sugar+Coconut Milk+Limestone Paste Water+Coconut Cream",
+  "ingredients": [
+   "Rice Flour",
+   "Palm Sugar",
+   "Coconut Milk",
+   "Limestone Paste Water",
+   "Coconut Cream"
+  ],
+  "course": "dessert",
+  "province": "Sukhothai",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-ba-bin",
+  "name": "Kanom Ba Bin",
+  "thai": "ขนมบ้าบิ่น",
+  "ingredientsRaw": "Flour+coconut+sugar",
+  "ingredients": [
+   "Flour",
+   "coconut",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-beung",
+  "name": "Kanom Beung",
+  "thai": "ขนมเบื้อง",
+  "ingredientsRaw": "Rice flour+sugar+coconut milk",
+  "ingredients": [
+   "Rice flour",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-pia",
+  "name": "Kanom Pia",
+  "thai": "ขนมเปี๊ยะ",
+  "ingredientsRaw": "Flour+green beans+sugar",
+  "ingredients": [
+   "Flour",
+   "green beans",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-ping",
+  "name": "Kanom Ping",
+  "thai": "ขนมผิง",
+  "ingredientsRaw": "Flour+coconut milk+sugar",
+  "ingredients": [
+   "Flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-farang-kudi-chin",
+  "name": "Kanom Farang Kudi Chin",
+  "thai": "ขนมฝรั่งกุฎีจีน",
+  "ingredientsRaw": "Flour+sugar+fruit",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "fruit"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-piak-pun",
+  "name": "Kanom Piak Pun",
+  "thai": "ขนมเปียกปูน",
+  "ingredientsRaw": "Rice flour+sugar+coconut milk",
+  "ingredients": [
+   "Rice flour",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-man-sampalang",
+  "name": "Kanom Man Sampalang",
+  "thai": "ขนมมันสำปะหลัง",
+  "ingredientsRaw": "Cassava+flour+sugar",
+  "ingredients": [
+   "Cassava",
+   "flour",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-muang-phet",
+  "name": "Kanom Muang Phet",
+  "thai": "ขนมเมืองเพชร",
+  "ingredientsRaw": "Assorted Phetchaburi coconut‑sugar sweets",
+  "ingredients": [
+   "Assorted Phetchaburi coconut‑sugar sweets"
+  ],
+  "course": "dessert",
+  "province": "Phetchaburi",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-la",
+  "name": "Kanom La",
+  "thai": "ขนมลา",
+  "ingredientsRaw": "Southern lace crêpe+rice flour syrup threads+caramelized sugar",
+  "ingredients": [
+   "Southern lace crêpe",
+   "rice flour syrup threads",
+   "caramelized sugar"
+  ],
+  "course": "dessert",
+  "province": "Nakhon Si Thammarat",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-luem-gluen",
+  "name": "Kanom Luem Gluen",
+  "thai": "ขนมลืมกลืน",
+  "ingredientsRaw": "Rice flour+sugar+coconut milk",
+  "ingredients": [
+   "Rice flour",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-luk-gawad",
+  "name": "Kanom Luk Gawad",
+  "thai": "ขนมลูกกวาด",
+  "ingredientsRaw": "Sugar candy (pulled/boiled sweets)",
+  "ingredients": [
+   "Sugar candy (pulled/boiled sweets)"
+  ],
+  "course": "dessert",
+  "province": "Phetchaburi",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-wong",
+  "name": "Kanom Wong",
+  "thai": "ขนมวง",
+  "ingredientsRaw": "Rice flour+sugar+coconut milk",
+  "ingredients": [
+   "Rice flour",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-mor-kaeng",
+  "name": "Kanom Mor Kaeng",
+  "thai": "ขนมหม้อแกง",
+  "ingredientsRaw": "Flour+coconut+sugar",
+  "ingredients": [
+   "Flour",
+   "coconut",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "kanom-hua-lan",
+  "name": "Kanom Hua Lan",
+  "thai": "ขนมหัวล้าน",
+  "ingredientsRaw": "Glutinous Rice Flour+Mung Bean Paste+Coconut Milk+Sugar",
+  "ingredients": [
+   "Glutinous Rice Flour",
+   "Mung Bean Paste",
+   "Coconut Milk",
+   "Sugar"
+  ],
+  "course": "dessert",
+  "province": "Nakhon Si Thammarat",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-jee",
+  "name": "Khao Jee",
+  "thai": "ข้าวจี่",
+  "ingredientsRaw": "Glutinous rice+egg+sugar",
+  "ingredients": [
+   "Glutinous rice",
+   "egg",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-daek-nga",
+  "name": "Khao Daek Nga",
+  "thai": "ข้าวแดกงา",
+  "ingredientsRaw": "Rice flour+sesame+sugar",
+  "ingredients": [
+   "Rice flour",
+   "sesame",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "sesamum-indicum",
+    "source": "ingredient",
+    "detail": "sesame"
+   }
+  ]
+ },
+ {
+  "id": "khao-tom-nam-woon",
+  "name": "Khao Tom Nam Woon",
+  "thai": "ข้าวต้มน้ำวุ้น",
+  "ingredientsRaw": "Glutinous rice+coconut milk+sugar",
+  "ingredients": [
+   "Glutinous rice",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-tu",
+  "name": "Khao Tu",
+  "thai": "ข้าวตู",
+  "ingredientsRaw": "Rice flour+sugar+coconut milk",
+  "ingredients": [
+   "Rice flour",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-pong",
+  "name": "Khao Pong",
+  "thai": "ข้าวโป่ง",
+  "ingredientsRaw": "Rice flour+sugar+coconut milk",
+  "ingredients": [
+   "Rice flour",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-mao-2",
+  "name": "Khao Mao",
+  "thai": "ข้าวเม่า",
+  "ingredientsRaw": "Young rice flakes+coconut+ palm sugar",
+  "ingredients": [
+   "Young rice flakes",
+   "coconut",
+   "palm sugar"
+  ],
+  "course": "dessert",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-ya-khu",
+  "name": "Khao Ya Khu",
+  "thai": "ข้าวยาคู",
+  "ingredientsRaw": "Rice porridge pudding+coconut milk+sugar",
+  "ingredients": [
+   "Rice porridge pudding",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Central provinces",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-lam",
+  "name": "Khao Lam",
+  "thai": "ข้าวหลาม",
+  "ingredientsRaw": "Glutinous rice+coconut milk+sugar",
+  "ingredients": [
+   "Glutinous rice",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khao-niao-mamuang",
+  "name": "Khao Niao Mamuang",
+  "thai": "ข้าวเหนียวมะม่วง",
+  "ingredientsRaw": "Glutinous rice+ripe mango+coconut milk",
+  "ingredients": [
+   "Glutinous rice",
+   "ripe mango",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "khanom",
+  "name": "Khanom",
+  "thai": "ฆานม",
+  "ingredientsRaw": "Rice Flour+Coconut Milk+Palm Sugar",
+  "ingredients": [
+   "Rice Flour",
+   "Coconut Milk",
+   "Palm Sugar"
+  ],
+  "course": "dessert",
+  "province": "Sukhothai",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "ja-mongkut",
+  "name": "Ja Mongkut",
+  "thai": "จ่ามงกุฎ",
+  "ingredientsRaw": "Royal crown dessert+flour+coconut+sugar+egg yolk+melon seeds",
+  "ingredients": [
+   "Royal crown dessert",
+   "flour",
+   "coconut",
+   "sugar",
+   "egg yolk",
+   "melon seeds"
+  ],
+  "course": "dessert",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "chao-kuai",
+  "name": "Chao Kuai",
+  "thai": "เฉาก๊วย",
+  "ingredientsRaw": "Grass jelly+herbs+sugar",
+  "ingredients": [
+   "Grass jelly",
+   "herbs",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "sa-rim",
+  "name": "Sa Rim",
+  "thai": "ซ่าหริ่ม",
+  "ingredientsRaw": "Flour+coconut milk+sugar",
+  "ingredients": [
+   "Flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "dara-thong",
+  "name": "Dara Thong",
+  "thai": "ดาราทอง",
+  "ingredientsRaw": "Golden blossom dessert (thong lineage)+flour+sugar+egg yolk",
+  "ingredients": [
+   "Golden blossom dessert (thong lineage)",
+   "flour",
+   "sugar",
+   "egg yolk"
+  ],
+  "course": "dessert",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "tu-bo",
+  "name": "Tu Bo",
+  "thai": "ตูโบ้",
+  "ingredientsRaw": "Phuket sweet soup+taro+sweet potato+beans+coconut milk syrup",
+  "ingredients": [
+   "Phuket sweet soup",
+   "taro",
+   "sweet potato",
+   "beans",
+   "coconut milk syrup"
+  ],
+  "course": "dessert",
+  "province": "Phuket",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "tau-huai",
+  "name": "Tau Huai",
+  "thai": "เต้าฮวย",
+  "ingredientsRaw": "Soy milk+herbs+sugar",
+  "ingredients": [
+   "Soy milk",
+   "herbs",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "thu-kiao-tom-nam-tan",
+  "name": "Thu Kiao Tom Nam Tan",
+  "thai": "ถั่วเขียวต้มน้ำตาล",
+  "ingredientsRaw": "Mung beans+sugar+coconut milk",
+  "ingredients": [
+   "Mung beans",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "thong-muon",
+  "name": "Thong Muon",
+  "thai": "ทองม้วน",
+  "ingredientsRaw": "Rice flour+coconut milk+sugar",
+  "ingredients": [
+   "Rice flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "sesamum-indicum",
+    "source": "plant_db",
+    "detail": "Plants file: \"Thong Muan\""
+   }
+  ]
+ },
+ {
+  "id": "thong-yod",
+  "name": "Thong Yod",
+  "thai": "ทองหยอด",
+  "ingredientsRaw": "Flour+sugar+egg yolk",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "egg yolk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "thong-yip",
+  "name": "Thong Yip",
+  "thai": "ทองหยิบ",
+  "ingredientsRaw": "Flour+sugar+egg yolk",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "egg yolk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "thong-ek",
+  "name": "Thong Ek",
+  "thai": "ทองเอก",
+  "ingredientsRaw": "Flour+sugar+egg yolk",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "egg yolk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "tub-tim-grob",
+  "name": "Tub Tim Grob",
+  "thai": "ทับทิมกรอบ",
+  "ingredientsRaw": "Chestnuts+flour+coconut milk",
+  "ingredients": [
+   "Chestnuts",
+   "flour",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "nam-khaeng-sai",
+  "name": "Nam Khaeng Sai",
+  "thai": "น้ำแข็งไส",
+  "ingredientsRaw": "Ice+flavored syrup+fruit",
+  "ingredients": [
+   "Ice",
+   "flavored syrup",
+   "fruit"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "phi-tai-wak",
+  "name": "Phi Tai Wak",
+  "thai": "ผีตายหวาก",
+  "ingredientsRaw": "Rice Flour+Coconut Husk Ash+Shredded Coconut+Sugar",
+  "ingredients": [
+   "Rice Flour",
+   "Coconut Husk Ash",
+   "Shredded Coconut",
+   "Sugar"
+  ],
+  "course": "dessert",
+  "province": "Phatthalung",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "foi-thong",
+  "name": "Foi Thong",
+  "thai": "ฝอยทอง",
+  "ingredientsRaw": "Flour+sugar+egg yolk",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "egg yolk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "fak-khiao-kwan",
+  "name": "Fak Khiao Kwan",
+  "thai": "ฟักเขียวกวน",
+  "ingredientsRaw": "Wax gourd+sugar+coconut milk",
+  "ingredients": [
+   "Wax gourd",
+   "sugar",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "mamoung-kwan",
+  "name": "Mamoung Kwan",
+  "thai": "มะม่วงกวน",
+  "ingredientsRaw": "Mango pulp leather (sun‑dried)+sugar",
+  "ingredients": [
+   "Mango pulp leather (sun‑dried)",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "maskot",
+  "name": "Maskot",
+  "thai": "มัศกอด",
+  "ingredientsRaw": "Wheat Flour+Coconut Milk+Sugar+Eggs+Candied Winter Melon",
+  "ingredients": [
+   "Wheat Flour",
+   "Coconut Milk",
+   "Sugar",
+   "Eggs",
+   "Candied Winter Melon"
+  ],
+  "course": "dessert",
+  "province": "Ayutthaya",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "med-kanoon",
+  "name": "Med Kanoon",
+  "thai": "เม็ดขนุน",
+  "ingredientsRaw": "Green beans+sugar+egg yolk",
+  "ingredients": [
+   "Green beans",
+   "sugar",
+   "egg yolk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "rai-rai",
+  "name": "Rai Rai",
+  "thai": "เรไร",
+  "ingredientsRaw": "Rice‑noodle dessert+sweet coconut milk+grated coconut",
+  "ingredients": [
+   "Rice‑noodle dessert",
+   "sweet coconut milk",
+   "grated coconut"
+  ],
+  "course": "dessert",
+  "province": "Bangkok",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "roti-2",
+  "name": "Roti",
+  "thai": "โรตี",
+  "ingredientsRaw": "Flour+oil+sugar",
+  "ingredients": [
+   "Flour",
+   "oil",
+   "sugar"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "roti-sai-mai",
+  "name": "Roti Sai Mai",
+  "thai": "โรตีสายไหม",
+  "ingredientsRaw": "Flour+sugar+cotton candy",
+  "ingredients": [
+   "Flour",
+   "sugar",
+   "cotton candy"
+  ],
+  "course": "snack",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "lot-chong",
+  "name": "Lot Chong",
+  "thai": "ลอดช่อง",
+  "ingredientsRaw": "Flour+pandan+coconut milk",
+  "ingredients": [
+   "Flour",
+   "pandan",
+   "coconut milk"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": [
+   {
+    "plant": "pandanus-amaryllifolius",
+    "source": "ingredient",
+    "detail": "pandan"
+   }
+  ]
+ },
+ {
+  "id": "luk-chup",
+  "name": "Luk Chup",
+  "thai": "ลูกชุบ",
+  "ingredientsRaw": "Mung beans+coconut milk+sugar",
+  "ingredients": [
+   "Mung beans",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "som-chun",
+  "name": "Som Chun",
+  "thai": "ส้มฉุน",
+  "ingredientsRaw": "Herbs+fruit+fish sauce",
+  "ingredients": [
+   "Herbs",
+   "fruit",
+   "fish sauce"
+  ],
+  "course": "salad",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": true,
+  "plants": []
+ },
+ {
+  "id": "sankhaya-kuan",
+  "name": "Sankhaya Kuan",
+  "thai": "สังขยา (กวน)",
+  "ingredientsRaw": "Flour+coconut milk+egg",
+  "ingredients": [
+   "Flour",
+   "coconut milk",
+   "egg"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "sankhaya-nueng",
+  "name": "Sankhaya Nueng",
+  "thai": "สังขยา (นึ่ง)",
+  "ingredientsRaw": "Flour+coconut milk+egg",
+  "ingredients": [
+   "Flour",
+   "coconut milk",
+   "egg"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": []
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "ang-ku",
+  "name": "Ang Ku",
+  "thai": "อังกู๊",
+  "ingredientsRaw": "Glutinous rice cakes+mung‑bean filling (Hokkien style)",
+  "ingredients": [
+   "Glutinous rice cakes",
+   "mung‑bean filling (Hokkien style)"
+  ],
+  "course": "dessert",
+  "province": "Phuket",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "a-kao",
+  "name": "A Kao",
+  "thai": "อาเกาะ",
+  "ingredientsRaw": "Eggs+Coconut Milk+Palm Sugar+Rice Flour",
+  "ingredients": [
+   "Eggs",
+   "Coconut Milk",
+   "Palm Sugar",
+   "Rice Flour"
+  ],
+  "course": "dessert",
+  "province": "Pattani",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "a-law",
+  "name": "A Law",
+  "thai": "อาละหว่า",
+  "ingredientsRaw": "Alua candy+flour+coconut milk+sugar",
+  "ingredients": [
+   "Alua candy",
+   "flour",
+   "coconut milk",
+   "sugar"
+  ],
+  "course": "dessert",
+  "province": "Phetchaburi",
+  "region": "Central",
+  "regionRaw": "Central",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "o-aew",
+  "name": "O Aew",
+  "thai": "โอ้เอ๋ว",
+  "ingredientsRaw": "Banana‑seed jelly+shaved ice+syrup",
+  "ingredients": [
+   "Banana‑seed jelly",
+   "shaved ice",
+   "syrup"
+  ],
+  "course": "dessert",
+  "province": "Phuket",
+  "region": "South",
+  "regionRaw": "South",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ },
+ {
+  "id": "ice-cream-pad",
+  "name": "Ice Cream Pad",
+  "thai": "ไอติมผัด",
+  "ingredientsRaw": "Rolled ice cream+milk base+mix‑ins",
+  "ingredients": [
+   "Rolled ice cream",
+   "milk base",
+   "mix‑ins"
+  ],
+  "course": "dessert",
+  "province": "Various",
+  "region": "Various",
+  "regionRaw": "Various",
+  "provenance": {
+   "inDraft": true,
+   "filledFields": [
+    "ingredients",
+    "province",
+    "region"
+   ]
+  },
+  "genericHerbs": false,
+  "plants": []
+ }
+]

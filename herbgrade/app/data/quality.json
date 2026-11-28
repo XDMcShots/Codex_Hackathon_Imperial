@@ -1,0 +1,73 @@
+{
+ "generatedAt": "2026-11-28T15:00:14+00:00",
+ "files": {
+  "plants": {
+   "rows": 70
+  },
+  "dishes": {
+   "rows": 324
+  },
+  "draft": {
+   "rows": 325,
+   "unknownIngredients": 100,
+   "duplicateNames": [
+    "A Law",
+    "Khao Mao",
+    "Roti"
+   ]
+  },
+  "analysisCopy": {
+   "identicalToDishTable": true
+  }
+ },
+ "dishes": {
+  "filledFromDraft": 101,
+  "notInDraft": [],
+  "duplicateNames": [
+   "Khao Mao",
+   "Roti"
+  ],
+  "genericHerbs": 77,
+  "curryPaste": 21,
+  "regionLabelsRaw": {
+   "Northeast": 18,
+   "Central": 95,
+   "South": 35,
+   "Northern": 5,
+   "North": 18,
+   "Various": 148,
+   "Southern": 4,
+   "Eastern": 1
+  },
+  "regionLabelsClean": {
+   "Northeast": 18,
+   "Central": 95,
+   "South": 39,
+   "North": 23,
+   "Various": 148,
+   "Eastern": 1
+  },
+  "withDirectLink": 119,
+  "withAnyLink": 144,
+  "withNoLink": 180
+ },
+ "links": {
+  "total": 428,
+  "bySource": {
+   "paste": 193,
+   "ingredient": 195,
+   "recipe": 31,
+   "plant_db": 9
+  },
+  "unknownPlantIdsInRules": []
+ },
+ "plants": {
+  "linkedToDishes": 33,
+  "notLinked": 37,
+  "withMarker": 36,
+  "withAntiviral": 17,
+  "withAntiInflammatoryAssay": 48,
+  "antibacterialAllFour": 14,
+  "supplyKnown": 0
+ }
+}

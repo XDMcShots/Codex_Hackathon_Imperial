@@ -1,0 +1,5383 @@
+[
+ {
+  "id": "suaeda-maritima",
+  "no": 1,
+  "family": "Amaranthaceae",
+  "botanical": "Suaeda maritima (L.) Dumort.",
+  "binomial": "Suaeda maritima",
+  "english": "Sea blite",
+  "local": "Chakram",
+  "thai": "ชะคราม",
+  "foodPreparation": "Fresh, boiled, seasoning",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Essential oil, fatty acids, campesterol (steroid), ethanone (phenolic compound)",
+  "medicinalPart": "Juice; leaves",
+  "ethnomedicinalUses": "Juice: hepatitis. Leaves: liver, heart, and lipid disorders",
+  "pharmacology": "Juice: antiviral, hepatoprotective, anti-inflammatory, antioxidant. Leaves: hepatoprotective, antioxidant",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Nayak et al. (2018); Bilal & Hossain (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 4,
+   "referenceCount": 2
+  },
+  "references": [
+   "Bilal & Hossain (2019)",
+   "Nayak et al. (2018)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "allium-ascalonicum",
+  "no": 2,
+  "family": "Amaryllidaceae",
+  "botanical": "Allium ascalonicum L.",
+  "binomial": "Allium ascalonicum",
+  "english": "Shallot",
+  "local": "Hom daeng",
+  "thai": "หอมแดง",
+  "foodPreparation": "Flavoring or seasoning and one of the main components in all Thai curries",
+  "partUsedAsFood": "Bulb",
+  "phytochemicals": "Organosulfur compounds (allin, allicin), flavonoids, phenolic compounds (quercetin, kamferal)",
+  "medicinalPart": "Bulb",
+  "ethnomedicinalUses": "Relieve fevers, flatulence, infections",
+  "pharmacology": "Antibacterial, antiviral, anti-diabetic, antioxidant, anti-inflammatory",
+  "antiInflammatory": {
+   "sample": "Juice",
+   "model": "LPS-stimulated human vascular endothelial cells",
+   "result": "Significantly attenuated the level of IL-6 released",
+   "refs": "Ounjaijean et al. (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 1,
+   "referenceCount": 1
+  },
+  "references": [
+   "Ounjaijean et al. (2018)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "aeb",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "bo-toa",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "dish": "cho-hraeng",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "chu-chi",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bon",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bum-bai",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-hang-le",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "dish": "kaeng-khiao-wan",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kua",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-liang",
+    "source": "recipe",
+    "detail": "Typical Kaeng Liang recipe"
+   },
+   {
+    "dish": "kaeng-lueang",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "dish": "kaeng-matsaman",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "dish": "kaeng-nang-loy",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "kaeng-ngao-ngod",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "dish": "kaeng-nok-mo",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-patcharee",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "kaeng-phet",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-poe",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-rawaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-ron",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-som",
+    "source": "paste",
+    "detail": "Sour curry paste"
+   },
+   {
+    "dish": "kaeng-thepho",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kai-raberd",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "kai-sam-yang",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "kanom-puang-pratad",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "dish": "kao-dok-rai",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "kao-raem-fuen",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "kua-kling",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "lab",
+    "source": "recipe",
+    "detail": "Typical Lab recipe"
+   },
+   {
+    "dish": "lon",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "miang-kham",
+    "source": "recipe",
+    "detail": "Typical Miang Kham recipe"
+   },
+   {
+    "dish": "nam-nang",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "nam-tok",
+    "source": "recipe",
+    "detail": "Typical Nam Tok recipe"
+   },
+   {
+    "dish": "ngob",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "nua-nang-phao",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "oo",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "dish": "panaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "pla-haeng-tang-mo",
+    "source": "ingredient",
+    "detail": "shallots"
+   },
+   {
+    "dish": "san-mo",
+    "source": "ingredient",
+    "detail": "shallot"
+   },
+   {
+    "dish": "tai-pla",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "tom-kloang",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   },
+   {
+    "dish": "yam-sanat",
+    "source": "ingredient",
+    "detail": "shallots"
+   }
+  ]
+ },
+ {
+  "id": "allium-cepa",
+  "no": 3,
+  "family": "Amaryllidaceae",
+  "botanical": "Allium cepa L.",
+  "binomial": "Allium cepa",
+  "english": "Onion",
+  "local": "Hom yai",
+  "thai": "หอมใหญ่",
+  "foodPreparation": "Fresh, flavoring",
+  "partUsedAsFood": "Bulb",
+  "phytochemicals": "Organosulfur compounds, polyphenols, saponins, flavonoids quercetin, quercetin glycosides, flavonols",
+  "medicinalPart": "Bulb",
+  "ethnomedicinalUses": "Stomach diseases, throat infection, hepatitis, fever, headache, cholera, dysentery, common cold, arthritis",
+  "pharmacology": "Antioxidant, anticancer, hypolipidemic, antidiabetic, cardioprotective, neuroprotective, antimicrobial, anti-inflammatory, antiglycemic",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Anyaegbunam et al. (2019); Enejiyon et al. (2020)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 4,
+   "referenceCount": 4
+  },
+  "references": [
+   "Anyaegbunam et al. (2019)",
+   "Enejiyon et al. (2020)",
+   "Kothari, Lee & Kim (2020)",
+   "Marefati et al. (2021)"
+  ],
+  "marker": "Quercetin",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "ma-uan",
+    "source": "ingredient",
+    "detail": "onion"
+   }
+  ]
+ },
+ {
+  "id": "allium-cepa-aggregatum",
+  "no": 4,
+  "family": "Amaryllidaceae",
+  "botanical": "Allium cepa var. aggregatum G. Don",
+  "binomial": "Allium cepa",
+  "english": "Spring onion",
+  "local": "Ton hom",
+  "thai": "ต้นหอม",
+  "foodPreparation": "Fresh, flavoring, decorating",
+  "partUsedAsFood": "Bulblets, leaves",
+  "phytochemicals": "Volatile compound: allyl-propyl disulphide",
+  "medicinalPart": null,
+  "ethnomedicinalUses": null,
+  "pharmacology": null,
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 1
+  },
+  "references": [
+   "Saraswathi et al. (2017)"
+  ],
+  "marker": "Allyl propyl disulphide",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kanom-kae-aam",
+    "source": "ingredient",
+    "detail": "spring onions"
+   },
+   {
+    "dish": "kanom-kui-chai",
+    "source": "ingredient",
+    "detail": "chives"
+   },
+   {
+    "dish": "kao-pheup",
+    "source": "ingredient",
+    "detail": "chives"
+   },
+   {
+    "dish": "khao-pan",
+    "source": "ingredient",
+    "detail": "chives"
+   }
+  ]
+ },
+ {
+  "id": "allium-sativum",
+  "no": 5,
+  "family": "Amaryllidaceae",
+  "botanical": "Allium sativum L.",
+  "binomial": "Allium sativum",
+  "english": "Garlic",
+  "local": "Krathiam",
+  "thai": "กระเทียม",
+  "foodPreparation": "Flavoring agent in all types of Thai food and usually do not remove the peel entirely to remain the fragrance or used raw as thin slices",
+  "partUsedAsFood": "Bulb",
+  "phytochemicals": "Organosulfur compounds (alliin, allicin), γ-glutamylcysteine derivatives",
+  "medicinalPart": "Bulb",
+  "ethnomedicinalUses": "Common cold, fever, coughs, asthma, wounds, prevention of infectious diseases including sexually transmitted diseases, tuberculosis, respiratory tract",
+  "pharmacology": "Antibacterial, anti-inflammatory, antiviral, antitumor, improvement of immunity, antioxidant, anticoagulant, protection of the liver, balancing intestinal microbiota",
+  "antiInflammatory": {
+   "sample": "Water-soluble polysaccharide extract",
+   "model": "Dextran sulfate sodium (DSS)-induced colitis in mice",
+   "result": "Reduced DSS-induced colitis by improving mucosal barriers, blocking pro-inflammatory cytokines IL-6, TNF-α and IL-1β, and modulating gut microbiota",
+   "refs": "Shao et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Magryś, Olender & Tchórzewska (2021)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 4
+  },
+  "references": [
+   "Hussein, Hameed & Hadi (2017)",
+   "Magryś, Olender & Tchórzewska (2021)",
+   "Rouf et al. (2020)",
+   "Shao et al. (2020)"
+  ],
+  "marker": "Allicin",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "aeb",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "bo-toa",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "chu-chi",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "dok-kung",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "hoi-tod",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "jok",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kaeng-bon",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bum-bai",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-hang-le",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "dish": "kaeng-khiao-wan",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kua",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-lueang",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "dish": "kaeng-matsaman",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "dish": "kaeng-ngao-ngod",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kaeng-nok-mo",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-phet",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-poe",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-rawaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-ron",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-som",
+    "source": "paste",
+    "detail": "Sour curry paste"
+   },
+   {
+    "dish": "kaeng-thepho",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kai-katet",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kai-ob-fang",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kai-paam",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kai-tai-nam",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kai-yang",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kanom-chamod",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kanom-puang-pratad",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-chae",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-chi",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-dok-rai",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-kan-jin",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-kha-mu",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-khluk-kapi",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-lao",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-man-kaeng-kai",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-man-kai",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-man-somtam",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-na-ped",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-phat",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-phat-american",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-phat-sapparot",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-rad-na-kai",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kao-tom",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "karaang",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kiem-ee",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kua-kling",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kuai-chap",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kuai-tiao",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kuai-tiao-kua-kai",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kuai-tiao-pak-mo",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "kung-chae-nam-pla",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "la-we-kadam",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "lab",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "mam",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "mee-kati",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "mee-krob",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "moo-manao",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "moo-takro",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "nam-nang",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "nam-tok",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "ngob",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "nua-nang-phao",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "oo",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "panaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "phat-kaphrao",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "phat-khi-mao",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "phat-khing",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "phat-phak-bung",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "phat-sam-muen",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "phat-see-ew",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "phat-thai",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "pla-kok",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "rad-na",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "sai-krok-isan",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "sai-ua",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "soi-ju",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "som-tam",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "srong",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "suea-rong-hai",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "tai-pla",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "tam-tang",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "vihok-long-rang",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "yam-pla-duk-fu",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "yam-sam-krob",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "yam-sanat",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "yam-yai",
+    "source": "ingredient",
+    "detail": "garlic"
+   },
+   {
+    "dish": "yen-ta-fo",
+    "source": "ingredient",
+    "detail": "garlic"
+   }
+  ]
+ },
+ {
+  "id": "apium-graveolens",
+  "no": 6,
+  "family": "Apiaceae",
+  "botanical": "Apium graveolens L.",
+  "binomial": "Apium graveolens",
+  "english": "Chinese celery",
+  "local": "Khuen chai",
+  "thai": "คื่นช่าย",
+  "foodPreparation": "Flavoring",
+  "partUsedAsFood": "Leaves, stem",
+  "phytochemicals": "Phthalides and derivatives, flavonoids: quercetin, apigenin, chrysoeriol, luteolin; glycosides, steroids, alkaloids, furocoumarins, phenols, sesquiterpenes alcohol, phenolic acids, tocopherol, terpenoids, essential oils",
+  "medicinalPart": "Seeds, leaves, stems",
+  "ethnomedicinalUses": "Gout, rheumatism, urinary tract inflammation, arthritis, diuretic for stimulation of the glands, bile, kidney stones, regulate the intestines, increase appetite, prophylaxis for nerve agitation, bronchitis, hepatitis, lower blood pressure, joint problems, libido stimulant, increase breast milk secretion",
+  "pharmacology": "Antimicrobial, antiparasitic, cardioprotective, gastroprotective, neuroprotective, hypolipidemic, anti-inflammatory, anti-infertility",
+  "antiInflammatory": {
+   "sample": "Methanol root extract",
+   "model": "Acetaminophen-induced hepatotoxicity (AAH) rats",
+   "result": "Lowered serum levels of AST, ALT, ALP, TNF-α and IL-1β",
+   "refs": "Emad et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "not tested",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Salehi et al. (2019b); Aboody (2021)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 4
+  },
+  "references": [
+   "Aboody (2021)",
+   "Emad et al. (2020)",
+   "Khairullah et al. (2021)",
+   "Salehi et al. (2019b)"
+  ],
+  "marker": "Apigenin",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "centella-asiatica",
+  "no": 7,
+  "family": "Apiaceae",
+  "botanical": "Centella asiatica (L.) Urb.",
+  "binomial": "Centella asiatica",
+  "english": "Gotu kola",
+  "local": "Bua bok",
+  "thai": "บัวบก",
+  "foodPreparation": "Fresh, beverage",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Triterpene asiaticoside, asiatic acid, madecassoside, madecassic acid",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Skin, pain, neurological, endocrine, cardiovascular, gastrointestinal, immune, and gynecological diseases, rheumatoid arthritis, ozaena, sore throat, ulcers, burns, leprosy, scrofula",
+  "pharmacology": "Anti-inflammatory, anti-oxidative stress, anti-apoptotic effects, improvement in mitochondrial function",
+  "antiInflammatory": {
+   "sample": "Ethanolic raw extract",
+   "model": "In vitro LPS-stimulated RAW 264.7 cells and in vivo Sprague Dawley rats",
+   "result": "Suppressed pro-inflammatory cytokines/mediators and oxidative stress, consistent with the LPS-induced neuroinflammation rat model",
+   "refs": "Hafiz et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Soyingbe, Mongalo & Makhafola (2018)",
+  "antiviral": {
+   "activity": "Water extract showed anti-herpes simplex virus (HSV-1); water extract showed anti-HSV-2",
+   "dose": "HSV-1: 362.40; HSV-2: 298.84",
+   "refs": "Garber, Barnard & Pickrell (2021)"
+  },
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 7,
+   "referenceCount": 5
+  },
+  "references": [
+   "Garber, Barnard & Pickrell (2021)",
+   "Hafiz et al. (2020)",
+   "Ramli, Xian & Mutalib (2020)",
+   "Soyingbe, Mongalo & Makhafola (2018)",
+   "Sun et al. (2020)"
+  ],
+  "marker": "Asiaticoside",
+  "supply": null,
+  "hero": true,
+  "dishes": []
+ },
+ {
+  "id": "coriandrum-sativum",
+  "no": 8,
+  "family": "Apiaceae",
+  "botanical": "Coriandrum sativum L.",
+  "binomial": "Coriandrum sativum",
+  "english": "Coriander",
+  "local": "Phak chi",
+  "thai": "ผักชี",
+  "foodPreparation": "Leaves and stems are eaten fresh, root is typically mixed with garlic and pepper, seed is used in making curry paste",
+  "partUsedAsFood": "Whole plant",
+  "phytochemicals": "Flavonoids, essential oil, tannins, phenolics, alkaloids, terpenoids, fatty acids, sterols, glycosides",
+  "medicinalPart": "Whole plant",
+  "ethnomedicinalUses": "Disorders of the digestive, urinary, and respiratory systems, as well as diabetes, inflammation",
+  "pharmacology": "Antidiabetic, diuretic, cholesterol lowering, anticancer, anti-inflammatory, antifungal, anthelmintic",
+  "antiInflammatory": {
+   "sample": "Concoction with Coscinium fenestratum (Gaertn.) Colebr.",
+   "model": "Carrageenan-induced rat paw edema",
+   "result": "Potent in vivo anti-inflammatory activity; significant reduction of ROS and NO production by rat peritoneal cells; lack of iNOS expression confirmed low NO production",
+   "refs": "Kothalawala et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Ali & Malik (2020)",
+  "antiviral": {
+   "activity": "Aqueous extracts reduced formation of HSV-1 plaques",
+   "dose": "350",
+   "refs": "Fayyad, Ibrahim & Yaakob (2017)"
+  },
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 6,
+   "referenceCount": 4
+  },
+  "references": [
+   "Ali & Malik (2020)",
+   "Fayyad, Ibrahim & Yaakob (2017)",
+   "Kothalawala et al. (2020)",
+   "Sari, Bellatasie & Ifora (2021)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "aeb",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "chu-chi",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bon",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bum-bai",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kari",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "kaeng-khiao-wan",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kua",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-lueang",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "dish": "kaeng-matsaman",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "dish": "kaeng-nok-mo",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-phet",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-poe",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-rawaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-thepho",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-to-mae-ha",
+    "source": "ingredient",
+    "detail": "coriander"
+   },
+   {
+    "dish": "kari-puff",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "kua-kling",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kuai-tiao-khaek",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "moo-takro",
+    "source": "ingredient",
+    "detail": "coriander"
+   },
+   {
+    "dish": "ngob",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "nua-nang-phao",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "panaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "phat-phong-kari",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "tai-pla",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "vihok-long-rang",
+    "source": "ingredient",
+    "detail": "coriander"
+   }
+  ]
+ },
+ {
+  "id": "cuminum-cyminum",
+  "no": 9,
+  "family": "Apiaceae",
+  "botanical": "Cuminum cyminum L.",
+  "binomial": "Cuminum cyminum",
+  "english": "Cumin",
+  "local": "Yira",
+  "thai": "ยี่หร่า",
+  "foodPreparation": "Roasted seed to heighten fragrance before used as a flavoring and condiment in many curry dishes",
+  "partUsedAsFood": "Seed",
+  "phytochemicals": "Cuminaldehyde and cuminic alcohol; roasted seeds contain substituted pyrazines, 2-ethoxy-3-isopropylpyrazine, 2-methoxy-3-sec-butylpyrazine, 2-methoxy-3-methylpyrazine; flavoalkaloids (flavonoid alkaloids)",
+  "medicinalPart": "Seed",
+  "ethnomedicinalUses": "Digestive disorders, chronic diarrhoea, dyspepsia, acute gastritis, diabetes, cancer",
+  "pharmacology": "Antidiabetic, neuroprotective, cardioprotective, chemopreventive, anti-inflammatory",
+  "antiInflammatory": {
+   "sample": "Isolated atypical nitrogen-containing flavonoid",
+   "model": "LPS-stimulated RAW 264.7 cells",
+   "result": "Inhibitory effect on nitric oxide, IC50 5.25 mM (as printed)",
+   "refs": "Kang et al. (2019)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Wongkattiya et al. (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 3,
+   "referenceCount": 3
+  },
+  "references": [
+   "Kang et al. (2019)",
+   "Srinivasan (2018)",
+   "Wongkattiya et al. (2019)"
+  ],
+  "marker": "Cuminaldehyde",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "aeb",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "chu-chi",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bon",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bum-bai",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kari",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "kaeng-khiao-wan",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kua",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-lueang",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "dish": "kaeng-matsaman",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "dish": "kaeng-nok-mo",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-phet",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-poe",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-rawaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-thepho",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-to-mae-ha",
+    "source": "ingredient",
+    "detail": "cumin"
+   },
+   {
+    "dish": "kari-puff",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "kua-kling",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kuai-tiao-khaek",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "ngob",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "nua-nang-phao",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "panaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "phat-phong-kari",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "tai-pla",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "eryngium-foetidum",
+  "no": 10,
+  "family": "Apiaceae",
+  "botanical": "Eryngium foetidum L.",
+  "binomial": "Eryngium foetidum",
+  "english": "Culantro",
+  "local": "Phak chi farung",
+  "thai": "ผักชีฝรั่ง",
+  "foodPreparation": "Fresh, flavoring",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "(E)-2-dodecenal, 13-tetradecenal, dodecanal, 2,4,5-trimethylbenzaldehyde",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Diabetes, rheumatism, cold, asthma, cough, sinusitis, stomach disorders",
+  "pharmacology": "Antioxidant, anti-proliferative, antimicrobial, anti-inflammatory, antidiabetic",
+  "antiInflammatory": {
+   "sample": "Hydro-methanolic extract",
+   "model": "Heat-induced protein denaturation and red blood cell (RBC) membrane stabilization",
+   "result": "Inhibited heat-induced protein denaturation and stabilized RBC membranes at different concentrations",
+   "refs": "Prabha, Athoibi & Dsouza (2019)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Dalukdeniya & Rathnayaka (2017)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 3,
+   "referenceCount": 3
+  },
+  "references": [
+   "Dalukdeniya & Rathnayaka (2017)",
+   "Prabha, Athoibi & Dsouza (2019)",
+   "Thomas et al. (2017)"
+  ],
+  "marker": "(E)-2-dodecenal",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "nam-nang",
+    "source": "ingredient",
+    "detail": "culantro"
+   }
+  ]
+ },
+ {
+  "id": "telosma-cordata",
+  "no": 11,
+  "family": "Apocynaceae",
+  "botanical": "Telosma cordata (Burm. f.) Merr.",
+  "binomial": "Telosma cordata",
+  "english": "Tonkin jasmine",
+  "local": "Khachon",
+  "thai": "ขจร",
+  "foodPreparation": "Boiled, stir-fried, sour curry paste soup",
+  "partUsedAsFood": "Flower buds",
+  "phytochemicals": "Phenolics, volatile components: geraniol, beta-ionone, dihydro-beta-ionone, dihydro-beta-ionol, cis- and trans-theaspirane",
+  "medicinalPart": "Flower buds; leaves",
+  "ethnomedicinalUses": "Flower buds: conjunctivitis. Leaves: wound, scabies, ulcer, headache",
+  "pharmacology": "Antimicrobial, antidiabetic, antioxidant",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 1
+  },
+  "references": [
+   "Nguyen (2020)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "basella-alba",
+  "no": 12,
+  "family": "Basellaceae",
+  "botanical": "Basella alba L.",
+  "binomial": "Basella alba",
+  "english": "Malabar spinach",
+  "local": "Phak plung",
+  "thai": "ผักปลัง",
+  "foodPreparation": "Boiled, soup",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Betacyanin, carotenoids, bioflavonoids, β-sitosterol, lupeol",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Wound healing, androgenic, skin problems, diarrhoea, dysentery, laxative",
+  "pharmacology": "Anticancer, antiviral, antioxidant, anti-inflammatory, anti-cholesterol, anti-ulcer, antimicrobial, anti-hypoglycemic, antiproliferative",
+  "antiInflammatory": {
+   "sample": "Aqueous leaf extract",
+   "model": "Streptozotocin-induced diabetic rats",
+   "result": "Stimulated recovery of beta-islet morphology by modulating peripheral production of inflammatory cytokines",
+   "refs": "Arokoyo et al. (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Deka et al. (2017)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 3,
+   "referenceCount": 3
+  },
+  "references": [
+   "Arokoyo et al. (2018)",
+   "Chaurasiya et al. (2021)",
+   "Deka et al. (2017)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "carica-papaya",
+  "no": 13,
+  "family": "Caricaceae",
+  "botanical": "Carica papaya L.",
+  "binomial": "Carica papaya",
+  "english": "Papaya",
+  "local": "Malako",
+  "thai": "มะละกอ",
+  "foodPreparation": "Spicy salad \"Som Tum\", sour curry paste soup",
+  "partUsedAsFood": "Unripe fruit",
+  "phytochemicals": "Octadecanoic acid, hexadecenoic acid, hexadecanoic acid methyl ester; enzymes: papain, chymopapain",
+  "medicinalPart": "Fruit, leaves",
+  "ethnomedicinalUses": "Dengue fever, diabetes, malaria, fungal infections, skin aging, wound healing, and cancer",
+  "pharmacology": "Anti-inflammatory, anticancer, antioxidant, antibacterial, and antiviral",
+  "antiInflammatory": {
+   "sample": "Freeze-dried leaf juice",
+   "model": "AG129 mice infected with DEN-2 dengue virus",
+   "result": "Downregulated inflammatory cytokine genes CCL6/MRP-1, CCL8/MCP-2, CCL12/MCP-5, CCL17/TARC, IL1R1, IL1RN/IL1Ra, NAMPT/PBEF1 and PF4/CXCL4",
+   "refs": "Norahmad et al. (2019)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Ukaegbu-Obi, Anyaegbunam & Enya (2018)",
+  "antiviral": {
+   "activity": "Fruit pulp extract inhibited Zika virus; lactic fermented pulp inhibited Zika virus; leaf extract increased platelet counts in adult dengue patients vs. placebo",
+   "dose": "Pulp: 0.3; fermented pulp: 4; leaf extract: >1000",
+   "refs": "Haddad et al. (2020); Sathyapalan et al. (2020)"
+  },
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 6,
+   "referenceCount": 6
+  },
+  "references": [
+   "Haddad et al. (2020)",
+   "Kong et al. (2021)",
+   "Norahmad et al. (2019)",
+   "Sathyapalan et al. (2020)",
+   "Sharma et al. (2020)",
+   "Ukaegbu-Obi, Anyaegbunam & Enya (2018)"
+  ],
+  "marker": "Papain",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "hoi-siab-jim-malakor",
+    "source": "ingredient",
+    "detail": "papaya"
+   },
+   {
+    "dish": "kao-man-somtam",
+    "source": "ingredient",
+    "detail": "papaya"
+   },
+   {
+    "dish": "som-tam",
+    "source": "ingredient",
+    "detail": "papaya"
+   }
+  ]
+ },
+ {
+  "id": "cleome-gynandra",
+  "no": 14,
+  "family": "Cleomaceae",
+  "botanical": "Cleome gynandra L.",
+  "binomial": "Cleome gynandra",
+  "english": "Spider plant",
+  "local": "Phak Sian",
+  "thai": "ผักเสี้ยน",
+  "foodPreparation": "Pickled vegetable",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Methyl glucosinolate (glucocapparine), flavonoids, triterpenoids, sitosterol",
+  "medicinalPart": "Leaves; seeds; root",
+  "ethnomedicinalUses": "Leaves: ticks and flea prevention, earache, eye wash. Seeds: anthelmintic, coughing, applied externally for headache, stomach pain. Root: mild fever reduction",
+  "pharmacology": "Anti-inflammatory, antioxidant, anticancer, immunomodulator, antidiabetic",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Ganesh, Muthusamy & Jaganathan (2018); Kanimathi et al. (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 4,
+   "referenceCount": 3
+  },
+  "references": [
+   "Adhikari & Paul (2018)",
+   "Ganesh, Muthusamy & Jaganathan (2018)",
+   "Kanimathi et al. (2019)"
+  ],
+  "marker": "Glucocapparin",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "garcinia-cowa",
+  "no": 15,
+  "family": "Clusiaceae",
+  "botanical": "Garcinia cowa Roxb. ex Choisy",
+  "binomial": "Garcinia cowa",
+  "english": "Cowa",
+  "local": "Cha moung",
+  "thai": "ชะมวง",
+  "foodPreparation": "Leaves used in soup or stew",
+  "partUsedAsFood": null,
+  "phytochemicals": "Prenylated and oxygenated xanthones",
+  "medicinalPart": null,
+  "ethnomedicinalUses": "Wounds, ulcers, dysentery",
+  "pharmacology": "Antioxidant, anti-inflammatory, leishmanicidal, antiprotozoal",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 1
+  },
+  "references": [
+   "Santo et al. (2020)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "moo-cha-muang",
+    "source": "ingredient",
+    "detail": "garcinia"
+   }
+  ]
+ },
+ {
+  "id": "garcinia-schomburgkiana",
+  "no": 16,
+  "family": "Clusiaceae",
+  "botanical": "Garcinia schomburgkiana Pierre",
+  "binomial": "Garcinia schomburgkiana",
+  "english": "Madan",
+  "local": "Madan",
+  "thai": "มะดัน",
+  "foodPreparation": "Fruits used in soup, chili paste",
+  "partUsedAsFood": null,
+  "phytochemicals": "Bixanthones (in twigs), xanthones, biphenyls, flavonoids, benzoylphloroglucinols",
+  "medicinalPart": null,
+  "ethnomedicinalUses": null,
+  "pharmacology": "Anti-inflammatory, antibacterial, antioxidant, antitumor, antifungal, anti-HIV",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 1
+  },
+  "references": [
+   "Do et al. (2020)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "coccinia-grandis",
+  "no": 17,
+  "family": "Cucurbitaceae",
+  "botanical": "Coccinia grandis (L.) Voigt",
+  "binomial": "Coccinia grandis",
+  "english": "Ivy gourd",
+  "local": "Tum lueng",
+  "thai": "ตำลึง",
+  "foodPreparation": "Boiled, soup",
+  "partUsedAsFood": "Aerial part, leaves",
+  "phytochemicals": "Alkaloids, saponins, flavonoids, phenols, tannins, heptacosane, cephalandrol, β-sitosterol, cephalandrins A and B",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Diabetes, skin diseases, jaundice, biliary disorders, coughs, spleen disorders, respiratory problems, mucus, leprosy, acne, mucus in stool, goiter, antidote to poison, scabies, hypertension, abscess, lack of appetite, vomiting, dysentery, burns",
+  "pharmacology": "Antioxidant, antimicrobial, cytotoxic, antimutagenic, antiulcer, hepatoprotective, expectorant, analgesic, anthelmintic, antidiabetic, mast cell-stabilizing, anti-anaphylactic, antihistaminic, anti-inflammatory",
+  "antiInflammatory": {
+   "sample": "Methanolic leaf extract",
+   "model": "In vitro scratch wound healing of human keratinocytes and fibroblasts",
+   "result": "Increased wound healing via antioxidant capacity; protected fibroblasts and keratinocytes from H2O2-induced oxidative stress by increasing cell survival rate",
+   "refs": "Namchaiw et al. (2021)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Laboni et al. (2017)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 3
+  },
+  "references": [
+   "Harshitha, Prasanthi & Ramarao (2018)",
+   "Laboni et al. (2017)",
+   "Namchaiw et al. (2021)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "cucurbita-moschata",
+  "no": 18,
+  "family": "Cucurbitaceae",
+  "botanical": "Cucurbita moschata Duchesne",
+  "binomial": "Cucurbita moschata",
+  "english": "Pumpkin",
+  "local": "Fak Thong",
+  "thai": "ฟักทอง",
+  "foodPreparation": "Boiled, stir-fried, dessert",
+  "partUsedAsFood": "Pulp",
+  "phytochemicals": "Gallic acid, protocatechuic acid, 4-hydroxybenzoic acid, vanillic acid, chlorogenic acid, caffeic acid, rutin, carotenoids, phenolic acids, flavonols",
+  "medicinalPart": "Seeds; pulp; peel",
+  "ethnomedicinalUses": "Seeds: parasitic diseases caused by worms. Pulp: reduced blood glucose and increased plasma insulin. Peel: hepatic disorders, peptic ulcer, gastrointestinal bleeding, wounds, burn",
+  "pharmacology": "Seeds: chemopreventive agent, antimicrobial, antihyperglycemic. Pulp: antimicrobial, antidiabetic, cardioprotective, hypoglycaemic, antioxidative, anticancer, immunomodulatory, neuroprotective, anti-inflammatory. Peel: antioxidant, antibacterial",
+  "antiInflammatory": {
+   "sample": "Tendril extract; oleic acid ester of hydroxy oleic acid",
+   "model": "NLRP3 inflammasome activation in murine macrophages and human trophoblast cells; LPS-stimulated dendritic cells",
+   "result": "Tendril extract attenuated NLRP3 inflammasome activation and suppressed IL-1β secretion dose-dependently without affecting IL-6, and inhibited NLRP3-dependent pyroptosis. Ester reduced adipose-tissue inflammation by inhibiting IL-12, IL-1β and TNF-α",
+   "refs": "Park et al. (2020); Dong et al. (2021)"
+  },
+  "antibacterial": {
+   "S. aureus": "negative",
+   "E. coli": "not tested",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Dash & Ghosh (2018)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 3,
+   "referenceCount": 7
+  },
+  "references": [
+   "Bahramsoltani et al. (2017)",
+   "Dash & Ghosh (2018)",
+   "Dong et al. (2021)",
+   "Kulczynski & Gramza-Michałowska (2019)",
+   "Park et al. (2020)",
+   "Salehi et al. (2019a)",
+   "Shaban & Sahu (2017)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "krabong",
+    "source": "ingredient",
+    "detail": "pumpkin"
+   }
+  ]
+ },
+ {
+  "id": "momordica-charantia",
+  "no": 19,
+  "family": "Cucurbitaceae",
+  "botanical": "Momordica charantia L.",
+  "binomial": "Momordica charantia",
+  "english": "Bitter gourd",
+  "local": "Mara",
+  "thai": "มะระ",
+  "foodPreparation": "Fresh vegetable, boiled, stir-fried",
+  "partUsedAsFood": "Fruit",
+  "phytochemicals": "Charantia (cucurbitane triterpenoids), α-momorcharin, MAP30, saponins, flavonoids, alkaloids, sterols",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": "Hyperglycemia, oxidative stress, cancer, colitis",
+  "pharmacology": "Antiulcer, anthelmintic, antidiabetic, anti-inflammatory, antimicrobial, antihyperglycemic, anticancer",
+  "antiInflammatory": {
+   "sample": "Crude extract",
+   "model": "TNBS-induced colitis in rat",
+   "result": "Protective anti-inflammatory effect",
+   "refs": "Ünal et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Villarreal-La Torre et al. (2020)",
+  "antiviral": {
+   "activity": "Ethanolic extract inhibited human herpesvirus-3 (Varicella zoster virus); inhibition against Zika virus",
+   "dose": "HHV-3: 125; Zika: 507.2",
+   "refs": "Angamuthu et al. (2019); Vista et al. (2020)"
+  },
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 6,
+   "referenceCount": 4
+  },
+  "references": [
+   "Angamuthu et al. (2019)",
+   "Villarreal-La Torre et al. (2020)",
+   "Vista et al. (2020)",
+   "Ünal et al. (2020)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "lagenaria-siceraria",
+  "no": 20,
+  "family": "Cucurbitaceae",
+  "botanical": "Lagenaria siceraria (Molina) Standl.",
+  "binomial": "Lagenaria siceraria",
+  "english": "Bottle gourd",
+  "local": "Nam Tao",
+  "thai": "น้ำเต้า",
+  "foodPreparation": "Boiled",
+  "partUsedAsFood": "Fruit",
+  "phytochemicals": "Cucurbitacin B, mucilage, sterols, terpenoids, flavonoids, saponins",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": "Rheumatism, insomnia, diuretic, urinary disorders, excessive thirst, emetic, sedative, purgative, cooling, liver disorder, pectoral",
+  "pharmacology": "Antioxidant, laxative, cardioprotective, diuretic, hepatoprotective, hypolipidemic, central nervous system stimulant, anthelmintic, antihypertensive, immunosuppressive, analgesic, adaptogen",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "negative",
+   "E. coli": "not tested",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Ahmed & Ashiq (2018); Dash & Ghosh (2018)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 2,
+   "referenceCount": 3
+  },
+  "references": [
+   "Ahmed & Ashiq (2018)",
+   "Dash & Ghosh (2018)",
+   "Tyagi, Sharma & Shrivastava (2017)"
+  ],
+  "marker": "Cucurbitacin B",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "luffa-acutangula",
+  "no": 21,
+  "family": "Cucurbitaceae",
+  "botanical": "Luffa acutangula (L.) Roxb.",
+  "binomial": "Luffa acutangula",
+  "english": "Angled luffa",
+  "local": "Bob ream",
+  "thai": "บวบเหลี่ยม",
+  "foodPreparation": "Boiled, stir-fried, soup",
+  "partUsedAsFood": "Unripe fruit",
+  "phytochemicals": "Flavonoids, anthraquinone, triterpenes, volatile components",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": "Jaundice, swollen hemorrhoids, headache",
+  "pharmacology": "Hepatoprotective, antidiabetic, antihyperlipidemic, CNS depressant, antiulcer, anticancer, immunomodulatory, antibacterial",
+  "antiInflammatory": {
+   "sample": "Ethanolic fruit extract",
+   "model": "Carrageenan-induced paw edema in Wistar albino rats",
+   "result": "Moderate anti-inflammatory activity",
+   "refs": "Palash et al. (2017)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 1,
+   "referenceCount": 3
+  },
+  "references": [
+   "Palash et al. (2017)",
+   "Panicker (2020)",
+   "Shendge & Belemkar (2018)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "dillenia-indica",
+  "no": 22,
+  "family": "Dilleniaceae",
+  "botanical": "Dillenia indica L.",
+  "binomial": "Dillenia indica",
+  "english": "Elephant apple",
+  "local": "Matad",
+  "thai": "มะตาด",
+  "foodPreparation": "Flavoring",
+  "partUsedAsFood": "Fruit",
+  "phytochemicals": "Betulin (pentacyclic triterpenoid), betulinic acid, cycloartenone, sterols, glycosides, saponins",
+  "medicinalPart": "Aerial part; fruit",
+  "ethnomedicinalUses": "Aerial part: abdominal and joint pain, cough, diarrhoea, fever, tumours, diabetes, toning up the nervous system, removing fatigue. Fruit: skin inflammation, kidney diseases",
+  "pharmacology": "Aerial part: anti-inflammatory, antimicrobial, antidiabetic, hypolipidemic, antidiarrhoeal. Fruit: anti-leukemic, anticancer, antidiarrheal, antioxidant, CNS depressant, anti-inflammatory",
+  "antiInflammatory": {
+   "sample": "Ethyl acetate fruit extract",
+   "model": "UV radiation-induced psoriasis-like wounds in rats",
+   "result": "Healing effect within 16 days after wound induction; betulinic acid may be an active constituent",
+   "refs": "Kviecinski et al. (2017)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Meeprathom, Jongrattanavit & Kooprasertying (2018)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 3,
+   "referenceCount": 4
+  },
+  "references": [
+   "Barua, Yasmin & Buragohain (2018)",
+   "Kviecinski et al. (2017)",
+   "Meeprathom, Jongrattanavit & Kooprasertying (2018)",
+   "Sen, Chakraborty & Kalita (2018)"
+  ],
+  "marker": "Betulinic acid",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "phyllanthus-emblica",
+  "no": 23,
+  "family": "Euphorbiaceae",
+  "botanical": "Phyllanthus emblica L.",
+  "binomial": "Phyllanthus emblica",
+  "english": "Indian gooseberry",
+  "local": "Makham pom",
+  "thai": "มะขามป้อม",
+  "foodPreparation": "Raw or mixed with chili paste",
+  "partUsedAsFood": "Fruit",
+  "phytochemicals": "Flavonoids, tannins, diterpenes, gallic acid, ellagic acid, corilagin, chebulagic acid, quercetin",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": "Sore throat, cough, dry mouth, diarrhoea, jaundice, inflammation, diabetes mellitus, constipation, asthma",
+  "pharmacology": "Immunosuppressive, antioxidant, anti-inflammatory, antimicrobial, hepatoprotective",
+  "antiInflammatory": {
+   "sample": "Ethanolic fruit extract",
+   "model": "LPS-induced RAW 264.7 cells",
+   "result": "Antioxidant activity and decreased release of pro-inflammatory mediators",
+   "refs": "Li et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Ashalatha, Hemalatha & Raveesha (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 3
+  },
+  "references": [
+   "Ashalatha, Hemalatha & Raveesha (2019)",
+   "Jantan et al. (2019)",
+   "Li et al. (2020)"
+  ],
+  "marker": "Gallic acid",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "acacia-pennata",
+  "no": 24,
+  "family": "Fabaceae",
+  "botanical": "Acacia pennata (L.) Willd.",
+  "binomial": "Acacia pennata",
+  "english": "Cha-om (climbing wattle)",
+  "local": "Chaom",
+  "thai": "ชะอม",
+  "foodPreparation": "Fried, sour curry paste",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Flavonoids: apigenin, quercetin- and kaempferol diglycoside, isorhamnetin mono-glycoside, isovitexin, flavanol glycosides; terpenoids",
+  "medicinalPart": "Leaves; bark; root bark",
+  "ethnomedicinalUses": "Leaves: body aches, headaches, fevers, helping digestion for infants. Bark: asthma and bronchitis. Root bark: stomach pain, bronchitis, cholera, asthma",
+  "pharmacology": "Antinociceptive, anti-inflammatory, antifungal, DNA protection against drug-abuse harmful effects, anti-flatulent, anti-parasitic",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": {
+   "activity": "Inhibition against aquatic stages of the dengue virus vector (3rd instar larvae and pupae)",
+   "dose": ">1000",
+   "refs": "Thongwat, Ganranoo & Chokchaisiri (2017)"
+  },
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": false,
+   "score": 2,
+   "referenceCount": 3
+  },
+  "references": [
+   "Aye et al. (2019)",
+   "El-Taher et al. (2021)",
+   "Thongwat, Ganranoo & Chokchaisiri (2017)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "clitoria-ternatea",
+  "no": 25,
+  "family": "Fabaceae",
+  "botanical": "Clitoria ternatea L.",
+  "binomial": "Clitoria ternatea",
+  "english": "Butterfly pea",
+  "local": "Anchan",
+  "thai": "อัญชัน",
+  "foodPreparation": "Colorant, beverage, fresh, stir-fried",
+  "partUsedAsFood": "Flower",
+  "phytochemicals": "Flavonol glycosides, anthocyanins, rutin (flavone), epicatechin (flavanol); polyphenolic acids: gallic acid, protocatechuic acid, chlorogenic acid; ternatins A1-3, B1-4, C1-5, D1-3",
+  "medicinalPart": "Various tissue",
+  "ethnomedicinalUses": "Enhance cognitive functions, alleviate symptoms of numerous ailments including fever, inflammation, pain, diabetes",
+  "pharmacology": "Nootropic, anti-convulsant, anti-depressant, anti-anxiety, anti-stress, antioxidant, anti-inflammatory, anti-hyperlipidemic, anti-diabetic, analgesic, cytotoxicity, platelet aggregation inhibitory, hepatoprotective",
+  "antiInflammatory": {
+   "sample": "Anthocyanin extract",
+   "model": "Carrageenan-induced rat paw edema",
+   "result": "Protective activity via down-regulating genes of the phosphoinositide 3-kinase signaling pathway",
+   "refs": "Yanti et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Mahmad et al. (2018)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 3,
+   "referenceCount": 4
+  },
+  "references": [
+   "Gollen, Mehla & Gupta (2018)",
+   "Mahmad et al. (2018)",
+   "Oguis et al. (2019)",
+   "Yanti et al. (2020)"
+  ],
+  "marker": "Ternatins (anthocyanins)",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "neptunia-prostrata",
+  "no": 26,
+  "family": "Fabaceae",
+  "botanical": "Neptunia prostrata (Lam.) Baill.",
+  "binomial": "Neptunia prostrata",
+  "english": "Water mimosa",
+  "local": "Phak krached",
+  "thai": "ผักกระเฉด",
+  "foodPreparation": "Raw, boiled, stir-fried",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Pheophorbide a, phenolic compounds, derivatives of quercetin, kaempferol, apigenin",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Astringent, sweet, refrigerant, diuretic, antidiarrheal, anthelmintic, anodyne, dysentery, intestinal infection, fever, earache, poisoning, constipation, gastritis",
+  "pharmacology": "Antioxidant, α-glucosidase inhibitory, anti-tumor, antibacterial, anti-inflammatory, antiulcer, anticancer",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Chakraverty et al. (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 1,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 1,
+   "referenceCount": 3
+  },
+  "references": [
+   "Chakraverty et al. (2019)",
+   "Lee et al. (2019)",
+   "Sagolshemcha & Singh (2017)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "leucaena-leucocephala",
+  "no": 27,
+  "family": "Fabaceae",
+  "botanical": "Leucaena leucocephala (Lam.) de Wit",
+  "binomial": "Leucaena leucocephala",
+  "english": "Lead tree",
+  "local": "Kratin",
+  "thai": "กระถิน",
+  "foodPreparation": "Raw, boiled",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Flavones, flavonols, flavanone, flavanonol, flavonol glycosides, 1,2-benzenedicarboxylic acid mono(2-ethylhexyl) ester, betulin, lupeol, androstan-17-one 3-ethyl-3-hydroxy-(5α)-, 9,12,15-octadecatrienoic acid methyl ester (Z,Z,Z)-, betamethasone, β-sitosterol",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Stomachache, contraceptive, abortifacient agent",
+  "pharmacology": "Antimicrobial, anticancer, anti-inflammatory, anti-asthma, diuretic, antiarthritic, antifouling, anti-retroviral, anti-diabetic, anti-scabies, antiprotozoal, chemopreventive, immunostimulant, lipoxygenase inhibitor",
+  "antiInflammatory": {
+   "sample": "Leaf extract",
+   "model": "oxLDL- and glucose-induced oxidative stress in human umbilical vein cells",
+   "result": "Reduced oxidative stress that induces vascular endothelial dysfunction in diabetes and hyperlipidemia",
+   "refs": "Chatchanayuenyong, Sujayanont & Vuttivirojana (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Umaru, Samling & Umaru (2018)",
+  "antiviral": {
+   "activity": "Inhibition against yellow fever virus (BeH111 strain) and dengue 1 virus (Hawaii strain)",
+   "dose": ">1000; >1000",
+   "refs": "Kaushik et al. (2018)"
+  },
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 6
+  },
+  "references": [
+   "Chatchanayuenyong, Sujayanont & Vuttivirojana (2018)",
+   "Kaushik et al. (2018)",
+   "Umaru, Samling & Umaru (2018)",
+   "Xu et al. (2018)",
+   "Zayed, Sallam & Shetta (2018)",
+   "Zayed, Wu & Sallam (2019)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "parkia-speciosa",
+  "no": 28,
+  "family": "Fabaceae",
+  "botanical": "Parkia speciosa Hassk.",
+  "binomial": "Parkia speciosa",
+  "english": "Stink bean (sataw)",
+  "local": "Sataw",
+  "thai": "สะตอ",
+  "foodPreparation": "Raw, stir-fried",
+  "partUsedAsFood": "Seeds",
+  "phytochemicals": "Cyclic polysulfides, 1,2,4-trithiolane, propanoic acid 3,3-thiobis-didodecyl ester, phenols, flavonoids, alkaloids, terpenoids, fatty acids",
+  "medicinalPart": "Seeds and other",
+  "ethnomedicinalUses": "Loss of appetite, kidney disorder, diabetes, cardiovascular diseases, headache, severe cough, bronchitis",
+  "pharmacology": "Anti-hypertensive, antioxidative, anti-inflammatory, anticancer, antimicrobial, antinociceptive",
+  "antiInflammatory": {
+   "sample": "Ethyl acetate fraction of empty pod extract",
+   "model": "TNF-α-induced inflammation in human umbilical vein endothelial cells and H9c2 cardiomyocytes",
+   "result": "Anti-inflammatory via modulating NF-κB and p38 MAPK pathways",
+   "refs": "Sevindik (2018); Gui et al. (2019)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Ghasemzadeh et al. (2018); Muhialdin, Abdul Rani & Hussin (2020)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 6
+  },
+  "references": [
+   "Chhikara et al. (2018)",
+   "Ghasemzadeh et al. (2018)",
+   "Gui et al. (2019)",
+   "Muhialdin, Abdul Rani & Hussin (2020)",
+   "Saleh et al. (2021)",
+   "Sevindik (2018)"
+  ],
+  "marker": "1,2,4-trithiolane",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "sesbania-grandiflora",
+  "no": 29,
+  "family": "Fabaceae",
+  "botanical": "Sesbania grandiflora (L.) Pers.",
+  "binomial": "Sesbania grandiflora",
+  "english": "Hummingbird tree flower",
+  "local": "Dok Kae",
+  "thai": "ดอกแค",
+  "foodPreparation": "Boiled and sour curry paste",
+  "partUsedAsFood": "Flower",
+  "phytochemicals": "Flavonoids, tannins, anthraquinones, steroids, terpenoids",
+  "medicinalPart": "Flower; leaves",
+  "ethnomedicinalUses": "Flower: astringent, fever, catarrh relief, nyctalopia (night blindness) treatment, headache. Leaves: thrombosis, diarrhea, inflammatory diseases, bronchitis, cough, vomiting, wounds, ulcer, dysentery, catarrh, headache",
+  "pharmacology": "Anti-inflammatory, antipyretic, antimicrobial, hepatoprotective, anti-plaque, anti-tumor",
+  "antiInflammatory": {
+   "sample": "Leaf methanolic extract",
+   "model": "Carrageenan- and formalin-induced rat paw edema",
+   "result": "Inhibited formalin- and carrageenan-induced paw edema within 1–2 h of induction",
+   "refs": "Karale et al. (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Anantaworasakul et al. (2017); Noviany et al. (2020)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 5
+  },
+  "references": [
+   "Anantaworasakul et al. (2017)",
+   "Aye et al. (2019)",
+   "Karale et al. (2018)",
+   "Mohiuddin (2019)",
+   "Noviany et al. (2020)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "senna-siamea",
+  "no": 30,
+  "family": "Fabaceae",
+  "botanical": "Senna siamea (Lam.) H.S.Irwin & Barneby",
+  "binomial": "Senna siamea",
+  "english": "Siamese cassia",
+  "local": "Khilek",
+  "thai": "ขี้เหล็ก",
+  "foodPreparation": "Boiled and then cooked with curry and coconut milk",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Polyphenols, anthraquinone, anthocyanins, alkaloids, cardiotonic glycosides, saponins, steroids, terpenoids",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Pain, oedema, constipation, infectious diseases",
+  "pharmacology": "Laxative, anti-inflammatory, analgesic",
+  "antiInflammatory": {
+   "sample": "Aqueous leaf extract",
+   "model": "Carrageenan-induced rat paw edema and cotton pellet granuloma",
+   "result": "Significant inhibition of acute and chronic inflammation; also laxative effects",
+   "refs": "Ntandou et al. (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Nas, Oyeyi & Ali (2018)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 2
+  },
+  "references": [
+   "Nas, Oyeyi & Ali (2018)",
+   "Ntandou et al. (2018)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kaeng-khee-lek",
+    "source": "ingredient",
+    "detail": "senna"
+   }
+  ]
+ },
+ {
+  "id": "tamarindus-indica",
+  "no": 31,
+  "family": "Fabaceae",
+  "botanical": "Tamarindus indica L.",
+  "binomial": "Tamarindus indica",
+  "english": "Tamarind",
+  "local": "Makham",
+  "thai": "มะขาม",
+  "foodPreparation": "Unripe fruit juice used as flavoring in Pad Thai, sour curry paste soup, tamarind sauce",
+  "partUsedAsFood": "Fruit",
+  "phytochemicals": "Alkaloids, flavonoids, tannins, phenols, saponins, triterpenoids, fatty acids, steroids",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": "Inflammation, stomach pain, throat pain, rheumatism, wound healing, diarrhea, dysentery, parasitic infestation, fever, malaria, respiratory and helminth infections, constipation, cell cytotoxicity, gonorrhea, eye diseases, aphrodisiac",
+  "pharmacology": "Anti-inflammatory, analgesic, antioxidant, hypolipidemic, anthelmintic, antimicrobial, hepatoprotective, anti-asthmatic, weight-reducing",
+  "antiInflammatory": {
+   "sample": "Fruit pulp extract; root and stem bark extracts",
+   "model": "LPS-stimulated RAW 264.7 macrophages; carrageenan-induced paw edema in chicks",
+   "result": "Pulp inhibited NO production and iNOS gene expression; bark extracts gave dose-dependent reduction of inflammation",
+   "refs": "Leya & Anitha (2019); Borquaye et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Adeniyi et al. (2017)",
+  "antiviral": {
+   "activity": "Inhibition against Newcastle disease virus replication",
+   "dose": ">1000",
+   "refs": "Okoh et al. (2017)"
+  },
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 5
+  },
+  "references": [
+   "Adeniyi et al. (2017)",
+   "Borquaye et al. (2020)",
+   "Komakech et al. (2019)",
+   "Leya & Anitha (2019)",
+   "Okoh et al. (2017)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "cho-hraeng",
+    "source": "ingredient",
+    "detail": "tamarind"
+   },
+   {
+    "dish": "kaeng-chuek-som",
+    "source": "ingredient",
+    "detail": "tamarind"
+   },
+   {
+    "dish": "kaeng-nang-loy",
+    "source": "ingredient",
+    "detail": "tamarind"
+   },
+   {
+    "dish": "kaeng-ngao-ngod",
+    "source": "ingredient",
+    "detail": "tamarind"
+   },
+   {
+    "dish": "kaeng-tumi",
+    "source": "ingredient",
+    "detail": "tamarind"
+   },
+   {
+    "dish": "kai-look-kheuy",
+    "source": "ingredient",
+    "detail": "tamarind"
+   },
+   {
+    "dish": "kai-raberd",
+    "source": "ingredient",
+    "detail": "tamarind"
+   },
+   {
+    "dish": "la-we-kadam",
+    "source": "ingredient",
+    "detail": "tamarind"
+   },
+   {
+    "dish": "phat-thai",
+    "source": "plant_db",
+    "detail": "Plants file: \"Pad Thai\""
+   },
+   {
+    "dish": "tom-kloang",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   },
+   {
+    "dish": "tupa-sutong",
+    "source": "ingredient",
+    "detail": "tamarind"
+   }
+  ]
+ },
+ {
+  "id": "gnetum-gnemon",
+  "no": 32,
+  "family": "Gnetaceae",
+  "botanical": "Gnetum gnemon L.",
+  "binomial": "Gnetum gnemon",
+  "english": "Melinjo",
+  "local": "Phak lueng",
+  "thai": "ผักเหลียง",
+  "foodPreparation": "Stir-fried",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "2,3-dihydroxypropyl icosanoate, oleic acid, ursolic acid, phenylheptanoid gnetumal, callyspinol, cassipourol, (+)-dehydrovomifoliol, p-coumaric acid, ferulic acid",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Malaria-related fever, enhance health and stimulate milk production in pregnant women",
+  "pharmacology": "Antioxidant, antiplasmodial, antibacterial, tyrosinase inhibitory",
+  "antiInflammatory": {
+   "sample": "Seed extract",
+   "model": "C57BL/6J mice fed high-fat diet with 1% extract",
+   "result": "Induced brown adipose tissue thermogenesis; reduced obesity-associated adipose inflammation, hepatic steatosis and insulin resistance",
+   "refs": "Yoneshiro et al. (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Parhusip et al. (2019); Dayoh & Rahayu (2021)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 5
+  },
+  "references": [
+   "Dayoh & Rahayu (2021)",
+   "Dutta et al. (2018)",
+   "Le et al. (2020)",
+   "Parhusip et al. (2019)",
+   "Yoneshiro et al. (2018)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "cratoxylum-formosum",
+  "no": 33,
+  "family": "Hypericaceae",
+  "botanical": "Cratoxylum formosum (Jacq.) Benth. & Hook.f. ex Dyer",
+  "binomial": "Cratoxylum formosum",
+  "english": "Pink mempat",
+  "local": "Phak tiu",
+  "thai": "ผักติ้ว",
+  "foodPreparation": "Soup",
+  "partUsedAsFood": "Leaves; root",
+  "phytochemicals": "Leaves: vismiaquinone, naringenin and 2,3-trans-dihydro-kaempferol. Root: xanthones, anthraquinones, triterpenes",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Fevers, diarrhea, itch, ulcer, coughs, stomachache, food poisoning, internal bleeding",
+  "pharmacology": "Antioxidant, antimicrobial, anti-inflammatory",
+  "antiInflammatory": {
+   "sample": "Isolated lupeol; leaf crude extract",
+   "model": "LPS/PMA-stimulated monocytes; L-NAME-treated rats",
+   "result": "Lupeol inhibited TNF-α expression; leaf extract alleviated left ventricular hypertrophy with reduced oxidative stress markers",
+   "refs": "Rodanant et al. (2017); Potue et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 1,
+   "referenceCount": 3
+  },
+  "references": [
+   "Juanda et al. (2019)",
+   "Potue et al. (2020)",
+   "Rodanant et al. (2017)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "mentha-cordifolia",
+  "no": 34,
+  "family": "Lamiaceae",
+  "botanical": "Mentha × cordifolia Opiz ex Fresen.",
+  "binomial": "Mentha cordifolia",
+  "english": "Mint",
+  "local": "Saranae",
+  "thai": "สะระแหน่",
+  "foodPreparation": "Flavoring, raw, garnish",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Volatile oil: monoterpenoids like carvone, limonene, menthone, menthol, pulegone, dihydrocarveol, s-carvone",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": null,
+  "pharmacology": "Analgesic, antioxidant, insecticidal, antimicrobial, antispasmodic, antiplatelet, anti-inflammatory",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 1
+  },
+  "references": [
+   "Sevindik (2018)"
+  ],
+  "marker": "Menthol",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kung-ten",
+    "source": "ingredient",
+    "detail": "mint"
+   },
+   {
+    "dish": "lab",
+    "source": "recipe",
+    "detail": "Typical Lab recipe"
+   },
+   {
+    "dish": "nam-tok",
+    "source": "recipe",
+    "detail": "Typical Nam Tok recipe"
+   }
+  ]
+ },
+ {
+  "id": "ocimum-sanctum",
+  "no": 35,
+  "family": "Lamiaceae",
+  "botanical": "Ocimum sanctum L.",
+  "binomial": "Ocimum sanctum",
+  "english": "Holy basil",
+  "local": "Kaphrao",
+  "thai": "กระเพรา",
+  "foodPreparation": "Flavoring",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Flavones (cirsilineol, circimaritin, isothymusin, apigenin), terpenoid (carvacrol and caryophyllene)",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Ulcers, skin and mouth infections, fever, coughs, respiratory disorders, heart diseases, enhance memory",
+  "pharmacology": "Antioxidant, antimicrobial, anti-inflammatory, adaptogen, immunomodulator, antidiabetic, anti-fertility, hepatoprotective, cardioprotective",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Mittal, Kumar & Chahal (2018)",
+  "antiviral": {
+   "activity": "Crude extract highly significant in decreasing H9N2 virus replication (in ovo model)",
+   "dose": ">1000",
+   "refs": "Ghoke et al. (2018)"
+  },
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": false,
+   "score": 4,
+   "referenceCount": 4
+  },
+  "references": [
+   "Almatroodi et al. (2020)",
+   "Ghoke et al. (2018)",
+   "Kaur et al. (2020)",
+   "Mittal, Kumar & Chahal (2018)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kaeng-paa",
+    "source": "recipe",
+    "detail": "Typical Kaeng Paa recipe"
+   },
+   {
+    "dish": "phat-kaphrao",
+    "source": "ingredient",
+    "detail": "holy basil"
+   }
+  ]
+ },
+ {
+  "id": "ocimum-gratissimum",
+  "no": 36,
+  "family": "Lamiaceae",
+  "botanical": "Ocimum gratissimum L.",
+  "binomial": "Ocimum gratissimum",
+  "english": "Clove basil",
+  "local": "Yira",
+  "thai": "ยี่หร่า",
+  "foodPreparation": "Flavoring, raw",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Essential oils; phenolic compounds: rutin, quercetin, caffeic acid, rosmarinic acid, circhoric acid, sitosterol, ursolic acid, salvigenin, trans-ferulic acid; tannins, saponins, flavonoids, anthraquinone glycosides",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Inflammatory bowel diseases, diarrhea, fungal infections, fever, cold, catarrh",
+  "pharmacology": "Anti-colitis, anti-oxidative, anti-inflammatory, antibacterial, antimalarial",
+  "antiInflammatory": {
+   "sample": "Polyphenol-rich extract",
+   "model": "DSS-induced rat colitis",
+   "result": "Repaired colonic mucosa injury by regulating pro-inflammatory cytokine production and oxidative stress",
+   "refs": "Alabi et al. (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Jesuwenu & Michael (2017); Melo et al. (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 4
+  },
+  "references": [
+   "Ajayi et al. (2017)",
+   "Alabi et al. (2018)",
+   "Jesuwenu & Michael (2017)",
+   "Melo et al. (2019)"
+  ],
+  "marker": "Rosmarinic acid",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "ocimum-africanum",
+  "no": 37,
+  "family": "Lamiaceae",
+  "botanical": "Ocimum × africanum Lour.",
+  "binomial": "Ocimum africanum",
+  "english": "Lemon basil",
+  "local": "Maeng lak",
+  "thai": "แมงลัก",
+  "foodPreparation": "Flavoring, raw",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Essential oils: linalool, eugenol, 1,8-cineole, and camphor",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Cold, fever, parasitic infestations, inflammation of joints, headaches, skin diseases, lowering blood glucose, dysentery, diarrhoea, reduce constipation, lipid peroxidation",
+  "pharmacology": "Antiarthritic, anti-inflammatory, insecticidal, antimicrobial, antioxidant, anthelmintic, antidiabetic",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Chetia et al. (2021)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 2,
+   "referenceCount": 2
+  },
+  "references": [
+   "Chetia et al. (2021)",
+   "Marrelli et al. (2020)"
+  ],
+  "marker": "Linalool",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kaeng-liang",
+    "source": "recipe",
+    "detail": "Typical Kaeng Liang recipe"
+   }
+  ]
+ },
+ {
+  "id": "ocimum-basilicum",
+  "no": 38,
+  "family": "Lamiaceae",
+  "botanical": "Ocimum basilicum L.",
+  "binomial": "Ocimum basilicum",
+  "english": "Thai basil",
+  "local": "Horapha",
+  "thai": "โหระพา",
+  "foodPreparation": "Flavoring, raw",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Linalool, methyl chavicol, eugenol, bergamotene, methyl cinnamate, flavonoids, steroids, saponins, tannin",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Kidney disorders, earache, menstrual irregularities, arthritis, anorexia, colds, malaria, fevers, coughs, flu, asthma, bronchitis, influenza, diarrhea",
+  "pharmacology": "Anti-cancer, radioprotective, antimicrobial, anti-inflammatory, immunomodulatory, anti-stress, antidiabetic, anti-pyretic, anti-arthritic, antioxidant, prophylactic agent in cardiovascular disease",
+  "antiInflammatory": {
+   "sample": "Leaf extracts",
+   "model": "Co-culture of 3T3-L1 adipocytes and RAW 264.7 macrophages",
+   "result": "Anti-inflammatory effect against adipocyte-induced inflammation, possibly via suppression of Tnfrsf9 expression and reduced inflammatory cytokine mRNA",
+   "refs": "Takeuchi et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Juliet et al. (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 1,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 2,
+   "referenceCount": 3
+  },
+  "references": [
+   "Juliet et al. (2019)",
+   "Shahrajabian, Sun & Cheng (2020)",
+   "Takeuchi et al. (2020)"
+  ],
+  "marker": "Methyl chavicol",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "ingredient",
+    "detail": "basil"
+   }
+  ]
+ },
+ {
+  "id": "cinnamomum-verum",
+  "no": 39,
+  "family": "Lauraceae",
+  "botanical": "Cinnamomum verum J.Presl",
+  "binomial": "Cinnamomum verum",
+  "english": "Cinnamon",
+  "local": "Obchei",
+  "thai": "อบเชย",
+  "foodPreparation": "Yellow curry, stew",
+  "partUsedAsFood": "Stem bark",
+  "phytochemicals": "Trans-cinnamaldehyde, p-cymene, eugenol, o-methoxycinnamaldehyde, cinnamyl alcohol, benzyl benzoate, cinnamic acid, coumarin, phenolic compounds",
+  "medicinalPart": "Stem bark",
+  "ethnomedicinalUses": "Prevention of nausea and vomiting, common cold, cardiovascular diseases, chronic gastrointestinal disorders, general stimulant, microbial infections, antiseptic",
+  "pharmacology": "Antioxidant, antimutagenic, antidiabetic, anticancer, antimicrobial, anti-inflammatory",
+  "antiInflammatory": {
+   "sample": "Bark extract, p-cymene, trans-cinnamaldehyde",
+   "model": "LPS-stimulated THP-1 monocyte-macrophage cell line",
+   "result": "Mitigated phosphorylation of Akt and IκBα; trans-cinnamaldehyde and p-cymene significantly reduced LPS-dependent IL-8 secretion",
+   "refs": "Schink et al. (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Kwak, Kim & Kim (2017); Parham et al. (2020)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 3
+  },
+  "references": [
+   "Kwak, Kim & Kim (2017)",
+   "Parham et al. (2020)",
+   "Schink et al. (2018)"
+  ],
+  "marker": "Trans-cinnamaldehyde",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kaeng-lueang",
+    "source": "plant_db",
+    "detail": "Plants file: \"Yellow curry\""
+   },
+   {
+    "dish": "kaeng-matsaman",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "dish": "pa-lo",
+    "source": "ingredient",
+    "detail": "five-spice"
+   },
+   {
+    "dish": "san-mo",
+    "source": "ingredient",
+    "detail": "cinnamon"
+   }
+  ]
+ },
+ {
+  "id": "azadirachta-indica-siamensis",
+  "no": 40,
+  "family": "Meliaceae",
+  "botanical": "Azadirachta indica A. Juss. var. siamensis Valeton",
+  "binomial": "Azadirachta indica",
+  "english": "Siamese neem",
+  "local": "Sadao",
+  "thai": "สะเดา",
+  "foodPreparation": "Vegetable, boiled",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Triterpenoids, nimbin, glycosides nimbanene, 6-desacetylnimbinene, nimbandiol, nimbolide, ascorbic acid, n-hexacosanol, amino acid, 7-desacetyl-7-benzoylazadiradione, 7-desacetyl-7-benzoylgedunin, 17-hydroxyazadiradione, nimbiol; flavonoids, saponins, tannins, alkaloids, limonoids, catechins, sterols, gallic acid",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Cancer, hypertension, heart diseases, diabetes",
+  "pharmacology": "Antipyretic, fungicidal, antihistamine, antiseptic, anti-inflammatory, antioxidant, antimicrobial, anticancer, antidiabetic",
+  "antiInflammatory": {
+   "sample": "Leaf extract",
+   "model": "Cigarette smoke- and LPS-induced pulmonary inflammation in mice",
+   "result": "Decreased ROS and neutrophil elastase activity in BAL fluid; blocked pro-inflammatory cytokines and ERK/JNK activation",
+   "refs": "Lee et al. (2017a)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Maleki et al. (2018)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 3
+  },
+  "references": [
+   "Islas et al. (2020)",
+   "Lee et al. (2017a)",
+   "Maleki et al. (2018)"
+  ],
+  "marker": "Nimbin",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "cissampelos-pareira",
+  "no": 41,
+  "family": "Menispermaceae",
+  "botanical": "Cissampelos pareira L.",
+  "binomial": "Cissampelos pareira",
+  "english": "Velvetleaf",
+  "local": "Khruea manoi",
+  "thai": "เครือหมาน้อย",
+  "foodPreparation": "Leaf juice is rich of pectin used in cooking or jelly dessert",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Alkaloids: isoquinoline alkaloids, benzylisoquinoline alkaloids (laudanosine), aporphines (nuciferine, corytuberine, bulbocarpine, nor-N-magnoflorine); flavonoids, fatty acids",
+  "medicinalPart": "Leaves, root",
+  "ethnomedicinalUses": "Ulcer, rheumatism, fever, asthma, cholera, diarrhoea, rabies, blood purifying, snakebite, malaria, pneumonia",
+  "pharmacology": "Anti-inflammatory, anti-leukemic, antinociceptive, anti-arthritic, anthelmintic, curariform, cardioprotective, antioxidant, immunomodulatory, chemo-modulatory, antibacterial",
+  "antiInflammatory": {
+   "sample": "Pectin",
+   "model": "LPS-stimulated RAW 264.7 macrophages",
+   "result": "DPPH and NO scavenging; NO production inversely correlated with pectin concentration",
+   "refs": "Wisidsri & Thungmungmee (2019)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Uthpala & Raveesha (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 4
+  },
+  "references": [
+   "Iram et al. (2017)",
+   "Kumari et al. (2021)",
+   "Uthpala & Raveesha (2019)",
+   "Wisidsri & Thungmungmee (2019)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "tiliacora-triandra",
+  "no": 42,
+  "family": "Menispermaceae",
+  "botanical": "Tiliacora triandra Diels",
+  "binomial": "Tiliacora triandra",
+  "english": "Yanang",
+  "local": "Yanang",
+  "thai": "ย่านาง",
+  "foodPreparation": "Boiled with bamboo shoots and eaten as vegetable",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Phenolic compounds: gallic acid, cyanidin, quercetin, catechin; hydrocarbon compounds: phytol, 1-cyclohexenylacetic acid, oleamide, oleic acid",
+  "medicinalPart": null,
+  "ethnomedicinalUses": "Pyretic, bacterial infections, detoxification, immune modulator agent",
+  "pharmacology": "Antioxidant, anti-inflammatory, hepatic glucose production inhibitory, anticancer, anti-pyretic, acetylcholinesterase inhibitory",
+  "antiInflammatory": {
+   "sample": "Lyophilized leaf juice",
+   "model": "LPS-stimulated RAW 264.7 macrophages",
+   "result": "Down-regulated induction of iNOS and COX-2 proteins",
+   "refs": "Weerawatanakorn et al. (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Makinde et al. (2019)",
+  "antiviral": {
+   "activity": "Ethanolic extract strongly inhibited porcine reproductive and respiratory syndrome virus infectivity in MARC-145 cells",
+   "dose": ">1000",
+   "refs": "Arjin et al. (2020)"
+  },
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 4
+  },
+  "references": [
+   "Arjin et al. (2020)",
+   "Makinde et al. (2019)",
+   "Pasachan et al. (2021)",
+   "Weerawatanakorn et al. (2018)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "moringa-oleifera",
+  "no": 43,
+  "family": "Moringaceae",
+  "botanical": "Moringa oleifera Lam.",
+  "binomial": "Moringa oleifera",
+  "english": "Moringa",
+  "local": "Marum",
+  "thai": "มะรุม",
+  "foodPreparation": "Leaves and pods can be boiled, stir-fried, and soup",
+  "partUsedAsFood": "Leaves; seeds",
+  "phytochemicals": "Leaves: kaempferol, gallic acid, vanillic acid, coumaric acid, quercetin. Seeds: isothiocyanate-1, glycosidic glucosinolates, isothiocyanates, nitriles, carbamates, thiocarbamates",
+  "medicinalPart": "Leaves, seed",
+  "ethnomedicinalUses": "Skin infection, asthma, diabetes, diarrhea, arthritis, inflammation, cough, fever, headache, cardiovascular and gastrointestinal diseases",
+  "pharmacology": "Antioxidant, anti-inflammatory, antiarthritic, antitumor, antimicrobial, hepatoprotective",
+  "antiInflammatory": {
+   "sample": "Leaf extract",
+   "model": "Formaldehyde-induced arthritis in Wistar rats",
+   "result": "Significant antioxidant and anti-arthritic potential; in vitro protein denaturation, membrane stabilization and anti-proteinase activities",
+   "refs": "Saleem, Saleem & Akhtar (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Bancessi et al. (2020)",
+  "antiviral": {
+   "activity": "Inhibitory activity against HSV-1 and HSV-2; against influenza virus; against poliovirus",
+   "dose": "HSV: 200; influenza: 0.78–100; polio: >1000",
+   "refs": "Nasr-Eldin, Abdelhamid & Baraka (2017); Ashraf et al. (2017); Adamu et al. (2020)"
+  },
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 7,
+   "referenceCount": 7
+  },
+  "references": [
+   "Adamu et al. (2020)",
+   "Ashraf et al. (2017)",
+   "Bancessi et al. (2020)",
+   "Jaja-Chimedza et al. (2017)",
+   "Nasr-Eldin, Abdelhamid & Baraka (2017)",
+   "Saleem, Saleem & Akhtar (2020)",
+   "Xu, Chen & Guo (2019)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "musa-paradisiaca",
+  "no": 44,
+  "family": "Musaceae",
+  "botanical": "Musa × paradisiaca L.",
+  "binomial": "Musa paradisiaca",
+  "english": "Banana blossom",
+  "local": "Hua Plee",
+  "thai": "หัวปลี",
+  "foodPreparation": "Banana blossom is consumed raw as vegetable with \"Pad Thai\" and cooked",
+  "partUsedAsFood": "Flowers",
+  "phytochemicals": "Phenolics, flavonoids, saponins",
+  "medicinalPart": "Flower juice",
+  "ethnomedicinalUses": "Stimulate breast milk (Thailand), bronchitis, constipation, ulcers, inflammation of eyes, nervous debilities",
+  "pharmacology": "Antioxidant, anti-inflammatory, antimicrobial, anti-obesity, pancreatic lipase inhibition, antimalarial",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 1
+  },
+  "references": [
+   "Shubham et al. (2019)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "phat-thai",
+    "source": "plant_db",
+    "detail": "Plants file: \"Pad Thai\""
+   },
+   {
+    "dish": "yam-sanat",
+    "source": "ingredient",
+    "detail": "banana blossom"
+   }
+  ]
+ },
+ {
+  "id": "myristica-fragrans",
+  "no": 45,
+  "family": "Myristicaceae",
+  "botanical": "Myristica fragrans Houtt.",
+  "binomial": "Myristica fragrans",
+  "english": "Nutmeg",
+  "local": "Luke Chan thet",
+  "thai": "ลูกจันทน์เทศ",
+  "foodPreparation": "Flavoring, Thai Mussaman curry",
+  "partUsedAsFood": "Seeds",
+  "phytochemicals": "Essential oils, terpene hydrocarbons (sabinene, pinene, camphene, p-cymene, phellandrene, terpinene, limonene, myrcene), oxygenated terpenes (linalool, geraniol, terpineol), aromatic ethers (myristicin, elemicin, safrole, eugenol)",
+  "medicinalPart": "Seeds",
+  "ethnomedicinalUses": "Stomach disorders, peptic ulcer, nausea, dyspepsia, gastrointestinal tract",
+  "pharmacology": "Antibacterial, anti-inflammatory, antioxidant, anticancer, antiseptic, antiparasitic",
+  "antiInflammatory": {
+   "sample": "Ethanolic aril extract",
+   "model": "LPS-induced RAW 264.7 cell line",
+   "result": "Inhibited NO release; cytotoxic against gastric cancer cells (KatoIII)",
+   "refs": "Suthisamphat et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Dzotam et al. (2018); Kiarsi et al. (2020)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 4
+  },
+  "references": [
+   "Dzotam et al. (2018)",
+   "Kiarsi et al. (2020)",
+   "Matulyte et al. (2020)",
+   "Suthisamphat et al. (2020)"
+  ],
+  "marker": "Myristicin",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kaeng-matsaman",
+    "source": "plant_db",
+    "detail": "Plants file: \"Mussaman\""
+   }
+  ]
+ },
+ {
+  "id": "syzygium-aromaticum",
+  "no": 46,
+  "family": "Myrtaceae",
+  "botanical": "Syzygium aromaticum (L.) Merr. & L.M.Perry",
+  "binomial": "Syzygium aromaticum",
+  "english": "Clove",
+  "local": "Kanplu",
+  "thai": "กานพลู",
+  "foodPreparation": "Flavoring, Thai Mussaman curry",
+  "partUsedAsFood": "Flower buds",
+  "phytochemicals": "Essential oils, eugenol, eugenyl acetate, β-caryophyllene, glycosides, saponins, flavonoids, hydroxyphenyl propenes, hydroxycinnamic acids, steroids, tannins, alkaloids, terpenes",
+  "medicinalPart": "Flower",
+  "ethnomedicinalUses": "Vomiting, flatulence, nausea; liver, bowel, and stomach disorders; microbial infectious diseases, dentistry",
+  "pharmacology": "Analgesic, antioxidant, anticancer, antiseptic, anti-depressant, antispasmodic, anti-inflammatory, antiviral, antifungal, antibacterial",
+  "antiInflammatory": {
+   "sample": "Essential oil formulated in absorption-base ointment with oleic acid and propylene glycol",
+   "model": "Croton oil-induced inflammation in mice",
+   "result": "Less COX-2 expression, fewer inflammatory cells, reduced epidermal thickness",
+   "refs": "Sugihartini et al. (2019)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Moemenbellah-Fard et al. (2020)",
+  "antiviral": {
+   "activity": "Inhibition against Newcastle disease virus replication",
+   "dose": null,
+   "refs": "Mehmood, Farooq & Youusaf (2020)"
+  },
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 7,
+   "referenceCount": 4
+  },
+  "references": [
+   "Batiha et al. (2020a)",
+   "Mehmood, Farooq & Youusaf (2020)",
+   "Moemenbellah-Fard et al. (2020)",
+   "Sugihartini et al. (2019)"
+  ],
+  "marker": "Eugenol",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kaeng-matsaman",
+    "source": "plant_db",
+    "detail": "Plants file: \"Mussaman\""
+   },
+   {
+    "dish": "pa-lo",
+    "source": "ingredient",
+    "detail": "five-spice"
+   },
+   {
+    "dish": "san-mo",
+    "source": "ingredient",
+    "detail": "clove"
+   }
+  ]
+ },
+ {
+  "id": "syzygium-cumini",
+  "no": 47,
+  "family": "Myrtaceae",
+  "botanical": "Syzygium cumini L.",
+  "binomial": "Syzygium cumini",
+  "english": "Java plum",
+  "local": "Luke wa",
+  "thai": "ลูกหว้า",
+  "foodPreparation": "Drink, dessert, jam",
+  "partUsedAsFood": "Fruit",
+  "phytochemicals": "Malic acid, oxalic acid, gallic acid, tannins; anthocyanins: cyanidin di-glucosides, delphinidin, petunidin; liquitrigenin, scopoletin, umbelliferon, rosmanol",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": "Cardiometabolic disorders, gastric issues, diabetes, dysentery",
+  "pharmacology": "Antidiabetic, antihyperglycemic, antihyperlipidemic, anti-inflammatory, cardioprotective, antioxidant",
+  "antiInflammatory": {
+   "sample": "Isolated malvidin 3,5-diglucoside",
+   "model": "LPS-induced RAW 264.7 macrophages",
+   "result": "Inhibited NO release and pro-inflammatory mediators IL-6, IL-1β and TNF-α",
+   "refs": "Abdin et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Sharma et al. (2017)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 3
+  },
+  "references": [
+   "Abdin et al. (2020)",
+   "Qamar et al. (2021)",
+   "Sharma et al. (2017)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "nymphaea-pubescens",
+  "no": 48,
+  "family": "Nymphaeaceae",
+  "botanical": "Nymphaea pubescens Willd.",
+  "binomial": "Nymphaea pubescens",
+  "english": "Hairy water lily",
+  "local": "Bua sai",
+  "thai": "บัวสาย",
+  "foodPreparation": "Coconut milk soup or stir-fried",
+  "partUsedAsFood": "Stem, seeds, flower",
+  "phytochemicals": "Phenolic compounds, flavonoids, gallic acid, shikimic acid",
+  "medicinalPart": "Flower",
+  "ethnomedicinalUses": "Circulatory system syndrome",
+  "pharmacology": "Anticancer, antioxidant, neuroprotective",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 2
+  },
+  "references": [
+   "Aimvijarn et al. (2018)",
+   "Rivas-García et al. (2021)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "pandanus-amaryllifolius",
+  "no": 49,
+  "family": "Pandanaceae",
+  "botanical": "Pandanus amaryllifolius Roxb.",
+  "binomial": "Pandanus amaryllifolius",
+  "english": "Pandan",
+  "local": "Bai tei",
+  "thai": "ใบเตย",
+  "foodPreparation": "Colorant and flavoring",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Flavonoids, phenolic acids, alkaloids",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Energize body, reduce fever, flatulence, diabetes mellitus",
+  "pharmacology": "Antidiabetic, antioxidant, xanthine oxidase inhibitory",
+  "antiInflammatory": {
+   "sample": "Leaf aqueous extract",
+   "model": "Fructose-induced metabolic syndrome rat",
+   "result": "Improved obesity parameters with neutral effects on inflammatory biomarkers",
+   "refs": "Reshidan, Abd Muid & Mamikutty (2019)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 1,
+   "referenceCount": 2
+  },
+  "references": [
+   "Reshidan, Abd Muid & Mamikutty (2019)",
+   "Shukor et al. (2018)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kai-hor-bai-toey",
+    "source": "ingredient",
+    "detail": "pandan"
+   },
+   {
+    "dish": "kanom-geson-lam-chiek",
+    "source": "ingredient",
+    "detail": "screwpine"
+   },
+   {
+    "dish": "kanom-khai-nok-krata",
+    "source": "ingredient",
+    "detail": "pandan"
+   },
+   {
+    "dish": "kanom-kheaw",
+    "source": "ingredient",
+    "detail": "pandan"
+   },
+   {
+    "dish": "lot-chong",
+    "source": "ingredient",
+    "detail": "pandan"
+   }
+  ]
+ },
+ {
+  "id": "sesamum-indicum",
+  "no": 50,
+  "family": "Pedaliaceae",
+  "botanical": "Sesamum indicum L.",
+  "binomial": "Sesamum indicum",
+  "english": "Sesame",
+  "local": "Nga",
+  "thai": "งา",
+  "foodPreparation": "Flavoring, decorating, dessert Thai crispy rolls or \"Thong Muan\"",
+  "partUsedAsFood": "Seeds",
+  "phytochemicals": "Lignans: sesamin, sesamol, sesaminol, sesamolin; tocopherols, phytosterols, ferulic acid, 5-hydroxyconiferyl alcohol, p-hydroxyphenylacetic acid, other methoxyphenol derivatives",
+  "medicinalPart": "Seeds",
+  "ethnomedicinalUses": "Pain, fever, inflammation, constipation, diuretic, healing burns and wounds",
+  "pharmacology": "Anti-inflammatory, antiaging, anticancer, antidiabetic, antioxidant, antinociceptive, hepatoprotective, antiarthritic, antihypertensive, chemoprotective",
+  "antiInflammatory": {
+   "sample": "Methoxyphenol compounds in aqueous extract of sesame oil",
+   "model": "LPS-induced monocyte-derived macrophages and RAW 264.7 cells",
+   "result": "Attenuated inflammatory cytokines",
+   "refs": "Deme, Narasimhulu & Parthasarathy (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 1,
+   "referenceCount": 3
+  },
+  "references": [
+   "Afroz et al. (2019)",
+   "Deme, Narasimhulu & Parthasarathy (2018)",
+   "Wu et al. (2019)"
+  ],
+  "marker": "Sesamin",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "khao-daek-nga",
+    "source": "ingredient",
+    "detail": "sesame"
+   },
+   {
+    "dish": "thong-muon",
+    "source": "plant_db",
+    "detail": "Plants file: \"Thong Muan\""
+   }
+  ]
+ },
+ {
+  "id": "sauropus-androgynus",
+  "no": 51,
+  "family": "Phyllanthaceae",
+  "botanical": "Sauropus androgynus (L.) Merr.",
+  "binomial": "Sauropus androgynus",
+  "english": "Sweet leaf",
+  "local": "Phak waan baan",
+  "thai": "ผักหวานบ้าน",
+  "foodPreparation": "Vegetable, boiled, stir-fried, soup",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Sterols, tannins, saponins, alkaloids, flavonoids, terpenoids, lignan glycosides, phenols, catechol, cardiac glycosides, and acidic compounds",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Body weight reduction, postpartum recovery, enhance lactation in feeding mothers, breast milk production, cholecystosis, diarrhea, oral thrush, nasal ulcers, yaws, erythema, measles",
+  "pharmacology": "Anti-inflammatory, antidiabetic, anti-obesity, lactation inducing, antimicrobial, anticancer, analgesic, antipyretic, aphrodisiac, anti-cholesterol, wound healing",
+  "antiInflammatory": {
+   "sample": "Leaf patch",
+   "model": "Carrageenan-induced rats",
+   "result": "At 400 mg/kg showed healing activity after patch application",
+   "refs": "Desnita et al. (2018)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Kuttinath, Haritha & Rammohan (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 4
+  },
+  "references": [
+   "Arif & Shetty (2020)",
+   "Desnita et al. (2018)",
+   "Fikri & Purnama (2020)",
+   "Kuttinath, Haritha & Rammohan (2019)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "piper-nigrum",
+  "no": 52,
+  "family": "Piperaceae",
+  "botanical": "Piper nigrum L.",
+  "binomial": "Piper nigrum",
+  "english": "Black pepper",
+  "local": "Phrik Thai",
+  "thai": "พริกไทย",
+  "foodPreparation": "Black, white, fresh green pepper",
+  "partUsedAsFood": "Seeds, fruit",
+  "phytochemicals": "Alkaloid: piperine and derivatives isopiperine, chavicine, isochavicine, piperanine, piperettine, piperylin A, piperolein B, pipericine; monoterpenes, sesquiterpenes",
+  "medicinalPart": "Seeds",
+  "ethnomedicinalUses": "Rheumatism, diabetes, muscular ache, diuretic, increase salivary secretion, promote digestion, cold, cough, germicidal, blood purifier",
+  "pharmacology": "Anti-inflammatory, anticancer, antimicrobial, anti-larvicidal, pesticide, anti-Alzheimer's, antidepressant, bioavailability enhancer, immunomodulatory, anti-allergic, antidiabetic",
+  "antiInflammatory": {
+   "sample": "Green pepper ethanolic extract",
+   "model": "LPS-induced RAW 264.7 cells",
+   "result": "Suppressed nitrite production and iNOS expression without cytotoxicity; suppressed LPS-induced MAPK phosphorylation",
+   "refs": "Kim et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Hikal (2018); Reshmi & Raj (2020)",
+  "antiviral": {
+   "activity": "Inhibitory activity against vesicular stomatitis Indiana virus; human parainfluenza virus; in silico inhibition of dengue methyltransferase (PDB 1L9K) and Ebola VP35 interferon inhibitory domain (PDB 3FKE)",
+   "dose": "200; 600",
+   "refs": "Priya & Kumari (2017); Nag & Chowdhury (2020)"
+  },
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 6,
+   "referenceCount": 8
+  },
+  "references": [
+   "Hikal (2018)",
+   "Joshi, Shrestha & Adhikari (2018)",
+   "Kim et al. (2020)",
+   "Nag & Chowdhury (2020)",
+   "Priya & Kumari (2017)",
+   "Reshmi & Raj (2020)",
+   "Stojanović-Radić et al. (2019)",
+   "Tiwari, Mahadik & Gabhe (2020)"
+  ],
+  "marker": "Piperine",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "aeb",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "chu-chi",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bon",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bum-bai",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kari",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "kaeng-khiao-wan",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kua",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-liang",
+    "source": "recipe",
+    "detail": "Typical Kaeng Liang recipe"
+   },
+   {
+    "dish": "kaeng-matsaman",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "dish": "kaeng-nok-mo",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-phet",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-poe",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-rawaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-thepho",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kanom-chamod",
+    "source": "ingredient",
+    "detail": "pepper"
+   },
+   {
+    "dish": "kanom-kae-aam",
+    "source": "ingredient",
+    "detail": "pepper"
+   },
+   {
+    "dish": "kari-puff",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "kua-kling",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kuai-tiao-khaek",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "ngob",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "nua-nang-phao",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "panaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "phat-phong-kari",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "san-mo",
+    "source": "ingredient",
+    "detail": "pepper"
+   },
+   {
+    "dish": "srong",
+    "source": "ingredient",
+    "detail": "pepper"
+   },
+   {
+    "dish": "tai-pla",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   }
+  ]
+ },
+ {
+  "id": "piper-sarmentosum",
+  "no": 53,
+  "family": "Piperaceae",
+  "botanical": "Piper sarmentosum Roxb.",
+  "binomial": "Piper sarmentosum",
+  "english": "Wild betel (cha phlu)",
+  "local": "Chaplu",
+  "thai": "ชะพลู",
+  "foodPreparation": "Salad wrap \"Miang Kham\", curry",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Elemicin, methoxyeugenol, naringenin, methyl piperate, beta-asarone, brachyamide B, piperitol, guineensine, didymin, quercetin, amurensin, hesperidin, difucol",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Headache, relieve muscle weakness and pain; toothache, fungoid dermatitis on feet, coughing, asthma, pleurisy, hypertension",
+  "pharmacology": "Antimicrobial, antioxidant, reduced blood sugar level, neuromuscular blocking activity, anti-plasmodial, reduced blood pressure, anti-atherosclerotic",
+  "antiInflammatory": {
+   "sample": "Aqueous leaf extract",
+   "model": "TNF-α-treated human umbilical vein endothelial cells",
+   "result": "Promoted endothelial NO production by stimulating DDAH activity and reducing ADMA",
+   "refs": "Sundar et al. (2019)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "not tested",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Ibrahim & Nazir (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 5
+  },
+  "references": [
+   "Bactiar & Fahami (2019)",
+   "Fauzy et al. (2019)",
+   "Ibrahim & Nazir (2019)",
+   "Junairiah & Zuraidassanaaz (2020)",
+   "Sundar et al. (2019)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "miang-kham",
+    "source": "plant_db",
+    "detail": "Plants file: \"Miang Kham\""
+   }
+  ]
+ },
+ {
+  "id": "limnophila-aromatica",
+  "no": 54,
+  "family": "Plantaginaceae",
+  "botanical": "Limnophila aromatica (Lam.) Merr.",
+  "binomial": "Limnophila aromatica",
+  "english": "Rice paddy herb",
+  "local": "Phak khayang",
+  "thai": "ผักแขยง",
+  "foodPreparation": "Raw, soup",
+  "partUsedAsFood": "Aerial part",
+  "phytochemicals": "Essential oil: methyl benzoate, pulegone, limonene, (+)-trans-isolimonene, α-humulene",
+  "medicinalPart": "Whole plant",
+  "ethnomedicinalUses": "Jaundice, fever, digestion system, vascular dysfunction",
+  "pharmacology": "Anti-inflammatory, anti-tumor, antioxidant",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 1
+  },
+  "references": [
+   "Dai et al. (2015)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "cymbopogon-citratus",
+  "no": 55,
+  "family": "Poaceae",
+  "botanical": "Cymbopogon citratus (DC.) Stapf",
+  "binomial": "Cymbopogon citratus",
+  "english": "Lemongrass",
+  "local": "Takhrai",
+  "thai": "ตะไคร้",
+  "foodPreparation": "Flavoring, Tom Yum, deep-fried",
+  "partUsedAsFood": "Stalk",
+  "phytochemicals": "Essential oils: citral, myrcene, geraniol, citronellol; α-oxobisabolene; terpenoids (cymbopogonol and cymbopogone); flavonoids",
+  "medicinalPart": "Stalk, leaves",
+  "ethnomedicinalUses": "Mosquito repellent in Thailand, analgesic, antipyretic, diuretic",
+  "pharmacology": "Anti-obesity, antibacterial, antifungal, antinociceptive, antioxidant, antidiarrheal, anti-inflammatory, anti-rheumatic, cardioprotective, restrain platelet composition, cure diabetes, gastrointestinal infections, anxiety or depression, antimalarial, pneumonia",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Subramaniam, Yew & Sivasamugham (2020)",
+  "antiviral": {
+   "activity": "Inhibitory activity against dengue virus serotype 2 (DENV-2)",
+   "dose": "20",
+   "refs": "Rosmalena et al. (2019)"
+  },
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": false,
+   "score": 6,
+   "referenceCount": 3
+  },
+  "references": [
+   "Oladeji et al. (2019)",
+   "Rosmalena et al. (2019)",
+   "Subramaniam, Yew & Sivasamugham (2020)"
+  ],
+  "marker": "Citral",
+  "supply": null,
+  "hero": true,
+  "dishes": [
+   {
+    "dish": "aeb",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "cho-hraeng",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "dish": "chu-chi",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bon",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bum-bai",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-hang-le",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "dish": "kaeng-khiao-wan",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kua",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-lueang",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "dish": "kaeng-matsaman",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "dish": "kaeng-nok-mo",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-phet",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-poe",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-rawaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-thepho",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-to-mae-ha",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "dish": "kaeng-tumi",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "dish": "kai-sam-yang",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "dish": "kua-kling",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "la-we-kadam",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "dish": "ngob",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "nua-nang-phao",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "oo",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "dish": "panaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "pla-kok",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "dish": "tai-pla",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "tom-kloang",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   },
+   {
+    "dish": "tom-pret",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   },
+   {
+    "dish": "tom-saep",
+    "source": "recipe",
+    "detail": "Typical Tom Saep recipe"
+   },
+   {
+    "dish": "tom-yam",
+    "source": "plant_db",
+    "detail": "Plants file: \"Tom Yum\""
+   },
+   {
+    "dish": "yam-kai-yang-tao",
+    "source": "ingredient",
+    "detail": "lemongrass"
+   }
+  ]
+ },
+ {
+  "id": "persicaria-odorata",
+  "no": 56,
+  "family": "Polygonaceae",
+  "botanical": "Persicaria odorata (Lour.) Soják",
+  "binomial": "Persicaria odorata",
+  "english": "Vietnamese coriander",
+  "local": "Phak paw",
+  "thai": "ผักแพว",
+  "foodPreparation": "Flavoring, fresh, boiled",
+  "partUsedAsFood": "Leaves",
+  "phytochemicals": "Essential oils: dodecanal, decanal, cis-caryophyllene, alpha-humulene, caryophyllene oxide, humulene epoxide II, drimenol, E-15-heptadecenal, 3,7,11,15-tetramethyl-2-hexadecen-1-ol; gallic acid, apigenin, ferulic acid, quercetin, ellagic acid, p-coumaric acid",
+  "medicinalPart": "Leaves",
+  "ethnomedicinalUses": "Treat flatulence, relieve constipation",
+  "pharmacology": "Anti-inflammatory, antioxidant, anticancer, anti-hemolytic, antibacterial",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "negative",
+   "P. aeruginosa": "negative",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Chansiw et al. (2018)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 1,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 1,
+   "referenceCount": 3
+  },
+  "references": [
+   "Chansiw et al. (2018)",
+   "Ridzuan & Wan Salleh (2019)",
+   "Řebíčková et al. (2020)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "citrus-aurantium",
+  "no": 57,
+  "family": "Rutaceae",
+  "botanical": "Citrus × aurantium L.",
+  "binomial": "Citrus aurantium",
+  "english": "Bitter orange",
+  "local": "Som sa",
+  "thai": "ส้มซ่า",
+  "foodPreparation": "Fruit juice and peel are used to flavor crispy rice noodles, curry",
+  "partUsedAsFood": "Peels; blossoms",
+  "phytochemicals": "Peels: essential oils: linalool, limonene. Blossoms: essential oils: linalool, α-terpineol, (R)-limonene, linalyl acetate",
+  "medicinalPart": "Blossoms",
+  "ethnomedicinalUses": "Cough, phlegm, headache, flatulence",
+  "pharmacology": "Anti-inflammatory, sedative, anti-anxiety, antidepressant, antibacterial, antifungal",
+  "antiInflammatory": {
+   "sample": "Flower essential oil",
+   "model": "LPS-induced RAW 264.7 cells",
+   "result": "Inhibited NO, IL-6, TNF-α, IL-1β; decreased COX-2 gene/protein expression; inhibited NF-κB",
+   "refs": "Shen et al. (2017)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 1,
+   "referenceCount": 2
+  },
+  "references": [
+   "Azhdarzadeh & Hojjati (2016)",
+   "Shen et al. (2017)"
+  ],
+  "marker": "Linalool",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "citrus-hystrix",
+  "no": 58,
+  "family": "Rutaceae",
+  "botanical": "Citrus hystrix DC.",
+  "binomial": "Citrus hystrix",
+  "english": "Kaffir lime",
+  "local": "Makrut",
+  "thai": "มะกรูด",
+  "foodPreparation": "Leaves, juice, and peel are used in curry paste, flavoring, garnish",
+  "partUsedAsFood": "Peels; leaves",
+  "phytochemicals": "Peels: phenolic compounds, flavones, terpenoids, mainly β-pinene, limonene, sabinene, furanocoumarins. Leaves: phenolic compounds, citronellal, terpenoid agrostophillinol, α/β-pinene, limonene, terpinen-4-ol",
+  "medicinalPart": "Leaves; fruit",
+  "ethnomedicinalUses": "Leaves: teeth and gum for nourishing dental health. Fruit: herbal shampoo, inflammatory ailments, fever, headache, bad breath, digestion, flu, sore throats",
+  "pharmacology": "Anti-inflammatory, neuroprotective, anticancer, antioxidant, antibacterial",
+  "antiInflammatory": {
+   "sample": "Isolated furanocoumarins; isolated terpenoid agrostophillinol; ethanolic leaf extract, lupeol",
+   "model": "LPS/IFN-γ-induced cell lines; leukemic and RAW 264.7 cells; LPS-stimulated and NLRP3/ATP-induced macrophages",
+   "result": "Furanocoumarins inhibited NO/iNOS in RAW 264.7 and COX-2 in HT-29 and HCT116. Agrostophillinol: anti-leukemic and inhibited IL-6 secretion. Leaf extract/lupeol reduced pro-inflammatory cytokines and suppressed inflammasome genes, NF-κB and NLRP3 signaling",
+   "refs": "Kidarn et al. (2018); Anuchapreeda et al. (2020); Buakaew et al. (2021)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Sreepian et al. (2019); Srifuengfung et al. (2020)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 6
+  },
+  "references": [
+   "Anuchapreeda et al. (2020)",
+   "Buakaew et al. (2021)",
+   "Kidarn et al. (2018)",
+   "Pattarachotanant & Tencomnao (2020)",
+   "Sreepian et al. (2019)",
+   "Srifuengfung et al. (2020)"
+  ],
+  "marker": "Citronellal",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "aeb",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "bo-toa",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "dish": "chu-chi",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bon",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bum-bai",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-ho",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "dish": "kaeng-khiao-wan",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kua",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-ngao-ngod",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "dish": "kaeng-nok-mo",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "dish": "kaeng-paa",
+    "source": "recipe",
+    "detail": "Typical Kaeng Paa recipe"
+   },
+   {
+    "dish": "kaeng-phet",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-poe",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-rawaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "dish": "kaeng-thepho",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kua-kling",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "ngob",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "nua-nang-phao",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "oo",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "dish": "panaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "tai-pla",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "tod-mun",
+    "source": "recipe",
+    "detail": "Typical Tod Mun recipe"
+   },
+   {
+    "dish": "tom-kloang",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   },
+   {
+    "dish": "tom-pret",
+    "source": "ingredient",
+    "detail": "kaffir"
+   },
+   {
+    "dish": "tom-saep",
+    "source": "recipe",
+    "detail": "Typical Tom Saep recipe"
+   },
+   {
+    "dish": "tom-yam",
+    "source": "recipe",
+    "detail": "Typical Tom Yam recipe"
+   }
+  ]
+ },
+ {
+  "id": "citrus-aurantifolia",
+  "no": 59,
+  "family": "Rutaceae",
+  "botanical": "Citrus aurantifolia (Christm.) Swingle",
+  "binomial": "Citrus aurantifolia",
+  "english": "Lime",
+  "local": "Manao",
+  "thai": "มะนาว",
+  "foodPreparation": "Juice and peel used in flavoring, garnish, beverage",
+  "partUsedAsFood": "Fruit; peels",
+  "phytochemicals": "Fruit: monoterpenes like limonene, β-pinene, β-terpinene, citral; alkaloids, carotenoids, coumarins, flavonoids, phenolic acids, triterpenoids. Peels: triterpenoid limonoids; sesquiterpenes β-caryophyllene, santal-10-en-2-ol; monoterpenes limonene, β-pinene, geraniol, neral, geranial, citronellal",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": "Relieve sore throat and moisten the throat (Thailand), hypertension",
+  "pharmacology": "Anticancer, antimicrobial, antioxidant, antiulcer, anti-inflammatory, hypolipidemic, antityphoid, hepatoprotective, anti-obesity, cardiovascular, anti-cholinesterase",
+  "antiInflammatory": {
+   "sample": "Peel extract",
+   "model": "Balb/c mice infected with Salmonella typhi",
+   "result": "Decreased serum IL-6",
+   "refs": "Kasim et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Zage, Tajo & Ali (2018)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 3,
+   "referenceCount": 3
+  },
+  "references": [
+   "Jain, Arora & Popli (2020)",
+   "Kasim et al. (2020)",
+   "Zage, Tajo & Ali (2018)"
+  ],
+  "marker": "Limonene",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kai-sam-yang",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "dish": "koi",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "dish": "kung-ten",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "dish": "lab",
+    "source": "recipe",
+    "detail": "Typical Lab recipe"
+   },
+   {
+    "dish": "miang-kham",
+    "source": "recipe",
+    "detail": "Typical Miang Kham recipe"
+   },
+   {
+    "dish": "moo-manao",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "dish": "nam-tok",
+    "source": "recipe",
+    "detail": "Typical Nam Tok recipe"
+   },
+   {
+    "dish": "sa-uh",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "dish": "sap-yaek",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "dish": "sup",
+    "source": "ingredient",
+    "detail": "lime"
+   },
+   {
+    "dish": "tom-yam",
+    "source": "recipe",
+    "detail": "Typical Tom Yam recipe"
+   },
+   {
+    "dish": "yam-kai-yang-tao",
+    "source": "ingredient",
+    "detail": "lime"
+   }
+  ]
+ },
+ {
+  "id": "zanthoxylum-rhetsa",
+  "no": 60,
+  "family": "Rutaceae",
+  "botanical": "Zanthoxylum rhetsa DC.",
+  "binomial": "Zanthoxylum rhetsa",
+  "english": "Indian prickly ash (ma khwaen)",
+  "local": "Ma khwaen",
+  "thai": "มะแขว่น",
+  "foodPreparation": "Fruit and seed used as spice; shoot consumed as vegetable",
+  "partUsedAsFood": "Fruit, seeds; stem, root bark",
+  "phytochemicals": "Fruit/seeds: sabinene, 4-terpineol, germacrene, gamma-terpinene, alpha-terpinene. Stem/root bark: alkaloids: isoquinoline and quinolone",
+  "medicinalPart": "Fruit, seeds; bark",
+  "ethnomedicinalUses": "Fruit/seeds: toothache, dizziness, bloating, reduce muscle strain, cholera, asthma, bronchitis, heart troubles, piles, relief of hiccup, diarrhea, rheumatism. Bark: cardiac and respiratory diseases, tooth infection, stomach infection, rheumatism",
+  "pharmacology": "Fruit/seeds: adulticidal, larvicidal, pupicidal, oviposition deterrent, herbicidal, antimalarial, anti-tuberculosis, anti-inflammatory, antiseptic, anticholera. Bark: antibacterial, anti-inflammatory, analgesic, anticancer, thrombolytic, photoprotective",
+  "antiInflammatory": {
+   "sample": "Pericarp and seed essential oil extracts",
+   "model": "LPS-induced RAW 264.7 macrophages",
+   "result": "Inhibited NO, TNF-α and PGE2",
+   "refs": "Imphat et al. (2021)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 1,
+   "referenceCount": 4
+  },
+  "references": [
+   "Duangyod et al. (2020)",
+   "Imphat et al. (2021)",
+   "Maduka & Ikpa (2021)",
+   "Soonwera & Phasomkusolsil (2017)"
+  ],
+  "marker": "Sabinene",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "capsicum-frutescens",
+  "no": 61,
+  "family": "Solanaceae",
+  "botanical": "Capsicum frutescens L.",
+  "binomial": "Capsicum frutescens",
+  "english": "Bird's eye chili",
+  "local": "Phrik khinu",
+  "thai": "พริกขี้หนู",
+  "foodPreparation": "Garnishing, spicy flavoring",
+  "partUsedAsFood": "Fruit",
+  "phytochemicals": "Capsaicin, dihydrocapsaicin, capsiconinoids, capsinoids; saponin CAY-1",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": "Arthritis, rheumatism, stomachaches, skin rashes, wound healing, stimulate appetite",
+  "pharmacology": "Antibacterial, antifungal, insecticidal, anthelmintic, larvicidal, antioxidant, anti-inflammatory",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 1
+  },
+  "references": [
+   "Batiha et al. (2020b)"
+  ],
+  "marker": "Capsaicin",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "aeb",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "chu-chi",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bon",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bum-bai",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-hang-le",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "dish": "kaeng-khiao-wan",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kua",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-lueang",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "dish": "kaeng-matsaman",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "dish": "kaeng-ngao-ngod",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "kaeng-nok-mo",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-phet",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-poe",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-rawaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-singhon",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "kaeng-som",
+    "source": "paste",
+    "detail": "Sour curry paste"
+   },
+   {
+    "dish": "kaeng-thepho",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-to-mae-ha",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "kai-raberd",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "kai-sam-yang",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "kao-khluk-kapi",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "kao-man-somtam",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "kao-raem-fuen",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "koi",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "kua-kling",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kung-chae-nam-pla",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "kung-ten",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "la-we-kadam",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "lon",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "miang-kham",
+    "source": "recipe",
+    "detail": "Typical Miang Kham recipe"
+   },
+   {
+    "dish": "mok",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "moo-manao",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "nam-nang",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "nam-tok",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "ngob",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "nua-nang-phao",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "oo",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "panaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "phat-khi-mao",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "pla-kok",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "sa-uh",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "sai-krok-isan",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "sai-ua",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "sap-yaek",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "sup",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "tai-pla",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "tam-tang",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "tod-mun",
+    "source": "recipe",
+    "detail": "Typical Tod Mun recipe"
+   },
+   {
+    "dish": "tom-pret",
+    "source": "ingredient",
+    "detail": "chilies"
+   },
+   {
+    "dish": "tom-saep",
+    "source": "recipe",
+    "detail": "Typical Tom Saep recipe"
+   },
+   {
+    "dish": "tom-yam",
+    "source": "recipe",
+    "detail": "Typical Tom Yam recipe"
+   },
+   {
+    "dish": "yam-kai-yang-tao",
+    "source": "ingredient",
+    "detail": "chili"
+   },
+   {
+    "dish": "yam-sanat",
+    "source": "ingredient",
+    "detail": "chilies"
+   }
+  ]
+ },
+ {
+  "id": "capsicum-annuum",
+  "no": 62,
+  "family": "Solanaceae",
+  "botanical": "Capsicum annuum L.",
+  "binomial": "Capsicum annuum",
+  "english": "Spur chili",
+  "local": "Phrik chifah",
+  "thai": "พริกชี้ฟ้า",
+  "foodPreparation": "Garnishing, flavoring",
+  "partUsedAsFood": "Fruit",
+  "phytochemicals": "Capsaicinoids (mainly capsaicin and dihydrocapsaicin); sinapoyl and feruloyl glycosides (red pepper), quercetin-3-O-L-rhamnoside (green pepper)",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": "Analgesic and inflammatory",
+  "pharmacology": "Antimicrobial, anti-inflammatory, cardiovascular, anti-obesity, immunosuppressant, memory enhancing, antidiabetic",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": {
+   "activity": "Inhibitory activity against HSV-1 and HSV-2",
+   "dose": "25",
+   "refs": "Hafiz et al. (2017)"
+  },
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": false,
+   "score": 2,
+   "referenceCount": 1
+  },
+  "references": [
+   "Hafiz et al. (2017)"
+  ],
+  "marker": "Capsaicin",
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "lycopersicon-esculentum",
+  "no": 63,
+  "family": "Solanaceae",
+  "botanical": "Lycopersicon esculentum Mill.",
+  "binomial": "Lycopersicon esculentum",
+  "english": "Tomato",
+  "local": "Makhuea thet",
+  "thai": "มะเขือเทศ",
+  "foodPreparation": "An ingredient in papaya salad and spicy salad, soup",
+  "partUsedAsFood": "Fruit",
+  "phytochemicals": "Carotenoids (lycopene and β-carotenoids), phytosterols (β-sitosterol, campesterol and stigmasterol), phenolic acids (quercetin, kaempferol, naringenin, lutein, caffeic, ferulic and chlorogenic acids)",
+  "medicinalPart": "Fruit",
+  "ethnomedicinalUses": null,
+  "pharmacology": "Anti-inflammatory, antioxidant, anti-atherosclerotic, anti-obesity, antihypertensive, antiplatelet, lipid lowering",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Shamshirgaran et al. (2020)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 2,
+   "referenceCount": 3
+  },
+  "references": [
+   "Ali et al. (2021)",
+   "Mozos et al. (2018)",
+   "Shamshirgaran et al. (2020)"
+  ],
+  "marker": "Lycopene",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "kao-raem-fuen",
+    "source": "ingredient",
+    "detail": "tomato"
+   }
+  ]
+ },
+ {
+  "id": "solanum-stramoniifolium",
+  "no": 64,
+  "family": "Solanaceae",
+  "botanical": "Solanum stramoniifolium Jacq.",
+  "binomial": "Solanum stramoniifolium",
+  "english": "Mauek",
+  "local": "Mauek",
+  "thai": "มะอึก",
+  "foodPreparation": "Component of Thai chili paste and northeastern papaya salad recipe",
+  "partUsedAsFood": "Fruit; root",
+  "phytochemicals": "Fruit: phenolic compounds. Root: alkaloids, flavonoids, tannins, triterpenes, saponins, solasodine glycoalkaloid (solamargine)",
+  "medicinalPart": "Fruit; leaves, root",
+  "ethnomedicinalUses": "Thrush, cold, venereal diseases, inflammation, asthma, arthritis, liver problems, malaria, and cancer",
+  "pharmacology": "Fruit: antibacterial. Leaves/root: antibacterial, antioxidant, anti-inflammatory, cytotoxicity",
+  "antiInflammatory": {
+   "sample": "Root extract",
+   "model": "LPS-induced RAW 264.7 macrophages",
+   "result": "Inhibited NO production",
+   "refs": "Svobodova et al. (2017)"
+  },
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Svobodova et al. (2017)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 1
+  },
+  "references": [
+   "Svobodova et al. (2017)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "solanum-torvum",
+  "no": 65,
+  "family": "Solanaceae",
+  "botanical": "Solanum torvum Sw.",
+  "binomial": "Solanum torvum",
+  "english": "Pea eggplant",
+  "local": "Makhuea puang",
+  "thai": "มะเขือพวง",
+  "foodPreparation": "Unripe fruit consumed as vegetable and garnish in Thai curries",
+  "partUsedAsFood": "Fruit; stem",
+  "phytochemicals": "Fruit: spirostanol saponins, alkaloids, flavonoids, phenols, tannins, glycosides, tocopherol. Stem: steroidal saponins",
+  "medicinalPart": "Fruit; leaves",
+  "ethnomedicinalUses": "Fever, cough, wounds, pain, liver troubles, tooth decay, reproductive problems, arterial hypertension, antidote",
+  "pharmacology": "Fruit: antioxidant, anti-inflammatory, antimicrobial, antiulcer, cardioprotective, analgesic, nephroprotective. Leaves: hepatoprotective, immunomodulatory",
+  "antiInflammatory": {
+   "sample": "Isolated spirostanol derivatives",
+   "model": "RBL-2H3 basophilic leukemia cell line",
+   "result": "Anti-metastatic and anti-inflammatory effects against IL-4 release",
+   "refs": "Lee et al. (2017b)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Obiang et al. (2019)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 5
+  },
+  "references": [
+   "Darkwah et al. (2020)",
+   "Innih, Agu & Eze (2018)",
+   "Lacmago et al. (2021)",
+   "Lee et al. (2017b)",
+   "Obiang et al. (2019)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "alpinia-galanga",
+  "no": 66,
+  "family": "Zingiberaceae",
+  "botanical": "Alpinia galanga L.",
+  "binomial": "Alpinia galanga",
+  "english": "Galangal",
+  "local": "Kah",
+  "thai": "ข่า",
+  "foodPreparation": "Flavoring in curry paste, soup Tom Yum and Tom Kah",
+  "partUsedAsFood": "Rhizome",
+  "phytochemicals": "Phenolic compounds: ferulic acid, apigenin, vanillic acid, kaempferol, kaempferol-3-O-methylether, luteolin, chrysin, 1'-acetoxyeugenol acetate, 4-hydroxybenzoic acid; terpenoids: galangal diterpene A-B, 1,8-cineole, α-pinene",
+  "medicinalPart": "Rhizome",
+  "ethnomedicinalUses": "Respiratory diseases, stomach disorders, diarrhea, rheumatism, inflammation, diabetes, neurological disorders",
+  "pharmacology": "Antimicrobial, anti-inflammatory, antioxidant, anti-hepatotoxic, antidiabetic, immunomodulatory, anti-ulcer, antitumor, anti-allergic, anti-HIV",
+  "antiInflammatory": null,
+  "antibacterial": {
+   "S. aureus": "not tested",
+   "E. coli": "not tested",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": null,
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 0,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": false,
+   "score": 0,
+   "referenceCount": 1
+  },
+  "references": [
+   "Khairullah et al. (2020)"
+  ],
+  "marker": "1'-acetoxyeugenol acetate",
+  "supply": null,
+  "hero": false,
+  "dishes": [
+   {
+    "dish": "aeb",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "chu-chi",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bon",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-bum-bai",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-hang-le",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "dish": "kaeng-khiao-wan",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-kua",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-lueang",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "dish": "kaeng-matsaman",
+    "source": "paste",
+    "detail": "Massaman curry paste"
+   },
+   {
+    "dish": "kaeng-ngao-ngod",
+    "source": "ingredient",
+    "detail": "galangal"
+   },
+   {
+    "dish": "kaeng-nok-mo",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-phet",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-poe",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-rawaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-sap-nok",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kaeng-thepho",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "kua-kling",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "la-we-kadam",
+    "source": "ingredient",
+    "detail": "galangal"
+   },
+   {
+    "dish": "ngob",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "nua-nang-phao",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "panaeng",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "tai-pla",
+    "source": "paste",
+    "detail": "Red/green curry paste"
+   },
+   {
+    "dish": "tom-kha-kai",
+    "source": "ingredient",
+    "detail": "galangal"
+   },
+   {
+    "dish": "tom-kloang",
+    "source": "recipe",
+    "detail": "Typical Tom Kloang recipe"
+   },
+   {
+    "dish": "tom-saep",
+    "source": "recipe",
+    "detail": "Typical Tom Saep recipe"
+   },
+   {
+    "dish": "tom-yam",
+    "source": "plant_db",
+    "detail": "Plants file: \"Tom Yum\""
+   },
+   {
+    "dish": "yam-kai-yang-tao",
+    "source": "ingredient",
+    "detail": "galangal"
+   }
+  ]
+ },
+ {
+  "id": "boesenbergia-rotunda",
+  "no": 67,
+  "family": "Zingiberaceae",
+  "botanical": "Boesenbergia rotunda (L.) Mansf.",
+  "binomial": "Boesenbergia rotunda",
+  "english": "Fingerroot (krachai)",
+  "local": "Krachai",
+  "thai": "กระชาย",
+  "foodPreparation": "Fish dishes, raw after peeled",
+  "partUsedAsFood": "Rhizome",
+  "phytochemicals": "Essential oils, flavonoids, polyphenols, chalcone boesenbergin A, diarylheptanoid panduratin A",
+  "medicinalPart": "Rhizome",
+  "ethnomedicinalUses": "Believed to promote a healthy immune system, alleviating many gastrointestinal disorders",
+  "pharmacology": "Anti-inflammatory, antimicrobial, anticancer, antimutagenic, antiparasitic, antiulcer, antileukemia, hepatoprotective, anti-SARS-CoV-2",
+  "antiInflammatory": {
+   "sample": "Isolated boesenbergin A",
+   "model": "Ethanol-induced gastric ulcer in vivo",
+   "result": "Reduced ulcerated/haemorrhagic areas by boosting gastric mucus; suppressed TNF-α and IL-6; modulated oxidative stress",
+   "refs": "Mohan et al. (2020a)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "not tested",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Atun, Handayani & Rakhmawati (2018)",
+  "antiviral": {
+   "activity": "Extract suppressed SARS-CoV-2 infectivity; isolated cyclohexenyl chalcone derivative panduratin A suppressed SARS-CoV-2 infectivity",
+   "dose": "Extract: 3.62; panduratin A: 0.81",
+   "refs": "Kanjanasirirat et al. (2020)"
+  },
+  "evidence": {
+   "antibacterialPositive": 2,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 5,
+   "referenceCount": 4
+  },
+  "references": [
+   "Atun, Handayani & Rakhmawati (2018)",
+   "Kanjanasirirat et al. (2020)",
+   "Mohan et al. (2020a)",
+   "Rosdianto et al. (2020)"
+  ],
+  "marker": "Panduratin A",
+  "supply": null,
+  "hero": true,
+  "dishes": [
+   {
+    "dish": "kaeng-liang",
+    "source": "recipe",
+    "detail": "Typical Kaeng Liang recipe"
+   },
+   {
+    "dish": "kaeng-paa",
+    "source": "recipe",
+    "detail": "Typical Kaeng Paa recipe"
+   }
+  ]
+ },
+ {
+  "id": "curcuma-longa",
+  "no": 68,
+  "family": "Zingiberaceae",
+  "botanical": "Curcuma longa L.",
+  "binomial": "Curcuma longa",
+  "english": "Turmeric",
+  "local": "Kamin",
+  "thai": "ขมิ้น",
+  "foodPreparation": "Colorant, flavoring; white turmeric is eaten as a raw vegetable",
+  "partUsedAsFood": "Rhizome",
+  "phytochemicals": "Polyphenol curcumin, alkaloids, flavonoids, terpenoids",
+  "medicinalPart": "Rhizome",
+  "ethnomedicinalUses": "Body mask (Thai folk), stomach ulcers, skin diseases, chest pain, cough, diabetes, rheumatism",
+  "pharmacology": "Antioxidant, anti-inflammatory, antimutagenic, antimicrobial, anticancer",
+  "antiInflammatory": {
+   "sample": "Co-treatment with Allium hookeri extract",
+   "model": "Carrageenan-induced air pouch and LPS-induced RAW 264.7 cells",
+   "result": "3:7 ratio suppressed inflammatory cytokines and inhibited NF-κB/COX-2/iNOS pathway",
+   "refs": "Lee et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Praditya et al. (2019)",
+  "antiviral": {
+   "activity": "Inhibitory activity against dengue virus serotype 2 (DENV-2)",
+   "dose": "147",
+   "refs": "Ichsyani et al. (2017)"
+  },
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 6,
+   "referenceCount": 5
+  },
+  "references": [
+   "Hewlings & Kalman (2017)",
+   "Ichsyani et al. (2017)",
+   "Lee et al. (2020)",
+   "Praditya et al. (2019)",
+   "Rahaman et al. (2021)"
+  ],
+  "marker": "Curcumin",
+  "supply": null,
+  "hero": true,
+  "dishes": [
+   {
+    "dish": "cho-hraeng",
+    "source": "ingredient",
+    "detail": "turmeric"
+   },
+   {
+    "dish": "kaeng-hang-le",
+    "source": "paste",
+    "detail": "Hang lay curry paste"
+   },
+   {
+    "dish": "kaeng-kari",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "kaeng-lueang",
+    "source": "paste",
+    "detail": "Yellow curry paste"
+   },
+   {
+    "dish": "kaeng-patcharee",
+    "source": "ingredient",
+    "detail": "turmeric"
+   },
+   {
+    "dish": "kaeng-singhon",
+    "source": "ingredient",
+    "detail": "turmeric"
+   },
+   {
+    "dish": "kaeng-somrom",
+    "source": "ingredient",
+    "detail": "turmeric"
+   },
+   {
+    "dish": "kaeng-tumi",
+    "source": "ingredient",
+    "detail": "turmeric"
+   },
+   {
+    "dish": "kai-koa-lae",
+    "source": "ingredient",
+    "detail": "turmeric"
+   },
+   {
+    "dish": "kari-puff",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "kuai-tiao-khaek",
+    "source": "paste",
+    "detail": "Curry powder"
+   },
+   {
+    "dish": "phat-phong-kari",
+    "source": "paste",
+    "detail": "Curry powder"
+   }
+  ]
+ },
+ {
+  "id": "zingiber-cassumunar",
+  "no": 69,
+  "family": "Zingiberaceae",
+  "botanical": "Zingiber cassumunar Roxb.",
+  "binomial": "Zingiber cassumunar",
+  "english": "Plai",
+  "local": "Plai",
+  "thai": "ไพล",
+  "foodPreparation": null,
+  "partUsedAsFood": "Rhizome",
+  "phytochemicals": "Phenylbutenoids, curcuminoids, essential oils, quinones, phenolic compounds, sesquiterpenoids",
+  "medicinalPart": "Rhizome",
+  "ethnomedicinalUses": "Relieve flatulence and diarrhea; combined with other herbs as an herbal ball to alleviate muscle and musculoskeletal pain, inflammation, bruise, sprain, and strain",
+  "pharmacology": "Antimicrobial, anticancer, anti-inflammatory, neuroprotective, antioxidant, anti-aging, skin whitening, analgesic, antipyretic",
+  "antiInflammatory": {
+   "sample": "Gel containing Plai oil-encapsulated niosomes; five isolated compounds ((E)-3-(3,4-dimethoxyphenyl)-2-propenal, 1-feruloyloxycinnamic acid, (1E,4E,6E)-1,7-bis(4-hydroxyphenyl)-1,4,6-heptatrien-3-one, bisdemethoxycurcumin, curcumin)",
+   "model": "Inflamed subcutaneous Wistar rat skin by therapeutic ultrasound; LPS-induced RAW 264.7 cells",
+   "result": "Gel decreased skin temperature and blood flow to the lowest level vs. neurofen drug; five compounds inhibited NO generation",
+   "refs": "Leelarungrayub, Manorsoi & Manorsoi (2017); Li et al. (2019)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "not tested"
+  },
+  "antibacterialRefs": "Taechowisan, Suttichokthanakorn & Phutdhawong (2018)",
+  "antiviral": null,
+  "evidence": {
+   "antibacterialPositive": 3,
+   "hasAntiviral": false,
+   "hasAntiInflammatoryAssay": true,
+   "score": 4,
+   "referenceCount": 5
+  },
+  "references": [
+   "Chongmelaxme et al. (2017)",
+   "Han et al. (2021)",
+   "Leelarungrayub, Manorsoi & Manorsoi (2017)",
+   "Li et al. (2019)",
+   "Taechowisan, Suttichokthanakorn & Phutdhawong (2018)"
+  ],
+  "marker": null,
+  "supply": null,
+  "hero": false,
+  "dishes": []
+ },
+ {
+  "id": "zingiber-officinale",
+  "no": 70,
+  "family": "Zingiberaceae",
+  "botanical": "Zingiber officinale Roscoe",
+  "binomial": "Zingiber officinale",
+  "english": "Ginger",
+  "local": "Khing",
+  "thai": "ขิง",
+  "foodPreparation": "Flavoring, spice, beverages, and Thai dessert black sesame dumplings in ginger tea",
+  "partUsedAsFood": "Rhizome",
+  "phytochemicals": "[6]-gingerol and its derivatives, monoterpenes (phellandrene, camphene, cineole, citral, borneol), sesquiterpenes (zingiberol, zingiberene, zingiberenol, sesquiphellandrene, β-bisabolene)",
+  "medicinalPart": "Rhizome",
+  "ethnomedicinalUses": "Cold, headache, coughs, aphthous ulcers, nausea, colic, heart palpitations, stimulates appetite, digestion-stimulation, rheumatism",
+  "pharmacology": "Anti-inflammatory, antiviral, radioprotective, antioxidant, anticancer, antidiabetic, nephroprotective, hepatoprotective, larvicidal, analgesic, immunomodulatory",
+  "antiInflammatory": {
+   "sample": "Essential oil extract",
+   "model": "External application of fresh and dry ginger essential oil in arthritis patients",
+   "result": "Decreased rheumatoid arthritis factor and C-reactive protein",
+   "refs": "Mutthuraj et al. (2020)"
+  },
+  "antibacterial": {
+   "S. aureus": "positive",
+   "E. coli": "positive",
+   "P. aeruginosa": "positive",
+   "K. pneumoniae": "positive"
+  },
+  "antibacterialRefs": "Beristain-Bauza et al. (2019)",
+  "antiviral": {
+   "activity": "Gingerenone A inhibited Janus kinase 2 activity against influenza A virus; inhibitory activity against Chikungunya virus",
+   "dose": "62.5",
+   "refs": "Wang et al. (2020); Kaushik et al. (2020)"
+  },
+  "evidence": {
+   "antibacterialPositive": 4,
+   "hasAntiviral": true,
+   "hasAntiInflammatoryAssay": true,
+   "score": 7,
+   "referenceCount": 6
+  },
+  "references": [
+   "Beristain-Bauza et al. (2019)",
+   "Dissanayake, Waliwita & Liyanage (2020)",
+   "Karunakaran & Sadanandan (2019)",
+   "Kaushik et al. (2020)",
+   "Mutthuraj et al. (2020)",
+   "Wang et al. (2020)"
+  ],
+  "marker": "[6]-gingerol",
+  "supply": null,
+  "hero": true,
+  "dishes": [
+   {
+    "dish": "kaeng-hang-le",
+    "source": "ingredient",
+    "detail": "ginger"
+   },
+   {
+    "dish": "kai-sam-yang",
+    "source": "ingredient",
+    "detail": "ginger"
+   },
+   {
+    "dish": "miang-kham",
+    "source": "recipe",
+    "detail": "Typical Miang Kham recipe"
+   },
+   {
+    "dish": "phat-khing",
+    "source": "ingredient",
+    "detail": "ginger"
+   }
+  ]
+ }
+]

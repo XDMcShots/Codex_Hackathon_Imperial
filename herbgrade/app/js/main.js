@@ -1,0 +1,97 @@
+// App shell: loads data, routes by URL hash, renders views and dispatches events.
+//
+// Each view module exports:
+//   title                     nav label
+//   render(ctx)               returns the page HTML
+//   parts?  { id: fn(ctx) }   partial re-renders for regions that change while typing
+//   actions? { name: fn(el, ctx) }  click handlers  (elements with data-action="name")
+//   inputs?  { name: fn(el, ctx) }  input handlers  (elements with data-input="name")
+//   changes? { name: fn(el, ctx) }  change handlers (elements with data-change="name")
+
+import { loadData } from './data.js';
+import { DEFAULT_WEIGHTS } from './lib/scoring.js';
+import * as herbs from './views/herbs.js';
+import * as dishes from './views/dishes.js';
+import * as potency from './views/potency.js';
+import * as grade from './views/grade.js';
+import * as markets from './views/markets.js';
+import * as quality from './views/quality.js';
+import * as research from './views/research.js';
+
+const VIEWS = { herbs, dishes, research, potency, grade, markets, data: quality };
+const NAV = ['herbs', 'dishes', 'research', 'potency', 'grade', 'markets', 'data'];
+
+const state = {
+  herbs: { q: '', filter: 'all', family: '', sort: 'evidence', inferred: true },
+  dishes: { q: '', course: '', region: '', linked: 'all' },
+  potency: { weights: { ...DEFAULT_WEIGHTS }, inferred: true, filter: 'all' },
+  grade: { herb: 'boesenbergia-rotunda', value: 62, lot: 'KR-2026-014' },
+  markets: { herb: 'boesenbergia-rotunda', form: 'honey' },
+  research: {
+    subject: 'manuka-honey', subjectText: '', hypothesis: 'Manuka honey is good for the lungs',
+    sources: { europepmc: true, pubmed: true, openalex: true, trials: true }, perSource: 40, yearFrom: '',
+    useAI: true, showAdvanced: false, loading: false, error: null, result: null, health: null, history: [],
+    filter: { design: '', direction: '', onTopic: true, human: false }, sort: 'strength', showAll: false, routeSubject: null,
+  },
+};
+
+let data = null;
+const viewEl = document.getElementById('view');
+const navEl = document.getElementById('nav-links');
+
+function route() {
+  const [name = 'herbs', id = null] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  return { name: VIEWS[name] ? name : 'herbs', id };
+}
+
+function ctx() {
+  return { data, state, route: route(), rerender: render, refresh: renderPart, go };
+}
+
+function go(hash) {
+  if (location.hash === hash) render();
+  else location.hash = hash;
+}
+
+function renderNav(current) {
+  navEl.innerHTML = NAV.map((n) =>
+    `<a class="nav-link ${n === current ? 'on' : ''}" href="#/${n}" ${n === current ? 'aria-current="page"' : ''}>${VIEWS[n].title}</a>`
+  ).join('');
+}
+
+function render() {
+  const r = route();
+  renderNav(r.name);
+  viewEl.innerHTML = VIEWS[r.name].render(ctx());
+  document.title = `${VIEWS[r.name].title} · HerbGrade`;
+}
+
+/** Re-render one region (by element id) without touching inputs elsewhere on the page. */
+function renderPart(id) {
+  const view = VIEWS[route().name];
+  const el = document.getElementById(id);
+  if (el && view.parts && view.parts[id]) el.innerHTML = view.parts[id](ctx());
+}
+
+function dispatch(kind, attr) {
+  return (e) => {
+    const el = e.target.closest(`[${attr}]`);
+    if (!el || !viewEl.contains(el)) return;
+    const handler = VIEWS[route().name][kind]?.[el.getAttribute(attr)];
+    if (handler) handler(el, ctx(), e);
+  };
+}
+
+document.addEventListener('click', dispatch('actions', 'data-action'));
+document.addEventListener('input', dispatch('inputs', 'data-input'));
+document.addEventListener('change', dispatch('changes', 'data-change'));
+
+window.addEventListener('hashchange', () => { render(); viewEl.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+
+loadData()
+  .then((d) => { data = d; render(); })
+  .catch((err) => {
+    viewEl.innerHTML = `<div class="callout"><strong>Could not start.</strong> ${err.message}<br>
+      Serve the <code>app</code> folder over HTTP, for example <code>python3 -m http.server -d app 8000</code>, then open http://localhost:8000.</div>`;
+    console.error(err);
+  });
