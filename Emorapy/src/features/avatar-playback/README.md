@@ -30,10 +30,12 @@ session-token credential to the prototype process as
 loopback PostgreSQL fixture and publishes the fictional reply through the
 Personal Chat API and ECR with a synthetic model transport. In the printed
 loopback app, sign into the Maya fixture and open Chat Room. **Text** is the
-default. **AI Avatar · Mia** opens a fixed stage above the transcript. The
-stage shows the local Mia still even while the room is empty, a reply is
-pending, or playback is connecting. **Play reply** is enabled for an eligible
-published reply. The original text and companion stay in the transcript. Use
+default. **AI Avatar · Mia** puts the stage on the left and the transcript and
+composer on the right. On narrow screens the stage sits above the conversation.
+The stage keeps its size from standby through playback and shows the local Mia
+still while the room is empty, a reply is pending, or playback is connecting.
+**Play reply** is enabled for an eligible published reply. The original text
+and companion stay in the transcript. Use
 `--check --avatar-live` for the one-shot API checks without starting an Anam
 session.
 

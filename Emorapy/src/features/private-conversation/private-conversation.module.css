@@ -877,6 +877,40 @@
   padding: 0;
 }
 
+.personalWorkspace .chat:has(> [data-reply-mode="avatar"]) {
+  display: grid;
+  grid-template:
+    "intro intro" auto
+    "avatar transcript" minmax(0, 1fr)
+    "avatar latest" auto
+    "avatar composer" auto
+    / minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.chat:has(> [data-reply-mode="avatar"]) > .chatIntro {
+  grid-area: intro;
+}
+
+.chat > [data-reply-mode="avatar"] {
+  grid-area: avatar;
+  border-right: 1px solid var(--rule);
+  border-bottom: 0;
+}
+
+.chat:has(> [data-reply-mode="avatar"]) > .transcript {
+  grid-area: transcript;
+}
+
+.chat:has(> [data-reply-mode="avatar"]) > .latest {
+  grid-area: latest;
+  justify-self: center;
+}
+
+.chat:has(> [data-reply-mode="avatar"]) > .composerRegion {
+  grid-area: composer;
+  max-height: min(45dvh, 24rem);
+}
+
 .personalWorkspace .chatIntro {
   max-width: none;
   flex: 0 0 auto;
@@ -976,6 +1010,20 @@
 
   .personalWorkspace .chatHeader {
     padding-block: 0.3rem;
+  }
+
+  .personalWorkspace .chat:has(> [data-reply-mode="avatar"]) {
+    grid-template:
+      "intro" auto
+      "avatar" auto
+      "transcript" minmax(5rem, 1fr)
+      "latest" auto
+      "composer" auto / minmax(0, 1fr);
+  }
+
+  .chat > [data-reply-mode="avatar"] {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
   }
 
   .personalEmpty {

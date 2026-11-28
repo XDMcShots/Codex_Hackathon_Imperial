@@ -108,18 +108,45 @@
   border-bottom: 0;
 }
 
+.roomPlayer[data-reply-mode="avatar"] {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
 .roomAvatar:not([hidden]) {
   display: grid;
-  grid-template-columns: clamp(7.25rem, 25vw, 16rem) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(0.65rem, 2vw, 1.25rem);
-  padding: 0.35rem clamp(0.9rem, 3vw, 2.5rem) 0.85rem;
+  min-height: 0;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  padding: 0.35rem clamp(0.9rem, 2vw, 1.5rem) 0.85rem;
+}
+
+.roomAvatarDetails {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 0.75rem;
 }
 
 .roomAvatar .disclosure,
 .roomAvatar .status {
+  margin: 0;
   font-size: 0.875rem;
   line-height: 1.3;
+}
+
+.roomAvatarDetails > :not(.controls, .status) {
+  grid-column: 1 / -1;
+}
+
+.roomAvatar .status {
+  block-size: 3lh;
+  align-content: safe center;
+  overflow: auto;
+  overflow-wrap: anywhere;
 }
 
 .roomAvatar .controls button {
@@ -129,9 +156,14 @@
 .stage {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 3 / 2;
   border-radius: 0.65rem;
   background: var(--ink);
+}
+
+@media (max-height: 30rem) {
+  .stage {
+    min-block-size: 11rem;
+  }
 }
 
 .stageMedia {
@@ -141,6 +173,21 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+@media (max-width: 52rem) {
+  .roomAvatar:not([hidden]) {
+    grid-template-rows: auto auto;
+  }
+
+  .stage {
+    block-size: clamp(7rem, 19dvh, 11rem);
+    min-block-size: 0;
+  }
+
+  .stageMedia {
+    object-position: center 24%;
+  }
 }
 
 .waitingVideo {

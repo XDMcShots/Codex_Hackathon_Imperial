@@ -79,6 +79,7 @@ export function ReplyPlayback({
   return (
     <section
       className={standbyImage ? styles.roomPlayer : styles.player}
+      data-reply-mode={standbyImage ? mode : undefined}
       aria-label="Reply playback"
     >
       <div className={styles.modes} role="group" aria-label="Reply mode">
@@ -140,7 +141,7 @@ export function ReplyPlayback({
           </div>
         )}
         {simulation && <video ref={video} hidden />}
-        <div>
+        <div className={standbyImage ? styles.roomAvatarDetails : undefined}>
           <p className={styles.disclosure}>
             {simulation
               ? "Simulation. No audio or video is streamed."
