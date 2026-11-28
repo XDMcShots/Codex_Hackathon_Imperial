@@ -1,4 +1,8 @@
-import { CaretRight, ChatCircle } from "@phosphor-icons/react/ssr";
+import {
+  CaretRight,
+  ChatCircle,
+  ChatCircleDots,
+} from "@phosphor-icons/react/ssr";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -19,6 +23,7 @@ export const metadata = { title: "Dashboard | Mental Support" };
 
 const features = [
   { href: "/private", label: "Chat Room", Icon: ChatCircle },
+  { href: "/interview", label: "Personal Interview", Icon: ChatCircleDots },
   ...mentalSupportTools,
 ] as const;
 
