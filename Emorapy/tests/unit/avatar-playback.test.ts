@@ -11,7 +11,10 @@ import {
   createAvatarPlayback,
   type AvatarPlaybackSession,
 } from "@/features/avatar-playback/playback";
-import { canSimulatePersonalReply } from "@/features/avatar-playback/personal-simulation-access";
+import {
+  canPlayPersonalAvatar,
+  canSimulatePersonalReply,
+} from "@/features/avatar-playback/personal-simulation-access";
 import { ReplyPlayback } from "@/features/avatar-playback/reply-playback";
 import type { CurrentPrincipal } from "@/server/auth/current-principal-contract";
 
@@ -78,6 +81,23 @@ describe("local Avatar playback", () => {
       PERSONAL_CHAT_AVATAR_SIMULATION_PRINCIPAL_ID: principal.id,
     };
     expect(canSimulatePersonalReply(headers, principal, enabled)).toBe(true);
+    const live = {
+      ...env,
+      PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID: principal.id,
+      ANAM_AVATAR_PLAYBACK_DEV_API_KEY: "synthetic-key",
+    };
+    expect(canPlayPersonalAvatar(headers, principal, enabled)).toBe(false);
+    expect(canPlayPersonalAvatar(headers, principal, live)).toBe(true);
+    for (const override of [
+      { APP_ENV: "hosted_demo" },
+      { NODE_ENV: "production" },
+      { ANAM_AVATAR_PLAYBACK_DEV_API_KEY: "" },
+      { PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID: "another-owner" },
+    ]) {
+      expect(
+        canPlayPersonalAvatar(headers, principal, { ...live, ...override }),
+      ).toBe(false);
+    }
     expect(
       canSimulatePersonalReply(headers, principal, {
         ...enabled,
@@ -106,6 +126,7 @@ describe("local Avatar playback", () => {
     ).toBe(false);
     headers.set("x-forwarded-for", "192.0.2.8");
     expect(canSimulatePersonalReply(headers, principal, enabled)).toBe(false);
+    expect(canPlayPersonalAvatar(headers, principal, live)).toBe(false);
   });
 
   it("renders Text first, waits for sound, sends the fixture once, and stops independently", async () => {

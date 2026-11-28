@@ -1,7 +1,7 @@
 "use client";
 
 import { HeadphonesIcon, TextAaIcon } from "@phosphor-icons/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useLayoutEffect, useId, useRef, useState } from "react";
 
 import {
   createAvatarPlayback,
@@ -28,6 +28,7 @@ type ReplyPlaybackProps = {
   createSession: CreateAvatarPlaybackSession;
   simulation?: boolean;
   showTranscript?: boolean;
+  avatarName?: string;
 };
 
 export function ReplyPlayback({
@@ -35,6 +36,7 @@ export function ReplyPlayback({
   createSession,
   simulation = false,
   showTranscript = true,
+  avatarName,
 }: ReplyPlaybackProps) {
   const [mode, setMode] = useState<"text" | "avatar">("text");
   const [status, setStatus] = useState<AvatarPlaybackStatus>("idle");
@@ -50,7 +52,7 @@ export function ReplyPlayback({
   const canPlay =
     !canStop && !["stopping", "stop-unconfirmed"].includes(status);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const stopWhenHidden = () => {
       if (document.hidden) playback.stop();
     };
@@ -84,7 +86,9 @@ export function ReplyPlayback({
           <HeadphonesIcon aria-hidden="true" size={17} />{" "}
           {simulation && !showTranscript
             ? "AI Avatar (simulation)"
-            : "AI Avatar"}
+            : avatarName
+              ? `AI Avatar · ${avatarName}`
+              : "AI Avatar"}
         </button>
       </div>
       {showTranscript ? <p className={styles.reply}>{replyText}</p> : null}

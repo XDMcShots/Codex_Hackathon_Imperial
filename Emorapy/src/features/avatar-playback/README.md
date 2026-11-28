@@ -21,4 +21,44 @@ Add `--check` for a one-shot check that includes revoking the synthetic publicat
 
 The SDK acknowledges submission separately from audible playback. The preview closes its local stream on Stop, switching back to Text, leaving the page, going to a background tab, or timing out. Provider session termination and voice quality need live verification.
 
-The browser token is scoped to the persona and session settings. The demo adapter supplies the fixed reply. Connecting this component to Personal Chat requires its own server authorization for the account, thread, exact message revision, and publication receipt.
+## Personal Chat live fixture
+
+To exercise the actual Chat Room in a separate checkout, provide the existing
+session-token credential to the prototype process as
+`ANAM_AVATAR_PLAYBACK_DEV_API_KEY` using an approved secure launcher. Run
+`pnpm prototype:personal --avatar-live` from `Emorapy`. The runner uses a fresh
+loopback PostgreSQL fixture and publishes the fictional reply through the
+Personal Chat API and ECR with a synthetic model transport. In the printed
+loopback app, sign into the Maya fixture and open Chat Room. **Text** is the
+default. Select **AI Avatar · Mia**, read the Anam disclosure, and click
+**Play reply**. Click **Enable sound** if prompted, then **Stop** after the last
+word. The original reply stays visible. Use `--check --avatar-live` for the
+one-shot API checks without starting an Anam session.
+
+The live route is available only in the loopback ECR prototype to the selected
+fictional principal and allowlisted fictional turn. Play validates the owner,
+active ordinary context, exact committed message version, eligible trigger,
+validated run, and published receipt before minting a token. Immediately
+before speech, the browser claims the same receipt once and reads its text
+again from the server. Anam's SDK speaks that text after checking it against
+the displayed reply. Loading the player, changing modes and stopping require
+no Harness run.
+
+The runner reserves one mint attempt per server process, including uncertain
+requests. Confirm included allowance and concurrency before each authorized
+trial. Anam's token allows one session and expires after 120 seconds, its
+documented minimum. The provider session is capped at 30 seconds. Greeting,
+microphone input, recording and transcripts are disabled. The provider can
+still retain session metadata. The SDK stops
+streaming after the app mutes and detaches the video. Confirm termination with
+a read-only Anam session lookup for the same session ID. The local playback
+status describes the browser, while the provider lookup establishes the remote
+terminal state. The development credential is scoped to minting session
+tokens. The provider's separate Stop API would require appropriate permission.
+
+Hosted and real-user availability remain off. The browser credential is scoped
+to session configuration and can still issue arbitrary SDK `talk()` text.
+Before enabling hosted playback, decide how to enforce the authorized text and
+revocation at the provider boundary, review processing and retention including
+derived chat context, confirm supported termination permissions and usage
+limits, and verify playback and remote Stop in the intended hosted environment.

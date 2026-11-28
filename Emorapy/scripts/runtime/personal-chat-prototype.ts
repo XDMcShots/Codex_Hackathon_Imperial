@@ -10,6 +10,10 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
+import {
+  personalAvatarFixtureReply,
+  personalAvatarFixtureSource,
+} from "@/features/avatar-playback/personal-avatar-fixture";
 import type { TodoSnapshot } from "@/server/domain/support-workspace/contracts";
 import type {
   CommandEnvelope,
@@ -44,6 +48,7 @@ const { values } = parseArgs({
   options: {
     check: { type: "boolean" },
     "avatar-simulation": { type: "boolean" },
+    "avatar-live": { type: "boolean" },
     "check-profile-chat": { type: "boolean" },
     "check-adaptive-interview": { type: "boolean" },
     "check-todo-chat": { type: "boolean" },
@@ -63,8 +68,17 @@ const focusedChecks = [checkAdaptiveInterview, checkProfileChat, checkTodoChat, 
 );
 assert(focusedChecks.length <= 1, "Choose one focused Chat check.");
 assert(
-  !values["avatar-simulation"] || focusedChecks.length === 0,
-  "Avatar simulation uses the ordinary Personal Chat fixture.",
+  !(values["avatar-live"] && values["avatar-simulation"]) &&
+    (!(values["avatar-live"] || values["avatar-simulation"]) ||
+      focusedChecks.length === 0),
+  "Choose one Avatar mode with the ordinary Personal Chat fixture.",
+);
+const liveApiKey = values["avatar-live"]
+  ? process.env.ANAM_AVATAR_PLAYBACK_DEV_API_KEY?.trim()
+  : undefined;
+assert(
+  !values["avatar-live"] || liveApiKey,
+  "The live Personal Chat fixture requires the Anam development credential.",
 );
 
 function docker(args: string[], password?: string) {
@@ -226,8 +240,7 @@ async function verifyPersonalTurn(
   );
   const threadId = thread.data.id;
   const threadPath = `/api/private/threads/${threadId}`;
-  const text =
-    "Fictional Personal prototype: help me plan a quiet weekend walk.";
+  const text = personalAvatarFixtureSource;
   const source = await readSuccess<CommandEnvelope<{
     thread: PrivateThreadReadModel;
     messageId: string;
@@ -248,7 +261,7 @@ async function verifyPersonalTurn(
     messageId: string,
     messageVersion: number,
   ) =>
-    `${threadPath}/avatar-simulation?${new URLSearchParams({
+    `${threadPath}/${values["avatar-live"] ? "avatar-playback" : "avatar-simulation"}?${new URLSearchParams({
       threadVersion: String(snapshot.version),
       segmentId: snapshot.currentContextSegmentId,
       messageId,
@@ -329,7 +342,7 @@ async function verifyPersonalTurn(
   assert.equal(reply?.authorType, "private_ai");
   assert.equal(
     reply?.content,
-    "Synthetic Personal reply one: I will keep the plan simple and practical.",
+    personalAvatarFixtureReply,
   );
   assert(reply);
 
@@ -339,11 +352,12 @@ async function verifyPersonalTurn(
     reply.id,
     reply.version,
   );
-  const avatarExpected = values["avatar-simulation"] ? 204 : 404;
+  const avatarExpected =
+    values["avatar-simulation"] || values["avatar-live"] ? 204 : 404;
   const availability = await request(publishedSelection, { headers: owner });
   assert.equal(availability.status, avatarExpected);
   assert.equal(availability.headers.get("cache-control"), "private, no-store");
-  if (values["avatar-simulation"]) {
+  if (avatarExpected === 204) {
     for (const path of [
       availabilityPath(reread.data, sourceMessageId, 1),
       availabilityPath(
@@ -365,6 +379,42 @@ async function verifyPersonalTurn(
       404,
     );
     assert.equal((await request(publishedSelection)).status, 401);
+    if (values["avatar-live"]) {
+      const playHeaders = { Origin: origin, "Sec-Fetch-Site": "same-origin" };
+      assert.equal(
+        (await request(publishedSelection, {
+          method: "HEAD",
+          headers: { ...owner, ...playHeaders },
+        })).status,
+        405,
+      );
+      const tryPOST = (path: string, headers: HeadersInit, body?: string) =>
+        request(path, { method: "POST", headers, body: body ?? null });
+      assert.equal((await tryPOST(publishedSelection, playHeaders)).status, 401);
+      assert.equal(
+        (await tryPOST(publishedSelection, { ...stranger, ...playHeaders })).status,
+        404,
+      );
+      assert.equal((await tryPOST(publishedSelection, owner)).status, 403);
+      assert.equal(
+        (await tryPOST(publishedSelection, { ...owner, ...playHeaders }, "text")).status,
+        403,
+      );
+      assert.equal(
+        (await tryPOST(availabilityPath(reread.data, reply.id, reply.version + 1), {
+          ...owner,
+          ...playHeaders,
+        })).status,
+        404,
+      );
+      assert.equal(
+        (await request(publishedSelection, {
+          method: "PATCH",
+          headers: { ...owner, ...playHeaders },
+        })).status,
+        404,
+      );
+    }
     if (values.check) {
       const revoked = await fixture.connection.pool.query(
         `update private_runtime_publications
@@ -378,6 +428,15 @@ async function verifyPersonalTurn(
         (await request(publishedSelection, { headers: owner })).status,
         404,
       );
+      if (values["avatar-live"]) {
+        assert.equal(
+          (await request(publishedSelection, {
+            method: "POST",
+            headers: { ...owner, Origin: origin, "Sec-Fetch-Site": "same-origin" },
+          })).status,
+          404,
+        );
+      }
     }
   }
   const signedOut = await request(`${threadPath}/runs`, {
@@ -452,7 +511,9 @@ async function verifyPersonalTurn(
         operation: publication.operation_state,
         publication: publication.publication_state,
         provider: providerKinds,
-        avatarSimulation: availability.status,
+        ...(values["avatar-live"]
+          ? { avatarPlayback: availability.status }
+          : { avatarSimulation: availability.status }),
         todoStorage: "verified",
         reply: reply.content,
         signedOut: signedOut.status,
@@ -610,6 +671,13 @@ async function main() {
           EMORAPY_PRIVATE_BROWSER_RECEIPT_DIR: receipts,
           ...(values["avatar-simulation"]
             ? { PERSONAL_CHAT_AVATAR_SIMULATION_PRINCIPAL_ID: fixture.owner.id }
+            : {}),
+          ...(liveApiKey
+            ? {
+                PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID: fixture.owner.id,
+                ANAM_AVATAR_PLAYBACK_DEV_API_KEY: liveApiKey,
+                ...(!values.check ? { EMORAPY_PRIVATE_ANAM_LIVE_MINT: "1" } : {}),
+              }
             : {}),
           ...(checkProfileChat ? { EMORAPY_PRIVATE_PROFILE_CHAT_CHECK: "1" } : {}),
           ...(checkTodoChat ? { EMORAPY_PRIVATE_TODO_CHAT_CHECK: "1" } : {}),

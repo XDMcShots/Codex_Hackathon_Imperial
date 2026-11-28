@@ -18,6 +18,7 @@ import {
 import { focusAuthenticatedPage } from "@/features/session/focus-authenticated-page";
 
 import { companionLabel } from "@/features/ai-naming/ai-names";
+import { PersonalReplyAvatar } from "@/features/avatar-playback/personal-reply-avatar";
 import { PersonalReplySimulation } from "@/features/avatar-playback/personal-reply-simulation";
 import { ConversationDrawer } from "@/features/chats/conversation-drawer";
 import { ConversationList } from "@/features/chats/conversation-list";
@@ -121,7 +122,7 @@ type Props = Readonly<{
   initialThreadList: PrivateThreadListReadModel;
   modelProvider: ModelProcessingProvider;
   canStopPrivateRun?: boolean;
-  personalAvatarSimulation?: boolean;
+  personalAvatarMode?: "live" | "simulation";
 }>;
 
 type PrivateStopRequestBinding = Readonly<{
@@ -619,7 +620,7 @@ export function PrivateChat({
   initialThreadList,
   modelProvider,
   canStopPrivateRun = false,
-  personalAvatarSimulation = false,
+  personalAvatarMode,
 }: Props) {
   const denySession = useConversationSessionDenial();
   const isPrivateStopped = usePrivateConversationStopped();
@@ -3193,9 +3194,13 @@ export function PrivateChat({
               ) : null}
               {thread?.messages.map((message) => {
                 const own = message.authorType === "human";
-                const showAvatarSimulation =
+                const ReplyAvatar =
+                  personalAvatarMode === "live"
+                    ? PersonalReplyAvatar
+                    : PersonalReplySimulation;
+                const showAvatarPlayback =
                   personal &&
-                  personalAvatarSimulation &&
+                  personalAvatarMode &&
                   !own &&
                   !message.personalChatModule &&
                   thread.status === "active" &&
@@ -3240,8 +3245,8 @@ export function PrivateChat({
                         )}
                       </p>
                       <p className={styles.messageContent}>{message.content}</p>
-                      {showAvatarSimulation ? (
-                        <PersonalReplySimulation
+                      {showAvatarPlayback ? (
+                        <ReplyAvatar
                           key={`${principal.id}:${thread.id}:${thread.currentContextSegmentId}:${thread.version}:${message.id}:${message.version}`}
                           principalId={principal.id}
                           threadId={thread.id}

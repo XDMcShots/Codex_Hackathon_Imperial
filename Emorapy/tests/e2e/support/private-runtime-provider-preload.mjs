@@ -218,6 +218,15 @@ if (enabled) {
       init?.method ?? (input instanceof Request ? input.method : "GET");
     if (
       localPrototype &&
+      process.env.EMORAPY_PRIVATE_ANAM_LIVE_MINT === "1" &&
+      process.env.PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID &&
+      method === "POST" &&
+      url.href === "https://api.anam.ai/v1/auth/session-token"
+    ) {
+      return await originalFetch(input, init);
+    }
+    if (
+      localPrototype &&
       method === "GET" &&
       url.href === "https://registry.npmjs.org/-/package/next/dist-tags"
     ) {

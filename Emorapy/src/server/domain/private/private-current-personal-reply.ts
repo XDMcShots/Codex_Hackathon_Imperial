@@ -22,7 +22,7 @@ export async function readCurrentPersonalReplyUsing(
   database: EmorapyDatabase | Transaction,
   namespace: string,
   input: PersonalReplySelection & { principalId: string },
-  purpose: "avatar" | "todo",
+  purpose: "avatar" | "avatar-live" | "todo",
   lock = false,
 ) {
   const thread = privateThreads;
@@ -35,7 +35,13 @@ export async function readCurrentPersonalReplyUsing(
 
   // Read the committed publication and current authority in one database snapshot.
   const eligible = database
-    .select({ id: output.id, todoAction: output.personalTodoAction })
+    .select({
+      id: output.id,
+      content: output.content,
+      sourceContent: trigger.content,
+      receiptId: receipt.receiptId,
+      todoAction: output.personalTodoAction,
+    })
     .from(thread)
     .innerJoin(authority, eq(authority.threadId, thread.id))
     .innerJoin(output, eq(output.id, input.messageId))
@@ -90,9 +96,9 @@ export async function readCurrentPersonalReplyUsing(
         eq(trigger.futureModelUseState, "eligible"),
         eq(trigger.triggerOrdinal, output.replyToTriggerOrdinal),
         sql`${operation.triggerEligibilityRevision} = ${trigger.futureModelUseVersion}`,
-        purpose === "todo"
+        purpose === "todo" ? isNotNull(output.personalTodoAction) : undefined,
+        purpose !== "avatar"
           ? and(
-              isNotNull(output.personalTodoAction),
               eq(trigger.triggerOrdinal, authority.lastTriggerOrdinal),
               sql`${operation.triggerSeq} = ${trigger.threadSequence}`,
               sql`${operation.triggerRevision} = ${trigger.version}`,

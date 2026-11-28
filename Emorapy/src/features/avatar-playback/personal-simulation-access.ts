@@ -2,7 +2,7 @@ import type { CurrentPrincipal } from "@/server/auth/current-principal-contract"
 
 const loopback = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 
-export function canSimulatePersonalReply(
+function isPersonalAvatarFixture(
   headers: Headers,
   principal: CurrentPrincipal,
   env: Readonly<Record<string, string | undefined>> = process.env,
@@ -17,7 +17,6 @@ export function canSimulatePersonalReply(
     env.PRIVATE_CONVERSATION_RUNTIME_MODE === "ecr_v1" &&
     env.EMORAPY_PRIVATE_PROTOTYPE_MODE === "1" &&
     env.EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD === "1" &&
-    env.PERSONAL_CHAT_AVATAR_SIMULATION_PRINCIPAL_ID === principal.id &&
     principal.authProvider === "demo" &&
     principal.fictional &&
     host !== null &&
@@ -26,5 +25,28 @@ export function canSimulatePersonalReply(
     (forwardedHost === null || forwardedHost === host) &&
     (forwardedFor === null ||
       forwardedFor.split(",").every((ip) => loopback.has(ip.trim())))
+  );
+}
+
+export function canSimulatePersonalReply(
+  headers: Headers,
+  principal: CurrentPrincipal,
+  env: Readonly<Record<string, string | undefined>> = process.env,
+) {
+  return (
+    env.PERSONAL_CHAT_AVATAR_SIMULATION_PRINCIPAL_ID === principal.id &&
+    isPersonalAvatarFixture(headers, principal, env)
+  );
+}
+
+export function canPlayPersonalAvatar(
+  headers: Headers,
+  principal: CurrentPrincipal,
+  env: Readonly<Record<string, string | undefined>> = process.env,
+) {
+  return (
+    env.PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID === principal.id &&
+    Boolean(env.ANAM_AVATAR_PLAYBACK_DEV_API_KEY?.trim()) &&
+    isPersonalAvatarFixture(headers, principal, env)
   );
 }

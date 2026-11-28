@@ -4,7 +4,10 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
-import { canSimulatePersonalReply } from "@/features/avatar-playback/personal-simulation-access";
+import {
+  canPlayPersonalAvatar,
+  canSimulatePersonalReply,
+} from "@/features/avatar-playback/personal-simulation-access";
 import supportStyles from "@/features/mental-support/mental-support.module.css";
 import { PrivateChat } from "@/features/private-conversation/private-chat";
 import {
@@ -44,6 +47,12 @@ export default async function PrivateConversationPage({
 
   if (!principal) redirect("/start");
 
+  const requestHeaders = await headers();
+  const personalAvatarMode = canPlayPersonalAvatar(requestHeaders, principal)
+    ? "live"
+    : canSimulatePersonalReply(requestHeaders, principal)
+      ? "simulation"
+      : undefined;
   const runtime = getPrivateConversationRuntime();
   const service = runtime.service;
   const [privatePage, companion] = await Promise.all([
@@ -115,10 +124,7 @@ export default async function PrivateConversationPage({
             initialThreadList={entry.page}
             modelProvider={getModelProcessingProvider()}
             inlineSupportModules={runtime.ecrDescriptor !== undefined}
-            personalAvatarSimulation={canSimulatePersonalReply(
-              await headers(),
-              principal,
-            )}
+            {...(personalAvatarMode ? { personalAvatarMode } : {})}
             canStopPrivateRun={
               typeof runtime.stopPrivateConversationRun === "function"
             }
