@@ -13,6 +13,9 @@ if (enabled) {
   const applicationOrigin = new URL(process.env.APP_BASE_URL ?? "").origin;
   const applicationUrl = new URL(applicationOrigin);
   const providerOrigin = "https://api.openai.com";
+  const localPrototype =
+    process.env.APP_ENV === "test" &&
+    process.env.EMORAPY_PRIVATE_PROTOTYPE_MODE === "1";
   if (
     !["127.0.0.1", "localhost", "[::1]"].includes(
       applicationUrl.hostname.toLowerCase(),
@@ -137,6 +140,17 @@ if (enabled) {
 
     if (url.origin === applicationOrigin) {
       return await originalFetch(input, init);
+    }
+
+    const method =
+      init?.method ?? (input instanceof Request ? input.method : "GET");
+    if (
+      localPrototype &&
+      method === "GET" &&
+      url.href === "https://registry.npmjs.org/-/package/next/dist-tags"
+    ) {
+      // Next dev checks for updates. Keep the check entirely offline.
+      return new Response(null, { status: 503 });
     }
 
     if (url.origin !== providerOrigin || (init?.method ?? "POST") !== "POST") {

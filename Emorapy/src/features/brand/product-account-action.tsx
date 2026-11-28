@@ -25,6 +25,7 @@ export function ProductAccountAction({
   className,
   children,
 }: Props) {
+  const chatPath = "/private";
   const analyticsAction = intent === "sign-in" ? "sign_in" : "sign_up";
   const analyticsAttributes =
     account.provider === "clerk" && !account.displayName
@@ -40,8 +41,8 @@ export function ProductAccountAction({
         className={className}
         href={
           account.provider === "demo"
-            ? `/local/session?intent=${intent}`
-            : "/home"
+            ? `/local/session?intent=${intent}&next=private`
+            : chatPath
         }
       >
         {children}
@@ -55,16 +56,16 @@ export function ProductAccountAction({
   );
   return intent === "sign-in" ? (
     <SignInButton
-      forceRedirectUrl="/home"
-      signUpForceRedirectUrl="/home"
+      forceRedirectUrl={chatPath}
+      signUpForceRedirectUrl={chatPath}
       mode="modal"
     >
       {button}
     </SignInButton>
   ) : (
     <SignUpButton
-      forceRedirectUrl="/home"
-      signInForceRedirectUrl="/home"
+      forceRedirectUrl={chatPath}
+      signInForceRedirectUrl={chatPath}
       mode="modal"
     >
       {button}

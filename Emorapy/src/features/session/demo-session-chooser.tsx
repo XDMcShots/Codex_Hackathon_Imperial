@@ -16,6 +16,7 @@ type FictionalPrincipalName = (typeof fictionalPrincipals)[number]["name"];
 
 type DemoSessionChooserProps = Readonly<{
   currentPrincipalName: FictionalPrincipalName | null;
+  destination: "/home" | "/private";
   entryIntent: "sign-in" | "create-account";
 }>;
 
@@ -37,6 +38,7 @@ function publicErrorMessage(payload: unknown) {
 
 export function DemoSessionChooser({
   currentPrincipalName,
+  destination,
   entryIntent,
 }: DemoSessionChooserProps) {
   const [pendingKey, setPendingKey] = useState<FictionalPrincipalKey | null>(
@@ -49,7 +51,7 @@ export function DemoSessionChooser({
     fictionalPrincipalName: FictionalPrincipalName,
   ) {
     if (currentPrincipalName === fictionalPrincipalName) {
-      window.location.replace("/home");
+      window.location.replace(destination);
       return;
     }
 
@@ -70,7 +72,7 @@ export function DemoSessionChooser({
       }
 
       clearRoomDraftsAfterSessionChange();
-      window.location.replace("/home");
+      window.location.replace(destination);
     } catch {
       setError("The fictional session could not be started.");
     } finally {

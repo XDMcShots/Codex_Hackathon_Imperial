@@ -11,6 +11,7 @@
     "db:bootstrap-remote": "tsx scripts/database/bootstrap-remote.ts",
     "test:application-restart": "tsx scripts/database/verify-application-restart.ts",
     "dev": "next dev --turbopack",
+    "prototype:personal": "tsx scripts/runtime/personal-chat-prototype.ts",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",

@@ -39,7 +39,7 @@ export default async function LocalSessionHarnessPage({ searchParams }: Props) {
     currentPrincipal?.displayName === "Daniel"
       ? currentPrincipal.displayName
       : null;
-  const requestedIntent = (await searchParams).intent;
+  const { intent: requestedIntent, next } = await searchParams;
   const entryIntent: LocalSessionIntent =
     requestedIntent === "create-account" ? "create-account" : "sign-in";
 
@@ -54,6 +54,7 @@ export default async function LocalSessionHarnessPage({ searchParams }: Props) {
         className={styles.testHarnessPanel}
       >
         <DemoSessionChooser
+          destination={next === "private" ? "/private" : "/home"}
           currentPrincipalName={currentPrincipalName}
           entryIntent={entryIntent}
         />

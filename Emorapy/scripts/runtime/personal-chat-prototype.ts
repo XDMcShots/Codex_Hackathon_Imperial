@@ -1,0 +1,469 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { randomBytes, randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
+import { mkdtemp, readdir, readFile } from "node:fs/promises";
+import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
+
+import type {
+  CommandEnvelope,
+  QueryEnvelope,
+} from "@/server/http/api-envelope";
+import type { PrivateThreadReadModel } from "@/shared/contracts/private-conversation";
+
+import {
+  createPrivateRuntimeApplicationFixture,
+  type PrivateRuntimeApplicationFixture,
+} from "../../tests/e2e/support/private-runtime-application-fixture";
+
+const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
+const baseEnvironment: NodeJS.ProcessEnv = {
+  PATH: [dirname(process.execPath), process.env.PATH].join(":"),
+  HOME: process.env.HOME,
+  TMPDIR: process.env.TMPDIR,
+  NODE_ENV: "test",
+  NEXT_TELEMETRY_DISABLED: "1",
+};
+const { values } = parseArgs({ options: { check: { type: "boolean" } } });
+
+function docker(args: string[], password?: string) {
+  return execFileSync("docker", args, {
+    env: { ...baseEnvironment, POSTGRES_PASSWORD: password },
+    encoding: "utf8",
+    timeout: 20_000,
+  }).trim();
+}
+
+async function availablePort() {
+  const server = createServer();
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const address = server.address();
+  assert(address && typeof address !== "string");
+  await new Promise<void>((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()));
+  });
+  return address.port;
+}
+
+async function waitForPostgres(container: string) {
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    const probe = spawnSync(
+      "docker",
+      [
+        "exec",
+        container,
+        "pg_isready",
+        "-h",
+        "127.0.0.1",
+        "-U",
+        "emorapy",
+        "-d",
+        "emorapy_test",
+      ],
+      {
+        env: baseEnvironment,
+        stdio: "ignore",
+        timeout: 2_000,
+      },
+    );
+    if (probe.status === 0) return;
+    await delay(250);
+  }
+  throw new Error("The prototype database did not become ready.");
+}
+
+async function verifyPersonalTurn(
+  origin: string,
+  fixture: PrivateRuntimeApplicationFixture,
+  receipts: string,
+) {
+  async function request(path: string, init?: RequestInit) {
+    return fetch(`${origin}${path}`, {
+      signal: AbortSignal.timeout(60_000),
+      redirect: "error",
+      ...init,
+    });
+  }
+
+  async function readSuccess<T>(response: Response): Promise<T> {
+    assert.equal(
+      response.status,
+      200,
+      `${new URL(response.url).pathname}: HTTP ${response.status}`,
+    );
+    return response.json();
+  }
+
+  async function signIn(key: "maya" | "daniel", expectedId: string) {
+    const response = await request("/api/demo/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fictionalPrincipalKey: key }),
+    });
+    const session =
+      await readSuccess<CommandEnvelope<{ id: string }>>(response);
+    assert.equal(session.data.id, expectedId);
+    const cookie = response.headers.getSetCookie()[0]?.split(";", 1)[0];
+    assert(
+      cookie && cookie.startsWith("emorapy_session="),
+      "Expected a signed demo session cookie.",
+    );
+    return { Cookie: cookie, "X-Emorapy-Expected-Principal": expectedId };
+  }
+
+  const owner = await signIn("maya", fixture.owner.id);
+  const chatPage = await request("/private", { headers: owner });
+  await chatPage.body?.cancel();
+  assert.equal(
+    chatPage.status,
+    200,
+    "The verified session should reach Personal Chat.",
+  );
+  const thread = await readSuccess<CommandEnvelope<PrivateThreadReadModel>>(
+    await request("/api/private/threads", {
+      method: "POST",
+      headers: { ...owner, "Idempotency-Key": randomUUID() },
+    }),
+  );
+  const threadId = thread.data.id;
+  const threadPath = `/api/private/threads/${threadId}`;
+  const text =
+    "Fictional Personal prototype: help me plan a quiet weekend walk.";
+  const source = await readSuccess<CommandEnvelope<{ messageId: string }>>(
+    await request(`${threadPath}/messages`, {
+      method: "POST",
+      headers: { ...owner, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text,
+        clientMessageId: randomUUID(),
+        expectedThreadVersion: thread.data.version,
+      }),
+    }),
+  );
+  const sourceMessageId = source.data.messageId;
+  const runRequest = {
+    method: "POST",
+    body: JSON.stringify({ sourceMessageId, taskId: "AI-PRI-CONVERSE-001" }),
+  };
+  const runHeaders = {
+    "Content-Type": "application/json",
+    "Idempotency-Key": randomUUID(),
+  };
+  const run = await readSuccess<CommandEnvelope<PrivateThreadReadModel>>(
+    await request(`${threadPath}/runs`, {
+      ...runRequest,
+      headers: { ...owner, ...runHeaders },
+    }),
+  );
+  const runId = run.receipt.operationId;
+  assert.equal(run.data.latestRun?.status, "validated");
+
+  const { rows } = await fixture.connection.pool.query<{
+    operation_state: string;
+    publication_state: string;
+    runtime_revision: string;
+    policy_revision: string;
+    receipt_id: string;
+    output_message_id: string;
+  }>(
+    `select o.state as operation_state, o.runtime_revision, o.policy_revision,
+            p.state as publication_state, p.receipt_id, p.output_message_id
+       from private_runtime_operations o
+       join private_runtime_publications p
+         on p.fixture_namespace = o.fixture_namespace
+        and p.owner_user_id = o.owner_user_id and p.thread_id = o.thread_id
+        and p.run_id = o.operation_id and p.runtime_revision = o.runtime_revision
+      where o.fixture_namespace = $1 and o.owner_user_id = $2
+        and o.thread_id = $3 and o.source_message_id = $4 and o.operation_id = $5`,
+    [
+      fixture.fixtureNamespace,
+      fixture.owner.id,
+      threadId,
+      sourceMessageId,
+      runId,
+    ],
+  );
+  assert.equal(
+    rows.length,
+    1,
+    "Expected the persisted ECR operation and publication receipt.",
+  );
+  const [publication] = rows;
+  assert(publication);
+  assert.equal(publication.operation_state, "completed");
+  assert.equal(publication.publication_state, "published");
+  assert.equal(
+    publication.runtime_revision,
+    fixture.descriptor.runtimeRevision,
+  );
+  assert.equal(publication.policy_revision, fixture.descriptor.policyRevision);
+
+  const reread = await readSuccess<QueryEnvelope<PrivateThreadReadModel>>(
+    await request(threadPath, { headers: owner }),
+  );
+  const reply = reread.data.messages.find(
+    (message) => message.id === publication.output_message_id,
+  );
+  assert.equal(reply?.authorType, "private_ai");
+  assert.equal(
+    reply?.content,
+    "Synthetic Personal reply one: I will keep the plan simple and practical.",
+  );
+
+  const stranger = await signIn("daniel", fixture.nonOwner.id);
+  const signedOut = await request(`${threadPath}/runs`, {
+    ...runRequest,
+    headers: runHeaders,
+  });
+  const foreignRead = await request(threadPath, { headers: stranger });
+  const foreignRun = await request(`${threadPath}/runs`, {
+    ...runRequest,
+    headers: { ...stranger, ...runHeaders },
+  });
+  assert.equal(signedOut.status, 401);
+  assert.equal(foreignRead.status, 404);
+  assert.equal(foreignRun.status, 404);
+
+  const providerKinds: string[] = [];
+  for (const filename of await readdir(receipts)) {
+    const lines = await readFile(join(receipts, filename), "utf8");
+    for (const line of lines.trim().split("\n")) {
+      const providerReceipt = JSON.parse(line) as {
+        kind: "blocked" | "count" | "generation";
+        reasonCode?: string;
+        request?: { input: unknown };
+      };
+      if (providerReceipt.kind === "blocked") {
+        throw new Error(
+          `Unexpected fixture transport request: ${providerReceipt.reasonCode}`,
+        );
+      }
+      assert(providerReceipt.request);
+      assert(JSON.stringify(providerReceipt.request.input).includes(text));
+      providerKinds.push(providerReceipt.kind);
+    }
+  }
+  assert.deepEqual(providerKinds.sort(), ["count", "generation"]);
+
+  console.log(
+    JSON.stringify(
+      {
+        status: "pass",
+        databaseMajor: fixture.databaseMajor,
+        threadId,
+        sourceMessageId,
+        runId,
+        publicationReceiptId: publication.receipt_id,
+        outputMessageId: publication.output_message_id,
+        runtimeRevision: publication.runtime_revision,
+        operation: publication.operation_state,
+        publication: publication.publication_state,
+        provider: providerKinds,
+        reply: reply.content,
+        signedOut: signedOut.status,
+        nonOwner: { read: foreignRead.status, run: foreignRun.status },
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+async function main() {
+  assert.equal(
+    process.versions.node.split(".")[0],
+    "24",
+    "Use Node 24 for the prototype.",
+  );
+  for (const name of [
+    ".env",
+    ".env.local",
+    ".env.development",
+    ".env.development.local",
+  ]) {
+    assert(
+      !existsSync(join(projectRoot, name)),
+      `Use an app directory without ${name} for the fictional prototype.`,
+    );
+  }
+  const socket = docker([
+    "context",
+    "inspect",
+    "--format",
+    "{{.Endpoints.docker.Host}}",
+  ]);
+  assert(socket.startsWith("unix:///"), "Use a local Docker Unix socket.");
+  const image = docker([
+    "image",
+    "inspect",
+    "postgres:18-alpine",
+    "--format",
+    "{{.Id}}",
+  ]);
+  assert.match(image, /^sha256:[a-f0-9]{64}$/u);
+
+  const port = await availablePort();
+  const origin = `http://127.0.0.1:${port}`;
+  const receipts = await mkdtemp(join(tmpdir(), "personal-chat-provider-"));
+  const name = `personal-chat-${randomUUID()}`;
+  const password = randomBytes(24).toString("hex");
+  const container = docker(
+    [
+      "run",
+      "--detach",
+      "--rm",
+      "--pull=never",
+      "--name",
+      name,
+      "--tmpfs",
+      "/var/lib/postgresql",
+      "--publish",
+      "127.0.0.1::5432",
+      "--env",
+      "POSTGRES_PASSWORD",
+      "--env",
+      "POSTGRES_USER=emorapy",
+      "--env",
+      "POSTGRES_DB=emorapy_test",
+      image,
+    ],
+    password,
+  );
+
+  let fixture: PrivateRuntimeApplicationFixture | undefined;
+  let child: ReturnType<typeof spawn> | undefined;
+  const shutdown = new AbortController();
+  const stop = () => shutdown.abort();
+  process.once("SIGINT", stop);
+  process.once("SIGTERM", stop);
+  try {
+    assert.match(container, /^[a-f0-9]{64}$/u);
+    const binding = docker(["port", container, "5432/tcp"]);
+    const databasePort = binding.match(/^127\.0\.0\.1:(\d+)$/u)?.[1];
+    assert(databasePort, "The prototype database must be loopback-only.");
+    await waitForPostgres(container);
+    const databaseEnvironment = {
+      APP_ENV: "test",
+      APP_BASE_URL: origin,
+      LOG_LEVEL: "error",
+      DATABASE_URL: `postgresql://emorapy:${password}@127.0.0.1:${databasePort}/emorapy_test`,
+      DEMO_FIXTURE_NAMESPACE: name,
+    };
+    execFileSync(
+      process.execPath,
+      ["--import", "tsx", "scripts/database/migrate.ts"],
+      {
+        cwd: projectRoot,
+        env: { ...baseEnvironment, ...databaseEnvironment },
+        stdio: "inherit",
+      },
+    );
+    Object.assign(process.env, databaseEnvironment);
+    fixture = await createPrivateRuntimeApplicationFixture({
+      appOrigin: origin,
+    });
+    const preload = pathToFileURL(
+      join(
+        projectRoot,
+        "tests/e2e/support/private-runtime-provider-preload.mjs",
+      ),
+    );
+    child = spawn(
+      process.execPath,
+      [
+        "node_modules/next/dist/bin/next",
+        "dev",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        String(port),
+      ],
+      {
+        cwd: projectRoot,
+        env: {
+          ...baseEnvironment,
+          ...fixture.appEnvironment,
+          NODE_ENV: "development",
+          // Next's development advisory check is skipped in offline checks.
+          CI: "1",
+          NODE_OPTIONS: `--import=${preload.href}`,
+          EMORAPY_PRIVATE_PROTOTYPE_MODE: "1",
+          EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1",
+          EMORAPY_PRIVATE_BROWSER_RECEIPT_DIR: receipts,
+        },
+        stdio: ["ignore", "inherit", "inherit"],
+      },
+    );
+    const childExit = new Promise<number | null>((resolve, reject) => {
+      child?.once("error", reject).once("exit", resolve);
+    });
+    const ready = async () => {
+      const deadline = Date.now() + 90_000;
+      while (Date.now() < deadline && !shutdown.signal.aborted) {
+        try {
+          const response = await fetch(`${origin}/api/ready`, {
+            signal: AbortSignal.timeout(2_000),
+          });
+          await response.body?.cancel();
+          if (response.ok) return;
+        } catch {
+          // Only the local Next process is polled while it compiles the route.
+        }
+        await delay(250);
+      }
+      throw new Error("The prototype application did not become ready.");
+    };
+    await Promise.race([
+      ready(),
+      childExit.then(() => {
+        throw new Error("Next exited before readiness.");
+      }),
+    ]);
+    await verifyPersonalTurn(origin, fixture, receipts);
+    if (!values.check && !shutdown.signal.aborted) {
+      console.log(
+        `Personal Chat prototype: ${origin}/start · fictional accounts and replies only · Ctrl+C to stop`,
+      );
+      await Promise.race([
+        childExit.then(() => {
+          throw new Error("The prototype application exited.");
+        }),
+        new Promise<void>((resolve) =>
+          shutdown.signal.addEventListener("abort", () => resolve(), {
+            once: true,
+          }),
+        ),
+      ]);
+    }
+  } finally {
+    process.off("SIGINT", stop);
+    process.off("SIGTERM", stop);
+    if (child?.exitCode === null && child.signalCode === null) {
+      const exited = new Promise<void>((resolve) =>
+        child?.once("exit", () => resolve()),
+      );
+      child.kill("SIGTERM");
+      await Promise.race([exited, delay(5_000, undefined, { ref: false })]);
+    }
+    try {
+      await fixture?.close();
+    } finally {
+      docker(["stop", container]);
+    }
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(
+    error instanceof Error ? error.message : "The Personal prototype failed.",
+  );
+  process.exitCode = 1;
+});
