@@ -2,24 +2,31 @@ import { cookies } from "next/headers";
 import type { Viewport } from "next";
 import { notFound, redirect } from "next/navigation";
 
+import { MentalSupportIdentity } from "@/features/mental-support/identity";
+import supportStyles from "@/features/mental-support/mental-support.module.css";
+import { MentalSupportTools } from "@/features/mental-support/tools";
 import { PrivateChat } from "@/features/private-conversation/private-chat";
 import {
   PrivateConversationFreshnessGuard,
   PrivateConversationWorkspace,
 } from "@/features/chats/conversation-workspace";
 import styles from "@/features/private-conversation/private-conversation.module.css";
-import { AuthenticatedHeader } from "@/features/navigation/authenticated-header";
+import { ClerkLogoutButton } from "@/features/session/clerk-logout-button";
+import { LogoutButton } from "@/features/session/logout-button";
 import { resolveCurrentPrincipal } from "@/server/auth/current-principal";
 import { sessionCookieName } from "@/server/auth/session-cookie";
 import { getPrivateConversationRuntime } from "@/server/domain/private/private-conversation-runtime";
 import { getAuthEnvironment } from "@/server/config/auth-environment";
-import { getConversationOverview } from "@/server/domain/navigation/conversation-overview";
 import { readPrivateEntry } from "@/server/domain/navigation/private-entry";
 import { ApplicationError } from "@/shared/contracts/application-error";
 import { getModelProcessingProvider } from "@/server/runtime/model-runtime";
 
 export const dynamic = "force-dynamic";
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
+export const metadata = {
+  title: "Chat Room | Mental Support",
+  description: "Your personal Chat Room.",
+};
 
 export default async function PrivateConversationPage({
   searchParams,
@@ -37,16 +44,15 @@ export default async function PrivateConversationPage({
 
   const runtime = getPrivateConversationRuntime();
   const service = runtime.service;
-  const index = await getConversationOverview(principal.id);
+  const privatePage = await service.listThreadPages(principal.id, "all");
   const environment = getAuthEnvironment();
   const selection = (await searchParams)?.thread;
-  if (index.privateUnavailable) throw new ApplicationError("retryable_failure");
   let entry;
   try {
     entry = await readPrivateEntry(
       service,
       principal.id,
-      index.privatePage,
+      privatePage,
       selection,
     );
   } catch (error) {
@@ -64,29 +70,32 @@ export default async function PrivateConversationPage({
     >
       <main
         id="main-content"
-        className={`${styles.shell} ${styles.fullHeightShell}`}
+        className={`${supportStyles.theme} ${styles.personalShell}`}
       >
         <PrivateConversationFreshnessGuard expectedPrincipalId={principal.id} />
-        <AuthenticatedHeader
-          compactOnNarrow
-          current="chats"
-          displayName={principal.displayName}
-          authProvider={principal.authProvider}
-          clerkPublishableKey={
-            environment.provider === "clerk" ? environment.publishableKey : null
-          }
-        />
-        <PrivateChat
-          key={`${principal.id}:${entry.thread?.id ?? "empty"}`}
-          conversationIndex={index}
-          principal={principal}
-          initialThread={entry.thread}
-          initialThreadList={entry.page}
-          modelProvider={getModelProcessingProvider()}
-          canStopPrivateRun={
-            typeof runtime.stopPrivateConversationRun === "function"
-          }
-        />
+        <header className={supportStyles.chatHeader}>
+          <MentalSupportIdentity />
+          {principal.authProvider === "clerk" &&
+          environment.provider === "clerk" ? (
+            <ClerkLogoutButton publishableKey={environment.publishableKey} />
+          ) : (
+            <LogoutButton />
+          )}
+        </header>
+        <div className={styles.personalLayout}>
+          <MentalSupportTools />
+          <PrivateChat
+            key={`${principal.id}:${entry.thread?.id ?? "empty"}`}
+            personal
+            principal={{ id: principal.id, displayName: principal.displayName }}
+            initialThread={entry.thread}
+            initialThreadList={entry.page}
+            modelProvider={getModelProcessingProvider()}
+            canStopPrivateRun={
+              typeof runtime.stopPrivateConversationRun === "function"
+            }
+          />
+        </div>
       </main>
     </PrivateConversationWorkspace>
   );

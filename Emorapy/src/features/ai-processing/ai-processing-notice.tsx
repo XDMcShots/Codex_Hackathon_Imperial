@@ -11,9 +11,11 @@ export function AiProcessingNotice({
   activation,
   provider,
   surface,
+  personal,
 }: Readonly<{
   activation: AiProcessingActivation;
   provider: ModelProcessingProvider;
+  personal?: "brief" | "full" | undefined;
   surface:
     | "Your companion"
     | "Structured review"
@@ -25,12 +27,24 @@ export function AiProcessingNotice({
       aria-label={`${surface} AI processing disclosure`}
       className={styles.notice}
       data-model-provider={provider}
+      data-personal={personal}
     >
-      <strong>How your messages reach the AI</strong>
-      <p className={styles.summary}>
-        {aiProcessingSummary(provider, activation)}
-      </p>
-      <p>{aiProcessingCopy(provider, activation)}</p>
+      {personal === "brief" ? (
+        <p>
+          Sending a message requests an AI reply.{" "}
+          {aiProcessingSummary(provider, activation, true)}
+        </p>
+      ) : (
+        <>
+          <strong>How your messages reach the AI</strong>
+          {personal ? null : (
+            <p className={styles.summary}>
+              {aiProcessingSummary(provider, activation)}
+            </p>
+          )}
+          <p>{aiProcessingCopy(provider, activation, Boolean(personal))}</p>
+        </>
+      )}
     </aside>
   );
 }

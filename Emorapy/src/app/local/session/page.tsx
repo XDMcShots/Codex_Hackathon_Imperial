@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { MentalSupportAccountShell } from "@/features/mental-support/identity";
 import { DemoSessionChooser } from "@/features/session/demo-session-chooser";
 import styles from "@/features/session/session.module.css";
 import { resolveCurrentPrincipal } from "@/server/auth/current-principal";
@@ -43,6 +44,18 @@ export default async function LocalSessionHarnessPage({ searchParams }: Props) {
   const entryIntent: LocalSessionIntent =
     requestedIntent === "create-account" ? "create-account" : "sign-in";
 
+  if (next === "private") {
+    return (
+      <MentalSupportAccountShell>
+        <DemoSessionChooser
+          destination="/private"
+          currentPrincipalName={currentPrincipalName}
+          entryIntent={entryIntent}
+        />
+      </MentalSupportAccountShell>
+    );
+  }
+
   return (
     <main id="main-content" className={styles.testHarnessShell}>
       <header className={styles.testHarnessHeader}>
@@ -54,7 +67,7 @@ export default async function LocalSessionHarnessPage({ searchParams }: Props) {
         className={styles.testHarnessPanel}
       >
         <DemoSessionChooser
-          destination={next === "private" ? "/private" : "/home"}
+          destination="/home"
           currentPrincipalName={currentPrincipalName}
           entryIntent={entryIntent}
         />

@@ -1,6 +1,11 @@
 "use client";
 
-import { Feather, Info, Sparkle } from "@phosphor-icons/react";
+import {
+  ClockCounterClockwise,
+  Feather,
+  Info,
+  Sparkle,
+} from "@phosphor-icons/react";
 import Link from "next/link";
 import {
   useCallback,
@@ -41,6 +46,7 @@ import {
 import type { ModelProcessingProvider } from "@/shared/contracts/model-processing";
 
 import {
+  PersonalChatHistory,
   PrivateAiActivity,
   PrivateConversationHistory,
 } from "./private-conversation-history";
@@ -96,6 +102,7 @@ type WithdrawalCommandData = Readonly<{
 
 type Props = Readonly<{
   conversationIndex?: ConversationIndex;
+  personal?: boolean;
   principal: Readonly<{ id: string; displayName: string }>;
   initialThread: PrivateThreadReadModel | null;
   initialThreadList: PrivateThreadListReadModel;
@@ -590,6 +597,7 @@ function isWithdrawalAcknowledgment(
 
 export function PrivateChat({
   conversationIndex,
+  personal = false,
   principal,
   initialThread,
   initialThreadList,
@@ -709,9 +717,9 @@ export function PrivateChat({
     body: string;
   }> | null>(null);
   const newConversationUnknownHeading = useRef<HTMLHeadingElement>(null);
-  const [panel, setPanel] = useState<"details" | "activity" | "privacy" | null>(
-    null,
-  );
+  const [panel, setPanel] = useState<
+    "details" | "activity" | "privacy" | "history" | null
+  >(null);
   const [status, setStatus] = useState<
     | "idle"
     | "saving"
@@ -898,6 +906,7 @@ export function PrivateChat({
     clearErrors();
     const selected = await openThread(threadId);
     if (!selected) return;
+    if (personal) setPanel(null);
     setConfirmingLifecycle(null);
     queueMicrotask(() => conversationHeading.current?.focus());
   }
@@ -2626,7 +2635,15 @@ export function PrivateChat({
             ? "Sign in to continue."
             : "This conversation is unavailable."}
         </p>
-        <Link href={deniedPrivateThread.status === 401 ? "/start" : "/chats"}>
+        <Link
+          href={
+            deniedPrivateThread.status === 401
+              ? "/start"
+              : personal
+                ? "/private"
+                : "/chats"
+          }
+        >
           {deniedPrivateThread.status === 401 ? "Sign in" : "Return to chats"}
         </Link>
       </section>
@@ -2683,15 +2700,21 @@ export function PrivateChat({
     );
   }
 
+  const chatControlsBusy = status !== "idle" || readStatus !== "idle";
+  const threadSelectionBlocked =
+    unconfirmedMessage || threadCreationHold !== null;
+
   return (
     <div
       className={
-        conversationIndex
-          ? `${chatStyles.workspace} ${chatStyles.conversationWorkspace}`
-          : chatStyles.conversationWorkspace
+        personal
+          ? styles.personalWorkspace
+          : conversationIndex
+            ? `${chatStyles.workspace} ${chatStyles.conversationWorkspace}`
+            : chatStyles.conversationWorkspace
       }
     >
-      {conversationIndex ? (
+      {!personal && conversationIndex ? (
         <ConversationList
           collapsibleOnNarrow
           compact
@@ -2709,7 +2732,7 @@ export function PrivateChat({
         />
       ) : null}
       <section
-        className={`${styles.chat} ${conversationIndex ? chatStyles.privatePanel : ""}`}
+        className={`${styles.chat} ${!personal && conversationIndex ? chatStyles.privatePanel : ""}`}
         aria-labelledby="private-chat-title"
       >
         <div className={styles.chatIntro}>
@@ -2721,12 +2744,22 @@ export function PrivateChat({
                 tabIndex={-1}
               >
                 {thread?.status === "archived"
-                  ? "Archived conversation"
-                  : "Private conversation"}
+                  ? personal
+                    ? "Archived chat"
+                    : "Archived conversation"
+                  : personal
+                    ? "Chat Room"
+                    : "Private conversation"}
               </h1>
-              <p className={styles.audience}>Only you</p>
+              {personal ? null : <p className={styles.audience}>Only you</p>}
             </div>
             <div className={styles.chatHeaderActions}>
+              {personal ? (
+                <button type="button" onClick={() => setPanel("history")}>
+                  <ClockCounterClockwise aria-hidden="true" size={20} />
+                  <span className={styles.controlLabel}>History</span>
+                </button>
+              ) : null}
               <button
                 ref={activityTrigger}
                 type="button"
@@ -2740,7 +2773,11 @@ export function PrivateChat({
                 <Sparkle aria-hidden="true" size={20} />
                 <span className={styles.controlLabel}>AI activity</span>
               </button>
-              <button type="button" onClick={() => setPanel("details")}>
+              <button
+                ref={detailsTrigger}
+                type="button"
+                onClick={() => setPanel("details")}
+              >
                 <Info aria-hidden="true" size={20} />
                 <span className={styles.controlLabel}>
                   Conversation details
@@ -2748,20 +2785,55 @@ export function PrivateChat({
               </button>
             </div>
           </div>
+          {personal ? (
+            <ConversationDrawer
+              open={panel === "history"}
+              title="Chat history"
+              onClose={() => setPanel(null)}
+            >
+              <PersonalChatHistory
+                busy={chatControlsBusy || threadSelectionBlocked}
+                onLoadMoreThreads={() => void loadMoreThreads()}
+                onOpenThread={(id) => void openThreadAndFocus(id)}
+                readStatus={readStatus}
+                thread={thread}
+                threadList={threadList}
+              />
+              {panel === "history" && readError ? (
+                <p className={styles.error} role="alert">
+                  {readError}
+                </p>
+              ) : null}
+            </ConversationDrawer>
+          ) : null}
           <ConversationDrawer
             open={panel === "details"}
             title="Conversation details"
             returnFocusTarget={detailsReturnFocus}
             onClose={() => setPanel(null)}
           >
-            <p>
-              Visible only to {principal.displayName} within EMORAPY. This
-              conversation is not shown to the other participant or treated as
-              shared fact.
-            </p>
-            <Link className={styles.inlineLink} href="/memory" prefetch={false}>
-              Review what may shape replies
-            </Link>
+            {personal ? (
+              <p>
+                {thread
+                  ? "Manage this chat and its history."
+                  : "Send a message to start a chat."}
+              </p>
+            ) : (
+              <>
+                <p>
+                  Visible only to {principal.displayName} within EMORAPY. This
+                  conversation is not shown to the other participant or treated
+                  as shared fact.
+                </p>
+                <Link
+                  className={styles.inlineLink}
+                  href="/memory"
+                  prefetch={false}
+                >
+                  Review what may shape replies
+                </Link>
+              </>
+            )}
             {panel === "details" && error ? (
               <p className={styles.error} role="alert">
                 {error}
@@ -2874,7 +2946,7 @@ export function PrivateChat({
                     </strong>
                     <p>
                       {confirmingLifecycle === "new_conversation"
-                        ? "Your current conversation will be archived. The new conversation starts without earlier messages. Confirmed memory and How I want support remain separately available. This does not delete the archived conversation. You can open it anytime from Chats, under Archived."
+                        ? `Your current conversation will be archived. The new conversation starts without earlier messages. Confirmed memory and How I want support remain separately available. You can open the archived chat from ${personal ? "History" : "Chats, under Archived"}.`
                         : confirmingLifecycle === "archive"
                           ? "Archiving stops new messages and AI work here. Your history remains visible and is not deleted. Confirmed memory and How I want support remain separately governed. Reopening later starts a new continuity segment rather than restoring earlier model continuity."
                           : confirmingLifecycle === "reopen"
@@ -2966,7 +3038,7 @@ export function PrivateChat({
         >
           <div className={styles.transcriptContent}>
             <PrivateConversationHistory
-              hideList={!!conversationIndex}
+              hideList={personal || !!conversationIndex}
               compact
               activeThread={activeThread}
               conversationHeading={conversationHeading}
@@ -2997,15 +3069,22 @@ export function PrivateChat({
                 </button>
               ) : null}
               {!thread?.messages.length && thread?.status !== "archived" ? (
-                <article className={styles.aiMessage}>
-                  <span className={styles.aiAvatar} aria-hidden="true">
-                    <Feather size={18} weight="regular" />
-                  </span>
-                  <div>
-                    <p className={styles.messageAuthor}>{companionLabel}</p>
-                    <p>What feels most useful to put into words today?</p>
+                personal ? (
+                  <div className={styles.personalEmpty}>
+                    <h2>What’s on your mind?</h2>
+                    <p>Start with whatever feels easiest to put into words.</p>
                   </div>
-                </article>
+                ) : (
+                  <article className={styles.aiMessage}>
+                    <span className={styles.aiAvatar} aria-hidden="true">
+                      <Feather size={18} weight="regular" />
+                    </span>
+                    <div>
+                      <p className={styles.messageAuthor}>{companionLabel}</p>
+                      <p>What feels most useful to put into words today?</p>
+                    </div>
+                  </article>
+                )
               ) : null}
               {thread?.messages.map((message) => {
                 const own = message.authorType === "human";
@@ -3096,8 +3175,9 @@ export function PrivateChat({
                         <details className={styles.memoryReceipt}>
                           <summary>Used remembered context</summary>
                           <p>
-                            These owner-approved notes informed this reply. They
-                            were not treated as shared or verified facts.
+                            {personal
+                              ? "These notes you approved informed this reply."
+                              : "These owner-approved notes informed this reply. They were not treated as shared or verified facts."}
                           </p>
                           <ul>
                             {message.rememberedContext.map((item) => (
@@ -3384,11 +3464,14 @@ export function PrivateChat({
               activation="automatic_after_save"
               provider={modelProvider}
               surface="Your companion"
+              personal={personal ? "full" : undefined}
             />
           ) : null}
-          <Link href="/privacy" prefetch={false}>
-            Privacy & support
-          </Link>
+          {personal ? null : (
+            <Link href="/privacy" prefetch={false}>
+              Privacy & support
+            </Link>
+          )}
         </ConversationDrawer>
         <div className={styles.composerRegion}>
           {threadCreationHold ? (
@@ -3455,6 +3538,7 @@ export function PrivateChat({
                 activation="automatic_after_save"
                 provider={modelProvider}
                 surface="Your companion"
+                personal={personal ? "brief" : undefined}
               />
             </div>
           ) : null}
@@ -3478,7 +3562,11 @@ export function PrivateChat({
               ) : null}
               {carriedFromHome && draft.trim() ? (
                 <div className={styles.carriedNotice}>
-                  <p>From Home. Nothing is sent until you press Send.</p>
+                  <p>
+                    {personal
+                      ? "An unsent draft is ready to edit."
+                      : "From Home. Nothing is sent until you press Send."}
+                  </p>
                   <button
                     className={styles.carriedDiscard}
                     type="button"
@@ -3533,7 +3621,9 @@ export function PrivateChat({
                     ? "Saving…"
                     : status === "reflecting"
                       ? "Reflecting…"
-                      : "Send privately"}
+                      : personal
+                        ? "Send"
+                        : "Send privately"}
                 </button>
               </div>
             </form>

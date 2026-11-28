@@ -30,6 +30,24 @@
   font-weight: 650;
 }
 
+.notice[data-personal] {
+  border: 1px solid var(--rule);
+  background: var(--surface-strong);
+  color: var(--ink-soft);
+}
+
+.notice[data-personal] strong {
+  color: var(--ink);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.notice[data-personal="brief"] {
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+}
+
 @media (max-width: 620px) {
   .notice {
     padding: 0.6rem 0.75rem;

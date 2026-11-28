@@ -27,6 +27,64 @@ type HistoryProps = Readonly<{
   threadList: PrivateThreadListReadModel;
 }>;
 
+type PersonalHistoryProps = Pick<
+  HistoryProps,
+  "onLoadMoreThreads" | "onOpenThread" | "readStatus" | "thread" | "threadList"
+> &
+  Readonly<{ busy: boolean }>;
+
+export function PersonalChatHistory({
+  busy,
+  onLoadMoreThreads,
+  onOpenThread,
+  readStatus,
+  thread,
+  threadList,
+}: PersonalHistoryProps) {
+  return (
+    <nav aria-label="Chat history" className={styles.personalHistory}>
+      {threadList.threads.length > 0 ? (
+        <ul className={styles.threadList}>
+          {threadList.threads.map((summary) => (
+            <li key={summary.id}>
+              <button
+                type="button"
+                data-thread-id={summary.id}
+                aria-current={thread?.id === summary.id ? "page" : undefined}
+                disabled={busy || thread?.id === summary.id}
+                onClick={() => onOpenThread(summary.id)}
+              >
+                <span>
+                  {summary.status === "active"
+                    ? "Current chat"
+                    : "Archived chat"}
+                </span>
+                <small>
+                  <LocalDate value={summary.updatedAt} year="always" />
+                </small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No chats yet.</p>
+      )}
+      {threadList.olderCursor ? (
+        <button
+          className={styles.loadMore}
+          type="button"
+          disabled={busy}
+          onClick={onLoadMoreThreads}
+        >
+          {readStatus === "threads"
+            ? "Loading older chats…"
+            : "Load older chats"}
+        </button>
+      ) : null}
+    </nav>
+  );
+}
+
 export function PrivateConversationHistory({
   hideList = false,
   compact = false,

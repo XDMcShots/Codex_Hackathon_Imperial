@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import supportStyles from "@/features/mental-support/mental-support.module.css";
 import { clearRoomDraftsAfterSessionChange } from "@/features/room/room-draft-storage";
 
 import styles from "./session.module.css";
@@ -78,6 +79,27 @@ export function DemoSessionChooser({
     } finally {
       setPendingKey(null);
     }
+  }
+
+  if (destination === "/private") {
+    const demo = fictionalPrincipals[0];
+    return (
+      <div aria-busy={pendingKey !== null}>
+        <h1>Try the demo</h1>
+        <p>
+          Use the demo account to explore the Chat Room with fictional text.
+        </p>
+        <button
+          className={supportStyles.primary}
+          disabled={pendingKey !== null}
+          onClick={() => void startSession(demo.key, demo.name)}
+          type="button"
+        >
+          {pendingKey ? "Opening chat…" : "Open demo chat"}
+        </button>
+        {error ? <p role="alert">Couldn’t open demo chat. Try again.</p> : null}
+      </div>
+    );
   }
 
   return (

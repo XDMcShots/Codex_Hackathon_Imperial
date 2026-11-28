@@ -1,37 +1,29 @@
 import type { Metadata } from "next";
 
-import { BrandHomepage } from "@/features/brand/brand-homepage";
+import { MentalSupportHomepage } from "@/features/mental-support/homepage";
+import {
+  mentalSupportMission,
+  mentalSupportName,
+} from "@/features/mental-support/identity";
 
 export const metadata: Metadata = {
-  title: "EMORAPY — Care in the everyday",
-  description:
-    "Care in the everyday. Understanding in the difficult moments. Discover EMORAPY and Emorapy Ally.",
+  title: mentalSupportName,
+  description: mentalSupportMission,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "EMORAPY",
-    title: "EMORAPY — Care in the everyday",
-    description:
-      "Private reflection, selective sharing, and shared choices under visible rules.",
-    images: [
-      {
-        url: "/brand-assets/hero-watercolor.webp",
-        width: 1448,
-        height: 1086,
-        alt: "Two people approach a shared starting point with the EMORAPY guide between them.",
-      },
-    ],
+    siteName: mentalSupportName,
+    title: mentalSupportName,
+    description: mentalSupportMission,
   },
   twitter: {
-    card: "summary_large_image",
-    title: "EMORAPY — Care in the everyday",
-    description:
-      "Private reflection, selective sharing, and shared choices under visible rules.",
-    images: ["/brand-assets/hero-watercolor.webp"],
+    card: "summary",
+    title: mentalSupportName,
+    description: mentalSupportMission,
   },
 };
 
-export default function BrandPage() {
-  return <BrandHomepage />;
+export default function HomePage() {
+  return <MentalSupportHomepage />;
 }

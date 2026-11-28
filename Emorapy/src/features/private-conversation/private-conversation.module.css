@@ -794,3 +794,139 @@
   text-decoration: underline;
   text-underline-offset: 0.25rem;
 }
+
+.personalShell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.personalShell > header {
+  flex: 0 0 auto;
+}
+
+.personalLayout {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: clamp(12rem, 19vw, 17rem) minmax(0, 1fr);
+}
+
+.personalWorkspace {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface-strong);
+}
+
+.personalWorkspace .chat {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  flex-direction: column;
+  padding: 0;
+}
+
+.personalWorkspace .chatIntro {
+  max-width: none;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.personalWorkspace .chatHeader {
+  gap: 0.3rem;
+  padding: 0.75rem clamp(0.9rem, 3vw, 2.5rem);
+}
+
+.personalWorkspace .chatHeader h1 {
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+}
+
+.personalWorkspace .chatHeaderActions button:not(:disabled):hover {
+  border-radius: 0.45rem;
+  background: var(--sage);
+}
+
+.personalWorkspace .chatHeaderActions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.personalEmpty {
+  margin-block: clamp(1.5rem, 12dvh, 8rem) 0;
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.personalEmpty h2 {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 3.35rem);
+  font-weight: 490;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.personalEmpty p {
+  margin: 0.4rem 0 0;
+  color: var(--ink-soft);
+}
+
+.personalHistory {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.personalHistory .threadList {
+  grid-template-columns: 1fr;
+}
+
+.personalHistory .threadList button:hover:not(:disabled) {
+  background: var(--sage);
+}
+
+.personalHistory .threadList button[aria-current="page"] {
+  opacity: 1;
+  cursor: default;
+}
+
+.personalWorkspace .composerRegion {
+  padding-inline: clamp(0.85rem, 3vw, 2rem);
+}
+
+.personalWorkspace .composer {
+  background: var(--canvas);
+}
+
+.personalWorkspace .composer button[type="submit"] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.personalWorkspace .composer button[type="submit"]:hover:not(:disabled) {
+  background: var(--private-strong);
+}
+
+@media (max-width: 52rem) {
+  .personalLayout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .personalWorkspace .chatHeader {
+    padding-block: 0.3rem;
+  }
+
+  .personalEmpty {
+    margin-top: clamp(1rem, 7dvh, 3rem);
+  }
+}
+
+@media (max-height: 30rem) {
+  .personalShell {
+    height: auto;
+  }
+
+  .personalWorkspace {
+    min-height: 26rem;
+  }
+}
