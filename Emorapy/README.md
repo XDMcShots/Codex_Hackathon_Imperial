@@ -74,6 +74,12 @@ Open **Companion settings** from the dashboard to choose the Cat or Capybara for
 
 The preference uses the signed-in account's private support workspace via `GET` and `POST /api/support-workspace?view=companion`. Only the chosen pet is stored in `COMPANION.md`. It is separate from Memory, Interview Profile, and the therapist handoff export.
 
+### Plan tasks in To-do
+
+Open **To-do** to see the current month and all tasks. Select a date to filter the list or choose **Show all tasks** to include unscheduled items. Use **New task** to add a name and, if useful, a description, date, or time. A time can be saved without a date. **Edit** can update or clear these details. Dates use local calendar days and times keep the clock value you entered.
+
+The signed-in account's existing To-do endpoint and `TODO.md` store task details. Rich tasks append a versioned comment to the existing checklist line. Title-only tasks keep the established line format. The reader accepts legacy files with or without a write marker. After a rich task has been saved, a rollback must retain a reader that supports that format. The Personal Chat `read_todo` tool continues to send only task names and completion states.
+
 ### Save an activity from Personal Chat
 
 Ask for a small activity to save, for example **“Please suggest one small activity I can save to my To-do list.”** If Chat offers an activity, choose **Suggest an activity** to send that request. **Save to To-do** adds the suggested title to your own list. **Dismiss** removes the suggestion from the chat controls. If you edit the list before saving, ask for a fresh suggestion. Suggestions are available in the latest eligible Personal Chat reply when the conversation allows outside context.

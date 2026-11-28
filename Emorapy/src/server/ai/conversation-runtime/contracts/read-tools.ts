@@ -9,7 +9,7 @@ import {
   type SourceRef,
   type TurnIdentity,
 } from "@/server/ai/conversation-runtime/contracts/turn";
-import { taskSchema } from "@/server/domain/support-workspace/contracts";
+import { taskTitleSchema } from "@/server/domain/support-workspace/contracts";
 
 const idSchema = z.string().min(1);
 const decimalStringSchema = z.string().regex(/^(0|[1-9][0-9]*)$/);
@@ -41,7 +41,9 @@ export const personalTodoToolResultSchema = z
     kind: z.literal("personal_todo"),
     callId: idSchema,
     status: z.enum(["ok", "empty", "not_available"]),
-    tasks: z.array(taskSchema.omit({ id: true })).max(personalTodoResultLimit),
+    tasks: z
+      .array(z.strictObject({ title: taskTitleSchema, completed: z.boolean() }))
+      .max(personalTodoResultLimit),
     truncated: z.boolean(),
   })
   .refine(({ status, tasks, truncated }) =>

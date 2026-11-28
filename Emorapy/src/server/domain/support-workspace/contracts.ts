@@ -13,6 +13,7 @@ export const companionChangeSchema = z.strictObject({
 });
 
 export const taskTitleLimit = 160;
+export const taskDescriptionLimit = 750;
 export const caseTitleLimit = 120;
 export const memoryCharacterLimit = 8_192;
 
@@ -39,16 +40,47 @@ export const memoryRefSchema = z.discriminatedUnion("kind", [
 export const taskTitleSchema = singleLine(taskTitleLimit);
 const caseTitleSchema = singleLine(caseTitleLimit);
 
+export const taskDetailsSchema = z.strictObject({
+  description: z
+    .string()
+    .max(taskDescriptionLimit)
+    .refine(
+      (value) =>
+        value.isWellFormed() && !/\p{Cc}/u.test(value.replace(/[\t\r\n]/g, "")),
+    )
+    .optional(),
+  date: z.iso
+    .date()
+    .refine((value) => !value.startsWith("0000-"))
+    .optional(),
+  time: z
+    .string()
+    .length(5)
+    .regex(/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/)
+    .optional(),
+});
+
+const editableTaskFields = {
+  title: taskTitleSchema,
+  ...taskDetailsSchema.shape,
+};
+
 export const taskSchema = z.strictObject({
   id: idSchema,
-  title: taskTitleSchema,
+  ...editableTaskFields,
   completed: z.boolean(),
 });
 
 export const todoChangeSchema = z.discriminatedUnion("operation", [
   z.strictObject({
     operation: z.literal("add"),
-    title: taskTitleSchema,
+    ...editableTaskFields,
+    revision: revisionSchema,
+  }),
+  z.strictObject({
+    operation: z.literal("edit"),
+    id: idSchema,
+    ...editableTaskFields,
     revision: revisionSchema,
   }),
   z.strictObject({

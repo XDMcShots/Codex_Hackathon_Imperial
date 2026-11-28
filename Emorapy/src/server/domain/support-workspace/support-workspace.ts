@@ -29,6 +29,7 @@ import {
   companionPetSchema,
   memoryChangeSchema,
   memoryRefSchema,
+  taskDetailsSchema,
   taskSchema,
   todoChangeSchema,
   type MemoryCatalog,
@@ -49,6 +50,8 @@ import {
 } from "./markdown-files";
 
 const maxTasks = 100;
+// This allows 100 maximum-length UTF-8 tasks with Base64-encoded details.
+const maxTodoFileBytes = 512 * 1024;
 const todoFile = "TODO.md";
 const todoWriteMarker = /^<!-- todo-write:[a-f0-9-]{36} -->\n/u;
 const maxCases = 40;
@@ -103,6 +106,18 @@ function validated<Schema extends z.ZodType>(
   return parsed.data;
 }
 
+function taskDetailsFromMarkdown(encoded: string | undefined) {
+  if (encoded === undefined) return {};
+  try {
+    const bytes = Buffer.from(encoded, "base64");
+    if (bytes.toString("base64") !== encoded) throw new Error();
+    const json = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return taskDetailsSchema.parse(JSON.parse(json));
+  } catch (cause) {
+    throw new ApplicationError("retryable_failure", { cause });
+  }
+}
+
 function tasksFromMarkdown(markdown: string | null): SupportTask[] {
   const tasks = markdown?.replace(todoWriteMarker, "");
   if (!tasks) return [];
@@ -111,11 +126,15 @@ function tasksFromMarkdown(markdown: string | null): SupportTask[] {
 
   const ids = new Set<string>();
   return lines.map((line) => {
-    const item = /^- \[([ x])\] (.+) <!-- ([a-f0-9-]+) -->$/.exec(line);
+    const item =
+      /^- \[([ x])\] (.+) <!-- ([a-f0-9-]+) -->(?: <!-- todo-v1:([A-Za-z0-9+/]+={0,2}) -->)?$/u.exec(
+        line,
+      );
     const task = taskSchema.safeParse({
       id: item?.[3],
       title: item?.[2],
       completed: item?.[1] === "x",
+      ...taskDetailsFromMarkdown(item?.[4]),
     });
     if (!task.success || ids.has(task.data.id))
       throw new ApplicationError("retryable_failure");
@@ -125,18 +144,25 @@ function tasksFromMarkdown(markdown: string | null): SupportTask[] {
 }
 
 async function readTodo(directory: string): Promise<TodoSnapshot> {
-  const markdown = await readPrivateMarkdown(path.join(directory, todoFile));
+  const markdown = await readPrivateMarkdown(
+    path.join(directory, todoFile),
+    maxTodoFileBytes,
+  );
   return { items: tasksFromMarkdown(markdown), revision: revision(markdown) };
 }
 
 async function writeTodo(directory: string, items: readonly SupportTask[]) {
   // Every write changes the revision, even when the list returns to prior contents.
-  const markdown = `<!-- todo-write:${randomUUID()} -->\n${items
-    .map(
-      (item) =>
-        `- [${item.completed ? "x" : " "}] ${item.title} <!-- ${item.id} -->\n`,
-    )
-    .join("")}`;
+  const tasks = items.map(({ completed, id, title, ...details }) => {
+    const encoded = Buffer.from(JSON.stringify(details), "utf8").toString(
+      "base64",
+    );
+    // Base64 keeps arbitrary user text inside a single Markdown comment.
+    const metadata =
+      Object.keys(details).length > 0 ? ` <!-- todo-v1:${encoded} -->` : "";
+    return `- [${completed ? "x" : " "}] ${title} <!-- ${id} -->${metadata}\n`;
+  });
+  const markdown = `<!-- todo-write:${randomUUID()} -->\n${tasks.join("")}`;
   await replacePrivateMarkdown(path.join(directory, todoFile), markdown);
   return { items, revision: revision(markdown) };
 }
@@ -471,15 +497,36 @@ export function getSupportWorkspace(principal: Pick<CurrentPrincipal, "id">) {
       return await access(async (directory) => {
         const current = await readTodo(directory);
         assertRevision(change.revision, current.revision);
-        if (change.operation === "add") {
-          return writeTodo(
-            directory,
-            appendTodo(current.items, {
-              id: randomUUID(),
-              title: change.title,
-              completed: false,
-            }),
+        if (change.operation === "add" || change.operation === "edit") {
+          const { title, description, date, time } = change;
+          const fields = {
+            title,
+            ...(description !== undefined && { description }),
+            ...(date !== undefined && { date }),
+            ...(time !== undefined && { time }),
+          };
+          if (change.operation === "add") {
+            return writeTodo(
+              directory,
+              appendTodo(current.items, {
+                ...fields,
+                id: randomUUID(),
+                completed: false,
+              }),
+            );
+          }
+          const index = current.items.findIndex(
+            (item) => item.id === change.id,
           );
+          const existing = current.items[index];
+          if (!existing) throw new ApplicationError("not_found");
+          const items = [...current.items];
+          items[index] = {
+            ...fields,
+            id: existing.id,
+            completed: existing.completed,
+          };
+          return writeTodo(directory, items);
         }
         const items = [...current.items];
         const index = items.findIndex((item) => item.id === change.id);

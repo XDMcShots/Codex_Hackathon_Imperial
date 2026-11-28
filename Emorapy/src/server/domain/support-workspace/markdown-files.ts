@@ -150,7 +150,10 @@ export async function getStorageRoot() {
   return root;
 }
 
-export async function readPrivateMarkdown(file: string) {
+export async function readPrivateMarkdown(
+  file: string,
+  byteLimit = maxFileBytes,
+) {
   const handle = await open(
     file,
     constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
@@ -165,7 +168,7 @@ export async function readPrivateMarkdown(file: string) {
     if (
       !info.isFile() ||
       info.nlink !== 1 ||
-      info.size > maxFileBytes ||
+      info.size > byteLimit ||
       !isPrivateOwnerFile(info)
     ) {
       throw new ApplicationError("retryable_failure");

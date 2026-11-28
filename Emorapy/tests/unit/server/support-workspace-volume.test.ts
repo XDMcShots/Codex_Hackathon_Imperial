@@ -14,6 +14,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { CurrentPrincipal } from "@/server/auth/current-principal-contract";
+import { taskDescriptionLimit } from "@/server/domain/support-workspace/contracts";
 import { getSupportWorkspace } from "@/server/domain/support-workspace/support-workspace";
 
 const readMountInfo = vi.hoisted(() => vi.fn<() => Promise<string>>());
@@ -112,6 +113,92 @@ it("opens a legacy To-do file and changes its revision when the old contents ret
   expect(restored.items).toEqual(legacy.items);
   expect(restored.revision).not.toBe(legacy.revision);
   expect(await workspace.readTodo()).toEqual(restored);
+});
+
+it("round-trips rich checklist records and fences stale changes", async () => {
+  vi.stubEnv("APP_ENV", "local");
+  const workspace = getSupportWorkspace(first);
+  const rich = {
+    title: `Read the plan <!-- ${randomUUID()} -->`,
+    description:
+      "Bring a notebook.\n- [x] This stays part of the description.\r\n<!-- todo-write:fictional --> 📚",
+    date: "2028-02-29",
+    time: "00:15",
+  };
+  const legacy = await workspace.changeTodo({
+    operation: "add",
+    title: "Unscheduled task",
+    revision: "missing",
+  });
+  const added = await workspace.changeTodo({
+    ...rich,
+    operation: "add",
+    revision: legacy.revision,
+  });
+  const item = added.items[1]!;
+  expect(item).toMatchObject(rich);
+  expect(await workspace.readTodo()).toEqual(added);
+  await expect(
+    workspace.changeTodo({
+      operation: "edit",
+      id: item.id,
+      title: "Stale edit",
+      revision: legacy.revision,
+    }),
+  ).rejects.toMatchObject({ code: "stale_version" });
+  const completed = await workspace.changeTodo({
+    operation: "complete",
+    id: item.id,
+    completed: true,
+    revision: added.revision,
+  });
+  const afterDelete = await workspace.changeTodo({
+    operation: "delete",
+    id: legacy.items[0]!.id,
+    revision: completed.revision,
+  });
+  expect(await workspace.readTodo()).toEqual(afterDelete);
+  expect(afterDelete.items).toEqual([{ ...item, completed: true }]);
+  const edited = await workspace.changeTodo({
+    operation: "edit",
+    id: item.id,
+    title: "Read the plan",
+    time: "23:59",
+    revision: afterDelete.revision,
+  });
+  expect(await workspace.readTodo()).toEqual(edited);
+  expect(edited.items).toEqual([
+    { id: item.id, title: "Read the plan", completed: true, time: "23:59" },
+  ]);
+});
+
+it("rejects invalid scheduling fields before writing Markdown", async () => {
+  vi.stubEnv("APP_ENV", "local");
+  const workspace = getSupportWorkspace(first);
+  const invalidFields = [
+    { date: "2027-02-29" },
+    { date: "0000-01-01" },
+    { date: "2028-2-29" },
+    { time: "24:00" },
+    { time: "12:60" },
+    { time: "08:00Z" },
+    { description: "Invalid\0text" },
+    { description: "a".repeat(taskDescriptionLimit + 1) },
+  ];
+  for (const fields of invalidFields) {
+    await expect(
+      workspace.changeTodo({
+        operation: "add",
+        title: "Invalid details",
+        revision: "missing",
+        ...fields,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_request" });
+  }
+  expect(await workspace.readTodo()).toEqual({
+    items: [],
+    revision: "missing",
+  });
 });
 
 describe.skipIf(!process.getuid?.())("non-root Railway storage", () => {

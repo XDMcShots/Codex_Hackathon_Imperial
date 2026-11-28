@@ -95,6 +95,11 @@ export async function verifyTodoChatConnection(
   const todoPath = "/api/support-workspace?view=todo";
   const ownerMarker = `Fictional owner task ${randomUUID()}`;
   const foreignMarker = `Fictional other account task ${randomUUID()}`;
+  const taskDetails = {
+    description: `Fictional private details ${randomUUID()}`,
+    date: "2032-02-29",
+    time: "23:58",
+  };
   let ownerTodo = await data<TodoSnapshot>(await request(todoPath, owner));
   const otherTodo = await data<TodoSnapshot>(
     await request(todoPath, other, {
@@ -109,6 +114,7 @@ export async function verifyTodoChatConnection(
         operation: "add",
         revision: ownerTodo.revision,
         title: `${ownerMarker} #${index}`,
+        ...(index === 0 ? taskDetails : {}),
       }),
     );
   }
@@ -122,7 +128,11 @@ export async function verifyTodoChatConnection(
     }),
   );
   assert.equal(ownerTodo.items.length, personalTodoResultLimit + 1);
-  assert.equal(ownerTodo.items[0]?.completed, true);
+  assert.deepEqual(ownerTodo.items[0], {
+    ...firstTask,
+    ...taskDetails,
+    completed: true,
+  });
 
   async function chat(thread: PrivateThreadReadModel, text: string) {
     const path = `/api/private/threads/${thread.id}`;
@@ -182,6 +192,9 @@ export async function verifyTodoChatConnection(
     );
     const serialized = JSON.stringify(input);
     assert(!serialized.includes(foreignMarker));
+    for (const detail of Object.values(taskDetails)) {
+      assert(!serialized.includes(detail));
+    }
     for (const { id } of [...ownerTodo.items, ...otherTodo.items]) {
       assert(!serialized.includes(id));
     }
