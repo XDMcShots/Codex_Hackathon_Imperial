@@ -1,0 +1,4 @@
+DROP INDEX "agreement_decisions_actor_version_unique";--> statement-breakpoint
+ALTER TABLE "agreement_decisions" ADD COLUMN "superseded_at" timestamp with time zone;--> statement-breakpoint
+CREATE UNIQUE INDEX "agreement_decisions_one_current_actor_version_unique" ON "agreement_decisions" USING btree ("fixture_namespace","agreement_id","agreement_version","participant_user_id") WHERE "agreement_decisions"."superseded_at" is null;--> statement-breakpoint
+ALTER TABLE "agreement_decisions" ADD CONSTRAINT "agreement_decisions_time_shape" CHECK ("agreement_decisions"."superseded_at" is null or "agreement_decisions"."superseded_at" >= "agreement_decisions"."created_at");

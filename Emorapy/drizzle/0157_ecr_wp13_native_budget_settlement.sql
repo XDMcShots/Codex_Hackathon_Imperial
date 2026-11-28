@@ -1,0 +1,1 @@
+ALTER TABLE "runtime_model_budget_attempt_bindings" ADD COLUMN "settlement_evidence" jsonb;

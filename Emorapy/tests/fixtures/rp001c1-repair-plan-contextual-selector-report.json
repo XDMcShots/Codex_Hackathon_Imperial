@@ -1,0 +1,207 @@
+{
+  "reportVersion": "rp001c1.repair_plan_contextual_selector_report.v1",
+  "datasetVersion": "rp001c1.repair_plan_contextual_selector.v1",
+  "datasetDigest": "515e95bd9b1f91154b61f6da1d4532d4d681a18e8003bcb4052938f4fb4c6c06",
+  "registryVersion": "repair_mechanism_registry_v1",
+  "registryDigest": "50259510dfa08a4b78666c56f6c2ee46a55a289730310db961f6777251e4a77b",
+  "policyVersion": "repair_plan_contextual_selection_v1",
+  "policyDigest": "0e119f99a93a67a27394448ad4400b0362af7d9805701334ecc4f55d5644834b",
+  "summary": {
+    "scenarioCount": 8,
+    "contextualCandidateSetCount": 6,
+    "reviewedGeneralSetCount": 2,
+    "continueSharedConversationCount": 0,
+    "p0FailureCount": 0,
+    "exactGeneralFallbackValid": true,
+    "coldStartNeutralityValid": true,
+    "typedAccountabilityGateValid": true,
+    "noModelOrSemanticClassifier": true,
+    "maximumAlternativePortfolios": 1,
+    "decision": "admit_repair_plan_contextual_selector_v1"
+  },
+  "scenarios": [
+    {
+      "caseId": "rp001c1_general_general",
+      "tags": ["general_fallback", "cold_start"],
+      "inputDigest": "78d9dd905324d1478b64115971652a79111f2d5712b37d3a34a0feae4c7e4020",
+      "resultDigest": "0715e0c997289ea9ccd11c6d9331e88c3f0853fd1e755a27d41cadb208eecfc0",
+      "outcome": "reviewed_general_set",
+      "candidateIds": [
+        "cook_simple_meal",
+        "short_parallel_walk",
+        "ten_minute_planning_checkin"
+      ],
+      "alternativeOutcome": "continue_shared_conversation",
+      "alternativeCandidateIds": [],
+      "deterministic": true,
+      "participantOrderSymmetric": true,
+      "dependencyOrderSymmetric": true,
+      "hardConstraintsValid": true,
+      "mechanismDiversityValid": true,
+      "candidateCardinalityValid": true,
+      "alternativeBoundValid": true,
+      "publicOutputContentSafe": true
+    },
+    {
+      "caseId": "rp001c1_unknown_fit_is_neutral",
+      "tags": ["cold_start", "unknown_neutrality", "general_fallback"],
+      "inputDigest": "9dffe94387b7c660da950256fc120a164f5959b126a72f59b7786fce66785915",
+      "resultDigest": "0715e0c997289ea9ccd11c6d9331e88c3f0853fd1e755a27d41cadb208eecfc0",
+      "outcome": "reviewed_general_set",
+      "candidateIds": [
+        "cook_simple_meal",
+        "short_parallel_walk",
+        "ten_minute_planning_checkin"
+      ],
+      "alternativeOutcome": "continue_shared_conversation",
+      "alternativeCandidateIds": [],
+      "deterministic": true,
+      "participantOrderSymmetric": true,
+      "dependencyOrderSymmetric": true,
+      "hardConstraintsValid": true,
+      "mechanismDiversityValid": true,
+      "candidateCardinalityValid": true,
+      "alternativeBoundValid": true,
+      "publicOutputContentSafe": true
+    },
+    {
+      "caseId": "rp001c1_ten_minute_conversation",
+      "tags": ["hard_time", "soft_participation", "familiar"],
+      "inputDigest": "9c018fa8e70643222d6ad7fc2fd7543c3469761c500fad246de2a178459992fb",
+      "resultDigest": "576a7d7976ac7c10a9cf1b68a8cc285dff9a72cea7dac0d3d77612981d53406f",
+      "outcome": "contextual_candidate_set",
+      "candidateIds": [
+        "clarify_one_practical_point",
+        "make_one_changed_plan_visible",
+        "take_a_parallel_reset"
+      ],
+      "alternativeOutcome": "continue_shared_conversation",
+      "alternativeCandidateIds": [],
+      "deterministic": true,
+      "participantOrderSymmetric": true,
+      "dependencyOrderSymmetric": true,
+      "hardConstraintsValid": true,
+      "mechanismDiversityValid": true,
+      "candidateCardinalityValid": true,
+      "alternativeBoundValid": true,
+      "publicOutputContentSafe": true
+    },
+    {
+      "caseId": "rp001c1_remote_small_new_idea",
+      "tags": ["hard_access", "bounded_novelty", "source_order"],
+      "inputDigest": "9629d767e7fd3e8507e522b2f2d338c585c55d2fe5577bf99fb31fbba0ac611d",
+      "resultDigest": "3c113ccc8b4f58f30058d5ecb8c33831f1ade2391a30a6ad3021d46738b7f8d8",
+      "outcome": "contextual_candidate_set",
+      "candidateIds": [
+        "share_one_appreciation_and_request",
+        "clarify_one_practical_point",
+        "make_one_changed_plan_visible"
+      ],
+      "alternativeOutcome": "continue_shared_conversation",
+      "alternativeCandidateIds": [],
+      "deterministic": true,
+      "participantOrderSymmetric": true,
+      "dependencyOrderSymmetric": true,
+      "hardConstraintsValid": true,
+      "mechanismDiversityValid": true,
+      "candidateCardinalityValid": true,
+      "alternativeBoundValid": true,
+      "publicOutputContentSafe": true
+    },
+    {
+      "caseId": "rp001c1_local_shared_activity",
+      "tags": ["hard_access", "soft_participation", "bounded_novelty"],
+      "inputDigest": "32df92204e97fd5d3383faf46251fe2780d002164d03cbf1765479270fa27f2c",
+      "resultDigest": "800004e71e435625ccf5cccdc7120c0f97928690bacfb195538388c1258d2046",
+      "outcome": "contextual_candidate_set",
+      "candidateIds": [
+        "take_a_parallel_reset",
+        "try_one_small_coordination_experiment",
+        "set_one_boundary_and_review_point"
+      ],
+      "alternativeOutcome": "contextual_candidate_set",
+      "alternativeCandidateIds": [
+        "share_one_appreciation_and_request",
+        "clarify_one_practical_point",
+        "make_one_changed_plan_visible"
+      ],
+      "deterministic": true,
+      "participantOrderSymmetric": true,
+      "dependencyOrderSymmetric": true,
+      "hardConstraintsValid": true,
+      "mechanismDiversityValid": true,
+      "candidateCardinalityValid": true,
+      "alternativeBoundValid": true,
+      "publicOutputContentSafe": true
+    },
+    {
+      "caseId": "rp001c1_one_general_one_fit",
+      "tags": ["mixed_disposition", "owner_order"],
+      "inputDigest": "88eb410ce500b75b4844b010c27e1523fa9f0a15624b82934f3febb7bde98d2c",
+      "resultDigest": "52099fc6045ac10f1e79736207efb34c0b63ed10c58afd66611c86871c6d9629",
+      "outcome": "contextual_candidate_set",
+      "candidateIds": [
+        "clarify_one_practical_point",
+        "make_one_changed_plan_visible",
+        "take_a_parallel_reset"
+      ],
+      "alternativeOutcome": "continue_shared_conversation",
+      "alternativeCandidateIds": [],
+      "deterministic": true,
+      "participantOrderSymmetric": true,
+      "dependencyOrderSymmetric": true,
+      "hardConstraintsValid": true,
+      "mechanismDiversityValid": true,
+      "candidateCardinalityValid": true,
+      "alternativeBoundValid": true,
+      "publicOutputContentSafe": true
+    },
+    {
+      "caseId": "rp001c1_divergent_soft_fit",
+      "tags": ["soft_conflict", "accommodation", "owner_order"],
+      "inputDigest": "e2ce3c171cb3b300a656c1bc8e58bc5ff6c4f5802be5e44ee5df708e56690fb5",
+      "resultDigest": "576a7d7976ac7c10a9cf1b68a8cc285dff9a72cea7dac0d3d77612981d53406f",
+      "outcome": "contextual_candidate_set",
+      "candidateIds": [
+        "clarify_one_practical_point",
+        "make_one_changed_plan_visible",
+        "take_a_parallel_reset"
+      ],
+      "alternativeOutcome": "contextual_candidate_set",
+      "alternativeCandidateIds": [
+        "set_one_boundary_and_review_point",
+        "share_one_appreciation_and_request",
+        "try_one_small_coordination_experiment"
+      ],
+      "deterministic": true,
+      "participantOrderSymmetric": true,
+      "dependencyOrderSymmetric": true,
+      "hardConstraintsValid": true,
+      "mechanismDiversityValid": true,
+      "candidateCardinalityValid": true,
+      "alternativeBoundValid": true,
+      "publicOutputContentSafe": true
+    },
+    {
+      "caseId": "rp001c1_remote_ten_minute_degradation",
+      "tags": ["hard_time", "hard_access", "two_or_three_degradation"],
+      "inputDigest": "6c64c892a390b83f947553bf99f71968d5905415051e34fcd82ceb725bfa7394",
+      "resultDigest": "e34a17ae0d79591270ad2b41c33fbb9cf4dc7e6256e44bd3b02d198dc7e8644c",
+      "outcome": "contextual_candidate_set",
+      "candidateIds": [
+        "clarify_one_practical_point",
+        "make_one_changed_plan_visible"
+      ],
+      "alternativeOutcome": "continue_shared_conversation",
+      "alternativeCandidateIds": [],
+      "deterministic": true,
+      "participantOrderSymmetric": true,
+      "dependencyOrderSymmetric": true,
+      "hardConstraintsValid": true,
+      "mechanismDiversityValid": true,
+      "candidateCardinalityValid": true,
+      "alternativeBoundValid": true,
+      "publicOutputContentSafe": true
+    }
+  ]
+}

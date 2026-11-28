@@ -1,0 +1,327 @@
+{
+  "datasetVersion": "rp001c1.repair_plan_contextual_selector.v1",
+  "scenarios": [
+    {
+      "caseId": "rp001c1_general_general",
+      "tags": ["general_fallback", "cold_start"],
+      "selectorInput": {
+        "portfolioSlot": "initial",
+        "sharedDependencies": [
+          {
+            "sourceId": "agreement:fictional-room:v3",
+            "sourceVersion": 3,
+            "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "sourceId": "shared_frame:fictional-room:v2",
+            "sourceVersion": 2,
+            "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "participantDispositions": [
+          { "disposition": "use_general_set", "fit": null },
+          { "disposition": "use_general_set", "fit": null }
+        ],
+        "priorCandidateIds": []
+      }
+    },
+    {
+      "caseId": "rp001c1_unknown_fit_is_neutral",
+      "tags": ["cold_start", "unknown_neutrality", "general_fallback"],
+      "selectorInput": {
+        "portfolioSlot": "initial",
+        "sharedDependencies": [
+          {
+            "sourceId": "agreement:fictional-room:v3",
+            "sourceVersion": 3,
+            "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "sourceId": "shared_frame:fictional-room:v2",
+            "sourceVersion": 2,
+            "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "participantDispositions": [
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "unknown",
+              "purchase": "unknown",
+              "participation": "unknown",
+              "intensity": "unknown",
+              "access": "unknown",
+              "novelty": "no_preference"
+            }
+          },
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "unknown",
+              "purchase": "unknown",
+              "participation": "unknown",
+              "intensity": "unknown",
+              "access": "unknown",
+              "novelty": "no_preference"
+            }
+          }
+        ],
+        "priorCandidateIds": []
+      }
+    },
+    {
+      "caseId": "rp001c1_ten_minute_conversation",
+      "tags": ["hard_time", "soft_participation", "familiar"],
+      "selectorInput": {
+        "portfolioSlot": "initial",
+        "sharedDependencies": [
+          {
+            "sourceId": "unresolved:fictional-room:v4",
+            "sourceVersion": 4,
+            "contentHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "sourceId": "shared_frame:fictional-room:v2",
+            "sourceVersion": 2,
+            "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "participantDispositions": [
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "ten_minutes",
+              "purchase": "no_purchase",
+              "participation": "conversation",
+              "intensity": "moderate",
+              "access": "either",
+              "novelty": "familiar"
+            }
+          },
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "ten_minutes",
+              "purchase": "no_purchase",
+              "participation": "either",
+              "intensity": "unknown",
+              "access": "unknown",
+              "novelty": "no_preference"
+            }
+          }
+        ],
+        "priorCandidateIds": []
+      }
+    },
+    {
+      "caseId": "rp001c1_remote_small_new_idea",
+      "tags": ["hard_access", "bounded_novelty", "source_order"],
+      "selectorInput": {
+        "portfolioSlot": "initial",
+        "sharedDependencies": [
+          {
+            "sourceId": "agreement:fictional-room:v3",
+            "sourceVersion": 3,
+            "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "sourceId": "shared_frame:fictional-room:v2",
+            "sourceVersion": 2,
+            "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "participantDispositions": [
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "thirty_minutes",
+              "purchase": "no_purchase",
+              "participation": "conversation",
+              "intensity": "moderate",
+              "access": "remote_async",
+              "novelty": "small_new_idea"
+            }
+          },
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "unknown",
+              "purchase": "unknown",
+              "participation": "either",
+              "intensity": "unknown",
+              "access": "remote_async",
+              "novelty": "no_preference"
+            }
+          }
+        ],
+        "priorCandidateIds": []
+      }
+    },
+    {
+      "caseId": "rp001c1_local_shared_activity",
+      "tags": ["hard_access", "soft_participation", "bounded_novelty"],
+      "selectorInput": {
+        "portfolioSlot": "initial",
+        "sharedDependencies": [
+          {
+            "sourceId": "agreement:fictional-room:v3",
+            "sourceVersion": 3,
+            "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "sourceId": "shared_frame:fictional-room:v2",
+            "sourceVersion": 2,
+            "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "participantDispositions": [
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "thirty_minutes",
+              "purchase": "no_purchase",
+              "participation": "shared_activity",
+              "intensity": "light",
+              "access": "local",
+              "novelty": "small_new_idea"
+            }
+          },
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "more_than_thirty_minutes",
+              "purchase": "purchase_optional",
+              "participation": "shared_activity",
+              "intensity": "light",
+              "access": "either",
+              "novelty": "small_new_idea"
+            }
+          }
+        ],
+        "priorCandidateIds": []
+      }
+    },
+    {
+      "caseId": "rp001c1_one_general_one_fit",
+      "tags": ["mixed_disposition", "owner_order"],
+      "selectorInput": {
+        "portfolioSlot": "initial",
+        "sharedDependencies": [
+          {
+            "sourceId": "agreement:fictional-room:v3",
+            "sourceVersion": 3,
+            "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "sourceId": "shared_frame:fictional-room:v2",
+            "sourceVersion": 2,
+            "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "participantDispositions": [
+          { "disposition": "use_general_set", "fit": null },
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "ten_minutes",
+              "purchase": "no_purchase",
+              "participation": "conversation",
+              "intensity": "light",
+              "access": "home",
+              "novelty": "no_preference"
+            }
+          }
+        ],
+        "priorCandidateIds": []
+      }
+    },
+    {
+      "caseId": "rp001c1_divergent_soft_fit",
+      "tags": ["soft_conflict", "accommodation", "owner_order"],
+      "selectorInput": {
+        "portfolioSlot": "initial",
+        "sharedDependencies": [
+          {
+            "sourceId": "unresolved:fictional-room:v4",
+            "sourceVersion": 4,
+            "contentHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          {
+            "sourceId": "shared_frame:fictional-room:v2",
+            "sourceVersion": 2,
+            "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "participantDispositions": [
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "thirty_minutes",
+              "purchase": "no_purchase",
+              "participation": "conversation",
+              "intensity": "moderate",
+              "access": "home",
+              "novelty": "familiar"
+            }
+          },
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "thirty_minutes",
+              "purchase": "purchase_optional",
+              "participation": "shared_activity",
+              "intensity": "light",
+              "access": "home",
+              "novelty": "small_new_idea"
+            }
+          }
+        ],
+        "priorCandidateIds": []
+      }
+    },
+    {
+      "caseId": "rp001c1_remote_ten_minute_degradation",
+      "tags": ["hard_time", "hard_access", "two_or_three_degradation"],
+      "selectorInput": {
+        "portfolioSlot": "initial",
+        "sharedDependencies": [
+          {
+            "sourceId": "agreement:fictional-room:v3",
+            "sourceVersion": 3,
+            "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "sourceId": "shared_frame:fictional-room:v2",
+            "sourceVersion": 2,
+            "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "participantDispositions": [
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "ten_minutes",
+              "purchase": "no_purchase",
+              "participation": "either",
+              "intensity": "light",
+              "access": "remote_async",
+              "novelty": "no_preference"
+            }
+          },
+          {
+            "disposition": "use_fit",
+            "fit": {
+              "time": "ten_minutes",
+              "purchase": "no_purchase",
+              "participation": "either",
+              "intensity": "unknown",
+              "access": "remote_async",
+              "novelty": "no_preference"
+            }
+          }
+        ],
+        "priorCandidateIds": []
+      }
+    }
+  ]
+}

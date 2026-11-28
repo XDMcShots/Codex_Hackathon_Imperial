@@ -1,0 +1,1 @@
+-- Reserved migration boundary for the durable-operation schema split.

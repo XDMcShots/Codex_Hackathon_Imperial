@@ -1,0 +1,479 @@
+.page {
+  width: min(100% - 2rem, 77rem);
+  min-height: 100svh;
+  margin-inline: auto;
+}
+
+/* The neutral prompt contains no prior account data and must remain usable
+   while the document-level freshness gate conceals the previous page. */
+.revalidation {
+  visibility: visible;
+}
+.intro {
+  padding-block: 2.5rem 1.5rem;
+}
+.intro h1,
+.list h2 {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 500;
+  margin: 0;
+}
+.intro h1 {
+  font-size: var(--heading-overview);
+}
+.workspace {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 1.5rem;
+}
+.list {
+  min-width: 0;
+  padding: 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+  background: var(--surface-strong);
+}
+.headingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.list h2 {
+  font-size: 1.65rem;
+}
+.newChat,
+.loadMore {
+  display: inline-flex;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  margin-block: 1rem 0.65rem;
+}
+.filters button {
+  min-height: 2.75rem;
+  padding: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.filters button[aria-pressed="true"] {
+  border-color: var(--rule);
+  background: var(--sage);
+  color: var(--ink);
+}
+.fullList {
+  padding-block: 0 2rem;
+}
+.rows {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.row {
+  position: relative;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+.item {
+  display: grid;
+  width: 100%;
+  gap: 0.25rem;
+  padding: 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.item:hover,
+.item[aria-current="page"] {
+  background: var(--sage);
+  border-color: var(--rule);
+}
+.item strong {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.item span {
+  font-size: 0.85rem;
+}
+.item small {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.item:disabled {
+  color: var(--ink);
+  opacity: 1;
+}
+.listUtilities {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.listUtilities a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.empty {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.emptyAction {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--focus);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.privatePanel {
+  width: 100%;
+  min-width: 0;
+  padding-block: 1rem 2rem;
+}
+.privatePanel h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  max-width: 22ch;
+}
+.privatePanel > div:first-child {
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 800px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .privatePanel {
+    padding-block: 1rem;
+  }
+}
+
+.localHistory {
+  min-width: 0;
+}
+.historyToggle {
+  display: none;
+}
+@media (max-width: 800px) {
+  .historyToggle {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.4rem;
+    background: var(--surface-strong);
+    color: var(--ink);
+    font: inherit;
+    margin-bottom: 0.75rem;
+  }
+  .localHistory[data-collapsible="true"][data-expanded="false"] > nav {
+    display: none;
+  }
+}
+
+/* The approved chat workspace keeps one compact discovery rail. */
+.localHistory[data-compact="true"] .list {
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  padding: 1rem 0.75rem;
+}
+.localHistory[data-compact="true"] .list h2 {
+  font:
+    650 0.9rem var(--font-source-sans),
+    sans-serif;
+}
+.localHistory[data-compact="true"] .headingRow {
+  gap: 0.5rem;
+}
+.localHistory[data-compact="true"] .rows {
+  margin-block: 0.75rem;
+}
+.localHistory[data-compact="true"] .row {
+  position: relative;
+  border: 0;
+}
+.localHistory[data-compact="true"] .item {
+  padding-right: 2.2rem;
+  gap: 0.2rem;
+}
+.localHistory[data-compact="true"] .item strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.localHistory[data-compact="true"] .item span,
+.localHistory[data-compact="true"] .item small {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+.compactFilter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+.compactFilter select {
+  min-height: 2.75rem;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.rowActions {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.15rem;
+  z-index: 2;
+}
+.rowActions summary {
+  font-size: 0;
+  min-width: 2rem;
+  min-height: 2rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.rowActions summary::after {
+  content: "…";
+  font-size: 1.1rem;
+}
+.rowActions[open] {
+  background: var(--surface-strong);
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  padding: 0.2rem;
+}
+.drawer {
+  position: fixed;
+  inset: 6rem 1rem auto auto;
+  z-index: 110;
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 7rem);
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+  background: var(--surface-strong);
+  color: var(--ink);
+  box-shadow: 0 1rem 3rem rgb(30 45 35 / 15%);
+}
+.drawer::backdrop {
+  background: rgb(30 45 35 / 30%);
+}
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.drawerHeader h2 {
+  margin: 0;
+  font:
+    500 1.45rem var(--font-newsreader),
+    Georgia,
+    serif;
+}
+.drawerHeader button {
+  min-height: 2.75rem;
+  border: 1px solid var(--rule);
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.drawer p {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 801px) {
+  .workspace:has(.localHistory[data-compact="true"]) {
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 1rem;
+  }
+}
+@media (max-width: 52rem) {
+  .drawer {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 82dvh;
+    border-radius: 1rem 1rem 0 0;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 52rem) {
+  .roomWorkspace {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+    padding-block: 0.25rem 0;
+    gap: 0;
+  }
+  .roomWorkspace .localHistory {
+    flex: 0 0 auto;
+  }
+  .roomWorkspace .localHistory[data-expanded="true"] > nav {
+    position: fixed;
+    z-index: 95;
+    inset: 9rem 0.75rem auto;
+    max-height: calc(100dvh - 10rem);
+    overflow: auto;
+    border: 1px solid var(--rule);
+    background: var(--surface-strong);
+  }
+}
+
+@media (min-width: 52.001rem) {
+  .drawer[data-docked="true"] {
+    position: sticky;
+    inset: auto;
+    top: 1rem;
+    width: 100%;
+    align-self: start;
+    box-shadow: none;
+  }
+}
+
+.drawer[data-docked="true"][open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+/* Chat-route opt-in; discovery and Home remain ordinary document layouts. */
+.workspace.conversationWorkspace,
+.conversationWorkspace {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+  padding-block: 1rem 0;
+}
+.conversationWorkspace > .localHistory {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.conversationWorkspace .localHistory[data-compact="true"] .list {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.conversationWorkspace .headingRow,
+.conversationWorkspace .compactFilter,
+.conversationWorkspace .listUtilities {
+  flex: 0 0 auto;
+}
+.conversationWorkspace .rows {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+.conversationWorkspace .listUtilities {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+.conversationWorkspace > section {
+  min-height: 0;
+}
+@media (max-width: 52rem) {
+  .workspace.conversationWorkspace {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-block: 0.25rem 0;
+  }
+  .conversationWorkspace > .localHistory {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 95;
+  }
+  .conversationWorkspace
+    .localHistory[data-collapsible="true"][data-expanded="false"]
+    > nav {
+    display: none;
+  }
+  .conversationWorkspace > section {
+    flex: 1;
+  }
+  .conversationWorkspace .localHistory[data-expanded="true"] > nav {
+    position: absolute;
+    z-index: 95;
+    inset: calc(100% + 0.25rem) 0 auto;
+    max-height: min(50dvh, 30rem);
+    border: 1px solid var(--rule);
+    background: var(--surface-strong);
+  }
+  .conversationWorkspace .historyToggle {
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* UX-009L: the full list is one row per conversation on wide screens. */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.toolbar .filters {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.localHistory[data-compact="false"] .item {
+  padding-right: 3rem;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+}
+.rowActionHint {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+@media (max-width: 720px) {
+  .localHistory[data-compact="false"] .item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,20 @@
+// Uses PostHog's native GeoIP database. Keep the general GeoIP disabled on
+// these events and keep project IP data capture set to discard.
+// No print statements: IP and full lookup results must not enter debug logs.
+if (event.event != '$pageview' or
+    event.properties?.collection_version != 'page_traffic_v1' or
+    event.properties?.emorapy_country_geoip != 'v1' or
+    event.properties?.$geoip_disable != true or
+    event.properties?.$process_person_profile != false or
+    empty(event.properties?.$ip)) {
+    return event
+}
+let location := geoipLookup(event.properties.$ip)
+let returnEvent := event
+if (location?.country?.isoCode) {
+    returnEvent.properties.$geoip_country_code := location.country.isoCode
+    if (location.country.names?.en) {
+        returnEvent.properties.$geoip_country_name := location.country.names.en
+    }
+}
+return returnEvent

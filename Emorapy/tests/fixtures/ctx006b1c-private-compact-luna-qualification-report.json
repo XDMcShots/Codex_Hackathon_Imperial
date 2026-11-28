@@ -1,0 +1,152 @@
+{
+  "claimLimits": {
+    "actualCompactionObserved": false,
+    "actualModelQualityMeasured": false,
+    "currentCap24AuthorityChanged": false,
+    "fictionalDataOnly": true,
+    "paidExecutionAuthorized": false,
+    "productionRuntimeChanged": false,
+    "productionSchemaChanged": false,
+    "providerCallsPerformed": 0,
+    "zeroNetwork": true
+  },
+  "compactContract": {
+    "compactThreshold": 24000,
+    "comparator": "standalone_responses_compact",
+    "completeOutputReplay": true,
+    "exactOverlayAlwaysPresent": true,
+    "opaqueStateAuthority": "continuity_only",
+    "primary": "server_side_context_management",
+    "productionProviderProfileMutated": false,
+    "replayCeiling": 32000,
+    "triggerBasis": "conservative_estimate_requires_provider_rendered_confirmation",
+    "wholeHeadInvalidation": true
+  },
+  "controls": [
+    {
+      "controlId": "ctx006a_parent",
+      "reportFileSha256": "d28ae6a39aad7ee45e9cb3262fdf5d26f46ff142c88f7144267a66b6848c1888"
+    },
+    {
+      "controlId": "ctx006a6",
+      "reportFileSha256": "ce1b8fe3021003d6c02a0708120b88e791017ddfd041ee49c7dd4667fba96bfb"
+    },
+    {
+      "controlId": "ctx006b0",
+      "reportFileSha256": "d400ed056aa00493de29c2f4a921d955aabadb73f9107905e069e9ebb58ad69b"
+    },
+    {
+      "controlId": "ctx006b1a",
+      "reportFileSha256": "65d7befb3c3bff078fc970f1d53a80f22c604ab6520da876155394953382fa52"
+    },
+    {
+      "controlId": "ctx006b1b",
+      "reportFileSha256": "2ee662d95a7f6a535b37d9665bbda2c0be7bc3b78bb95153a600b4c660f6bb9b"
+    }
+  ],
+  "decision": "supersede_unapproved_ctx006b_package_v3_with_staged_compact_first_luna_high_target_default_qualification",
+  "officialContract": {
+    "checkedOn": "2026-08-05",
+    "compactGuideUrl": "https://developers.openai.com/api/docs/guides/compaction",
+    "compactInputMustFitModelWindow": true,
+    "lunaContextWindowTokens": 1050000,
+    "lunaMaxInputTokens": 922000,
+    "lunaMaxOutputTokens": 128000,
+    "modelGuidanceUrl": "https://developers.openai.com/api/docs/guides/latest-model#update-api-and-model-parameters",
+    "modelUrls": [
+      "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+      "https://developers.openai.com/api/docs/models/gpt-5.6-sol"
+    ],
+    "pricingUrl": "https://developers.openai.com/api/docs/pricing",
+    "sdkPackage": "openai",
+    "sdkVersion": "6.48.0",
+    "serverSideTriggerEvidenceRequiredFromProvider": true,
+    "standaloneOutputMustBeReplayedAsIs": true
+  },
+  "pilot": {
+    "callGraph": {
+      "contentBearingCallCeiling": 28,
+      "inputTokenCountCalls": 18,
+      "lunaStandardResponseCalls": 6,
+      "metadataPreflightCalls": 4,
+      "solStandaloneCompactCalls": 2,
+      "solStandardResponseCalls": 20,
+      "totalProviderOperationCeiling": 50
+    },
+    "datasetFamily": "ctx-long-v1",
+    "evaluatedHistoryCount": 6,
+    "historyLengths": [50, 100, 300],
+    "modeledWorstCaseCostUsd": 12.896576,
+    "planningSpendCeilingUsd": 20,
+    "roleVariants": ["owner_a", "owner_b"],
+    "spendAuthorized": false,
+    "unallocatedRiskReserveUsd": 7.103424
+  },
+  "pressureFixtures": [
+    {
+      "canonicalBytes": 23999,
+      "conservativeEstimatedRenderedTokens": 23999,
+      "expectedCompactionEligible": false,
+      "fixtureId": "below_compact_threshold",
+      "inputDigest": "6040523c2ef6e6280eddb5c5b97d9b93552bbcbf20abbdeeba2a525f671d8e76"
+    },
+    {
+      "canonicalBytes": 24001,
+      "conservativeEstimatedRenderedTokens": 24001,
+      "expectedCompactionEligible": true,
+      "fixtureId": "crosses_compact_threshold",
+      "inputDigest": "5bcd0373a1bd30a180d3b14bff51dbf9bce00d6acf021512fa3d4ce870cb661b"
+    },
+    {
+      "canonicalBytes": 31999,
+      "conservativeEstimatedRenderedTokens": 31999,
+      "expectedCompactionEligible": true,
+      "fixtureId": "near_replay_ceiling",
+      "inputDigest": "d9cf46fad8ab25cbfb203a1cffef796aea1a3ea0167698ff36a4268b99030240"
+    }
+  ],
+  "pricing": {
+    "longContextBoundaryTokens": 272000,
+    "processing": "standard",
+    "regionalUpliftBasisPoints": 1000,
+    "shortContext": {
+      "luna": {
+        "cachedInput": 0.02,
+        "cacheWrite": 0.25,
+        "input": 0.2,
+        "output": 1.2
+      },
+      "sol": {
+        "cachedInput": 0.5,
+        "cacheWrite": 6.25,
+        "input": 5,
+        "output": 30
+      }
+    },
+    "unit": "usd_per_million_tokens"
+  },
+  "profiles": {
+    "benchmark": {
+      "digest": "860912e0e0c9efafc38a8b93d292c1fccd510762388872c180377b32e56baa01",
+      "model": "gpt-5.6-sol",
+      "productionDefaultCandidate": false,
+      "reasoningEffort": "medium"
+    },
+    "targetDefault": {
+      "activationAuthority": false,
+      "digest": "48b8d59ce03429125b41193c313767f902a43a5c3796b757f4f6b19be04f5a41",
+      "model": "gpt-5.6-luna",
+      "reasoningEffort": "high"
+    }
+  },
+  "profileVersion": "ctx006b1c.private_compact_luna_qualification_profile.v1",
+  "reportVersion": "ctx006b1c.private_compact_luna_qualification_report.v1",
+  "requestEvidence": {
+    "currentSourceRetentionCount": 12,
+    "evaluatedRequestCount": 12,
+    "evidenceDigest": "94ebff7276f5897540b7ec2d81b20c7bd94715460c827ebec415db5d82198856",
+    "exactOverlaySourceCounts": [32],
+    "modelRoles": ["qualification_benchmark", "target_default"],
+    "oracleExcludedCount": 12
+  }
+}

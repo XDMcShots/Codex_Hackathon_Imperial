@@ -1,0 +1,396 @@
+.header {
+  display: grid;
+  min-height: 5.5rem;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  grid-template-columns: auto 1fr auto;
+}
+
+.wordmark {
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.8rem, 2vw, 1.7rem);
+}
+
+.navigation a {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navigation a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.35rem;
+  left: 0;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.5);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.navigation a:hover,
+.navigation a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.navigation a:hover::after,
+.navigation a[aria-current="page"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.accountArea {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.accountMenu {
+  position: relative;
+  font-size: 0.8rem;
+}
+.accountMenu summary {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+}
+.accountMenu:not([open]) .accountMenuLinks {
+  display: none;
+}
+.accountMenuLinks {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 5;
+  display: grid;
+  min-width: min(13rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--surface-strong);
+  box-shadow: 0 0.5rem 1.5rem #233b2c14;
+}
+.accountMenuLinks a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.4rem 0.65rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.accountMenuLinks a:hover {
+  background: var(--sage);
+}
+
+/* UX-010A: New private chat and one account button with its menu. */
+.newChat {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: var(--private);
+  color: var(--surface-strong);
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease;
+}
+
+.newChat:hover {
+  background: var(--private-strong);
+}
+
+.newChat:focus-visible,
+.accountButton summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 0.2rem;
+}
+
+.newChatIcon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.accountButton summary {
+  gap: 0.5rem;
+  padding: 0.2rem 0.55rem 0.2rem 0.2rem;
+  border-color: transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accountButton summary::-webkit-details-marker {
+  display: none;
+}
+
+.accountButton summary:hover,
+.accountButton[open] summary {
+  border-color: color-mix(in srgb, #9dae9f 58%, var(--rule));
+  background: color-mix(in srgb, var(--sage) 52%, transparent);
+}
+
+.accountName {
+  max-width: 10rem;
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountChevron {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.accountAvatar {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #9dae9f;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--clay) 62%, transparent);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.audience {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #bacabd;
+  border-radius: 999px;
+  background: var(--sage);
+  color: #334c42;
+  font-size: 0.78rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.audienceRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+.focusHeader {
+  min-height: 4.75rem;
+}
+
+.backLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-self: start;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.focusUtilities {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-self: end;
+  gap: 0.65rem;
+}
+
+.accountMenuLinks nav,
+.menuGroup {
+  display: grid;
+}
+
+.menuGroup {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--rule);
+}
+
+.menuIdentity {
+  padding: 0.4rem 0.65rem 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.accountMenuLinks a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.narrowMenu {
+  display: none;
+}
+
+.menuAction {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--rule);
+}
+
+.menuAction button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+
+.menuAction button:hover:not(:disabled) {
+  background: var(--sage);
+}
+
+@media (max-width: 1040px) {
+  .header {
+    padding-block: 1rem;
+    gap: 0.75rem 1rem;
+    grid-template-columns: auto 1fr;
+  }
+
+  .focusHeader {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .audienceRow {
+    justify-content: flex-start;
+  }
+
+  .navigation {
+    order: 3;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .accountArea {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 620px) {
+  .accountArea {
+    position: relative;
+  }
+  .accountMenu {
+    position: static;
+  }
+  .accountMenuLinks {
+    min-width: min(13rem, 100%);
+    max-width: 100%;
+  }
+
+  .header {
+    min-height: auto;
+  }
+
+  .focusHeader {
+    position: relative;
+    grid-template-columns: auto 1fr;
+  }
+
+  .compactHeader {
+    position: relative;
+    padding-block: 0.5rem;
+  }
+
+  .compactHeader .navigation,
+  .compactHeader .accountArea {
+    display: none;
+  }
+
+  .compactHeader .narrowMenu {
+    display: block;
+    justify-self: end;
+  }
+
+  .focusHeader .backLink {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+
+  .focusUtilities .audience {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .accountName,
+  .newChatLabel {
+    display: none;
+  }
+
+  .newChat {
+    width: 2.75rem;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .accountButton .accountMenuLinks {
+    min-width: min(15rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+  }
+
+  .navigation {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.15rem 0.65rem;
+  }
+
+  .navigation a {
+    min-height: 2.75rem;
+    padding-inline: 0.15rem;
+    font-size: clamp(0.7rem, 3.1vw, 0.8rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .accountAvatar {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation a::after {
+    transition: none;
+  }
+}

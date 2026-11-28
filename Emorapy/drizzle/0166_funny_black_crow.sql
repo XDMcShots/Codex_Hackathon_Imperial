@@ -1,0 +1,1 @@
+ALTER TABLE "relationship_rooms" ADD COLUMN "shared_runtime_admission_paused" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,608 @@
+.page,
+.errorPage {
+  position: relative;
+  width: min(100% - 3rem, 77rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  color: var(--ink);
+}
+
+.page {
+  isolation: isolate;
+}
+
+.hero {
+  max-width: 62rem;
+  padding-block: clamp(3.4rem, 7vw, 6.2rem) clamp(2.4rem, 5vw, 3.6rem);
+  animation: plans-rise 400ms ease-out both;
+}
+
+.eyebrow,
+.rowEyebrow,
+.columnLabel {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 22ch;
+  margin: 0.7rem 0 1.2rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: var(--heading-overview);
+  font-weight: 460;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.hero > p:last-child {
+  max-width: 48rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.6vw, 1.16rem);
+  line-height: 1.65;
+}
+
+.viewNavigation {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: flex-end;
+  gap: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.viewNavigation a {
+  position: relative;
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  color: var(--ink-soft);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.viewNavigation a::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.55);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.viewNavigation a:hover,
+.viewNavigation a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.viewNavigation a:hover::after,
+.viewNavigation a[aria-current="page"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.currentWorkspace {
+  display: grid;
+  padding-block: clamp(2.75rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5.25rem);
+  grid-template-columns: minmax(0, 1.55fr) minmax(17.5rem, 0.58fr);
+}
+
+.withoutPlanning,
+.withoutPlans {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.withoutPlanning .currentPlans {
+  max-width: none;
+}
+
+.withoutPlans .planningRail {
+  width: min(100%, 28rem);
+  justify-self: end;
+}
+
+.currentPlans,
+.historySection,
+.planningRail {
+  animation: plans-rise 420ms ease-out both;
+}
+
+.planningRail {
+  padding: 1.65rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 17%, var(--rule));
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--clay) 61%, var(--surface-strong));
+  animation-delay: 70ms;
+}
+
+.planningRail h2,
+.sectionHeading h2,
+.emptyState h2,
+.unavailable h1,
+.unavailable h2 {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 520;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.planningRail h2,
+.sectionHeading h2,
+.emptyState h2,
+.unavailable h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.unavailable h1 {
+  font-size: var(--heading-flow);
+}
+
+.planningIntro {
+  margin: 1rem 0 1.35rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.planningList,
+.planList,
+.historyList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planningItem + .planningItem {
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 17%, var(--rule));
+}
+
+.rowEyebrow {
+  color: var(--ink-soft);
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+}
+
+.planningItem h3,
+.planIdentity h3 {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.planningItem h3 {
+  font-size: 1.55rem;
+}
+
+.statusText {
+  margin: 0.75rem 0 1.1rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.primaryButton {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.42rem;
+  background: var(--ink);
+  color: #fffaf4;
+  font: inherit;
+  font-weight: 750;
+  text-decoration: none;
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.primaryButton:hover {
+  background: var(--ink-strong);
+  box-shadow: 0 0.5rem 1.1rem rgb(83 51 37 / 13%);
+  transform: translateY(-1px);
+}
+
+.quietLink,
+.rowPrimaryAction,
+.rowSecondaryAction,
+.olderHistory a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--pine);
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+  text-underline-offset: 0.3rem;
+}
+
+.quietLink {
+  margin-top: 0.45rem;
+}
+
+.sectionHeading {
+  display: flex;
+  margin-bottom: 1.6rem;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.sectionHeading > p {
+  max-width: 24rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.planRow,
+.historyRow {
+  display: grid;
+  min-width: 0;
+  padding-block: 1.4rem;
+  align-items: center;
+  gap: 1rem 1.35rem;
+  border-top: 1px solid var(--rule);
+  transition: background 160ms ease;
+}
+
+.planRow {
+  grid-template-columns:
+    minmax(12rem, 1.45fr) minmax(8rem, 0.72fr) minmax(7.8rem, 0.65fr)
+    minmax(8.5rem, 0.75fr) minmax(8.8rem, auto);
+}
+
+.historyRow {
+  grid-template-columns:
+    minmax(13rem, 1.55fr) minmax(8rem, 0.7fr) minmax(8rem, 0.68fr)
+    minmax(9rem, 0.75fr) minmax(8.5rem, auto);
+}
+
+.planRow:hover,
+.historyRow:hover {
+  background: color-mix(in srgb, var(--clay) 30%, transparent);
+}
+
+.planIdentity,
+.participantColumn,
+.statusColumn,
+.detailColumn,
+.rowActions {
+  min-width: 0;
+}
+
+.planIdentity h3 {
+  overflow-wrap: anywhere;
+  font-size: 1.45rem;
+}
+
+.participantColumn,
+.statusColumn,
+.detailColumn,
+.rowActions {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.columnLabel {
+  color: var(--ink-soft);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
+.activeStatus,
+.pausedStatus,
+.historyStatus {
+  width: fit-content;
+  padding: 0.32rem 0.48rem;
+  border-radius: 0.3rem;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.activeStatus {
+  background: color-mix(in srgb, var(--sage) 78%, var(--surface-strong));
+}
+
+.pausedStatus,
+.historyStatus {
+  background: color-mix(in srgb, var(--clay) 58%, var(--surface-strong));
+}
+
+.localNote {
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+
+.rowActions {
+  justify-items: start;
+}
+
+.rowSecondaryAction {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.historySection {
+  padding-block: clamp(2.75rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem);
+}
+
+.olderHistory {
+  display: flex;
+  padding-top: 1.5rem;
+  justify-content: flex-end;
+  border-top: 1px solid var(--rule);
+}
+
+.emptyState,
+.unavailable {
+  max-width: 44rem;
+  min-height: 24rem;
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.emptyState > p:not(.eyebrow),
+.unavailable > p:not(.eyebrow) {
+  max-width: 38rem;
+  margin: 1.2rem 0 1.8rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.botanicalFlower {
+  position: absolute;
+  z-index: -1;
+  bottom: 2.5rem;
+  left: -5.5rem;
+  width: clamp(10rem, 20vw, 17rem);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  stroke: #8ea38f;
+  stroke-width: 2;
+  fill: #b6c4ad;
+  opacity: 0.19;
+}
+
+.botanicalFlower path:first-child {
+  fill: none;
+  stroke-width: 3;
+}
+
+.errorPage {
+  display: grid;
+  place-items: center;
+}
+
+.errorActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@keyframes plans-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1080px) {
+  .planRow,
+  .historyRow {
+    grid-template-columns: minmax(12rem, 1.4fr) minmax(8rem, 0.7fr) minmax(
+        8rem,
+        0.7fr
+      );
+  }
+
+  .detailColumn {
+    grid-column: 1 / 3;
+  }
+
+  .rowActions {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 860px) {
+  .currentWorkspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planningRail {
+    width: auto;
+    max-width: none;
+    order: -1;
+    justify-self: stretch;
+  }
+
+  .planningList {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planningItem + .planningItem {
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-top: 0;
+    border-left: 1px solid color-mix(in srgb, var(--accent) 17%, var(--rule));
+  }
+}
+
+@media (max-width: 680px) {
+  .page,
+  .errorPage {
+    width: min(100% - 2rem, 44rem);
+  }
+
+  .hero {
+    padding-block: 3.25rem 2.5rem;
+  }
+
+  .hero h1 {
+    max-width: 9ch;
+    font-size: var(--heading-overview);
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .sectionHeading > p {
+    text-align: left;
+  }
+
+  .planningList {
+    grid-template-columns: 1fr;
+  }
+
+  .planningItem + .planningItem {
+    margin-top: 1.4rem;
+    padding: 1.4rem 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--accent) 17%, var(--rule));
+    border-left: 0;
+  }
+
+  .planRow,
+  .historyRow {
+    padding-block: 1.55rem;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planIdentity {
+    grid-column: 1 / -1;
+  }
+
+  .detailColumn {
+    grid-column: 1;
+  }
+
+  .rowActions {
+    grid-column: 2;
+    grid-row: auto;
+    justify-self: end;
+  }
+
+  .botanicalFlower {
+    bottom: 3rem;
+    left: -3.5rem;
+    opacity: 0.13;
+  }
+}
+
+@media (max-width: 440px) {
+  .page,
+  .errorPage {
+    width: min(100% - 1.25rem, 36rem);
+  }
+
+  .viewNavigation {
+    gap: 1.35rem;
+  }
+
+  .planningRail {
+    padding: 1.3rem;
+  }
+
+  .primaryButton {
+    width: 100%;
+  }
+
+  .planRow,
+  .historyRow {
+    grid-template-columns: 1fr;
+  }
+
+  .planIdentity,
+  .detailColumn,
+  .rowActions {
+    grid-column: 1;
+  }
+
+  .rowActions {
+    justify-self: stretch;
+  }
+
+  .rowPrimaryAction,
+  .rowSecondaryAction {
+    justify-content: space-between;
+  }
+
+  .errorActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .botanicalFlower {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .currentPlans,
+  .historySection,
+  .planningRail {
+    animation: none;
+  }
+
+  .viewNavigation a::after,
+  .primaryButton,
+  .planRow,
+  .historyRow {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .botanicalFlower {
+    display: none;
+  }
+
+  .activeStatus,
+  .pausedStatus,
+  .historyStatus,
+  .planningRail {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

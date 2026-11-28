@@ -1,0 +1,2 @@
+ALTER TABLE "model_execution_receipts" ADD COLUMN "provider_request_id" text;--> statement-breakpoint
+ALTER TABLE "model_execution_receipts" ADD CONSTRAINT "model_execution_receipts_provider_request_id_check" CHECK ("model_execution_receipts"."provider_request_id" is null or "model_execution_receipts"."provider_request_id" ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,255}$');

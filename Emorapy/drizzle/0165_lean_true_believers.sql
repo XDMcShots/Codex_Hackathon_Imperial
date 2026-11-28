@@ -1,0 +1,1 @@
+CREATE INDEX "shared_runtime_publications_intake_scope_sequence_idx" ON "shared_runtime_publications" USING btree ("fixture_namespace","room_id","case_id","epoch","output_sequence");

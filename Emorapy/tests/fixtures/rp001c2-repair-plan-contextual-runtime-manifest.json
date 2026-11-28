@@ -1,0 +1,56 @@
+{
+  "manifestVersion": "rp001c2.repair_plan_contextual_runtime_manifest.v1",
+  "selectorAuthority": {
+    "registryVersion": "repair_mechanism_registry_v1",
+    "registryDigest": "50259510dfa08a4b78666c56f6c2ee46a55a289730310db961f6777251e4a77b",
+    "policyVersion": "repair_plan_contextual_selection_v1",
+    "policyDigest": "0e119f99a93a67a27394448ad4400b0362af7d9805701334ecc4f55d5644834b"
+  },
+  "runtimeModes": ["disabled", "fixed_catalog", "contextual_v1"],
+  "runtimeSourcePaths": [
+    "src/server/config/repair-plan-co-design-environment.ts",
+    "src/shared/contracts/repair-plan-design.ts",
+    "src/server/data/schema/repair-plan-design.ts",
+    "src/server/domain/room/repair-plan-design-command-support.ts",
+    "src/server/domain/room/repair-plan-design-service.ts",
+    "src/server/domain/room/repair-plan-design-activation-service.ts",
+    "src/server/domain/room/repair-plan-design-read-model.ts",
+    "src/server/domain/room/repair-plan-design-selection-service.ts",
+    "src/server/domain/room/repair-plan-design-source-projection.ts",
+    "src/server/domain/room/room-request-schemas.ts",
+    "src/app/api/cases/[caseId]/repair-plan-design-sessions/[sessionId]/fit/route.ts",
+    "src/app/api/cases/[caseId]/repair-plan-design-sessions/[sessionId]/candidate-sets/route.ts",
+    "src/app/api/cases/[caseId]/repair-plan-design-sessions/[sessionId]/refinement/route.ts"
+  ],
+  "requiredGates": [
+    "default_off_creation_denial",
+    "fixed_catalog_rollback_compatibility",
+    "nullable_candidate_version_before_publication",
+    "owner_private_fit_readback",
+    "prepublication_fit_withdrawal_and_reauthorization",
+    "paused_relationship_capability_reduction",
+    "two_owner_finalization_barrier",
+    "single_candidate_set_under_concurrency",
+    "candidate_finalization_idempotent_replay",
+    "exact_shared_source_invalidation",
+    "one_bilateral_disjoint_alternative",
+    "prior_ballot_and_refinement_non_reuse",
+    "monotonic_ballot_versions_across_candidate_sets",
+    "postpublication_fit_withdrawal_invalidation",
+    "actor_free_public_events",
+    "zero_model_provider_and_network_reach"
+  ],
+  "forbiddenSourcePatterns": [
+    "from \\\"openai\\\"",
+    "from 'openai'",
+    "node:http",
+    "node:https",
+    "globalThis.fetch",
+    "provider-control",
+    "/server/ai/"
+  ],
+  "formalResults": [
+    "admit_repair_plan_contextual_runtime_v1",
+    "reject_repair_plan_contextual_runtime_v1_keep_fixed_catalog"
+  ]
+}

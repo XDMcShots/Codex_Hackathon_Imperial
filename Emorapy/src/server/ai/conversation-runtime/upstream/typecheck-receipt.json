@@ -1,0 +1,38 @@
+{
+  "formatVersion": 1,
+  "compiler": "7.1.0-dev.20261028.1",
+  "buildDependencies": {
+    "packageJsonSha256": "0f6a097107e187cb0cc063bee3e1a63ac421f8a3935b63e91f59c7da025339b0",
+    "packageLockSha256": "0a17bbda5dd1cb03be1babf2c75e7c578abc7f56943b3fc9d3f8bb9544b4c231"
+  },
+  "snapshotManifestSha256": "3ac9ef135277e6868556ce9904deb646ced000626a3c70735325249fed7ae4fa",
+  "buildManifestSha256": "1bc9c52349020cc98611881eb82fe0890f0897ef90831bbf6e356c465ca672b2",
+  "bundleSha256": "185fe2c9bf95a14112bc6c30e1709d262ee6a380bc6bf59515dcca844a871772",
+  "snapshotAstParser": "5.9.3",
+  "compilerSidecars": [
+    {
+      "path": "upstream/standalone-runtime-profile.d.mts",
+      "sha256": "1b35fe66c6363dc643ce1b2e016397f4a63c5e856b53d0d51dd6a2ba1f41a9b0",
+      "reason": "TypeScript resolves the relative standalone-runtime-profile.mjs import through its declaration sidecar."
+    }
+  ],
+  "compilerProgramFileCount": 1384,
+  "upstreamCompilerSourceFileCount": 160,
+  "pathMappingCount": 67,
+  "positiveTypecheck": "PASS",
+  "negativeTypecheck": {
+    "result": "PASS",
+    "expectedDiagnostic": "TS2345 at abi-negative.ts: runAgentLoop signal must be AbortSignal or undefined"
+  },
+  "runtimeAbi": {
+    "providerCallbacks": 1,
+    "externalProviderCalls": 0,
+    "requestMessages": 2,
+    "priorAssistantOccurrences": 1,
+    "currentTriggerOccurrences": 1,
+    "finalResponses": 1,
+    "emittedEvents": 6,
+    "runtime": "1a compiled OpenClaw core; only streamSimple provider I/O injected"
+  },
+  "thirdPartyDeclarations": "skipLibCheck=true; declaration bodies not individually checked"
+}

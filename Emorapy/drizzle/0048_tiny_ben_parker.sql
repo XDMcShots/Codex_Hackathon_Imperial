@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "private_model_runs_conversation_source_unique" ON "private_model_runs" USING btree ("fixture_namespace","owner_user_id","source_message_id","task_id","task_version") WHERE "private_model_runs"."task_id" = 'AI-PRI-CONVERSE-001' and "private_model_runs"."status" = 'validated';

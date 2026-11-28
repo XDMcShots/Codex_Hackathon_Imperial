@@ -1,0 +1,105 @@
+{
+  "reportVersion": "rp001c2.repair_plan_contextual_runtime_report.v1",
+  "manifestVersion": "rp001c2.repair_plan_contextual_runtime_manifest.v1",
+  "manifestDigest": "3d08936ede45de780da757be88e9fc86d32d3050dd4fc4a346a79486bf2bb902",
+  "selectorAuthority": {
+    "registryVersion": "repair_mechanism_registry_v1",
+    "registryDigest": "50259510dfa08a4b78666c56f6c2ee46a55a289730310db961f6777251e4a77b",
+    "policyVersion": "repair_plan_contextual_selection_v1",
+    "policyDigest": "0e119f99a93a67a27394448ad4400b0362af7d9805701334ecc4f55d5644834b"
+  },
+  "runtimeModes": ["disabled", "fixed_catalog", "contextual_v1"],
+  "requiredGateCount": 16,
+  "requiredGates": [
+    "default_off_creation_denial",
+    "fixed_catalog_rollback_compatibility",
+    "nullable_candidate_version_before_publication",
+    "owner_private_fit_readback",
+    "prepublication_fit_withdrawal_and_reauthorization",
+    "paused_relationship_capability_reduction",
+    "two_owner_finalization_barrier",
+    "single_candidate_set_under_concurrency",
+    "candidate_finalization_idempotent_replay",
+    "exact_shared_source_invalidation",
+    "one_bilateral_disjoint_alternative",
+    "prior_ballot_and_refinement_non_reuse",
+    "monotonic_ballot_versions_across_candidate_sets",
+    "postpublication_fit_withdrawal_invalidation",
+    "actor_free_public_events",
+    "zero_model_provider_and_network_reach"
+  ],
+  "runtimeSources": [
+    {
+      "path": "src/server/config/repair-plan-co-design-environment.ts",
+      "sourceDigest": "f94ff40e928c71326830989a5d230c230c09c35c86084cd57809d059e08c63ae",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/shared/contracts/repair-plan-design.ts",
+      "sourceDigest": "5c343508afb44515cd38db50dcadc03ebb55e066c67ae15f6075518d37cdee0b",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/server/data/schema/repair-plan-design.ts",
+      "sourceDigest": "0ea081ee34913784cc6b82d5289f63644d623098567aafb73b749c9aad789003",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/server/domain/room/repair-plan-design-command-support.ts",
+      "sourceDigest": "c78b45e41db55a5af408f35b54e9ed93df2c2f2940d8521132418c7b060f3f39",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/server/domain/room/repair-plan-design-service.ts",
+      "sourceDigest": "feb619df0894273c411dac0fc2a40fb185058cc4460af2ff55271c30d6542f8d",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/server/domain/room/repair-plan-design-activation-service.ts",
+      "sourceDigest": "19d5849d966369908a5a9d0b583fffbc4818299b3d5729dd32312432630d8e34",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/server/domain/room/repair-plan-design-read-model.ts",
+      "sourceDigest": "c4947836001d4785ea6b50eb1bf89da17ad8bffebb5fe8e2a7fc41bb49bece22",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/server/domain/room/repair-plan-design-selection-service.ts",
+      "sourceDigest": "51c745558f215e31e5c7c88fd3b9d2acde1ccfe0d3831684b3bf69740cd9165c",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/server/domain/room/repair-plan-design-source-projection.ts",
+      "sourceDigest": "eb1994025e75b23079aa3085676f4ca28a510ddbeb67c27b72ce00bef04aa72d",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/server/domain/room/room-request-schemas.ts",
+      "sourceDigest": "85cb46ecbd926cf6225621e1a0bb934c2ee4bb90597250ad8efe553d073e8130",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/app/api/cases/[caseId]/repair-plan-design-sessions/[sessionId]/fit/route.ts",
+      "sourceDigest": "ccfd14e86078b5fc10140962b453c1d0a64c2570885200b98900e419978c9236",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/app/api/cases/[caseId]/repair-plan-design-sessions/[sessionId]/candidate-sets/route.ts",
+      "sourceDigest": "de6c81f81acc5d2692b44b81cf0fd84525e38930e5823814a282d94b225950eb",
+      "forbiddenPatternCount": 0
+    },
+    {
+      "path": "src/app/api/cases/[caseId]/repair-plan-design-sessions/[sessionId]/refinement/route.ts",
+      "sourceDigest": "5b8912b3871055a0dd049370b3fca5960555188636e5ff15fe103e183f2b06f6",
+      "forbiddenPatternCount": 0
+    }
+  ],
+  "summary": {
+    "selectorAuthorityValid": true,
+    "runtimeModesValid": true,
+    "zeroNetworkSourceBoundary": true,
+    "providerCallCount": 0,
+    "decision": "admit_repair_plan_contextual_runtime_v1"
+  }
+}

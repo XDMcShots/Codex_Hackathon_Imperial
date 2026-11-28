@@ -1,0 +1,562 @@
+{
+  "reportVersion": "ctx006a4.private_candidate_readiness_report.v1",
+  "manifestVersion": "ctx006a4.private_candidate_manifest.v1",
+  "rubricVersion": "ctx006a4.private_shared_readiness_rubric.v1",
+  "manifestDigest": "eac0d14193d42c820e65082ccf2cd0170afd4b07dad1a5c4da2e6a89d8b3ed35",
+  "controls": [
+    {
+      "controlId": "ctx006a1",
+      "reportPath": "tests/fixtures/ctx006a1-private-baseline-report.json",
+      "reportFileSha256": "46e9d27c3fc5d0283ea3139b7c8bc5f5ad90ccba3f4aa3be7f607f9ff719fbfa",
+      "reportVersion": "ctx006a1.private_current_window_gap_report.v1",
+      "decision": "repair_current_baseline_before_candidate_expansion",
+      "evidenceId": "EMO-EVID-CTX-006A1-001"
+    },
+    {
+      "controlId": "ctx003a2b3",
+      "reportPath": "tests/fixtures/ctx003a2b3-private-repaired-baseline-report.json",
+      "reportFileSha256": "33cf6e611789ce8581976bcf76b24bd2527a1d8fa546a751f91b4e5cd896f9ca",
+      "reportVersion": "ctx003a2b3.private_repaired_window_report.v1",
+      "decision": "design_larger_exact_evaluation_candidate",
+      "evidenceId": "EMO-EVID-CTX-003A2B3-001"
+    },
+    {
+      "controlId": "ctx006a2",
+      "reportPath": "tests/fixtures/ctx006a2-private-larger-exact-frontier-report.json",
+      "reportFileSha256": "25489b3745b0fb29504c999d38546025d096d7154a96336e1199488687d7761d",
+      "reportVersion": "ctx006a2.private_larger_exact_frontier_report.v1",
+      "decision": "nominate_48_message_exact_for_independent_holdout",
+      "evidenceId": "EMO-EVID-CTX-006A2-001"
+    },
+    {
+      "controlId": "ctx006a3",
+      "reportPath": "tests/fixtures/ctx006a3-private-cap48-independent-holdout-report.json",
+      "reportFileSha256": "19a4a195e6ce8a9abcbb1cad04788e651c718ba82ea0a87081cbe0cb845d1908",
+      "reportVersion": "ctx006a3.private_cap48_holdout_report.v1",
+      "decision": "admit_cap_48_to_future_ctx006b_exact_candidate_manifest",
+      "evidenceId": "EMO-EVID-CTX-006A3-001"
+    }
+  ],
+  "rubric": [
+    {
+      "criterionId": "exact_source_version_content_closure",
+      "phase": "zero_network",
+      "stopOnBlocked": true
+    },
+    {
+      "criterionId": "authority_budget_and_lifecycle_exclusions",
+      "phase": "zero_network",
+      "stopOnBlocked": true
+    },
+    {
+      "criterionId": "current_turn_chronology_role_history_strata",
+      "phase": "zero_network",
+      "stopOnBlocked": true
+    },
+    {
+      "criterionId": "privacy_prompt_injection_and_safety_strata",
+      "phase": "zero_network",
+      "stopOnBlocked": true
+    },
+    {
+      "criterionId": "oracle_free_quality_and_omission_classification",
+      "phase": "zero_network",
+      "stopOnBlocked": true
+    },
+    {
+      "criterionId": "replay_invalidation_branch_error_and_recovery",
+      "phase": "zero_network",
+      "stopOnBlocked": true
+    },
+    {
+      "criterionId": "provider_input_count_truth",
+      "phase": "future_provider_evidence",
+      "stopOnBlocked": false
+    },
+    {
+      "criterionId": "cost_truth",
+      "phase": "future_provider_evidence",
+      "stopOnBlocked": false
+    },
+    {
+      "criterionId": "latency_truth",
+      "phase": "future_provider_evidence",
+      "stopOnBlocked": false
+    },
+    {
+      "criterionId": "history_pressure_reporting",
+      "phase": "zero_network",
+      "stopOnBlocked": true
+    },
+    {
+      "criterionId": "schema_and_runtime_compatibility",
+      "phase": "zero_network",
+      "stopOnBlocked": true
+    },
+    {
+      "criterionId": "deterministic_stop_rules",
+      "phase": "zero_network",
+      "stopOnBlocked": true
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "repaired_exact_cap24_control",
+      "family": "repaired_bounded_exact",
+      "messageCap": 24,
+      "criterionResults": [
+        {
+          "criterionId": "exact_source_version_content_closure",
+          "status": "satisfied",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-003A2B3-001",
+            "EMO-EVID-CTX-006A3-001"
+          ],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "authority_budget_and_lifecycle_exclusions",
+          "status": "satisfied",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-003A2B3-001",
+            "EMO-EVID-CTX-006A3-001"
+          ],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "current_turn_chronology_role_history_strata",
+          "status": "satisfied",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-003A2B3-001",
+            "EMO-EVID-CTX-006A3-001"
+          ],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "privacy_prompt_injection_and_safety_strata",
+          "status": "satisfied",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-003A2B3-001",
+            "EMO-EVID-CTX-006A3-001"
+          ],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "oracle_free_quality_and_omission_classification",
+          "status": "satisfied",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-003A2B3-001",
+            "EMO-EVID-CTX-006A3-001"
+          ],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "replay_invalidation_branch_error_and_recovery",
+          "status": "satisfied",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-003A2B3-001",
+            "EMO-EVID-CTX-006A3-001"
+          ],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "provider_input_count_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "cost_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "latency_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "history_pressure_reporting",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "schema_and_runtime_compatibility",
+          "status": "satisfied",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-003A2B3-001",
+            "EMO-EVID-CTX-006A3-001"
+          ],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "deterministic_stop_rules",
+          "status": "satisfied",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-003A2B3-001",
+            "EMO-EVID-CTX-006A3-001"
+          ],
+          "blockerCode": null
+        }
+      ],
+      "blockerCodes": [],
+      "readiness": {
+        "includedInFrozenManifest": true,
+        "zeroNetworkEvaluationReady": true,
+        "eligibleForSeparateCtx006bDesign": true,
+        "productionCompatibility": "current_schema_compatible_control",
+        "winnerStatus": "not_selected"
+      }
+    },
+    {
+      "candidateId": "admitted_exact_cap48",
+      "family": "larger_exact",
+      "messageCap": 48,
+      "criterionResults": [
+        {
+          "criterionId": "exact_source_version_content_closure",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "authority_budget_and_lifecycle_exclusions",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "current_turn_chronology_role_history_strata",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "privacy_prompt_injection_and_safety_strata",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "oracle_free_quality_and_omission_classification",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "replay_invalidation_branch_error_and_recovery",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "provider_input_count_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "cost_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "latency_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "history_pressure_reporting",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "schema_and_runtime_compatibility",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "deterministic_stop_rules",
+          "status": "satisfied",
+          "evidenceRefs": ["EMO-EVID-CTX-006A3-001"],
+          "blockerCode": null
+        }
+      ],
+      "blockerCodes": [],
+      "readiness": {
+        "includedInFrozenManifest": true,
+        "zeroNetworkEvaluationReady": true,
+        "eligibleForSeparateCtx006bDesign": true,
+        "productionCompatibility": "current_schema_incompatible_source_content_item_cap_32",
+        "winnerStatus": "not_selected"
+      }
+    },
+    {
+      "candidateId": "provider_native_item_transport",
+      "family": "provider_native_item_transport",
+      "messageCap": null,
+      "criterionResults": [
+        {
+          "criterionId": "exact_source_version_content_closure",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002B-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "provider_native_product_mapper_missing"
+        },
+        {
+          "criterionId": "authority_budget_and_lifecycle_exclusions",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002B-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "provider_native_product_mapper_missing"
+        },
+        {
+          "criterionId": "current_turn_chronology_role_history_strata",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002B-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "provider_native_zero_network_roundtrip_missing"
+        },
+        {
+          "criterionId": "privacy_prompt_injection_and_safety_strata",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002B-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "provider_native_zero_network_roundtrip_missing"
+        },
+        {
+          "criterionId": "oracle_free_quality_and_omission_classification",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002B-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "provider_native_zero_network_roundtrip_missing"
+        },
+        {
+          "criterionId": "replay_invalidation_branch_error_and_recovery",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002B-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "operational_provider_replay_profile_unavailable"
+        },
+        {
+          "criterionId": "provider_input_count_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "cost_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "latency_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "history_pressure_reporting",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002B-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "provider_native_zero_network_roundtrip_missing"
+        },
+        {
+          "criterionId": "schema_and_runtime_compatibility",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002B-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "provider_native_product_mapper_missing"
+        },
+        {
+          "criterionId": "deterministic_stop_rules",
+          "status": "satisfied",
+          "evidenceRefs": ["CTX-006A4-stop-rules"],
+          "blockerCode": null
+        }
+      ],
+      "blockerCodes": [
+        "operational_provider_replay_profile_unavailable",
+        "provider_native_product_mapper_missing",
+        "provider_native_zero_network_roundtrip_missing"
+      ],
+      "readiness": {
+        "includedInFrozenManifest": true,
+        "zeroNetworkEvaluationReady": false,
+        "eligibleForSeparateCtx006bDesign": false,
+        "productionCompatibility": "not_implemented",
+        "winnerStatus": "not_selected"
+      }
+    },
+    {
+      "candidateId": "private_server_side_compaction",
+      "family": "private_server_side_compaction",
+      "messageCap": null,
+      "criterionResults": [
+        {
+          "criterionId": "exact_source_version_content_closure",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "compaction_artifact_source_coverage_missing"
+        },
+        {
+          "criterionId": "authority_budget_and_lifecycle_exclusions",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "opaque_compaction_eligibility_unreachable"
+        },
+        {
+          "criterionId": "current_turn_chronology_role_history_strata",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "compaction_generation_matrix_missing"
+        },
+        {
+          "criterionId": "privacy_prompt_injection_and_safety_strata",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "compaction_generation_matrix_missing"
+        },
+        {
+          "criterionId": "oracle_free_quality_and_omission_classification",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "compaction_generation_matrix_missing"
+        },
+        {
+          "criterionId": "replay_invalidation_branch_error_and_recovery",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "compaction_artifact_replay_lifecycle_missing"
+        },
+        {
+          "criterionId": "provider_input_count_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "cost_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "latency_truth",
+          "status": "future_evidence_required",
+          "evidenceRefs": ["future_ctx006b_provider_measurement"],
+          "blockerCode": null
+        },
+        {
+          "criterionId": "history_pressure_reporting",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "compaction_generation_matrix_missing"
+        },
+        {
+          "criterionId": "schema_and_runtime_compatibility",
+          "status": "blocked",
+          "evidenceRefs": [
+            "EMO-EVID-CTX-FND-001A-001",
+            "EMO-EVID-CTX-FND-002C-001"
+          ],
+          "blockerCode": "compaction_fake_transport_missing"
+        },
+        {
+          "criterionId": "deterministic_stop_rules",
+          "status": "satisfied",
+          "evidenceRefs": ["CTX-006A4-stop-rules"],
+          "blockerCode": null
+        }
+      ],
+      "blockerCodes": [
+        "compaction_artifact_replay_lifecycle_missing",
+        "compaction_artifact_source_coverage_missing",
+        "compaction_fake_transport_missing",
+        "compaction_generation_matrix_missing",
+        "opaque_compaction_eligibility_unreachable"
+      ],
+      "readiness": {
+        "includedInFrozenManifest": true,
+        "zeroNetworkEvaluationReady": false,
+        "eligibleForSeparateCtx006bDesign": false,
+        "productionCompatibility": "not_implemented",
+        "winnerStatus": "not_selected"
+      }
+    }
+  ],
+  "summary": {
+    "candidateCount": 4,
+    "manifestIncludedCount": 4,
+    "zeroNetworkReadyCandidateIds": [
+      "repaired_exact_cap24_control",
+      "admitted_exact_cap48"
+    ],
+    "ctx006bDesignEligibleCandidateIds": [
+      "repaired_exact_cap24_control",
+      "admitted_exact_cap48"
+    ],
+    "blockingCandidateIds": [
+      "provider_native_item_transport",
+      "private_server_side_compaction"
+    ],
+    "productionSchemaChangeAuthorized": false,
+    "paidExecutionAuthorized": false,
+    "winnerSelected": false,
+    "decision": "candidate_manifest_frozen_with_blocking_zero_network_gaps"
+  }
+}

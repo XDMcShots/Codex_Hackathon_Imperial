@@ -1,0 +1,2055 @@
+{
+  "id": "088937ca-3924-4251-ac3e-b28385f876cb",
+  "prevId": "1bd5808b-c726-4969-99d5-7f72587e7af0",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.case_participants": {
+      "name": "case_participants",
+      "schema": "",
+      "columns": {
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "case_participant_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "joined_at": {
+          "name": "joined_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ready_at": {
+          "name": "ready_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "paused_at": {
+          "name": "paused_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "next_action_code": {
+          "name": "next_action_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_participants_user_status_idx": {
+          "name": "case_participants_user_status_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_participants_case_id_repair_cases_id_fk": {
+          "name": "case_participants_case_id_repair_cases_id_fk",
+          "tableFrom": "case_participants",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_participants_user_id_users_id_fk": {
+          "name": "case_participants_user_id_users_id_fk",
+          "tableFrom": "case_participants",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "case_participants_case_id_user_id_pk": {
+          "name": "case_participants_case_id_user_id_pk",
+          "columns": [
+            "case_id",
+            "user_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_participants_version_positive": {
+          "name": "case_participants_version_positive",
+          "value": "\"case_participants\".\"version\" > 0"
+        },
+        "case_participants_next_action_length": {
+          "name": "case_participants_next_action_length",
+          "value": "char_length(\"case_participants\".\"next_action_code\") between 1 and 80"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.repair_cases": {
+      "name": "repair_cases",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "relationship_id": {
+          "name": "relationship_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by_user_id": {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "neutral_topic": {
+          "name": "neutral_topic",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "private_title": {
+          "name": "private_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "incident_prompt_private": {
+          "name": "incident_prompt_private",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "desired_outcome_private": {
+          "name": "desired_outcome_private",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "readiness": {
+          "name": "readiness",
+          "type": "private_case_readiness",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'drafting'"
+        },
+        "status": {
+          "name": "status",
+          "type": "repair_case_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'private_draft'"
+        },
+        "public_status_reason": {
+          "name": "public_status_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "closed_at": {
+          "name": "closed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "repair_cases_owner_status_updated_idx": {
+          "name": "repair_cases_owner_status_updated_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_by_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "repair_cases_relationship_status_updated_idx": {
+          "name": "repair_cases_relationship_status_updated_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "relationship_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "repair_cases_relationship_id_relationships_id_fk": {
+          "name": "repair_cases_relationship_id_relationships_id_fk",
+          "tableFrom": "repair_cases",
+          "tableTo": "relationships",
+          "columnsFrom": [
+            "relationship_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "repair_cases_created_by_user_id_users_id_fk": {
+          "name": "repair_cases_created_by_user_id_users_id_fk",
+          "tableFrom": "repair_cases",
+          "tableTo": "users",
+          "columnsFrom": [
+            "created_by_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "repair_cases_private_title_length": {
+          "name": "repair_cases_private_title_length",
+          "value": "char_length(\"repair_cases\".\"private_title\") between 1 and 120"
+        },
+        "repair_cases_neutral_topic_length": {
+          "name": "repair_cases_neutral_topic_length",
+          "value": "char_length(\"repair_cases\".\"neutral_topic\") between 1 and 120"
+        },
+        "repair_cases_incident_prompt_length": {
+          "name": "repair_cases_incident_prompt_length",
+          "value": "char_length(\"repair_cases\".\"incident_prompt_private\") between 1 and 4000"
+        },
+        "repair_cases_desired_outcome_length": {
+          "name": "repair_cases_desired_outcome_length",
+          "value": "char_length(\"repair_cases\".\"desired_outcome_private\") between 1 and 1000"
+        },
+        "repair_cases_version_positive": {
+          "name": "repair_cases_version_positive",
+          "value": "\"repair_cases\".\"version\" > 0"
+        },
+        "repair_cases_closed_shape": {
+          "name": "repair_cases_closed_shape",
+          "value": "(\"repair_cases\".\"status\" = 'withdrawn' and \"repair_cases\".\"closed_at\" is not null)\n        or (\"repair_cases\".\"status\" <> 'withdrawn')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.application_sessions": {
+      "name": "application_sessions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "environment": {
+          "name": "environment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "issued_at": {
+          "name": "issued_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revoked_at": {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_seen_at": {
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "application_sessions_user_expiry_idx": {
+          "name": "application_sessions_user_expiry_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "application_sessions_fixture_namespace_idx": {
+          "name": "application_sessions_fixture_namespace_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "application_sessions_user_id_users_id_fk": {
+          "name": "application_sessions_user_id_users_id_fk",
+          "tableFrom": "application_sessions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "application_sessions_environment_check": {
+          "name": "application_sessions_environment_check",
+          "value": "\"application_sessions\".\"environment\" in ('local', 'test', 'preview', 'hosted_demo')"
+        },
+        "application_sessions_expiry_after_issue": {
+          "name": "application_sessions_expiry_after_issue",
+          "value": "\"application_sessions\".\"expires_at\" > \"application_sessions\".\"issued_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "fixture_key": {
+          "name": "fixture_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "avatar_key": {
+          "name": "avatar_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "principal_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'active'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "users_fixture_namespace_key_unique": {
+          "name": "users_fixture_namespace_key_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fixture_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "users_version_positive": {
+          "name": "users_version_positive",
+          "value": "\"users\".\"version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.private_messages": {
+      "name": "private_messages",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "thread_id": {
+          "name": "thread_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_type": {
+          "name": "author_type",
+          "type": "private_message_author",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content": {
+          "name": "content",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "client_message_id": {
+          "name": "client_message_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "model_run_id": {
+          "name": "model_run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "private_message_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'committed'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "private_messages_client_message_unique": {
+          "name": "private_messages_client_message_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "client_message_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"private_messages\".\"client_message_id\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "private_messages_thread_order_idx": {
+          "name": "private_messages_thread_order_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "private_messages_thread_id_private_threads_id_fk": {
+          "name": "private_messages_thread_id_private_threads_id_fk",
+          "tableFrom": "private_messages",
+          "tableTo": "private_threads",
+          "columnsFrom": [
+            "thread_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "private_messages_owner_user_id_users_id_fk": {
+          "name": "private_messages_owner_user_id_users_id_fk",
+          "tableFrom": "private_messages",
+          "tableTo": "users",
+          "columnsFrom": [
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "private_messages_model_run_id_private_model_runs_id_fk": {
+          "name": "private_messages_model_run_id_private_model_runs_id_fk",
+          "tableFrom": "private_messages",
+          "tableTo": "private_model_runs",
+          "columnsFrom": [
+            "model_run_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "private_messages_content_length": {
+          "name": "private_messages_content_length",
+          "value": "char_length(\"private_messages\".\"content\") between 1 and 4000"
+        },
+        "private_messages_version_positive": {
+          "name": "private_messages_version_positive",
+          "value": "\"private_messages\".\"version\" > 0"
+        },
+        "private_messages_source_shape": {
+          "name": "private_messages_source_shape",
+          "value": "(\"private_messages\".\"author_type\" = 'human' and \"private_messages\".\"client_message_id\" is not null and \"private_messages\".\"model_run_id\" is null)\n        or (\"private_messages\".\"author_type\" = 'private_ai' and \"private_messages\".\"client_message_id\" is null and \"private_messages\".\"model_run_id\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.private_model_runs": {
+      "name": "private_model_runs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "thread_id": {
+          "name": "thread_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_message_id": {
+          "name": "source_message_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "task_id": {
+          "name": "task_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "task_version": {
+          "name": "task_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prompt_version": {
+          "name": "prompt_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "schema_version": {
+          "name": "schema_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "idempotency_key": {
+          "name": "idempotency_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "input_manifest_hash": {
+          "name": "input_manifest_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "private_model_run_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "failure_kind": {
+          "name": "failure_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "returned_model": {
+          "name": "returned_model",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latency_ms": {
+          "name": "latency_ms",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "private_model_runs_source_task_key_unique": {
+          "name": "private_model_runs_source_task_key_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_message_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "task_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "idempotency_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "private_model_runs_thread_idx": {
+          "name": "private_model_runs_thread_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "private_model_runs_thread_id_private_threads_id_fk": {
+          "name": "private_model_runs_thread_id_private_threads_id_fk",
+          "tableFrom": "private_model_runs",
+          "tableTo": "private_threads",
+          "columnsFrom": [
+            "thread_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "private_model_runs_owner_user_id_users_id_fk": {
+          "name": "private_model_runs_owner_user_id_users_id_fk",
+          "tableFrom": "private_model_runs",
+          "tableTo": "users",
+          "columnsFrom": [
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "private_model_runs_source_message_id_private_messages_id_fk": {
+          "name": "private_model_runs_source_message_id_private_messages_id_fk",
+          "tableFrom": "private_model_runs",
+          "tableTo": "private_messages",
+          "columnsFrom": [
+            "source_message_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "private_model_runs_manifest_hash_shape": {
+          "name": "private_model_runs_manifest_hash_shape",
+          "value": "\"private_model_runs\".\"input_manifest_hash\" ~ '^[a-f0-9]{64}$'"
+        },
+        "private_model_runs_idempotency_key_length": {
+          "name": "private_model_runs_idempotency_key_length",
+          "value": "char_length(\"private_model_runs\".\"idempotency_key\") between 8 and 128"
+        },
+        "private_model_runs_result_shape": {
+          "name": "private_model_runs_result_shape",
+          "value": "(\"private_model_runs\".\"status\" = 'validated' and \"private_model_runs\".\"failure_kind\" is null and \"private_model_runs\".\"returned_model\" is not null and \"private_model_runs\".\"latency_ms\" is not null)\n        or (\"private_model_runs\".\"status\" = 'withheld' and \"private_model_runs\".\"failure_kind\" is not null and \"private_model_runs\".\"returned_model\" is null and \"private_model_runs\".\"latency_ms\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.private_threads": {
+      "name": "private_threads",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "purpose": {
+          "name": "purpose",
+          "type": "private_thread_purpose",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "private_thread_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'active'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "private_threads_active_owner_purpose_unique": {
+          "name": "private_threads_active_owner_purpose_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "purpose",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"private_threads\".\"status\" = 'active'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "private_threads_owner_user_id_users_id_fk": {
+          "name": "private_threads_owner_user_id_users_id_fk",
+          "tableFrom": "private_threads",
+          "tableTo": "users",
+          "columnsFrom": [
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "private_threads_version_positive": {
+          "name": "private_threads_version_positive",
+          "value": "\"private_threads\".\"version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.operation_receipts": {
+      "name": "operation_receipts",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "actor_user_id": {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "command_type": {
+          "name": "command_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "idempotency_key": {
+          "name": "idempotency_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_fingerprint": {
+          "name": "request_fingerprint",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_id": {
+          "name": "target_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resulting_version": {
+          "name": "resulting_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "committed_at": {
+          "name": "committed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "operation_receipts_actor_command_key_unique": {
+          "name": "operation_receipts_actor_command_key_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "actor_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "command_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "idempotency_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "operation_receipts_actor_user_id_users_id_fk": {
+          "name": "operation_receipts_actor_user_id_users_id_fk",
+          "tableFrom": "operation_receipts",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "operation_receipts_resulting_version_positive": {
+          "name": "operation_receipts_resulting_version_positive",
+          "value": "\"operation_receipts\".\"resulting_version\" > 0"
+        },
+        "operation_receipts_key_length": {
+          "name": "operation_receipts_key_length",
+          "value": "char_length(\"operation_receipts\".\"idempotency_key\") between 8 and 128"
+        },
+        "operation_receipts_fingerprint_shape": {
+          "name": "operation_receipts_fingerprint_shape",
+          "value": "\"operation_receipts\".\"request_fingerprint\" ~ '^[a-f0-9]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationship_participants": {
+      "name": "relationship_participants",
+      "schema": "",
+      "columns": {
+        "relationship_id": {
+          "name": "relationship_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "joined_at": {
+          "name": "joined_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "access_ended_at": {
+          "name": "access_ended_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "relationship_participants_active_user_unique": {
+          "name": "relationship_participants_active_user_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"relationship_participants\".\"access_ended_at\" is null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "relationship_participants_relationship_id_relationships_id_fk": {
+          "name": "relationship_participants_relationship_id_relationships_id_fk",
+          "tableFrom": "relationship_participants",
+          "tableTo": "relationships",
+          "columnsFrom": [
+            "relationship_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "relationship_participants_user_id_users_id_fk": {
+          "name": "relationship_participants_user_id_users_id_fk",
+          "tableFrom": "relationship_participants",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "relationship_participants_relationship_id_user_id_pk": {
+          "name": "relationship_participants_relationship_id_user_id_pk",
+          "columns": [
+            "relationship_id",
+            "user_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationship_participants_version_positive": {
+          "name": "relationship_participants_version_positive",
+          "value": "\"relationship_participants\".\"version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationship_proposal_decisions": {
+      "name": "relationship_proposal_decisions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "proposal_id": {
+          "name": "proposal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "proposal_version": {
+          "name": "proposal_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "decision": {
+          "name": "decision",
+          "type": "relationship_decision_value",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "relationship_proposal_decision_user_unique": {
+          "name": "relationship_proposal_decision_user_unique",
+          "columns": [
+            {
+              "expression": "proposal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "proposal_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "relationship_proposal_decisions_version_idx": {
+          "name": "relationship_proposal_decisions_version_idx",
+          "columns": [
+            {
+              "expression": "proposal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "proposal_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "relationship_proposal_decisions_proposal_id_relationship_proposals_id_fk": {
+          "name": "relationship_proposal_decisions_proposal_id_relationship_proposals_id_fk",
+          "tableFrom": "relationship_proposal_decisions",
+          "tableTo": "relationship_proposals",
+          "columnsFrom": [
+            "proposal_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "relationship_proposal_decisions_user_id_users_id_fk": {
+          "name": "relationship_proposal_decisions_user_id_users_id_fk",
+          "tableFrom": "relationship_proposal_decisions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationship_proposal_decisions_version_positive": {
+          "name": "relationship_proposal_decisions_version_positive",
+          "value": "\"relationship_proposal_decisions\".\"proposal_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationship_proposal_versions": {
+      "name": "relationship_proposal_versions",
+      "schema": "",
+      "columns": {
+        "proposal_id": {
+          "name": "proposal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "neutral_label": {
+          "name": "neutral_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by_user_id": {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "relationship_proposal_versions_proposal_id_relationship_proposals_id_fk": {
+          "name": "relationship_proposal_versions_proposal_id_relationship_proposals_id_fk",
+          "tableFrom": "relationship_proposal_versions",
+          "tableTo": "relationship_proposals",
+          "columnsFrom": [
+            "proposal_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "relationship_proposal_versions_created_by_user_id_users_id_fk": {
+          "name": "relationship_proposal_versions_created_by_user_id_users_id_fk",
+          "tableFrom": "relationship_proposal_versions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "created_by_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "relationship_proposal_versions_proposal_id_version_pk": {
+          "name": "relationship_proposal_versions_proposal_id_version_pk",
+          "columns": [
+            "proposal_id",
+            "version"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationship_proposal_versions_version_positive": {
+          "name": "relationship_proposal_versions_version_positive",
+          "value": "\"relationship_proposal_versions\".\"version\" > 0"
+        },
+        "relationship_proposal_versions_label_length": {
+          "name": "relationship_proposal_versions_label_length",
+          "value": "char_length(\"relationship_proposal_versions\".\"neutral_label\") between 1 and 80"
+        },
+        "relationship_proposal_versions_expiry_after_creation": {
+          "name": "relationship_proposal_versions_expiry_after_creation",
+          "value": "\"relationship_proposal_versions\".\"expires_at\" > \"relationship_proposal_versions\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationship_proposals": {
+      "name": "relationship_proposals",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "initiator_user_id": {
+          "name": "initiator_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "invitee_user_id": {
+          "name": "invitee_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "participant_pair_key": {
+          "name": "participant_pair_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "current_version": {
+          "name": "current_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "status": {
+          "name": "status",
+          "type": "relationship_proposal_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'proposed'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "relationship_proposals_active_pair_unique": {
+          "name": "relationship_proposals_active_pair_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "participant_pair_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"relationship_proposals\".\"status\" in ('proposed', 'accepted_by_one', 'confirmed')",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "relationship_proposals_initiator_idx": {
+          "name": "relationship_proposals_initiator_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "initiator_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "relationship_proposals_invitee_idx": {
+          "name": "relationship_proposals_invitee_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "invitee_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "relationship_proposals_initiator_user_id_users_id_fk": {
+          "name": "relationship_proposals_initiator_user_id_users_id_fk",
+          "tableFrom": "relationship_proposals",
+          "tableTo": "users",
+          "columnsFrom": [
+            "initiator_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "relationship_proposals_invitee_user_id_users_id_fk": {
+          "name": "relationship_proposals_invitee_user_id_users_id_fk",
+          "tableFrom": "relationship_proposals",
+          "tableTo": "users",
+          "columnsFrom": [
+            "invitee_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationship_proposals_distinct_participants": {
+          "name": "relationship_proposals_distinct_participants",
+          "value": "\"relationship_proposals\".\"initiator_user_id\" <> \"relationship_proposals\".\"invitee_user_id\""
+        },
+        "relationship_proposals_version_positive": {
+          "name": "relationship_proposals_version_positive",
+          "value": "\"relationship_proposals\".\"current_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationships": {
+      "name": "relationships",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "relationship_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'linked'"
+        },
+        "established_by_proposal_id": {
+          "name": "established_by_proposal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "established_by_proposal_version": {
+          "name": "established_by_proposal_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "paused_at": {
+          "name": "paused_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "unlinked_at": {
+          "name": "unlinked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "relationships_established_proposal_unique": {
+          "name": "relationships_established_proposal_unique",
+          "columns": [
+            {
+              "expression": "established_by_proposal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "relationships_established_by_proposal_id_relationship_proposals_id_fk": {
+          "name": "relationships_established_by_proposal_id_relationship_proposals_id_fk",
+          "tableFrom": "relationships",
+          "tableTo": "relationship_proposals",
+          "columnsFrom": [
+            "established_by_proposal_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationships_version_positive": {
+          "name": "relationships_version_positive",
+          "value": "\"relationships\".\"version\" > 0"
+        },
+        "relationships_established_version_positive": {
+          "name": "relationships_established_version_positive",
+          "value": "\"relationships\".\"established_by_proposal_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.case_participant_status": {
+      "name": "case_participant_status",
+      "schema": "public",
+      "values": [
+        "invited",
+        "joined",
+        "preparing",
+        "ready",
+        "paused",
+        "declined",
+        "withdrawn",
+        "complete"
+      ]
+    },
+    "public.private_case_readiness": {
+      "name": "private_case_readiness",
+      "schema": "public",
+      "values": [
+        "drafting",
+        "ready_for_structure"
+      ]
+    },
+    "public.repair_case_status": {
+      "name": "repair_case_status",
+      "schema": "public",
+      "values": [
+        "private_draft",
+        "awaiting_partner",
+        "partner_preparing",
+        "room_ready",
+        "room_active",
+        "paused",
+        "safety_hold",
+        "declined",
+        "expired",
+        "withdrawn",
+        "closed"
+      ]
+    },
+    "public.principal_status": {
+      "name": "principal_status",
+      "schema": "public",
+      "values": [
+        "active",
+        "disabled"
+      ]
+    },
+    "public.private_message_author": {
+      "name": "private_message_author",
+      "schema": "public",
+      "values": [
+        "human",
+        "private_ai"
+      ]
+    },
+    "public.private_message_status": {
+      "name": "private_message_status",
+      "schema": "public",
+      "values": [
+        "committed",
+        "invalidated"
+      ]
+    },
+    "public.private_model_run_status": {
+      "name": "private_model_run_status",
+      "schema": "public",
+      "values": [
+        "validated",
+        "withheld"
+      ]
+    },
+    "public.private_thread_purpose": {
+      "name": "private_thread_purpose",
+      "schema": "public",
+      "values": [
+        "daily_reflection"
+      ]
+    },
+    "public.private_thread_status": {
+      "name": "private_thread_status",
+      "schema": "public",
+      "values": [
+        "active",
+        "archived"
+      ]
+    },
+    "public.relationship_decision_value": {
+      "name": "relationship_decision_value",
+      "schema": "public",
+      "values": [
+        "accept",
+        "decline"
+      ]
+    },
+    "public.relationship_proposal_status": {
+      "name": "relationship_proposal_status",
+      "schema": "public",
+      "values": [
+        "proposed",
+        "accepted_by_one",
+        "confirmed",
+        "rejected",
+        "expired",
+        "superseded"
+      ]
+    },
+    "public.relationship_status": {
+      "name": "relationship_status",
+      "schema": "public",
+      "values": [
+        "linked",
+        "paused",
+        "unlinked"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

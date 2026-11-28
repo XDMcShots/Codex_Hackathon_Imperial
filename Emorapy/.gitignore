@@ -1,0 +1,34 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build outputs
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs and temporary files
+*.log
+*.tmp
+output/playwright/
+output/visual/
+output/model-evals/
+# Local Brand visual QA and comparison outputs; excluded from source candidates.
+output/brand-entry/
+output/brand-homepage/
+.playwright-cli/
+.gstack/

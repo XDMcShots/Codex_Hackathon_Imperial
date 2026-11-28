@@ -1,0 +1,1 @@
+ALTER TYPE "public"."case_invitation_reminder_delivery_status" ADD VALUE 'suppressed';

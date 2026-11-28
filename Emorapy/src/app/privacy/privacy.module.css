@@ -1,0 +1,27 @@
+.notice {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  line-height: 1.75;
+}
+
+.notice h1 {
+  margin-block: 2rem 1rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+}
+
+.notice h2 {
+  margin-top: 2rem;
+  font-size: 1.3rem;
+}
+
+.notice p {
+  margin-block: 1rem;
+}
+
+.notice a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}

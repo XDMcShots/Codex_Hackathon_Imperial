@@ -1,0 +1,58 @@
+.page {
+  width: min(100% - 3rem, 77rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+  color: var(--ink);
+}
+
+.hero {
+  padding-block: clamp(1.6rem, 2.2vw, 2rem) 1.2rem;
+}
+
+.hero h1 {
+  max-width: none;
+  margin: 0.55rem 0 0.8rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: var(--heading-overview);
+  font-weight: 470;
+  letter-spacing: -0.042em;
+  line-height: 0.94;
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  display: grid;
+  max-width: 42rem;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  gap: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--surface-strong);
+  box-shadow: 0 1.2rem 3rem rgb(84 61 42 / 6%);
+}
+
+.poolField {
+  display: grid;
+  width: min(100%, 18rem);
+  gap: 0.45rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.poolField select {
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.loading {
+  margin: 0;
+  color: var(--ink-soft);
+}

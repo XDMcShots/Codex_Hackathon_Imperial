@@ -1,0 +1,267 @@
+import { createHash } from "node:crypto";
+import { appendFile, mkdir } from "node:fs/promises";
+import { join } from "node:path";
+
+const enabled = process.env.EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD === "1";
+
+if (enabled) {
+  const receiptDirectory = process.env.EMORAPY_PRIVATE_BROWSER_RECEIPT_DIR;
+  if (!receiptDirectory) {
+    throw new Error("Personal provider receipt directory is required.");
+  }
+
+  const applicationOrigin = new URL(process.env.APP_BASE_URL ?? "").origin;
+  const applicationUrl = new URL(applicationOrigin);
+  const providerOrigin = "https://api.openai.com";
+  if (
+    !["127.0.0.1", "localhost", "[::1]"].includes(
+      applicationUrl.hostname.toLowerCase(),
+    )
+  ) {
+    throw new Error("Personal browser application origin must be loopback.");
+  }
+
+  const originalFetch = globalThis.fetch.bind(globalThis);
+  const state = {
+    countRequests: 0,
+    generationRequests: 0,
+    writeQueue: Promise.resolve(),
+  };
+
+  function requestUrl(input) {
+    if (typeof input === "string" || input instanceof URL) {
+      return new URL(input.toString());
+    }
+    return new URL(input.url);
+  }
+
+  async function requestBody(input, init) {
+    const body = init?.body;
+    if (typeof body === "string") return body;
+    if (body instanceof Uint8Array) return Buffer.from(body).toString("utf8");
+    if (input instanceof Request) return await input.clone().text();
+    throw new Error("Synthetic Personal request body was not serialized text.");
+  }
+
+  function record(input) {
+    const receiptPath = join(receiptDirectory, `pid-${process.pid}.jsonl`);
+    state.writeQueue = state.writeQueue.then(async () => {
+      await mkdir(receiptDirectory, { recursive: true, mode: 0o700 });
+      await appendFile(receiptPath, `${JSON.stringify(input)}\n`, {
+        encoding: "utf8",
+        mode: 0o600,
+      });
+    });
+    return state.writeQueue;
+  }
+
+  function requestProjection(value) {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) {
+      throw new Error("Synthetic Personal request body was malformed.");
+    }
+    const request = value;
+    if (typeof request.model !== "string" || !Array.isArray(request.input)) {
+      throw new Error("Synthetic Personal request shape was unexpected.");
+    }
+
+    const projection = {
+      model: request.model,
+      input: request.input,
+    };
+    for (const key of [
+      "instructions",
+      "max_output_tokens",
+      "reasoning",
+      "store",
+      "text",
+      "tools",
+      "truncation",
+    ]) {
+      if (Object.hasOwn(request, key)) {
+        projection[key] = request[key];
+      }
+    }
+    return projection;
+  }
+
+  function sha256(value) {
+    return createHash("sha256").update(value, "utf8").digest("hex");
+  }
+
+  async function recordBlocked(requestKind, ordinal, reasonCode) {
+    await record({
+      schemaVersion: "private_browser_provider_receipt/1",
+      pid: process.pid,
+      kind: "blocked",
+      requestKind,
+      ordinal,
+      reasonCode,
+    });
+  }
+
+  function jsonResponse(payload, requestId) {
+    return new Response(JSON.stringify(payload), {
+      status: 200,
+      headers: {
+        "content-type": "application/json",
+        "x-request-id": requestId,
+      },
+    });
+  }
+
+  function isPrivateReplyFormat(request) {
+    const text = request.text;
+    if (typeof text !== "object" || text === null) return false;
+    const format = text.format;
+    return (
+      typeof format === "object" &&
+      format !== null &&
+      format.name === "emorapy_private_result_v1"
+    );
+  }
+
+  const replies = [
+    "Synthetic Personal reply one: I will keep the plan simple and practical.",
+    "Synthetic Personal reply two: I will carry forward the earlier details and your approved preference.",
+    "Synthetic Personal reply three: I will focus on the current conversation only.",
+  ];
+
+  globalThis.fetch = async function personalSyntheticFetch(input, init) {
+    let url;
+    try {
+      url = requestUrl(input);
+    } catch {
+      await recordBlocked("unknown", 0, "malformed_url");
+      throw new Error("Personal browser transport rejected an unknown URL.");
+    }
+
+    if (url.origin === applicationOrigin) {
+      return await originalFetch(input, init);
+    }
+
+    if (url.origin !== providerOrigin || (init?.method ?? "POST") !== "POST") {
+      await recordBlocked("external", 0, "origin_or_method_not_allowed");
+      throw new Error(
+        "Personal browser transport rejected an external request.",
+      );
+    }
+
+    let projection;
+    try {
+      projection = requestProjection(
+        JSON.parse(await requestBody(input, init)),
+      );
+    } catch {
+      await recordBlocked("provider", 0, "malformed_provider_request");
+      throw new Error(
+        "Personal browser transport rejected a malformed request.",
+      );
+    }
+
+    const requestMethod =
+      input instanceof Request ? input.method : init?.method;
+    if (requestMethod !== undefined && requestMethod !== "POST") {
+      await recordBlocked("provider", 0, "method_not_allowed");
+      throw new Error(
+        "Personal browser transport rejected the provider method.",
+      );
+    }
+
+    if (url.pathname === "/v1/responses/input_tokens") {
+      const ordinal = ++state.countRequests;
+      if (ordinal > 3) {
+        await recordBlocked("count", ordinal, "request_limit_exceeded");
+        throw new Error("Personal synthetic count limit was exceeded.");
+      }
+      const serializedInput = JSON.stringify(projection.input);
+      const inputTokens = Math.max(
+        1,
+        Math.ceil(Buffer.byteLength(serializedInput, "utf8") / 4),
+      );
+      await record({
+        schemaVersion: "private_browser_provider_receipt/1",
+        pid: process.pid,
+        kind: "count",
+        ordinal,
+        estimatedTokens: inputTokens,
+        inputDigest: sha256(serializedInput),
+        request: projection,
+      });
+      return jsonResponse(
+        { object: "response.input_tokens", input_tokens: inputTokens },
+        `req_personal_browser_count_${ordinal}`,
+      );
+    }
+
+    if (url.pathname !== "/v1/responses") {
+      await recordBlocked("provider", 0, "path_not_allowed");
+      throw new Error("Personal browser transport rejected the provider path.");
+    }
+
+    const ordinal = ++state.generationRequests;
+    if (ordinal > 3) {
+      await recordBlocked("generation", ordinal, "request_limit_exceeded");
+      throw new Error("Personal synthetic generation limit was exceeded.");
+    }
+    if (!isPrivateReplyFormat(projection)) {
+      await recordBlocked("generation", ordinal, "unexpected_response_format");
+      throw new Error(
+        "Personal browser transport rejected the response format.",
+      );
+    }
+
+    const reply = replies[ordinal - 1];
+    if (!reply) {
+      await recordBlocked("generation", ordinal, "missing_synthetic_reply");
+      throw new Error("Personal synthetic reply was unavailable.");
+    }
+    const inputText = JSON.stringify(projection.input);
+    const requestId = `req_personal_browser_generation_${ordinal}`;
+    const responseId = `resp_personal_browser_${process.pid}_${ordinal}`;
+    await record({
+      schemaVersion: "private_browser_provider_receipt/1",
+      pid: process.pid,
+      kind: "generation",
+      ordinal,
+      outputId: responseId,
+      inputDigest: sha256(inputText),
+      request: projection,
+    });
+    return jsonResponse(
+      {
+        id: responseId,
+        object: "response",
+        status: "completed",
+        model: projection.model,
+        output: [
+          {
+            id: `message_personal_browser_${ordinal}`,
+            type: "message",
+            role: "assistant",
+            status: "completed",
+            content: [
+              {
+                type: "output_text",
+                text: JSON.stringify({
+                  userVisibleText: reply,
+                  safetyCheckRequested: false,
+                }),
+                annotations: [],
+              },
+            ],
+          },
+        ],
+        usage: {
+          input_tokens: Math.max(
+            1,
+            Math.ceil(Buffer.byteLength(inputText, "utf8") / 4),
+          ),
+          input_tokens_details: { cached_tokens: 0, cache_write_tokens: 0 },
+          output_tokens: Math.ceil(reply.length / 4),
+          output_tokens_details: { reasoning_tokens: 0 },
+        },
+      },
+      requestId,
+    );
+  };
+}

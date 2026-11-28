@@ -1,0 +1,1 @@
+ALTER TABLE "activity_rounds" ADD CONSTRAINT "activity_rounds_plan_id_repair_plans_id_fk" FOREIGN KEY ("plan_id") REFERENCES "public"."repair_plans"("id") ON DELETE restrict ON UPDATE no action;

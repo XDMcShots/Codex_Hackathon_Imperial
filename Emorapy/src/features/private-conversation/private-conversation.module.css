@@ -1,0 +1,796 @@
+.shell {
+  width: min(100% - 2rem, 70rem);
+  min-height: 100vh;
+  margin-inline: auto;
+}
+
+.chat {
+  width: min(100%, 52rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 7vh, 5rem);
+}
+.chatIntro {
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
+}
+.eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.chatIntro h1 {
+  max-width: 16ch;
+  margin-bottom: 1rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: var(--heading-flow);
+  font-weight: 470;
+  line-height: 1;
+}
+.chatIntro > p:last-of-type {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.lifecycleControl {
+  margin-top: 1.25rem;
+}
+.contextModeIndicator {
+  max-width: 40rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #9fb4a4;
+  border-radius: 0.6rem;
+  background: var(--sage);
+}
+.contextModeIndicator p {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.lifecycleControl > button,
+.lifecycleActions button {
+  min-height: 2.65rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+.lifecycleConfirmation {
+  max-width: 40rem;
+  padding: 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--sage);
+}
+.lifecycleConfirmation p {
+  margin: 0.45rem 0 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.lifecycleActions {
+  display: flex;
+  gap: 0.65rem;
+}
+.lifecycleActions button:first-child {
+  background: var(--ink);
+  color: var(--surface-strong);
+}
+.lifecycleControl button:disabled,
+.lifecycleActions button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+.conversationHistory,
+.runHistory {
+  display: grid;
+  margin-block: 1.5rem;
+  padding: 1rem;
+  gap: 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+  background: var(--surface-strong);
+}
+.historyTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.historyTitle h2,
+.selectedConversation h2 {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 520;
+}
+.historyTitle p,
+.selectedConversation p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.threadList,
+.runHistory ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0.65rem;
+  list-style: none;
+}
+.threadList {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+.threadList button,
+.selectedConversation button,
+.runHistory button,
+.loadMore {
+  min-height: 2.65rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+}
+.threadList button {
+  display: grid;
+  width: 100%;
+  gap: 0.2rem;
+}
+.threadList button[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--sage);
+}
+.threadList small {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.threadList button:disabled,
+.selectedConversation button:disabled,
+.runHistory button:disabled,
+.loadMore:disabled {
+  cursor: wait;
+  opacity: 0.58;
+}
+.loadMore {
+  width: fit-content;
+}
+.selectedConversation {
+  display: flex;
+  margin-top: 2rem;
+  padding: 1rem 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.selectedConversation > div {
+  display: grid;
+  gap: 0.35rem;
+}
+.selectedConversation .eyebrow {
+  margin: 0;
+}
+.runHistory li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding-block: 0.55rem;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8rem;
+}
+.runHistory li strong {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+}
+.runHistory time {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+}
+.messageList {
+  display: grid;
+  min-height: 15rem;
+  padding-block: 1.5rem;
+  gap: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+.aiMessage,
+.ownMessage {
+  display: flex;
+  min-width: 0;
+  max-width: min(85%, 38rem);
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.ownMessage {
+  margin-left: auto;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.aiAvatar,
+.ownAvatar {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid #9dae9f;
+  border-radius: 50%;
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+.aiAvatar {
+  background: var(--sage);
+}
+.ownAvatar {
+  border-color: #c8a28e;
+  background: var(--clay);
+}
+.aiMessage > div,
+.ownMessage > div {
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  flex: 1 1 auto;
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+  background: var(--surface-strong);
+}
+.ownMessage > div {
+  border-color: #d7bdaa;
+  background: var(--clay);
+}
+.messageAuthor {
+  margin-bottom: 0.3rem;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.memoryReceipt {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  text-align: left;
+}
+.memoryReceipt summary {
+  width: fit-content;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+}
+.memoryReceipt p {
+  margin: 0.55rem 0;
+  line-height: 1.45;
+}
+.memoryReceipt ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0.5rem;
+  list-style: none;
+}
+.memoryReceipt li {
+  display: grid;
+  gap: 0.15rem;
+  overflow-wrap: anywhere;
+}
+.memoryReceipt li span {
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.messageContent {
+  margin-bottom: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.futureUseStatus {
+  width: fit-content;
+  margin-top: 0.65rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #9dae9f;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.withdrawalConfirmation {
+  display: grid;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  gap: 0.55rem;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+}
+.withdrawalConfirmation p {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.withdrawalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.recoveryPanel {
+  display: flex;
+  margin-block: 1rem;
+  padding: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--clay);
+}
+.recoveryPanel p {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+}
+.recoveryPanel button,
+.composer button {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.45rem;
+  background: var(--ink);
+  color: var(--surface-strong);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+.processingBoundary {
+  margin-block: 1rem;
+}
+.processingBoundary > aside {
+  margin-block: 0;
+}
+
+.composer {
+  display: grid;
+  margin-top: 1rem;
+  padding: 1rem;
+  gap: 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+  background: var(--surface-strong);
+}
+.composer label {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+/* UX-010C: text carried from the Home launcher. */
+.carriedNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+.carriedNotice p {
+  margin: 0;
+}
+.composer .carriedDiscard {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+/* UX-007C: only the conversation route owns this viewport allocation. */
+.shell.fullHeightShell {
+  width: min(100% - 2rem, 77rem);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.fullHeightShell > header {
+  flex: 0 0 auto;
+}
+.fullHeightShell .chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  position: relative;
+}
+.fullHeightShell .chatIntro {
+  flex: 0 0 auto;
+  max-height: 40%;
+  overflow-y: auto;
+}
+.transcript {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+}
+.transcriptContent {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+.transcriptContent .messageList {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+}
+.transcriptContent .messageContent {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.composerRegion {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 52rem;
+  max-height: 55%;
+  margin-inline: auto;
+  padding: 0.75rem 1rem max(1rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.composerRegion .composer {
+  margin: 0;
+  border-radius: 1.25rem;
+  padding: 0.8rem 1rem;
+}
+.composerRegion textarea {
+  min-height: 2.5rem;
+  max-height: min(9rem, 12dvh);
+  overflow-y: auto;
+  resize: none;
+  font-size: 1rem;
+}
+.composerRegion .processingBoundary {
+  margin-block: 0 0.75rem;
+}
+.composerRegion .errorSlot:empty {
+  display: none;
+}
+.latest {
+  flex: 0 0 auto;
+  align-self: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  padding: 0.35rem 0.8rem;
+  background: var(--surface-strong);
+  color: var(--ink);
+  font: inherit;
+}
+@media (max-width: 52rem) {
+  .shell.fullHeightShell {
+    width: calc(100% - 1rem);
+  }
+  .transcriptContent {
+    padding-inline: 0.5rem;
+  }
+  .composerRegion {
+    padding-inline: 0.5rem;
+  }
+}
+@media (max-height: 28rem) {
+  .shell.fullHeightShell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .fullHeightShell .chat {
+    min-height: 30rem;
+  }
+}
+.composer textarea {
+  width: 100%;
+  resize: vertical;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+  outline-offset: 0.35rem;
+}
+.composerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.composerFooter span {
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+}
+.composer button:disabled,
+.recoveryPanel button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+.errorSlot {
+  min-height: 2.5rem;
+  padding-top: 0.6rem;
+}
+.error {
+  margin: 0;
+  color: #7d3024;
+}
+@media (max-width: 560px) {
+  .shell {
+    width: min(100% - 1.25rem, 38rem);
+  }
+
+  .composerFooter,
+  .recoveryPanel,
+  .lifecycleActions,
+  .historyTitle,
+  .selectedConversation {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .composerFooter button,
+  .recoveryPanel button,
+  .lifecycleActions button {
+    width: 100%;
+  }
+  .runHistory li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+/* Conversation content, rather than explanatory chrome, leads the workspace. */
+.chat {
+  padding-block: 0 1rem;
+  width: 100%;
+}
+.chatIntro {
+  max-width: none;
+  margin-bottom: 0.5rem;
+}
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--rule);
+  padding-block: 0.5rem 1rem;
+}
+.chatHeader h1 {
+  max-width: none;
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+.audience {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  margin: 0.4rem 0 0;
+}
+.chatHeaderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chatHeaderActions button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.selectedConversation[hidden] {
+  display: none;
+}
+.messageList {
+  border: 0;
+  padding-block: 1.5rem;
+}
+.aiMessage > div {
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+.ownMessage > div {
+  background: var(--sage);
+  border: 0;
+}
+.aiAvatar,
+.ownAvatar {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0;
+}
+.ownAvatar {
+  display: none;
+}
+.ownMessage {
+  text-align: left;
+}
+.ownMessage .messageAuthor {
+  display: none;
+}
+.messageActions {
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  text-align: left;
+}
+.messageActions summary {
+  display: inline-grid;
+  min-width: 2.75rem;
+  min-height: 2rem;
+  place-items: center;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 1.1rem;
+  list-style: none;
+}
+.messageActions summary::-webkit-details-marker {
+  display: none;
+}
+.messageActions button {
+  min-height: 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--surface-strong);
+  color: var(--ink);
+  font: inherit;
+}
+.messageActions p {
+  margin: 0.4rem 0;
+  color: var(--ink-soft);
+}
+.runHistory {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.composer {
+  border-radius: 1rem;
+}
+.composer .aboutAi {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding-inline: 0;
+}
+.composer label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .chatHeader h1 {
+    font-size: 1.35rem;
+  }
+  .composerFooter {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .composerFooter button {
+    width: auto;
+  }
+  .aiMessage,
+  .ownMessage {
+    max-width: 96%;
+  }
+}
+
+/* UX-009G: viewer-local message time beside the author. */
+.messageTime {
+  margin-left: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.ownMessageTime {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+/* UX-009E: one-row conversation header at phone width. */
+.chatHeaderActions button svg {
+  display: none;
+}
+@media (max-width: 620px) {
+  .chatIntro {
+    margin-bottom: 0;
+  }
+  .chatHeader {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding-block: 0.25rem 0.5rem;
+  }
+  .chatHeader > div:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+  .chatHeader h1 {
+    overflow: hidden;
+    font-size: 1.2rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .audience {
+    margin-top: 0.1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chatHeaderActions {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .chatHeaderActions button {
+    display: inline-flex;
+    width: 2.75rem;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .chatHeaderActions button svg {
+    display: block;
+  }
+  .controlLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* UX-009M: only a reply that was not shown uses the attention color. */
+.runHistory li strong[data-tone="attention"] {
+  color: var(--accent);
+}
+.runTime {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+.inlineLink {
+  color: var(--focus);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}

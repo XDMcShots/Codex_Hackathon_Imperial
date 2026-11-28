@@ -1,0 +1,655 @@
+.page {
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2rem);
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(231, 220, 184, 0.42),
+      transparent 32rem
+    ),
+    #f8f3e9;
+  color: #263b33;
+}
+
+.siteHeader {
+  display: flex;
+  width: min(100%, 64rem);
+  margin: 0 auto 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wordmark,
+.privateLabel {
+  color: #647269;
+  font-size: 0.76rem;
+}
+
+.surface,
+.unavailable {
+  display: grid;
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  gap: 1rem;
+}
+
+.hero {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #b7bca9;
+  border-radius: 1.2rem;
+  background: rgba(255, 253, 246, 0.82);
+}
+
+.hero h1,
+.unavailable h1 {
+  margin: 0.25rem 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: var(--heading-flow);
+  font-weight: 500;
+  line-height: 0.98;
+}
+
+.eyebrow {
+  margin: 1.5rem 0 0;
+  color: #60735b;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.topic {
+  max-width: 48rem;
+  color: #53645b;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.statusLine {
+  display: flex;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid #d4cdbc;
+  color: #53645b;
+  font-size: 0.78rem;
+}
+
+.limitation,
+.readOnlyNotice,
+.unavailable p {
+  color: #5c665f;
+  line-height: 1.55;
+}
+
+.limitation {
+  max-width: 62ch;
+  margin-bottom: 0;
+  font-size: 0.8rem;
+}
+
+.startCondition {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #d8d1c4;
+  border-radius: 0.75rem;
+  background: rgba(255, 253, 246, 0.82);
+}
+
+.startCondition p {
+  margin: 0;
+  color: #5c665f;
+  line-height: 1.55;
+}
+
+.readOnlyNotice {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-left: 0.2rem solid #8a6a43;
+  background: #f0e7d8;
+  font-size: 0.8rem;
+}
+
+.unavailable {
+  max-width: 38rem;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid #c8b9a6;
+  border-radius: 1rem;
+  background: #fffaf2;
+}
+
+.unavailable h1 {
+  font-size: var(--heading-flow);
+}
+
+.unavailable a {
+  color: #40574b;
+  font-weight: 760;
+}
+
+@media (max-width: 44rem) {
+  .siteHeader,
+  .statusLine {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page {
+    padding: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.designSurface {
+  display: grid;
+  gap: 1rem;
+  color: #263b33;
+}
+
+.hero,
+.designSurface,
+.designHero,
+.designStage,
+.designSession,
+.activePlan,
+.designHistory,
+.unavailable {
+  min-width: 0;
+}
+
+.designSurface[data-presentation="support"] {
+  margin-top: 0.5rem;
+}
+
+.designHero,
+.designStage,
+.designSession,
+.activePlan,
+.designHistory {
+  border: 1px solid #c8cbbb;
+  border-radius: 1rem;
+  background: rgba(255, 253, 246, 0.78);
+}
+
+.designHero,
+.designStage,
+.designSession,
+.activePlan {
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.designHero h2,
+.designStage h3,
+.designSession h3,
+.activePlan h3 {
+  margin: 0.2rem 0 0.55rem;
+  color: #263b33;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.designHero h2 {
+  font-size: clamp(1.8rem, 6vw, 3.2rem);
+}
+
+.designStage h3,
+.designSession h3,
+.activePlan h3 {
+  font-size: clamp(1.35rem, 4vw, 2rem);
+}
+
+.designHero p:last-child,
+.designStage p,
+.designSession p,
+.activePlan p {
+  max-width: 70ch;
+  margin-bottom: 0;
+  color: #53645b;
+  line-height: 1.55;
+}
+
+.designEyebrow,
+.designStep,
+.designSessionVersion,
+.candidateNumber {
+  color: #60735b;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.designStageHeading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.designStageHeading p {
+  margin-top: 0;
+}
+
+.designStep {
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  border: 1px solid #9cae98;
+  border-radius: 50%;
+  color: #40574b;
+  font-size: 0.64rem;
+}
+
+.designPrivacyNote,
+.designNextAction,
+.designExit {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-left: 0.2rem solid #8a6a43;
+  background: #f0e7d8;
+}
+
+.designPrivacyNote span,
+.designSaved,
+.designExpiry,
+.designSourceBasis,
+.designLimitation,
+.designExit,
+.designHistory,
+.designStatus,
+.designError,
+.designNotice {
+  color: #5c665f;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.designSourceBasis,
+.designExpiry {
+  margin-top: 0.6rem;
+}
+
+.designExpiry {
+  font-size: 0.76rem;
+}
+
+.fitForm,
+.draftForm {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.fitForm fieldset,
+.draftForm fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fitForm legend,
+.draftForm legend {
+  margin-bottom: 0.7rem;
+  color: #40574b;
+  font-size: 0.82rem;
+  font-weight: 760;
+}
+
+.fitGrid,
+.draftGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.fitGrid label,
+.draftGrid label,
+.draftForm > fieldset > label,
+.nestedFieldset label,
+.sequenceRow label {
+  display: grid;
+  gap: 0.35rem;
+  color: #40574b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.fitGrid select,
+.draftGrid textarea,
+.draftForm > fieldset > label textarea,
+.draftForm > fieldset > label select,
+.nestedFieldset input,
+.sequenceRow input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid #aeb9a9;
+  border-radius: 0.55rem;
+  background: #fffdf6;
+  color: #263b33;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.fitGrid select:focus,
+.draftGrid textarea:focus,
+.draftForm select:focus,
+.draftForm input:focus,
+.draftForm textarea:focus,
+.designActions button:focus,
+.voteActions button:focus,
+.designExit a:focus,
+.activePlan a:focus,
+.designHistory summary:focus {
+  outline: 0.17rem solid #8a6a43;
+  outline-offset: 0.15rem;
+}
+
+.nestedFieldset {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.9rem !important;
+  border: 1px solid #d1d4c9 !important;
+  border-radius: 0.7rem;
+}
+
+.nestedFieldset legend {
+  margin-bottom: 0;
+}
+
+.sequenceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: end;
+}
+
+.designActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.primaryButton,
+.secondaryButton,
+.quietButton,
+.quietLink,
+.voteActions button,
+.designExit a,
+.activePlan a {
+  display: inline-flex;
+  min-height: 2.55rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 760;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background: #365849;
+  color: #fffdf6;
+}
+
+.secondaryButton {
+  border-color: #82947c;
+  background: #edf2e8;
+  color: #304c3e;
+}
+
+.quietButton,
+.quietLink {
+  border-color: #b8c0b4;
+  background: transparent;
+  color: #53645b;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.quietButton:disabled,
+.voteActions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.designSaved {
+  margin: 0.8rem 0 0;
+}
+
+.candidateGrid,
+.overlapList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.candidateCard,
+.overlapCard {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid #c7cec1;
+  border-radius: 0.8rem;
+  background: #fffdf6;
+}
+
+.candidateCard[data-selected="true"] {
+  border-color: #597b61;
+  box-shadow: inset 0 0 0 1px #597b61;
+}
+
+.candidateCard h4,
+.overlapCard h4 {
+  margin: 0;
+  color: #304c3e;
+  font-size: 1rem;
+}
+
+.candidateCard p,
+.overlapCard p {
+  margin: 0;
+  color: #53645b;
+  font-size: 0.82rem;
+}
+
+.candidateCard small {
+  color: #667168;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.candidateFacts {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+}
+
+.candidateFacts div {
+  display: grid;
+  grid-template-columns: 4.3rem minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
+.candidateFacts dt,
+.candidateFacts dd {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.candidateFacts dt {
+  color: #60735b;
+  font-weight: 760;
+}
+
+.candidateFacts dd {
+  color: #53645b;
+}
+
+.voteActions {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.voteActions button {
+  min-height: 2.35rem;
+  border-color: #aeb9a9;
+  background: #f6f5ec;
+  color: #40574b;
+}
+
+.voteActions button[aria-pressed="true"] {
+  border-color: #365849;
+  background: #365849;
+  color: #fffdf6;
+}
+
+.designSession {
+  display: grid;
+  gap: 1rem;
+}
+
+.designSessionHeader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.designSessionVersion {
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.designStatus,
+.designError,
+.designNotice {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 0.65rem;
+}
+
+.designStatus {
+  background: #edf2e8;
+}
+
+.designNotice {
+  background: #edf2e8;
+  color: #304c3e;
+}
+
+.designError {
+  background: #f4e5df;
+  color: #6c3d32;
+}
+
+.activePlan {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.activePlan .secondaryButton {
+  justify-self: start;
+}
+
+.designHistory {
+  padding: 0.85rem 1rem;
+}
+
+.designHistory summary {
+  color: #40574b;
+  cursor: pointer;
+  font-weight: 760;
+}
+
+.designHistory ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.designHistory li {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #d7d9ce;
+}
+
+.designHistory li span {
+  color: #667168;
+  font-size: 0.74rem;
+}
+
+.designExit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  border-left: 0;
+  border: 1px solid #d1d4c9;
+  background: transparent;
+}
+
+.designExit a {
+  min-height: auto;
+  padding: 0.2rem;
+  color: #40574b;
+  text-decoration: underline;
+}
+
+@media (max-width: 48rem) {
+  .candidateGrid,
+  .overlapList {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 34rem) {
+  .fitGrid,
+  .draftGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .designSessionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sequenceRow {
+    grid-template-columns: 1fr;
+  }
+
+  .sequenceRow .quietButton {
+    justify-self: start;
+  }
+}

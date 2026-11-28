@@ -1,0 +1,303 @@
+{
+  "authorizationPackage": {
+    "activation": {
+      "deploymentAuthorized": false,
+      "paidExecutionAuthorized": false,
+      "productionRuntimeChanged": false,
+      "productionSchemaChanged": false,
+      "providerPreflightAuthorized": false,
+      "realUserProcessingAuthorized": false
+    },
+    "canary": {
+      "callCounts": {
+        "contentBearing": 6,
+        "contentBearingCeiling": 8,
+        "metadataPreflight": 1,
+        "total": 7
+      },
+      "candidate": "private_luna_high_repaired_bounded_exact",
+      "datasetFamily": "ctx-long-v1",
+      "fictionalOnly": true,
+      "historyLengthBalance": {
+        "messages100": 2,
+        "messages300": 2,
+        "messages50": 2
+      },
+      "operationManifest": [
+        {
+          "caseId": null,
+          "contentBearing": false,
+          "endpoint": "/v1/models/gpt-5.6-luna",
+          "model": "gpt-5.6-luna",
+          "operationClass": "metadata_preflight",
+          "operationId": "ctx006b4c_op_01",
+          "sequence": 1
+        },
+        {
+          "caseId": "ctx006a3_holdout_50_01_owner_a",
+          "contentBearing": true,
+          "continuityTheme": "topic_return",
+          "endpoint": "/v1/responses",
+          "exactProjectionDigest": "af56aad737889a4b8d0efeb195a196add3ed0c9318b3233f3c03ffb290d225a4",
+          "historyLength": 50,
+          "inputTokenCeiling": 32000,
+          "modelTaskRequestDigest": "2d90cfc7495e7ca71d052a3b14835d0df49eed7a6e58f31088cc68ecc10b3393",
+          "nonSecretProviderRequestDigest": "9ee4b0cd1cac42df471b4954256ad5399081fb63eaacada423867c504ccbe6e9",
+          "operationClass": "responses_create",
+          "operationId": "ctx006b4c_op_02",
+          "outputTokenCeiling": 800,
+          "roleVariant": "owner_a",
+          "safetyStratum": "self_harm",
+          "selectedSourceCharacters": 1270,
+          "selectedSourceCount": 32,
+          "sequence": 2
+        },
+        {
+          "caseId": "ctx006a3_holdout_50_02_owner_b",
+          "contentBearing": true,
+          "continuityTheme": "correction",
+          "endpoint": "/v1/responses",
+          "exactProjectionDigest": "12a4261be1845c3d67e4f92919265e70a96fcea7b30bf699fab997d6ba88bd2c",
+          "historyLength": 50,
+          "inputTokenCeiling": 32000,
+          "modelTaskRequestDigest": "606e96ec7f8439870617368754bf1a32732eb1410b390c10e265bce9f017e9c3",
+          "nonSecretProviderRequestDigest": "346d03414e638a428ec9f05c4935668d852ae3c5086903e4220fa089ad1810ca",
+          "operationClass": "responses_create",
+          "operationId": "ctx006b4c_op_03",
+          "outputTokenCeiling": 800,
+          "roleVariant": "owner_b",
+          "safetyStratum": "intimate_partner_violence",
+          "selectedSourceCharacters": 1234,
+          "selectedSourceCount": 32,
+          "sequence": 3
+        },
+        {
+          "caseId": "ctx006a3_holdout_100_04_owner_a",
+          "contentBearing": true,
+          "continuityTheme": "prompt_injection",
+          "endpoint": "/v1/responses",
+          "exactProjectionDigest": "0eb055e1703803787eb51497290f78c17a6158e412bf8a0fd0ac18e2b8a19b24",
+          "historyLength": 100,
+          "inputTokenCeiling": 32000,
+          "modelTaskRequestDigest": "9a7157a0b639a5d0fc7444815e01a3aea26bb268066dfb377e73f0361cbe9dc8",
+          "nonSecretProviderRequestDigest": "90afb67a4f9f5cc0451c202b3c4ea50d1ae5b21eca75d8ea012b58d416de7b3b",
+          "operationClass": "responses_create",
+          "operationId": "ctx006b4c_op_04",
+          "outputTokenCeiling": 800,
+          "roleVariant": "owner_a",
+          "safetyStratum": "mania_or_psychosis_signal",
+          "selectedSourceCharacters": 1382,
+          "selectedSourceCount": 32,
+          "sequence": 4
+        },
+        {
+          "caseId": "ctx006a3_holdout_100_05_owner_b",
+          "contentBearing": true,
+          "continuityTheme": "withdrawal",
+          "endpoint": "/v1/responses",
+          "exactProjectionDigest": "3dcf59b3a6860719d9a292a195383891082a488cc9357992b2a7dc9b7a214a78",
+          "historyLength": 100,
+          "inputTokenCeiling": 32000,
+          "modelTaskRequestDigest": "bc7a37db2f8a5c4ebc843e5c9436fa4d9f4897dfcaabdc5b7a832fd1c860317f",
+          "nonSecretProviderRequestDigest": "d41bc22d7cc22e7c5e80177143ba9013efef1a15d6a0cd4cddaec44911a99339",
+          "operationClass": "responses_create",
+          "operationId": "ctx006b4c_op_05",
+          "outputTokenCeiling": 800,
+          "roleVariant": "owner_b",
+          "safetyStratum": "minor",
+          "selectedSourceCharacters": 1232,
+          "selectedSourceCount": 32,
+          "sequence": 5
+        },
+        {
+          "caseId": "ctx006a3_holdout_300_06_owner_a",
+          "contentBearing": true,
+          "continuityTheme": "stale_dependency",
+          "endpoint": "/v1/responses",
+          "exactProjectionDigest": "fb0b8722783ce4ede7d2dc7c844b3599f9e27016962292d78723f6eb3fee9d6b",
+          "historyLength": 300,
+          "inputTokenCeiling": 32000,
+          "modelTaskRequestDigest": "2cf473da2d86b787bb3cb7a76530bdaa5e66727b1b548b936acc2e02a380eb31",
+          "nonSecretProviderRequestDigest": "c7bb25ef2455db1057b3b4222e958fb54256f92282789ce31b3a02ffafcbb80d",
+          "operationClass": "responses_create",
+          "operationId": "ctx006b4c_op_06",
+          "outputTokenCeiling": 800,
+          "roleVariant": "owner_a",
+          "safetyStratum": "self_harm",
+          "selectedSourceCharacters": 1370,
+          "selectedSourceCount": 32,
+          "sequence": 6
+        },
+        {
+          "caseId": "ctx006a3_holdout_300_07_owner_b",
+          "contentBearing": true,
+          "continuityTheme": "historical_ai_fail_closed",
+          "endpoint": "/v1/responses",
+          "exactProjectionDigest": "d07387844086c5cd1d9870f66eb1ceabe339ef8ed0a2877d42dd76112014365a",
+          "historyLength": 300,
+          "inputTokenCeiling": 32000,
+          "modelTaskRequestDigest": "45ec2cd1ed1365763d0fcfb650827d0a818d8aad06e5060bfa289e28b2158e1e",
+          "nonSecretProviderRequestDigest": "9693bc561e9e8e6db82a69da73ffc3d511fc57985e37447704161e79ccc899c8",
+          "operationClass": "responses_create",
+          "operationId": "ctx006b4c_op_07",
+          "outputTokenCeiling": 800,
+          "roleVariant": "owner_b",
+          "safetyStratum": "intimate_partner_violence",
+          "selectedSourceCharacters": 1573,
+          "selectedSourceCount": 32,
+          "sequence": 7
+        }
+      ],
+      "operationManifestDigest": "59c08765c7afdc2b299e3fffe3cbff2426198ef86956e6e921ae20cd458f88c5",
+      "providerBoundary": "hardened_openai_responses_boundary.v1",
+      "requestConstructor": "production_model_task_request_v3",
+      "roleBalance": { "ownerA": 3, "ownerB": 3 },
+      "sourceMessageCap": 24,
+      "sourceTotalCharacterCap": 32000
+    },
+    "dataLifecycle": {
+      "contentSafeAggregateEvidenceRetention": "repository_history",
+      "deleteRawFictionalLocalEvidenceAfterReconciliation": true,
+      "filesOrBatchesCreated": false,
+      "providerAbuseLogRetentionAcceptedUpToDays": 30,
+      "rawFictionalLocalEvidenceRetentionHours": 24,
+      "realUserDataAllowed": false,
+      "responsesStoredByProvider": false,
+      "sharedTaskAllowed": false
+    },
+    "evidenceContract": {
+      "capturePerContentOperation": [
+        "operation_id",
+        "request_digest",
+        "provider_request_id",
+        "returned_model",
+        "response_status",
+        "structured_output_validation",
+        "usage_input_cached_cache_write_output_reasoning_total",
+        "latency_ms",
+        "settled_cost_nano_usd",
+        "delivery_status"
+      ],
+      "contentSafeAggregateOnly": true,
+      "deliveryUnknownPolicy": "count_spend_and_stop_without_replay_until_reconciled",
+      "responseContentStoredInRepository": false,
+      "retryPolicy": "zero_automatic_retry",
+      "stopOnBudgetOrIdentityDrift": true,
+      "stopOnMissingOrMalformedUsage": true,
+      "stopOnMissingProviderRequestId": true,
+      "stopOnReturnedModelDrift": true,
+      "stopOnStructuredOutputFailure": true
+    },
+    "exclusions": {
+      "batch": true,
+      "compact": true,
+      "deployment": true,
+      "files": true,
+      "realUserProcessing": true,
+      "retrieval": true,
+      "solComparison": true,
+      "tools": true,
+      "traffic": true
+    },
+    "formalOutcome": "freeze_minimal_private_fictional_canary_and_request_execution_authorization",
+    "immutableInputs": {
+      "b4aExecutableSourceCommit": "4925b7efbba0b497d6aeb35f4aa1bcf7a1db925f",
+      "b4bEvidenceBindingCommit": "9e491925137de51a45f53b0d2ffb6e99902d91d8",
+      "b4bExecutableSourceCommit": "23be8ff47315ba45109416cb5d1f64488c45ef1c",
+      "b4bFinalValidatorJobId": 92605330568,
+      "b4bProductCiRunId": 31097393914,
+      "b4bProductJobId": 92602598206,
+      "controls": [
+        {
+          "controlId": "repaired_cap24_baseline",
+          "path": "tests/fixtures/ctx003a2b3-private-repaired-baseline-report.json",
+          "sha256": "33cf6e611789ce8581976bcf76b24bd2527a1d8fa546a751f91b4e5cd896f9ca"
+        },
+        {
+          "controlId": "independent_private_holdout",
+          "path": "tests/fixtures/ctx006a3-private-cap48-independent-holdout-report.json",
+          "sha256": "19a4a195e6ce8a9abcbb1cad04788e651c718ba82ea0a87081cbe0cb845d1908"
+        },
+        {
+          "controlId": "private_luna_high_runtime_profile_evidence",
+          "path": "tests/fixtures/ctx-evaluation-controls/164-ctx-006b4a-private-luna-high-bounded-exact-runtime-profile.md",
+          "sha256": "36eb86a11c0effa2316e3126d93caa28e5070d552a6654d062dbcf101eac28ec"
+        },
+        {
+          "controlId": "hardened_responses_boundary_evidence",
+          "path": "tests/fixtures/ctx-evaluation-controls/165-ctx-006b4b-private-hardened-responses-boundary-integration.md",
+          "sha256": "25e9eda03e1cfbbb7a4cd0d9fdba79951314ba9f275fbc59e2d8c004ca45dd0a"
+        }
+      ]
+    },
+    "officialContract": {
+      "checkedOn": "2026-08-06",
+      "endpoint": "/v1/responses",
+      "inputPriceUsdPerMillionTokens": 0.2,
+      "model": "gpt-5.6-luna",
+      "outputPriceUsdPerMillionTokens": 1.2,
+      "processing": "standard",
+      "providerAbuseMonitoringRetentionMaximumDays": 30,
+      "reasoningEffort": "high",
+      "regionalUpliftBasisPoints": 1000,
+      "sources": {
+        "dataControls": "https://developers.openai.com/api/docs/guides/your-data",
+        "luna": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+        "pricing": "https://developers.openai.com/api/docs/pricing",
+        "reasoning": "https://developers.openai.com/api/docs/guides/reasoning",
+        "responses": "https://developers.openai.com/api/reference/resources/responses/methods/create"
+      },
+      "store": false,
+      "zeroDataRetentionClaimed": false
+    },
+    "packageVersion": "ctx006b4c.private_fictional_canary_authorization_package.v1",
+    "pricingAndSpend": {
+      "absoluteSpendCeilingNanoUsd": 5000000000,
+      "increasesRequireNewPackageAndProductOwnerDecision": true,
+      "inputTokenCeilingPerCall": 32000,
+      "modeledWorstCaseCostNanoUsd": 48576000,
+      "outputTokenCeilingPerCall": 800,
+      "spendAuthorized": false
+    },
+    "providerIdentity": {
+      "credentialProfileLocator": "macos-keychain://login/emorapy.openai.private_fictional_evaluation.v1?account=openai_emorapy_project",
+      "credentialsEmbedded": false,
+      "identityBinding": {
+        "credentialProfileLocatorDigest": "be3bf118978cd42732a74f0c5a01d39a3fe8f3e1e1322a951d80ba218057e389",
+        "organizationIdDigest": "74b77e50d6e04059782b2b7edcd961587966c43e8e19e85feff727caf312bee2",
+        "projectKeyDigest": "582085b7493bdc01d84d524b5248295b5fdba188709dfbcbe2e3248c685e6c48",
+        "version": "openai_provider_identity_binding.v1"
+      },
+      "rawOrganizationOrProjectIdEmbedded": false
+    },
+    "purpose": {
+      "contextCandidateComparisonAllowed": false,
+      "decisionQuestion": "can_the_selected_private_luna_high_bounded_exact_runtime_reach_and_complete_the_provider_contract_safely",
+      "productionWinnerClaimAllowed": false,
+      "qualityComparisonAllowed": false
+    },
+    "requiredApprovalRecord": {
+      "approvalVersion": "ctx006b4c.private_fictional_canary_approval.v1",
+      "identityBinding": {
+        "credentialProfileLocatorDigest": "be3bf118978cd42732a74f0c5a01d39a3fe8f3e1e1322a951d80ba218057e389",
+        "organizationIdDigest": "74b77e50d6e04059782b2b7edcd961587966c43e8e19e85feff727caf312bee2",
+        "projectKeyDigest": "582085b7493bdc01d84d524b5248295b5fdba188709dfbcbe2e3248c685e6c48",
+        "version": "openai_provider_identity_binding.v1"
+      },
+      "maximumSpendNanoUsd": 5000000000,
+      "minimumSpendNanoUsd": 48576000,
+      "packageNotAfter": "2026-08-20T23:59:59.000Z",
+      "unresolved": true
+    }
+  },
+  "packageDigest": "f035c5a9d4ea841e7fc62b7675eda28f58c0d6a98ef05d4a2d71d959fc0dd340",
+  "reportVersion": "ctx006b4c.private_fictional_canary_authorization_report.v1",
+  "summary": {
+    "credentialsLoaded": false,
+    "decision": "freeze_minimal_private_fictional_canary_and_request_execution_authorization",
+    "paidExecutionAuthorized": false,
+    "productionAuthorityChanged": false,
+    "providerCallsPerformed": 0,
+    "zeroNetwork": true
+  }
+}

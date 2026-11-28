@@ -1,0 +1,3 @@
+CREATE INDEX "private_messages_thread_read_idx" ON "private_messages" USING btree ("fixture_namespace","thread_id","status","thread_sequence","id");--> statement-breakpoint
+CREATE INDEX "private_model_runs_owner_thread_read_idx" ON "private_model_runs" USING btree ("fixture_namespace","owner_user_id","thread_id","created_at","id");--> statement-breakpoint
+CREATE INDEX "private_threads_owner_read_idx" ON "private_threads" USING btree ("fixture_namespace","owner_user_id","status","updated_at","id");

@@ -1,0 +1,241 @@
+{
+  "formatVersion": 1,
+  "artifact": "ECR-001 accepted OpenClaw core runtime bundle and portable source snapshot",
+  "createdAt": "2026-11-09T06:01:59.207Z",
+  "destination": "src/server/ai/conversation-runtime/upstream-v2",
+  "upstream": {
+    "repository": "OpenClaw",
+    "head": "2e979cf70a9801755895fe834a52d820a9dd5ca5",
+    "typebox": {
+      "version": "1.4.3",
+      "integrity": "sha512-u3nyf7ZciAv1GOijVpI0TDt9At5wmEi7lSHSlRrnjuThv1DcB7fgGBqqrz+fGZ54jAfTpOOX0JXwxSIg3pnxQA=="
+    }
+  },
+  "snapshot": {
+    "manifestPath": "metadata/snapshot-manifest.json",
+    "manifestSha256": "8d7974f969667bf5c1eedcc510cf9c088bef8c5c0237fe9debb93734f2a43456",
+    "producer": {
+      "path": "metadata/package-implementation.mjs",
+      "sha256": "54d641224eb076d6835360956df9e9df116c43040442937f8866fb950fea7319"
+    },
+    "recipe": {
+      "path": "metadata/recipe.json",
+      "sha256": "f401c8f19e0593b106a3f00ab60192921ec7166b7044e22470f1e187eb663234",
+      "snapshotProducer": {
+        "path": "metadata/package-implementation.mjs",
+        "sha256": "54d641224eb076d6835360956df9e9df116c43040442937f8866fb950fea7319"
+      }
+    },
+    "snapshotAstParser": "5.9.3",
+    "compilerSidecars": [
+      {
+        "path": "upstream/standalone-runtime-profile.d.mts",
+        "sha256": "1b35fe66c6363dc643ce1b2e016397f4a63c5e856b53d0d51dd6a2ba1f41a9b0",
+        "reason": "TypeScript resolves the relative standalone-runtime-profile.mjs import through its declaration sidecar."
+      }
+    ],
+    "copiedFileCount": 1697,
+    "archive": {
+      "file": "openclaw-core-source.tar.gz",
+      "sha256": "b3b402e4d44e52a4d9eedbec19be6c18be4f4e96bf989fea79cd8e01bade8588",
+      "bytes": 1314411,
+      "deterministicFormat": "USTAR with sorted UTF-8 relative paths, uid/gid=0, mode=0644, mtime=0; gzip mtime=0"
+    },
+    "inventory": {
+      "file": "source-inventory.json",
+      "sha256": "dbd25ee3ea06ebb7cd6256c350dc15a9d3fee143a9395b161778b507d8cded03",
+      "fileCount": 1698
+    }
+  },
+  "build": {
+    "bundle": {
+      "file": "openclaw-core.mjs",
+      "sha256": "5c8a52d44c8df8ceee4a2cb4d36953d1b7cae9c486eb297d169b8dc438affb48",
+      "bytes": 576846
+    },
+    "manifest": {
+      "file": "build-manifest.json",
+      "sha256": "541c4d2cafd9611064f22e20e6985397267dbad2b2c019ebbe1900eb03ee6d69"
+    },
+    "executingBuilder": {
+      "path": "scripts/runtime/openclaw-core/package.mjs",
+      "sha256": "54d641224eb076d6835360956df9e9df116c43040442937f8866fb950fea7319"
+    },
+    "tools": {
+      "node": "v24.20.0",
+      "esbuild": "0.28.1",
+      "typescript": "7.1.0-dev.20261028.1",
+      "snapshotAstParser": "5.9.3"
+    },
+    "buildDependencies": {
+      "packageName": "ecr001-wp02-isolated-build-deps",
+      "packageJsonSha256": "0f6a097107e187cb0cc063bee3e1a63ac421f8a3935b63e91f59c7da025339b0",
+      "packageLockSha256": "0a17bbda5dd1cb03be1babf2c75e7c578abc7f56943b3fc9d3f8bb9544b4c231",
+      "directDependencies": {
+        "typescript": "7.1.0-dev.20261028.1",
+        "@types/node": "26.6.6",
+        "@anthropic-ai/sdk": "0.137.0",
+        "@google/genai": "2.32.0",
+        "openai": "7.47.0",
+        "mdast-util-from-markdown": "2.1.0",
+        "mdast-util-gfm-table": "2.0.0",
+        "micromark-extension-gfm-table": "2.1.2",
+        "partial-json": "0.1.7",
+        "typebox": "1.4.3",
+        "zod": "4.6.7",
+        "esbuild": "0.28.1"
+      }
+    },
+    "patch": {
+      "source": "upstream/packages/agent-core/src/harness/compaction/compaction.ts",
+      "originalSha256": "c8afec65a72b69101b2a50518abfdb6bf1c2e9baf21d25071cde4055852ef854",
+      "patchedSha256": "9864e4e2db44ef5318f41c547de350c5eb5f11faca839d5598049c66558106cf",
+      "patchRecipeSha256": "1edf69c7a3f00ba3a828b1bc7d2bd92de5fc48013386a21e7cac35af3ba2ae8c",
+      "exactMatches": 3,
+      "replacements": [
+        {
+          "label": "compact optional final parameter",
+          "before": "  runtime?: AgentCoreCompletionRuntimeDeps,\n): Promise<Result<CompactionResult, CompactionError>> {",
+          "after": "  runtime?: AgentCoreCompletionRuntimeDeps,\n  summaryPrompts?: { history: CompactionSummaryPrompt; turnPrefix: CompactionSummaryPrompt },\n): Promise<Result<CompactionResult, CompactionError>> {"
+        },
+        {
+          "label": "history prompt forwarding",
+          "before": "? await summarize(messagesToSummarize, previousSummary)",
+          "after": "? await summarize(messagesToSummarize, previousSummary, summaryPrompts?.history)"
+        },
+        {
+          "label": "turn-prefix prompt forwarding",
+          "before": "await summarize(turnPrefixMessages, undefined, {\n      kind: \"turn-prefix\",\n    });",
+          "after": "await summarize(turnPrefixMessages, undefined, summaryPrompts?.turnPrefix ?? {\n      kind: \"turn-prefix\",\n    });"
+        }
+      ]
+    },
+    "requiredExports": [
+      "runAgentLoop",
+      "prepareCompaction",
+      "compact",
+      "generateSummary",
+      "buildSessionContext",
+      "convertToLlm",
+      "createAssistantMessageEventStream",
+      "serializeConversation"
+    ],
+    "externalImports": [
+      "node:async_hooks",
+      "node:crypto"
+    ]
+  },
+  "typecheck": {
+    "receipt": "typecheck-receipt.json",
+    "sha256": "9faa71b87d1ebdf9f0cd215781925906ea8b193bf13b2724140da9628238b18f",
+    "compiler": "7.1.0-dev.20261028.1",
+    "buildDependencies": {
+      "packageJsonSha256": "0f6a097107e187cb0cc063bee3e1a63ac421f8a3935b63e91f59c7da025339b0",
+      "packageLockSha256": "0a17bbda5dd1cb03be1babf2c75e7c578abc7f56943b3fc9d3f8bb9544b4c231"
+    },
+    "positive": "PASS",
+    "negative": {
+      "result": "PASS",
+      "expectedDiagnostic": "TS2345 at abi-negative.ts: runAgentLoop signal must be AbortSignal or undefined"
+    },
+    "runtimeAbi": {
+      "providerCallbacks": 1,
+      "externalProviderCalls": 0,
+      "requestMessages": 2,
+      "priorAssistantOccurrences": 1,
+      "currentTriggerOccurrences": 1,
+      "finalResponses": 1,
+      "emittedEvents": 6,
+      "serializerCalls": 1,
+      "serializedMessages": 2,
+      "serializedSpeakerOccurrences": 1,
+      "runtime": "C0 pinned OpenClaw core; only streamSimple provider I/O injected"
+    },
+    "thirdPartyDeclarations": "skipLibCheck=true; declaration bodies not individually checked"
+  },
+  "licenses": [
+    {
+      "file": "LICENSES/openclaw-LICENSE.txt",
+      "source": "licenses/openclaw/LICENSE",
+      "sha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4",
+      "bytes": 1076,
+      "attribution": "OpenClaw"
+    },
+    {
+      "file": "LICENSES/openclaw-ai-LICENSE.txt",
+      "source": "licenses/openclaw/packages/ai/LICENSE",
+      "sha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4",
+      "bytes": 1076,
+      "attribution": "OpenClaw AI package"
+    },
+    {
+      "file": "LICENSES/typebox-LICENSE.txt",
+      "source": "licenses/typebox/license",
+      "sha256": "e8a7cc256941a26ba8234f04390165243a4d42f74fd6491934140605bf7eae2d",
+      "bytes": 1094,
+      "attribution": "TypeBox"
+    }
+  ],
+  "verification": {
+    "method": "fresh archive extraction, pinned local rebuild, byte equality, and eight-export import",
+    "rebuiltBundleSha256": "5c8a52d44c8df8ceee4a2cb4d36953d1b7cae9c486eb297d169b8dc438affb48",
+    "rebuiltBundleBytes": 576846,
+    "exportsImported": [
+      "runAgentLoop",
+      "prepareCompaction",
+      "compact",
+      "generateSummary",
+      "buildSessionContext",
+      "convertToLlm",
+      "createAssistantMessageEventStream",
+      "serializeConversation"
+    ],
+    "externalProviderCalls": 0
+  },
+  "artifactFiles": [
+    {
+      "path": "LICENSES/openclaw-LICENSE.txt",
+      "sha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4",
+      "bytes": 1076
+    },
+    {
+      "path": "LICENSES/openclaw-ai-LICENSE.txt",
+      "sha256": "9efd316ecf1c4c60f6fd5d26433142fff2b6794d7d328e9bc6179b29bf9c82a4",
+      "bytes": 1076
+    },
+    {
+      "path": "LICENSES/typebox-LICENSE.txt",
+      "sha256": "e8a7cc256941a26ba8234f04390165243a4d42f74fd6491934140605bf7eae2d",
+      "bytes": 1094
+    },
+    {
+      "path": "build-manifest.json",
+      "sha256": "541c4d2cafd9611064f22e20e6985397267dbad2b2c019ebbe1900eb03ee6d69",
+      "bytes": 502306
+    },
+    {
+      "path": "openclaw-core-source.tar.gz",
+      "sha256": "b3b402e4d44e52a4d9eedbec19be6c18be4f4e96bf989fea79cd8e01bade8588",
+      "bytes": 1314411
+    },
+    {
+      "path": "openclaw-core.mjs",
+      "sha256": "5c8a52d44c8df8ceee4a2cb4d36953d1b7cae9c486eb297d169b8dc438affb48",
+      "bytes": 576846
+    },
+    {
+      "path": "source-inventory.json",
+      "sha256": "dbd25ee3ea06ebb7cd6256c350dc15a9d3fee143a9395b161778b507d8cded03",
+      "bytes": 315748
+    },
+    {
+      "path": "typecheck-receipt.json",
+      "sha256": "9faa71b87d1ebdf9f0cd215781925906ea8b193bf13b2724140da9628238b18f",
+      "bytes": 1686
+    }
+  ],
+  "packager": {
+    "path": "scripts/runtime/openclaw-core/artifact.mjs",
+    "sha256": "dec859e7367f68b99bf6a0fe1bd69cd6859a391bbb89242cf6b6e1ab0c55452a"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "checked_date": "2026-10-07",
+  "timezone": "Europe/London",
+  "scope": "Research-backed brand article proposal linked from About Us; individual-first problem framing, couples as added complexity.",
+  "scenario": {
+    "fee_gbp_per_60_minute_appointment": 120,
+    "appointments": 4,
+    "fees_gbp": 480,
+    "appointment_hours": 4,
+    "status": "Explicitly assumed private-pay illustration, not market average, required clinical schedule or savings estimate."
+  },
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.somersetft.nhs.uk/somerset-talking-therapies/assessment-process/",
+      "label": "NHS Somerset individual assessment process",
+      "claim": "Individual telephone assessment example: 45\u201360 minutes.",
+      "access": "Primary indexed content; old resource URL rejected direct retrieval; current assessment-process URL located.",
+      "limits": "One service example, not a universal clinical schedule."
+    },
+    {
+      "id": 2,
+      "url": "https://www.samhsa.gov/blog/release-2025-nsduh-using-data-to-drive-great-american-recovery",
+      "label": "SAMHSA 2025 NSDUH release Table 5",
+      "claim": "US adults with AMI and perceived unmet treatment need: 72.9% self-management expectation, 61.4% cost concern, 47.7% readiness barrier.",
+      "access": "Primary indexed release table and annual report text.",
+      "limits": "Multiple response reasons; defined adult population; updated methods prevent naive vintage comparison."
+    },
+    {
+      "id": 3,
+      "url": "https://jamanetwork.com/journals/jamapediatrics/fullarticle/2849307",
+      "label": "JAMA Pediatrics 2025 survey and 2024 comparison",
+      "claim": "US ages 12\u201321 ever used AI for mental-health advice: 13.1% in 2024 versus 19.2% in 2025.",
+      "access": "Primary paper text, including methods and comparison discussion.",
+      "limits": "Separate cross-sectional samples and slightly different wording; not adult-market growth, clinical benefit, or disclosure depth."
+    },
+    {
+      "id": 4,
+      "url": "https://academic.oup.com/iwc/article/36/5/279/7692197",
+      "label": "Digital Confessions 2024",
+      "claim": "N=286: lower fear of judgement with chatbot, no difference in self-reported disclosure intimacy, more trust in human partner.",
+      "access": "Primary full text through Oxford's article-minimal projection.",
+      "limits": "General, self-selected disclosure experiment, not clinician comparison or clinical trial."
+    },
+    {
+      "id": 5,
+      "url": "https://www.gottman.com/professionals/training/university-outreach-program/curriculum/",
+      "label": "Gottman assessment curriculum",
+      "claim": "Initial couple narrative/history, individual interviews, goals and treatment planning.",
+      "access": "Official indexed curriculum text. Direct page retrieval contained incomplete article content.",
+      "limits": "Specific modality; no universal four-session requirement or claim that assessment can be removed."
+    },
+    {
+      "id": 6,
+      "url": "https://ai.jmir.org/2023/1/e44358",
+      "label": "JMIR AI Limbic observational study",
+      "claim": "64,862 referrals at nine services; mean times 41.6 and 54.4 minutes; reported reduction 12.7 minutes; company interests disclosed.",
+      "access": "Primary article full text.",
+      "limits": "Observational, another tool; no EMORAPY saving, floor, ceiling or clinical efficacy claim. Means displayed rounded."
+    },
+    {
+      "id": 7,
+      "url": "https://www.nice.org.uk/guidance/htg756/chapter/3-Committee-discussion",
+      "label": "NICE HTG756 evidence gaps",
+      "claim": "Uncertainty about net time saved, information quality and clinical decision effects.",
+      "access": "Primary indexed committee discussion; direct fetch rejected.",
+      "limits": "Evidence gaps remain; review/correction overhead matters."
+    }
+  ],
+  "implementation_scope": "Published brand research story; professional handoff remains a future concept."
+}

@@ -1,0 +1,18 @@
+{
+  "assets": [
+    {
+      "file": "01-brand-home.png",
+      "sha256": "20032a71a331da6a102a98ac36c0da0684f5823e5ac97188037e8463e9c76904",
+      "bytes": 2142474,
+      "provenance": "Owner-selected AI-generated Growth proposal, 19 September 2026; copied without image edits."
+    },
+    {
+      "file": "02-emorapy-product.png",
+      "sha256": "b96445edb284a2b82cb37f8bce16151ccddd639d49a6a809fb7294dc8e534d58",
+      "bytes": 2139928,
+      "provenance": "Owner-selected AI-generated Growth proposal, 19 September 2026; copied without image edits."
+    }
+  ],
+  "usage": "Decorative section crops only. Text and controls remain semantic HTML.",
+  "rights": "Owner-supplied proposal assets authorized for this local presentation migration. External publication remains separately gated."
+}

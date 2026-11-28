@@ -1,0 +1,2 @@
+ALTER TABLE "model_execution_receipts" DROP CONSTRAINT "model_execution_receipts_reasoning_check";--> statement-breakpoint
+ALTER TABLE "model_execution_receipts" ADD CONSTRAINT "model_execution_receipts_reasoning_check" CHECK ("model_execution_receipts"."reasoning_effort" in ('none', 'low', 'medium', 'high'));

@@ -1,0 +1,54 @@
+{
+  "reportVersion": "ctx006b1.private_paid_wave_gate_report.v2",
+  "gateContractDigest": "4f1fe2c7c5273f5deb634361b6a5b76138a0acbc0d24411e3c5d722b94f287cf",
+  "gateContract": {
+    "version": "ctx006b1.private_paid_wave_execution_gate.v2",
+    "packageVersion": "ctx006b.private_paid_authorization_package.v3",
+    "packageDigest": "0b9d856d55da4ec04c0ce51348eda22f036751b4745f22cccc8c766ac5f3d89e",
+    "packageExactSourceCommitSha": "60a1d88b62d4732d8265750aae4a65683d2dfd25",
+    "authorizationStatement": "authorize_ctx006b_private_paid_fictional_wave_v3_solo_founder_provisional_exactly_as_frozen",
+    "gateApprovalStatement": "authorize_ctx006b1_private_paid_wave_execution_gate_v2_package_v3_solo_founder_provisional_exactly_as_bound",
+    "maximumSpendNanoUsd": 99072000000,
+    "maximumProviderCalls": 397,
+    "maximumDependentResponses": 240,
+    "batchRootAttempts": 96,
+    "batchInputArtifactDigest": "b481aef64f5ddf333a1641ff9deabf6e45d977c990bf56aac8300fff81bada55",
+    "batchManifestDigest": "5240e0521321dd005cadfa3ff8a6ec06f12c57969823260dba7739930bd7af18",
+    "dependentOperationIdDigest": "f900fb54c2dda356d34c357a98bf677d7f64d4226863ce52b2c51732310ab166",
+    "executionPreflightCalls": [
+      "models_retrieve",
+      "files_list",
+      "batches_list"
+    ],
+    "callAccounting": "all_preflight_control_and_content_attempts_share_the_397_limit",
+    "firstMutation": "files_create_after_positive_preflight_and_empty_inventory",
+    "resourceOwnership": "derive_file_ownership_only_from_successful_file_creation_or_owned_batch_outputs",
+    "usageAccounting": "exact_price_card_for_success_and_worst_case_reservation_for_delivery_unknown",
+    "retries": 0,
+    "replacementBatchJobs": 0,
+    "realUserDataAllowed": false,
+    "productionChangeAllowed": false,
+    "officialSources": [
+      "https://developers.openai.com/api/docs/guides/batch",
+      "https://developers.openai.com/api/docs/guides/your-data",
+      "https://developers.openai.com/api/docs/pricing"
+    ]
+  },
+  "currentState": {
+    "decision": "hold_private_paid_wave_for_missing_positive_approval_record",
+    "positiveApprovalRecordPresent": false,
+    "providerPreflightPerformed": false,
+    "providerCallsPerformed": 0,
+    "providerResourcesCreated": false,
+    "paidSpendIncurred": false,
+    "productionChanged": false
+  },
+  "nextAdmissibleState": {
+    "decision": "admit_private_paid_wave_to_bounded_provider_execution",
+    "requiresPositiveApprovalEnvelope": true,
+    "requiresExactGateSourceCommit": true,
+    "requiresFreshOfficialRevalidation": true,
+    "requiresMatchingIdentityProbe": true,
+    "requiresEmptyDedicatedProjectInventory": true
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "room_domain_events" ADD CONSTRAINT "room_domain_events_shared_frame_id_shared_frames_id_fk" FOREIGN KEY ("shared_frame_id") REFERENCES "public"."shared_frames"("id") ON DELETE restrict ON UPDATE no action;

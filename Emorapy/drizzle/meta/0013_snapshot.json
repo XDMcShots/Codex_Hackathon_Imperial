@@ -1,0 +1,5841 @@
+{
+  "id": "155d9dd5-26a8-4d3e-9b67-0c1a6bb7d72b",
+  "prevId": "aa225740-03fa-4593-a36f-0f6fae71a6ca",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.case_participants": {
+      "name": "case_participants",
+      "schema": "",
+      "columns": {
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "case_participant_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "joined_at": {
+          "name": "joined_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ready_at": {
+          "name": "ready_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "paused_at": {
+          "name": "paused_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "next_action_code": {
+          "name": "next_action_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_participants_user_status_idx": {
+          "name": "case_participants_user_status_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_participants_case_id_repair_cases_id_fk": {
+          "name": "case_participants_case_id_repair_cases_id_fk",
+          "tableFrom": "case_participants",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_participants_user_id_users_id_fk": {
+          "name": "case_participants_user_id_users_id_fk",
+          "tableFrom": "case_participants",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "case_participants_case_id_user_id_pk": {
+          "name": "case_participants_case_id_user_id_pk",
+          "columns": [
+            "case_id",
+            "user_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_participants_version_positive": {
+          "name": "case_participants_version_positive",
+          "value": "\"case_participants\".\"version\" > 0"
+        },
+        "case_participants_next_action_length": {
+          "name": "case_participants_next_action_length",
+          "value": "char_length(\"case_participants\".\"next_action_code\") between 1 and 80"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.case_private_preparations": {
+      "name": "case_private_preparations",
+      "schema": "",
+      "columns": {
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "private_title": {
+          "name": "private_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "incident_prompt_private": {
+          "name": "incident_prompt_private",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "desired_outcome_private": {
+          "name": "desired_outcome_private",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "readiness": {
+          "name": "readiness",
+          "type": "private_case_readiness",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'drafting'"
+        },
+        "started_at": {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_private_preparations_owner_updated_idx": {
+          "name": "case_private_preparations_owner_updated_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_private_preparations_case_id_repair_cases_id_fk": {
+          "name": "case_private_preparations_case_id_repair_cases_id_fk",
+          "tableFrom": "case_private_preparations",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_private_preparations_owner_user_id_users_id_fk": {
+          "name": "case_private_preparations_owner_user_id_users_id_fk",
+          "tableFrom": "case_private_preparations",
+          "tableTo": "users",
+          "columnsFrom": [
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_private_preparations_participant_fk": {
+          "name": "case_private_preparations_participant_fk",
+          "tableFrom": "case_private_preparations",
+          "tableTo": "case_participants",
+          "columnsFrom": [
+            "case_id",
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "case_id",
+            "user_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "case_private_preparations_case_id_owner_user_id_pk": {
+          "name": "case_private_preparations_case_id_owner_user_id_pk",
+          "columns": [
+            "case_id",
+            "owner_user_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_private_preparations_content_shape": {
+          "name": "case_private_preparations_content_shape",
+          "value": "(\"case_private_preparations\".\"started_at\" is null\n          and \"case_private_preparations\".\"private_title\" is null\n          and \"case_private_preparations\".\"incident_prompt_private\" is null\n          and \"case_private_preparations\".\"desired_outcome_private\" is null)\n        or (\"case_private_preparations\".\"started_at\" is not null\n          and \"case_private_preparations\".\"private_title\" is not null\n          and \"case_private_preparations\".\"incident_prompt_private\" is not null\n          and \"case_private_preparations\".\"desired_outcome_private\" is not null\n          and char_length(\"case_private_preparations\".\"private_title\") between 1 and 120\n          and char_length(\"case_private_preparations\".\"incident_prompt_private\") between 1 and 4000\n          and char_length(\"case_private_preparations\".\"desired_outcome_private\") between 1 and 1000)"
+        },
+        "case_private_preparations_version_positive": {
+          "name": "case_private_preparations_version_positive",
+          "value": "\"case_private_preparations\".\"version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.repair_cases": {
+      "name": "repair_cases",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "relationship_id": {
+          "name": "relationship_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by_user_id": {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "neutral_topic": {
+          "name": "neutral_topic",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "private_title": {
+          "name": "private_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "incident_prompt_private": {
+          "name": "incident_prompt_private",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "desired_outcome_private": {
+          "name": "desired_outcome_private",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "readiness": {
+          "name": "readiness",
+          "type": "private_case_readiness",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'drafting'"
+        },
+        "status": {
+          "name": "status",
+          "type": "repair_case_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'private_draft'"
+        },
+        "public_status_reason": {
+          "name": "public_status_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "closed_at": {
+          "name": "closed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "repair_cases_owner_status_updated_idx": {
+          "name": "repair_cases_owner_status_updated_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_by_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "repair_cases_relationship_status_updated_idx": {
+          "name": "repair_cases_relationship_status_updated_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "relationship_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "repair_cases_relationship_id_relationships_id_fk": {
+          "name": "repair_cases_relationship_id_relationships_id_fk",
+          "tableFrom": "repair_cases",
+          "tableTo": "relationships",
+          "columnsFrom": [
+            "relationship_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "repair_cases_created_by_user_id_users_id_fk": {
+          "name": "repair_cases_created_by_user_id_users_id_fk",
+          "tableFrom": "repair_cases",
+          "tableTo": "users",
+          "columnsFrom": [
+            "created_by_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "repair_cases_private_title_length": {
+          "name": "repair_cases_private_title_length",
+          "value": "char_length(\"repair_cases\".\"private_title\") between 1 and 120"
+        },
+        "repair_cases_neutral_topic_length": {
+          "name": "repair_cases_neutral_topic_length",
+          "value": "char_length(\"repair_cases\".\"neutral_topic\") between 1 and 120"
+        },
+        "repair_cases_incident_prompt_length": {
+          "name": "repair_cases_incident_prompt_length",
+          "value": "char_length(\"repair_cases\".\"incident_prompt_private\") between 1 and 4000"
+        },
+        "repair_cases_desired_outcome_length": {
+          "name": "repair_cases_desired_outcome_length",
+          "value": "char_length(\"repair_cases\".\"desired_outcome_private\") between 1 and 1000"
+        },
+        "repair_cases_version_positive": {
+          "name": "repair_cases_version_positive",
+          "value": "\"repair_cases\".\"version\" > 0"
+        },
+        "repair_cases_closed_shape": {
+          "name": "repair_cases_closed_shape",
+          "value": "(\"repair_cases\".\"status\" = 'withdrawn' and \"repair_cases\".\"closed_at\" is not null)\n        or (\"repair_cases\".\"status\" <> 'withdrawn')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.structured_reflection_item_versions": {
+      "name": "structured_reflection_item_versions",
+      "schema": "",
+      "columns": {
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_entity_type": {
+          "name": "source_entity_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_entity_id": {
+          "name": "source_entity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_entity_version": {
+          "name": "source_entity_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_type": {
+          "name": "item_type",
+          "type": "structured_reflection_item_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content": {
+          "name": "content",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_type": {
+          "name": "source_type",
+          "type": "structured_reflection_source_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "confirmation_status": {
+          "name": "confirmation_status",
+          "type": "structured_reflection_confirmation_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uncertainty_label": {
+          "name": "uncertainty_label",
+          "type": "structured_reflection_uncertainty_label",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "model_run_id": {
+          "name": "model_run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "supersedes_version": {
+          "name": "supersedes_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "decision_actor": {
+          "name": "decision_actor",
+          "type": "structured_reflection_decision_actor",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by_user_id": {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "structured_reflection_item_versions_source_idx": {
+          "name": "structured_reflection_item_versions_source_idx",
+          "columns": [
+            {
+              "expression": "source_entity_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_entity_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_entity_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "structured_reflection_item_versions_item_id_structured_reflection_items_id_fk": {
+          "name": "structured_reflection_item_versions_item_id_structured_reflection_items_id_fk",
+          "tableFrom": "structured_reflection_item_versions",
+          "tableTo": "structured_reflection_items",
+          "columnsFrom": [
+            "item_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "structured_reflection_item_versions_model_run_id_structured_reflection_runs_id_fk": {
+          "name": "structured_reflection_item_versions_model_run_id_structured_reflection_runs_id_fk",
+          "tableFrom": "structured_reflection_item_versions",
+          "tableTo": "structured_reflection_runs",
+          "columnsFrom": [
+            "model_run_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "structured_reflection_item_versions_created_by_user_id_users_id_fk": {
+          "name": "structured_reflection_item_versions_created_by_user_id_users_id_fk",
+          "tableFrom": "structured_reflection_item_versions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "created_by_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "structured_reflection_item_versions_item_id_version_pk": {
+          "name": "structured_reflection_item_versions_item_id_version_pk",
+          "columns": [
+            "item_id",
+            "version"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "structured_reflection_item_versions_version_positive": {
+          "name": "structured_reflection_item_versions_version_positive",
+          "value": "\"structured_reflection_item_versions\".\"version\" > 0 and \"structured_reflection_item_versions\".\"source_entity_version\" > 0"
+        },
+        "structured_reflection_item_versions_source_entity_type": {
+          "name": "structured_reflection_item_versions_source_entity_type",
+          "value": "\"structured_reflection_item_versions\".\"source_entity_type\" = 'private_case_incident'"
+        },
+        "structured_reflection_item_versions_content_length": {
+          "name": "structured_reflection_item_versions_content_length",
+          "value": "char_length(\"structured_reflection_item_versions\".\"content\") between 1 and 1000"
+        },
+        "structured_reflection_item_versions_supersedes_shape": {
+          "name": "structured_reflection_item_versions_supersedes_shape",
+          "value": "(\"structured_reflection_item_versions\".\"version\" = 1 and \"structured_reflection_item_versions\".\"supersedes_version\" is null)\n        or (\"structured_reflection_item_versions\".\"version\" > 1 and \"structured_reflection_item_versions\".\"supersedes_version\" = \"structured_reflection_item_versions\".\"version\" - 1)"
+        },
+        "structured_reflection_item_versions_actor_shape": {
+          "name": "structured_reflection_item_versions_actor_shape",
+          "value": "(\"structured_reflection_item_versions\".\"decision_actor\" = 'private_ai' and \"structured_reflection_item_versions\".\"created_by_user_id\" is null and \"structured_reflection_item_versions\".\"source_type\" = 'ai_suggested' and \"structured_reflection_item_versions\".\"confirmation_status\" = 'proposed' and \"structured_reflection_item_versions\".\"model_run_id\" is not null)\n        or (\"structured_reflection_item_versions\".\"decision_actor\" = 'owner' and \"structured_reflection_item_versions\".\"created_by_user_id\" is not null and \"structured_reflection_item_versions\".\"source_type\" in ('owner_written', 'owner_correction') and \"structured_reflection_item_versions\".\"confirmation_status\" in ('confirmed', 'uncertain', 'rejected'))"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.structured_reflection_items": {
+      "name": "structured_reflection_items",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "current_version": {
+          "name": "current_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "display_order": {
+          "name": "display_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "structured_reflection_items_case_order_unique": {
+          "name": "structured_reflection_items_case_order_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "display_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "structured_reflection_items_case_idx": {
+          "name": "structured_reflection_items_case_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "structured_reflection_items_case_id_repair_cases_id_fk": {
+          "name": "structured_reflection_items_case_id_repair_cases_id_fk",
+          "tableFrom": "structured_reflection_items",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "structured_reflection_items_owner_user_id_users_id_fk": {
+          "name": "structured_reflection_items_owner_user_id_users_id_fk",
+          "tableFrom": "structured_reflection_items",
+          "tableTo": "users",
+          "columnsFrom": [
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "structured_reflection_items_current_version_positive": {
+          "name": "structured_reflection_items_current_version_positive",
+          "value": "\"structured_reflection_items\".\"current_version\" > 0"
+        },
+        "structured_reflection_items_display_order_nonnegative": {
+          "name": "structured_reflection_items_display_order_nonnegative",
+          "value": "\"structured_reflection_items\".\"display_order\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.structured_reflection_runs": {
+      "name": "structured_reflection_runs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_case_version": {
+          "name": "source_case_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "task_id": {
+          "name": "task_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "task_version": {
+          "name": "task_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prompt_version": {
+          "name": "prompt_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "schema_version": {
+          "name": "schema_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "configuration_version": {
+          "name": "configuration_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "idempotency_key": {
+          "name": "idempotency_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "input_manifest_hash": {
+          "name": "input_manifest_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "structured_reflection_run_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "failure_kind": {
+          "name": "failure_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "returned_model": {
+          "name": "returned_model",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latency_ms": {
+          "name": "latency_ms",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "structured_reflection_runs_source_key_unique": {
+          "name": "structured_reflection_runs_source_key_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_case_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "idempotency_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "structured_reflection_runs_validated_source_unique": {
+          "name": "structured_reflection_runs_validated_source_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_case_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"structured_reflection_runs\".\"status\" = 'validated'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "structured_reflection_runs_case_idx": {
+          "name": "structured_reflection_runs_case_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "structured_reflection_runs_case_id_repair_cases_id_fk": {
+          "name": "structured_reflection_runs_case_id_repair_cases_id_fk",
+          "tableFrom": "structured_reflection_runs",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "structured_reflection_runs_owner_user_id_users_id_fk": {
+          "name": "structured_reflection_runs_owner_user_id_users_id_fk",
+          "tableFrom": "structured_reflection_runs",
+          "tableTo": "users",
+          "columnsFrom": [
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "structured_reflection_runs_source_version_positive": {
+          "name": "structured_reflection_runs_source_version_positive",
+          "value": "\"structured_reflection_runs\".\"source_case_version\" > 0"
+        },
+        "structured_reflection_runs_manifest_hash_shape": {
+          "name": "structured_reflection_runs_manifest_hash_shape",
+          "value": "\"structured_reflection_runs\".\"input_manifest_hash\" ~ '^[a-f0-9]{64}$'"
+        },
+        "structured_reflection_runs_idempotency_key_length": {
+          "name": "structured_reflection_runs_idempotency_key_length",
+          "value": "char_length(\"structured_reflection_runs\".\"idempotency_key\") between 8 and 128"
+        },
+        "structured_reflection_runs_result_shape": {
+          "name": "structured_reflection_runs_result_shape",
+          "value": "(\"structured_reflection_runs\".\"status\" = 'validated' and \"structured_reflection_runs\".\"failure_kind\" is null and \"structured_reflection_runs\".\"returned_model\" is not null and \"structured_reflection_runs\".\"latency_ms\" is not null)\n        or (\"structured_reflection_runs\".\"status\" = 'withheld' and \"structured_reflection_runs\".\"failure_kind\" is not null and \"structured_reflection_runs\".\"returned_model\" is null and \"structured_reflection_runs\".\"latency_ms\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.capsule_consent_records": {
+      "name": "capsule_consent_records",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "capsule_id": {
+          "name": "capsule_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "capsule_version": {
+          "name": "capsule_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_user_id": {
+          "name": "source_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "decision": {
+          "name": "decision",
+          "type": "capsule_decision",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "audience": {
+          "name": "audience",
+          "type": "capsule_audience",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "purpose": {
+          "name": "purpose",
+          "type": "capsule_purpose",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "visibility_scope": {
+          "name": "visibility_scope",
+          "type": "capsule_visibility_scope",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "duration": {
+          "name": "duration",
+          "type": "capsule_duration",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expected_effect": {
+          "name": "expected_effect",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "capsule_consent_records_exact_decision_unique": {
+          "name": "capsule_consent_records_exact_decision_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "capsule_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "capsule_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "decision",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "capsule_consent_records_operation_unique": {
+          "name": "capsule_consent_records_operation_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "operation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "capsule_consent_records_capsule_idx": {
+          "name": "capsule_consent_records_capsule_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "capsule_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "capsule_consent_records_source_user_id_users_id_fk": {
+          "name": "capsule_consent_records_source_user_id_users_id_fk",
+          "tableFrom": "capsule_consent_records",
+          "tableTo": "users",
+          "columnsFrom": [
+            "source_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "capsule_consent_records_capsule_version_fk": {
+          "name": "capsule_consent_records_capsule_version_fk",
+          "tableFrom": "capsule_consent_records",
+          "tableTo": "context_capsule_versions",
+          "columnsFrom": [
+            "capsule_id",
+            "capsule_version"
+          ],
+          "columnsTo": [
+            "capsule_id",
+            "version"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "capsule_consent_records_version_positive": {
+          "name": "capsule_consent_records_version_positive",
+          "value": "\"capsule_consent_records\".\"capsule_version\" > 0"
+        },
+        "capsule_consent_records_effect_length": {
+          "name": "capsule_consent_records_effect_length",
+          "value": "char_length(\"capsule_consent_records\".\"expected_effect\") between 1 and 300"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.context_capsule_runs": {
+      "name": "context_capsule_runs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sequence": {
+          "name": "sequence",
+          "type": "bigserial",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_user_id": {
+          "name": "source_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_case_version": {
+          "name": "source_case_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "task_id": {
+          "name": "task_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "task_version": {
+          "name": "task_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prompt_version": {
+          "name": "prompt_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "schema_version": {
+          "name": "schema_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "configuration_version": {
+          "name": "configuration_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "idempotency_key": {
+          "name": "idempotency_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "input_manifest_hash": {
+          "name": "input_manifest_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "requested_effect_hash": {
+          "name": "requested_effect_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "capsule_run_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "failure_kind": {
+          "name": "failure_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "returned_model": {
+          "name": "returned_model",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latency_ms": {
+          "name": "latency_ms",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "context_capsule_runs_operation_key_unique": {
+          "name": "context_capsule_runs_operation_key_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "idempotency_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "context_capsule_runs_validated_manifest_unique": {
+          "name": "context_capsule_runs_validated_manifest_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "input_manifest_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "requested_effect_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"context_capsule_runs\".\"status\" = 'validated'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "context_capsule_runs_case_idx": {
+          "name": "context_capsule_runs_case_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "context_capsule_runs_case_id_repair_cases_id_fk": {
+          "name": "context_capsule_runs_case_id_repair_cases_id_fk",
+          "tableFrom": "context_capsule_runs",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "context_capsule_runs_source_user_id_users_id_fk": {
+          "name": "context_capsule_runs_source_user_id_users_id_fk",
+          "tableFrom": "context_capsule_runs",
+          "tableTo": "users",
+          "columnsFrom": [
+            "source_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "context_capsule_runs_source_version_positive": {
+          "name": "context_capsule_runs_source_version_positive",
+          "value": "\"context_capsule_runs\".\"source_case_version\" > 0"
+        },
+        "context_capsule_runs_hash_shape": {
+          "name": "context_capsule_runs_hash_shape",
+          "value": "\"context_capsule_runs\".\"input_manifest_hash\" ~ '^[a-f0-9]{64}$' and \"context_capsule_runs\".\"requested_effect_hash\" ~ '^[a-f0-9]{64}$'"
+        },
+        "context_capsule_runs_idempotency_key_length": {
+          "name": "context_capsule_runs_idempotency_key_length",
+          "value": "char_length(\"context_capsule_runs\".\"idempotency_key\") between 8 and 128"
+        },
+        "context_capsule_runs_result_shape": {
+          "name": "context_capsule_runs_result_shape",
+          "value": "(\"context_capsule_runs\".\"status\" = 'validated' and \"context_capsule_runs\".\"failure_kind\" is null and \"context_capsule_runs\".\"returned_model\" is not null and \"context_capsule_runs\".\"latency_ms\" is not null)\n        or (\"context_capsule_runs\".\"status\" = 'withheld' and \"context_capsule_runs\".\"failure_kind\" is not null and \"context_capsule_runs\".\"returned_model\" is null and \"context_capsule_runs\".\"latency_ms\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.context_capsule_version_sources": {
+      "name": "context_capsule_version_sources",
+      "schema": "",
+      "columns": {
+        "capsule_id": {
+          "name": "capsule_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "capsule_version": {
+          "name": "capsule_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordinal": {
+          "name": "ordinal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "structured_item_id": {
+          "name": "structured_item_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "structured_item_version": {
+          "name": "structured_item_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "context_capsule_version_sources_exact_unique": {
+          "name": "context_capsule_version_sources_exact_unique",
+          "columns": [
+            {
+              "expression": "capsule_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "capsule_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "structured_item_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "structured_item_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "context_capsule_version_sources_capsule_version_fk": {
+          "name": "context_capsule_version_sources_capsule_version_fk",
+          "tableFrom": "context_capsule_version_sources",
+          "tableTo": "context_capsule_versions",
+          "columnsFrom": [
+            "capsule_id",
+            "capsule_version"
+          ],
+          "columnsTo": [
+            "capsule_id",
+            "version"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "context_capsule_version_sources_structured_item_version_fk": {
+          "name": "context_capsule_version_sources_structured_item_version_fk",
+          "tableFrom": "context_capsule_version_sources",
+          "tableTo": "structured_reflection_item_versions",
+          "columnsFrom": [
+            "structured_item_id",
+            "structured_item_version"
+          ],
+          "columnsTo": [
+            "item_id",
+            "version"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "context_capsule_version_sources_capsule_id_capsule_version_ordinal_pk": {
+          "name": "context_capsule_version_sources_capsule_id_capsule_version_ordinal_pk",
+          "columns": [
+            "capsule_id",
+            "capsule_version",
+            "ordinal"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "context_capsule_version_sources_positive": {
+          "name": "context_capsule_version_sources_positive",
+          "value": "\"context_capsule_version_sources\".\"capsule_version\" > 0 and \"context_capsule_version_sources\".\"structured_item_version\" > 0 and \"context_capsule_version_sources\".\"ordinal\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.context_capsule_versions": {
+      "name": "context_capsule_versions",
+      "schema": "",
+      "columns": {
+        "capsule_id": {
+          "name": "capsule_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "exact_text": {
+          "name": "exact_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "claim_type": {
+          "name": "claim_type",
+          "type": "capsule_claim_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "audience": {
+          "name": "audience",
+          "type": "capsule_audience",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "purpose": {
+          "name": "purpose",
+          "type": "capsule_purpose",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "visibility_scope": {
+          "name": "visibility_scope",
+          "type": "capsule_visibility_scope",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "duration": {
+          "name": "duration",
+          "type": "capsule_duration",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expected_effect": {
+          "name": "expected_effect",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "initial_status": {
+          "name": "initial_status",
+          "type": "capsule_version_initial_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'proposed_for_share'"
+        },
+        "author_type": {
+          "name": "author_type",
+          "type": "capsule_author_type",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "model_run_id": {
+          "name": "model_run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "supersedes_version": {
+          "name": "supersedes_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_by_user_id": {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "context_capsule_versions_capsule_id_context_capsules_id_fk": {
+          "name": "context_capsule_versions_capsule_id_context_capsules_id_fk",
+          "tableFrom": "context_capsule_versions",
+          "tableTo": "context_capsules",
+          "columnsFrom": [
+            "capsule_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "context_capsule_versions_model_run_id_context_capsule_runs_id_fk": {
+          "name": "context_capsule_versions_model_run_id_context_capsule_runs_id_fk",
+          "tableFrom": "context_capsule_versions",
+          "tableTo": "context_capsule_runs",
+          "columnsFrom": [
+            "model_run_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "context_capsule_versions_created_by_user_id_users_id_fk": {
+          "name": "context_capsule_versions_created_by_user_id_users_id_fk",
+          "tableFrom": "context_capsule_versions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "created_by_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "context_capsule_versions_capsule_id_version_pk": {
+          "name": "context_capsule_versions_capsule_id_version_pk",
+          "columns": [
+            "capsule_id",
+            "version"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "context_capsule_versions_version_positive": {
+          "name": "context_capsule_versions_version_positive",
+          "value": "\"context_capsule_versions\".\"version\" > 0"
+        },
+        "context_capsule_versions_text_length": {
+          "name": "context_capsule_versions_text_length",
+          "value": "char_length(\"context_capsule_versions\".\"exact_text\") between 1 and 1500"
+        },
+        "context_capsule_versions_effect_length": {
+          "name": "context_capsule_versions_effect_length",
+          "value": "char_length(\"context_capsule_versions\".\"expected_effect\") between 1 and 300"
+        },
+        "context_capsule_versions_supersedes_shape": {
+          "name": "context_capsule_versions_supersedes_shape",
+          "value": "(\"context_capsule_versions\".\"version\" = 1 and \"context_capsule_versions\".\"supersedes_version\" is null)\n        or (\"context_capsule_versions\".\"version\" > 1 and \"context_capsule_versions\".\"supersedes_version\" = \"context_capsule_versions\".\"version\" - 1)"
+        },
+        "context_capsule_versions_author_shape": {
+          "name": "context_capsule_versions_author_shape",
+          "value": "(\"context_capsule_versions\".\"author_type\" = 'private_ai' and \"context_capsule_versions\".\"model_run_id\" is not null)\n        or (\"context_capsule_versions\".\"author_type\" = 'owner' and \"context_capsule_versions\".\"model_run_id\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.context_capsules": {
+      "name": "context_capsules",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_user_id": {
+          "name": "source_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "current_version": {
+          "name": "current_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "display_order": {
+          "name": "display_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "context_capsules_case_order_unique": {
+          "name": "context_capsules_case_order_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "display_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "context_capsules_case_idx": {
+          "name": "context_capsules_case_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "context_capsules_case_id_repair_cases_id_fk": {
+          "name": "context_capsules_case_id_repair_cases_id_fk",
+          "tableFrom": "context_capsules",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "context_capsules_source_user_id_users_id_fk": {
+          "name": "context_capsules_source_user_id_users_id_fk",
+          "tableFrom": "context_capsules",
+          "tableTo": "users",
+          "columnsFrom": [
+            "source_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "context_capsules_current_version_positive": {
+          "name": "context_capsules_current_version_positive",
+          "value": "\"context_capsules\".\"current_version\" > 0"
+        },
+        "context_capsules_display_order_nonnegative": {
+          "name": "context_capsules_display_order_nonnegative",
+          "value": "\"context_capsules\".\"display_order\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.application_sessions": {
+      "name": "application_sessions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "environment": {
+          "name": "environment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "issued_at": {
+          "name": "issued_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revoked_at": {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_seen_at": {
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "application_sessions_user_expiry_idx": {
+          "name": "application_sessions_user_expiry_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "application_sessions_fixture_namespace_idx": {
+          "name": "application_sessions_fixture_namespace_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "application_sessions_user_id_users_id_fk": {
+          "name": "application_sessions_user_id_users_id_fk",
+          "tableFrom": "application_sessions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "application_sessions_environment_check": {
+          "name": "application_sessions_environment_check",
+          "value": "\"application_sessions\".\"environment\" in ('local', 'test', 'preview', 'hosted_demo')"
+        },
+        "application_sessions_expiry_after_issue": {
+          "name": "application_sessions_expiry_after_issue",
+          "value": "\"application_sessions\".\"expires_at\" > \"application_sessions\".\"issued_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "fixture_key": {
+          "name": "fixture_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "avatar_key": {
+          "name": "avatar_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "principal_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'active'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "users_fixture_namespace_key_unique": {
+          "name": "users_fixture_namespace_key_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fixture_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "users_version_positive": {
+          "name": "users_version_positive",
+          "value": "\"users\".\"version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.case_invitation_decisions": {
+      "name": "case_invitation_decisions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "invitation_id": {
+          "name": "invitation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "invitation_version": {
+          "name": "invitation_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_user_id": {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "decision": {
+          "name": "decision",
+          "type": "case_invitation_decision",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_invitation_decisions_exact_version_unique": {
+          "name": "case_invitation_decisions_exact_version_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "invitation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "invitation_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "case_invitation_decisions_operation_unique": {
+          "name": "case_invitation_decisions_operation_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "operation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_invitation_decisions_invitation_id_case_invitations_id_fk": {
+          "name": "case_invitation_decisions_invitation_id_case_invitations_id_fk",
+          "tableFrom": "case_invitation_decisions",
+          "tableTo": "case_invitations",
+          "columnsFrom": [
+            "invitation_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_invitation_decisions_actor_user_id_users_id_fk": {
+          "name": "case_invitation_decisions_actor_user_id_users_id_fk",
+          "tableFrom": "case_invitation_decisions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_invitation_decisions_exact_version_fk": {
+          "name": "case_invitation_decisions_exact_version_fk",
+          "tableFrom": "case_invitation_decisions",
+          "tableTo": "case_invitation_versions",
+          "columnsFrom": [
+            "invitation_id",
+            "invitation_version"
+          ],
+          "columnsTo": [
+            "invitation_id",
+            "version"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_invitation_decisions_version_positive": {
+          "name": "case_invitation_decisions_version_positive",
+          "value": "\"case_invitation_decisions\".\"invitation_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.case_invitation_reminders": {
+      "name": "case_invitation_reminders",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "invitation_id": {
+          "name": "invitation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "invitation_version": {
+          "name": "invitation_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_user_id": {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "delivery_status": {
+          "name": "delivery_status",
+          "type": "case_invitation_reminder_delivery_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_invitation_reminders_exact_version_unique": {
+          "name": "case_invitation_reminders_exact_version_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "invitation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "invitation_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "case_invitation_reminders_operation_unique": {
+          "name": "case_invitation_reminders_operation_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "operation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_invitation_reminders_invitation_id_case_invitations_id_fk": {
+          "name": "case_invitation_reminders_invitation_id_case_invitations_id_fk",
+          "tableFrom": "case_invitation_reminders",
+          "tableTo": "case_invitations",
+          "columnsFrom": [
+            "invitation_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_invitation_reminders_actor_user_id_users_id_fk": {
+          "name": "case_invitation_reminders_actor_user_id_users_id_fk",
+          "tableFrom": "case_invitation_reminders",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_invitation_reminders_exact_version_fk": {
+          "name": "case_invitation_reminders_exact_version_fk",
+          "tableFrom": "case_invitation_reminders",
+          "tableTo": "case_invitation_versions",
+          "columnsFrom": [
+            "invitation_id",
+            "invitation_version"
+          ],
+          "columnsTo": [
+            "invitation_id",
+            "version"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_invitation_reminders_version_positive": {
+          "name": "case_invitation_reminders_version_positive",
+          "value": "\"case_invitation_reminders\".\"invitation_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.case_invitation_versions": {
+      "name": "case_invitation_versions",
+      "schema": "",
+      "columns": {
+        "invitation_id": {
+          "name": "invitation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "neutral_topic": {
+          "name": "neutral_topic",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "process_copy_version": {
+          "name": "process_copy_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "privacy_copy_version": {
+          "name": "privacy_copy_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by_user_id": {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "case_invitation_versions_invitation_id_case_invitations_id_fk": {
+          "name": "case_invitation_versions_invitation_id_case_invitations_id_fk",
+          "tableFrom": "case_invitation_versions",
+          "tableTo": "case_invitations",
+          "columnsFrom": [
+            "invitation_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_invitation_versions_created_by_user_id_users_id_fk": {
+          "name": "case_invitation_versions_created_by_user_id_users_id_fk",
+          "tableFrom": "case_invitation_versions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "created_by_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "case_invitation_versions_invitation_id_version_pk": {
+          "name": "case_invitation_versions_invitation_id_version_pk",
+          "columns": [
+            "invitation_id",
+            "version"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_invitation_versions_version_positive": {
+          "name": "case_invitation_versions_version_positive",
+          "value": "\"case_invitation_versions\".\"version\" > 0"
+        },
+        "case_invitation_versions_topic_length": {
+          "name": "case_invitation_versions_topic_length",
+          "value": "char_length(\"case_invitation_versions\".\"neutral_topic\") between 1 and 120"
+        },
+        "case_invitation_versions_copy_shape": {
+          "name": "case_invitation_versions_copy_shape",
+          "value": "char_length(\"case_invitation_versions\".\"process_copy_version\") between 1 and 80 and char_length(\"case_invitation_versions\".\"privacy_copy_version\") between 1 and 80"
+        },
+        "case_invitation_versions_expiry_shape": {
+          "name": "case_invitation_versions_expiry_shape",
+          "value": "\"case_invitation_versions\".\"expires_at\" > \"case_invitation_versions\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.case_invitation_withdrawals": {
+      "name": "case_invitation_withdrawals",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "invitation_id": {
+          "name": "invitation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "invitation_version": {
+          "name": "invitation_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_user_id": {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_invitation_withdrawals_exact_version_unique": {
+          "name": "case_invitation_withdrawals_exact_version_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "invitation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "invitation_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "case_invitation_withdrawals_operation_unique": {
+          "name": "case_invitation_withdrawals_operation_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "operation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_invitation_withdrawals_invitation_id_case_invitations_id_fk": {
+          "name": "case_invitation_withdrawals_invitation_id_case_invitations_id_fk",
+          "tableFrom": "case_invitation_withdrawals",
+          "tableTo": "case_invitations",
+          "columnsFrom": [
+            "invitation_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_invitation_withdrawals_actor_user_id_users_id_fk": {
+          "name": "case_invitation_withdrawals_actor_user_id_users_id_fk",
+          "tableFrom": "case_invitation_withdrawals",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_invitation_withdrawals_exact_version_fk": {
+          "name": "case_invitation_withdrawals_exact_version_fk",
+          "tableFrom": "case_invitation_withdrawals",
+          "tableTo": "case_invitation_versions",
+          "columnsFrom": [
+            "invitation_id",
+            "invitation_version"
+          ],
+          "columnsTo": [
+            "invitation_id",
+            "version"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_invitation_withdrawals_version_positive": {
+          "name": "case_invitation_withdrawals_version_positive",
+          "value": "\"case_invitation_withdrawals\".\"invitation_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.case_invitations": {
+      "name": "case_invitations",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "inviter_user_id": {
+          "name": "inviter_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "intended_user_id": {
+          "name": "intended_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "current_version": {
+          "name": "current_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "status": {
+          "name": "status",
+          "type": "case_invitation_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'sent'"
+        },
+        "sent_at": {
+          "name": "sent_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_invitations_case_unique": {
+          "name": "case_invitations_case_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "case_invitations_recipient_status_idx": {
+          "name": "case_invitations_recipient_status_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "intended_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "updated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_invitations_case_id_repair_cases_id_fk": {
+          "name": "case_invitations_case_id_repair_cases_id_fk",
+          "tableFrom": "case_invitations",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_invitations_inviter_user_id_users_id_fk": {
+          "name": "case_invitations_inviter_user_id_users_id_fk",
+          "tableFrom": "case_invitations",
+          "tableTo": "users",
+          "columnsFrom": [
+            "inviter_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_invitations_intended_user_id_users_id_fk": {
+          "name": "case_invitations_intended_user_id_users_id_fk",
+          "tableFrom": "case_invitations",
+          "tableTo": "users",
+          "columnsFrom": [
+            "intended_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_invitations_distinct_principals": {
+          "name": "case_invitations_distinct_principals",
+          "value": "\"case_invitations\".\"inviter_user_id\" <> \"case_invitations\".\"intended_user_id\""
+        },
+        "case_invitations_current_version_positive": {
+          "name": "case_invitations_current_version_positive",
+          "value": "\"case_invitations\".\"current_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.in_product_notifications": {
+      "name": "in_product_notifications",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "recipient_user_id": {
+          "name": "recipient_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_type": {
+          "name": "event_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_id": {
+          "name": "target_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_version": {
+          "name": "target_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "in_product_notification_kind",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'initial'"
+        },
+        "deep_link": {
+          "name": "deep_link",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "in_product_notification_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "in_product_notifications_logical_unique": {
+          "name": "in_product_notifications_logical_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "recipient_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "event_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "target_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "target_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "in_product_notifications_recipient_idx": {
+          "name": "in_product_notifications_recipient_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "recipient_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "in_product_notifications_recipient_user_id_users_id_fk": {
+          "name": "in_product_notifications_recipient_user_id_users_id_fk",
+          "tableFrom": "in_product_notifications",
+          "tableTo": "users",
+          "columnsFrom": [
+            "recipient_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "in_product_notifications_target_version_positive": {
+          "name": "in_product_notifications_target_version_positive",
+          "value": "\"in_product_notifications\".\"target_version\" > 0"
+        },
+        "in_product_notifications_event_type": {
+          "name": "in_product_notifications_event_type",
+          "value": "\"in_product_notifications\".\"event_type\" = 'case_invitation'"
+        },
+        "in_product_notifications_deep_link_shape": {
+          "name": "in_product_notifications_deep_link_shape",
+          "value": "\"in_product_notifications\".\"deep_link\" ~ '^/invites/[0-9a-f-]{36}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.private_messages": {
+      "name": "private_messages",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "thread_id": {
+          "name": "thread_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_type": {
+          "name": "author_type",
+          "type": "private_message_author",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content": {
+          "name": "content",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "client_message_id": {
+          "name": "client_message_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "model_run_id": {
+          "name": "model_run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "private_message_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'committed'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "private_messages_client_message_unique": {
+          "name": "private_messages_client_message_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "client_message_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"private_messages\".\"client_message_id\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "private_messages_thread_order_idx": {
+          "name": "private_messages_thread_order_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "private_messages_thread_id_private_threads_id_fk": {
+          "name": "private_messages_thread_id_private_threads_id_fk",
+          "tableFrom": "private_messages",
+          "tableTo": "private_threads",
+          "columnsFrom": [
+            "thread_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "private_messages_owner_user_id_users_id_fk": {
+          "name": "private_messages_owner_user_id_users_id_fk",
+          "tableFrom": "private_messages",
+          "tableTo": "users",
+          "columnsFrom": [
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "private_messages_model_run_id_private_model_runs_id_fk": {
+          "name": "private_messages_model_run_id_private_model_runs_id_fk",
+          "tableFrom": "private_messages",
+          "tableTo": "private_model_runs",
+          "columnsFrom": [
+            "model_run_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "private_messages_content_length": {
+          "name": "private_messages_content_length",
+          "value": "char_length(\"private_messages\".\"content\") between 1 and 4000"
+        },
+        "private_messages_version_positive": {
+          "name": "private_messages_version_positive",
+          "value": "\"private_messages\".\"version\" > 0"
+        },
+        "private_messages_source_shape": {
+          "name": "private_messages_source_shape",
+          "value": "(\"private_messages\".\"author_type\" = 'human' and \"private_messages\".\"client_message_id\" is not null and \"private_messages\".\"model_run_id\" is null)\n        or (\"private_messages\".\"author_type\" = 'private_ai' and \"private_messages\".\"client_message_id\" is null and \"private_messages\".\"model_run_id\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.private_model_runs": {
+      "name": "private_model_runs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "thread_id": {
+          "name": "thread_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_message_id": {
+          "name": "source_message_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "task_id": {
+          "name": "task_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "task_version": {
+          "name": "task_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prompt_version": {
+          "name": "prompt_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "schema_version": {
+          "name": "schema_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "idempotency_key": {
+          "name": "idempotency_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "input_manifest_hash": {
+          "name": "input_manifest_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "private_model_run_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "failure_kind": {
+          "name": "failure_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "returned_model": {
+          "name": "returned_model",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latency_ms": {
+          "name": "latency_ms",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "private_model_runs_source_task_key_unique": {
+          "name": "private_model_runs_source_task_key_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_message_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "task_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "idempotency_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "private_model_runs_thread_idx": {
+          "name": "private_model_runs_thread_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "thread_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "private_model_runs_thread_id_private_threads_id_fk": {
+          "name": "private_model_runs_thread_id_private_threads_id_fk",
+          "tableFrom": "private_model_runs",
+          "tableTo": "private_threads",
+          "columnsFrom": [
+            "thread_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "private_model_runs_owner_user_id_users_id_fk": {
+          "name": "private_model_runs_owner_user_id_users_id_fk",
+          "tableFrom": "private_model_runs",
+          "tableTo": "users",
+          "columnsFrom": [
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "private_model_runs_source_message_id_private_messages_id_fk": {
+          "name": "private_model_runs_source_message_id_private_messages_id_fk",
+          "tableFrom": "private_model_runs",
+          "tableTo": "private_messages",
+          "columnsFrom": [
+            "source_message_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "private_model_runs_manifest_hash_shape": {
+          "name": "private_model_runs_manifest_hash_shape",
+          "value": "\"private_model_runs\".\"input_manifest_hash\" ~ '^[a-f0-9]{64}$'"
+        },
+        "private_model_runs_idempotency_key_length": {
+          "name": "private_model_runs_idempotency_key_length",
+          "value": "char_length(\"private_model_runs\".\"idempotency_key\") between 8 and 128"
+        },
+        "private_model_runs_result_shape": {
+          "name": "private_model_runs_result_shape",
+          "value": "(\"private_model_runs\".\"status\" = 'validated' and \"private_model_runs\".\"failure_kind\" is null and \"private_model_runs\".\"returned_model\" is not null and \"private_model_runs\".\"latency_ms\" is not null)\n        or (\"private_model_runs\".\"status\" = 'withheld' and \"private_model_runs\".\"failure_kind\" is not null and \"private_model_runs\".\"returned_model\" is null and \"private_model_runs\".\"latency_ms\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.private_threads": {
+      "name": "private_threads",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "purpose": {
+          "name": "purpose",
+          "type": "private_thread_purpose",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "private_thread_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'active'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "private_threads_active_owner_purpose_unique": {
+          "name": "private_threads_active_owner_purpose_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "purpose",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"private_threads\".\"status\" = 'active'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "private_threads_owner_user_id_users_id_fk": {
+          "name": "private_threads_owner_user_id_users_id_fk",
+          "tableFrom": "private_threads",
+          "tableTo": "users",
+          "columnsFrom": [
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "private_threads_version_positive": {
+          "name": "private_threads_version_positive",
+          "value": "\"private_threads\".\"version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.case_participant_readiness": {
+      "name": "case_participant_readiness",
+      "schema": "",
+      "columns": {
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "current_version": {
+          "name": "current_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_participant_readiness_owner_idx": {
+          "name": "case_participant_readiness_owner_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_participant_readiness_participant_fk": {
+          "name": "case_participant_readiness_participant_fk",
+          "tableFrom": "case_participant_readiness",
+          "tableTo": "case_participants",
+          "columnsFrom": [
+            "case_id",
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "case_id",
+            "user_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_participant_readiness_preparation_fk": {
+          "name": "case_participant_readiness_preparation_fk",
+          "tableFrom": "case_participant_readiness",
+          "tableTo": "case_private_preparations",
+          "columnsFrom": [
+            "case_id",
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "case_id",
+            "owner_user_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "case_participant_readiness_case_id_owner_user_id_pk": {
+          "name": "case_participant_readiness_case_id_owner_user_id_pk",
+          "columns": [
+            "case_id",
+            "owner_user_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_participant_readiness_version_nonnegative": {
+          "name": "case_participant_readiness_version_nonnegative",
+          "value": "\"case_participant_readiness\".\"current_version\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.case_participant_readiness_capsules": {
+      "name": "case_participant_readiness_capsules",
+      "schema": "",
+      "columns": {
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "readiness_version": {
+          "name": "readiness_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordinal": {
+          "name": "ordinal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "capsule_id": {
+          "name": "capsule_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "capsule_version": {
+          "name": "capsule_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_participant_readiness_capsules_exact_unique": {
+          "name": "case_participant_readiness_capsules_exact_unique",
+          "columns": [
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "owner_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "readiness_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "capsule_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_participant_readiness_capsules_readiness_fk": {
+          "name": "case_participant_readiness_capsules_readiness_fk",
+          "tableFrom": "case_participant_readiness_capsules",
+          "tableTo": "case_participant_readiness_versions",
+          "columnsFrom": [
+            "case_id",
+            "owner_user_id",
+            "readiness_version"
+          ],
+          "columnsTo": [
+            "case_id",
+            "owner_user_id",
+            "version"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "case_participant_readiness_capsules_capsule_version_fk": {
+          "name": "case_participant_readiness_capsules_capsule_version_fk",
+          "tableFrom": "case_participant_readiness_capsules",
+          "tableTo": "context_capsule_versions",
+          "columnsFrom": [
+            "capsule_id",
+            "capsule_version"
+          ],
+          "columnsTo": [
+            "capsule_id",
+            "version"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "case_participant_readiness_capsules_case_id_owner_user_id_readiness_version_ordinal_pk": {
+          "name": "case_participant_readiness_capsules_case_id_owner_user_id_readiness_version_ordinal_pk",
+          "columns": [
+            "case_id",
+            "owner_user_id",
+            "readiness_version",
+            "ordinal"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_participant_readiness_capsules_positive": {
+          "name": "case_participant_readiness_capsules_positive",
+          "value": "\"case_participant_readiness_capsules\".\"readiness_version\" > 0 and \"case_participant_readiness_capsules\".\"capsule_version\" > 0 and \"case_participant_readiness_capsules\".\"ordinal\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.case_participant_readiness_versions": {
+      "name": "case_participant_readiness_versions",
+      "schema": "",
+      "columns": {
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "owner_user_id": {
+          "name": "owner_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "action": {
+          "name": "action",
+          "type": "case_participant_readiness_action",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "preparation_version": {
+          "name": "preparation_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "case_participant_readiness_versions_operation_unique": {
+          "name": "case_participant_readiness_versions_operation_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "operation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "case_participant_readiness_versions_stable_fk": {
+          "name": "case_participant_readiness_versions_stable_fk",
+          "tableFrom": "case_participant_readiness_versions",
+          "tableTo": "case_participant_readiness",
+          "columnsFrom": [
+            "case_id",
+            "owner_user_id"
+          ],
+          "columnsTo": [
+            "case_id",
+            "owner_user_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "case_participant_readiness_versions_case_id_owner_user_id_version_pk": {
+          "name": "case_participant_readiness_versions_case_id_owner_user_id_version_pk",
+          "columns": [
+            "case_id",
+            "owner_user_id",
+            "version"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "case_participant_readiness_versions_shape": {
+          "name": "case_participant_readiness_versions_shape",
+          "value": "\"case_participant_readiness_versions\".\"version\" > 0 and (\n        (\"case_participant_readiness_versions\".\"action\" = 'mark_ready' and \"case_participant_readiness_versions\".\"preparation_version\" > 0)\n        or (\"case_participant_readiness_versions\".\"action\" in ('return_to_preparation', 'invalidate') and \"case_participant_readiness_versions\".\"preparation_version\" is null)\n      )"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.operation_receipts": {
+      "name": "operation_receipts",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "actor_user_id": {
+          "name": "actor_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "command_type": {
+          "name": "command_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "idempotency_key": {
+          "name": "idempotency_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_fingerprint": {
+          "name": "request_fingerprint",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_id": {
+          "name": "target_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resulting_version": {
+          "name": "resulting_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "committed_at": {
+          "name": "committed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "operation_receipts_actor_command_key_unique": {
+          "name": "operation_receipts_actor_command_key_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "actor_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "command_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "idempotency_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "operation_receipts_actor_user_id_users_id_fk": {
+          "name": "operation_receipts_actor_user_id_users_id_fk",
+          "tableFrom": "operation_receipts",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "operation_receipts_resulting_version_positive": {
+          "name": "operation_receipts_resulting_version_positive",
+          "value": "\"operation_receipts\".\"resulting_version\" > 0"
+        },
+        "operation_receipts_key_length": {
+          "name": "operation_receipts_key_length",
+          "value": "char_length(\"operation_receipts\".\"idempotency_key\") between 8 and 128"
+        },
+        "operation_receipts_fingerprint_shape": {
+          "name": "operation_receipts_fingerprint_shape",
+          "value": "\"operation_receipts\".\"request_fingerprint\" ~ '^[a-f0-9]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationship_participants": {
+      "name": "relationship_participants",
+      "schema": "",
+      "columns": {
+        "relationship_id": {
+          "name": "relationship_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "joined_at": {
+          "name": "joined_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "access_ended_at": {
+          "name": "access_ended_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "relationship_participants_active_user_unique": {
+          "name": "relationship_participants_active_user_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"relationship_participants\".\"access_ended_at\" is null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "relationship_participants_relationship_id_relationships_id_fk": {
+          "name": "relationship_participants_relationship_id_relationships_id_fk",
+          "tableFrom": "relationship_participants",
+          "tableTo": "relationships",
+          "columnsFrom": [
+            "relationship_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "relationship_participants_user_id_users_id_fk": {
+          "name": "relationship_participants_user_id_users_id_fk",
+          "tableFrom": "relationship_participants",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "relationship_participants_relationship_id_user_id_pk": {
+          "name": "relationship_participants_relationship_id_user_id_pk",
+          "columns": [
+            "relationship_id",
+            "user_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationship_participants_version_positive": {
+          "name": "relationship_participants_version_positive",
+          "value": "\"relationship_participants\".\"version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationship_proposal_decisions": {
+      "name": "relationship_proposal_decisions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "proposal_id": {
+          "name": "proposal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "proposal_version": {
+          "name": "proposal_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "decision": {
+          "name": "decision",
+          "type": "relationship_decision_value",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "relationship_proposal_decision_user_unique": {
+          "name": "relationship_proposal_decision_user_unique",
+          "columns": [
+            {
+              "expression": "proposal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "proposal_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "relationship_proposal_decisions_version_idx": {
+          "name": "relationship_proposal_decisions_version_idx",
+          "columns": [
+            {
+              "expression": "proposal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "proposal_version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "relationship_proposal_decisions_proposal_id_relationship_proposals_id_fk": {
+          "name": "relationship_proposal_decisions_proposal_id_relationship_proposals_id_fk",
+          "tableFrom": "relationship_proposal_decisions",
+          "tableTo": "relationship_proposals",
+          "columnsFrom": [
+            "proposal_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "relationship_proposal_decisions_user_id_users_id_fk": {
+          "name": "relationship_proposal_decisions_user_id_users_id_fk",
+          "tableFrom": "relationship_proposal_decisions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationship_proposal_decisions_version_positive": {
+          "name": "relationship_proposal_decisions_version_positive",
+          "value": "\"relationship_proposal_decisions\".\"proposal_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationship_proposal_versions": {
+      "name": "relationship_proposal_versions",
+      "schema": "",
+      "columns": {
+        "proposal_id": {
+          "name": "proposal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "neutral_label": {
+          "name": "neutral_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by_user_id": {
+          "name": "created_by_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "relationship_proposal_versions_proposal_id_relationship_proposals_id_fk": {
+          "name": "relationship_proposal_versions_proposal_id_relationship_proposals_id_fk",
+          "tableFrom": "relationship_proposal_versions",
+          "tableTo": "relationship_proposals",
+          "columnsFrom": [
+            "proposal_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "relationship_proposal_versions_created_by_user_id_users_id_fk": {
+          "name": "relationship_proposal_versions_created_by_user_id_users_id_fk",
+          "tableFrom": "relationship_proposal_versions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "created_by_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "relationship_proposal_versions_proposal_id_version_pk": {
+          "name": "relationship_proposal_versions_proposal_id_version_pk",
+          "columns": [
+            "proposal_id",
+            "version"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationship_proposal_versions_version_positive": {
+          "name": "relationship_proposal_versions_version_positive",
+          "value": "\"relationship_proposal_versions\".\"version\" > 0"
+        },
+        "relationship_proposal_versions_label_length": {
+          "name": "relationship_proposal_versions_label_length",
+          "value": "char_length(\"relationship_proposal_versions\".\"neutral_label\") between 1 and 80"
+        },
+        "relationship_proposal_versions_expiry_after_creation": {
+          "name": "relationship_proposal_versions_expiry_after_creation",
+          "value": "\"relationship_proposal_versions\".\"expires_at\" > \"relationship_proposal_versions\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationship_proposals": {
+      "name": "relationship_proposals",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "initiator_user_id": {
+          "name": "initiator_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "invitee_user_id": {
+          "name": "invitee_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "participant_pair_key": {
+          "name": "participant_pair_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "current_version": {
+          "name": "current_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "status": {
+          "name": "status",
+          "type": "relationship_proposal_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'proposed'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "relationship_proposals_active_pair_unique": {
+          "name": "relationship_proposals_active_pair_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "participant_pair_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"relationship_proposals\".\"status\" in ('proposed', 'accepted_by_one', 'confirmed')",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "relationship_proposals_initiator_idx": {
+          "name": "relationship_proposals_initiator_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "initiator_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "relationship_proposals_invitee_idx": {
+          "name": "relationship_proposals_invitee_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "invitee_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "relationship_proposals_initiator_user_id_users_id_fk": {
+          "name": "relationship_proposals_initiator_user_id_users_id_fk",
+          "tableFrom": "relationship_proposals",
+          "tableTo": "users",
+          "columnsFrom": [
+            "initiator_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "relationship_proposals_invitee_user_id_users_id_fk": {
+          "name": "relationship_proposals_invitee_user_id_users_id_fk",
+          "tableFrom": "relationship_proposals",
+          "tableTo": "users",
+          "columnsFrom": [
+            "invitee_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationship_proposals_distinct_participants": {
+          "name": "relationship_proposals_distinct_participants",
+          "value": "\"relationship_proposals\".\"initiator_user_id\" <> \"relationship_proposals\".\"invitee_user_id\""
+        },
+        "relationship_proposals_version_positive": {
+          "name": "relationship_proposals_version_positive",
+          "value": "\"relationship_proposals\".\"current_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.relationships": {
+      "name": "relationships",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "relationship_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'linked'"
+        },
+        "established_by_proposal_id": {
+          "name": "established_by_proposal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "established_by_proposal_version": {
+          "name": "established_by_proposal_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "paused_at": {
+          "name": "paused_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "unlinked_at": {
+          "name": "unlinked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "relationships_established_proposal_unique": {
+          "name": "relationships_established_proposal_unique",
+          "columns": [
+            {
+              "expression": "established_by_proposal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "relationships_established_by_proposal_id_relationship_proposals_id_fk": {
+          "name": "relationships_established_by_proposal_id_relationship_proposals_id_fk",
+          "tableFrom": "relationships",
+          "tableTo": "relationship_proposals",
+          "columnsFrom": [
+            "established_by_proposal_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "relationships_version_positive": {
+          "name": "relationships_version_positive",
+          "value": "\"relationships\".\"version\" > 0"
+        },
+        "relationships_established_version_positive": {
+          "name": "relationships_established_version_positive",
+          "value": "\"relationships\".\"established_by_proposal_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.room_charter_versions": {
+      "name": "room_charter_versions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mode": {
+          "name": "mode",
+          "type": "room_charter_mode",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "trigger_set": {
+          "name": "trigger_set",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "room_charter_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "proposer_user_id": {
+          "name": "proposer_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "room_charter_versions_case_version_unique": {
+          "name": "room_charter_versions_case_version_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_charter_versions_case_id_repair_cases_id_fk": {
+          "name": "room_charter_versions_case_id_repair_cases_id_fk",
+          "tableFrom": "room_charter_versions",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "room_charter_versions_proposer_user_id_users_id_fk": {
+          "name": "room_charter_versions_proposer_user_id_users_id_fk",
+          "tableFrom": "room_charter_versions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "proposer_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "room_charter_versions_version_positive": {
+          "name": "room_charter_versions_version_positive",
+          "value": "\"room_charter_versions\".\"version\" > 0"
+        },
+        "room_charter_versions_listen_shape": {
+          "name": "room_charter_versions_listen_shape",
+          "value": "\"room_charter_versions\".\"mode\" <> 'listen' or (\"room_charter_versions\".\"status\" = 'effective' and jsonb_array_length(\"room_charter_versions\".\"trigger_set\") = 0)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.room_domain_events": {
+      "name": "room_domain_events",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "message_id": {
+          "name": "message_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_type": {
+          "name": "event_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "room_version": {
+          "name": "room_version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "room_domain_events_message_type_unique": {
+          "name": "room_domain_events_message_type_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "message_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "event_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "room_domain_events_case_created_idx": {
+          "name": "room_domain_events_case_created_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_domain_events_case_id_repair_cases_id_fk": {
+          "name": "room_domain_events_case_id_repair_cases_id_fk",
+          "tableFrom": "room_domain_events",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "room_domain_events_message_id_room_messages_id_fk": {
+          "name": "room_domain_events_message_id_room_messages_id_fk",
+          "tableFrom": "room_domain_events",
+          "tableTo": "room_messages",
+          "columnsFrom": [
+            "message_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "room_domain_events_type_check": {
+          "name": "room_domain_events_type_check",
+          "value": "\"room_domain_events\".\"event_type\" = 'room_message.saved'"
+        },
+        "room_domain_events_version_positive": {
+          "name": "room_domain_events_version_positive",
+          "value": "\"room_domain_events\".\"room_version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.room_messages": {
+      "name": "room_messages",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "case_id": {
+          "name": "case_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_user_id": {
+          "name": "author_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "message_type": {
+          "name": "message_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'human'"
+        },
+        "display_content": {
+          "name": "display_content",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "client_message_id": {
+          "name": "client_message_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "room_message_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'saved'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "invalidated_at": {
+          "name": "invalidated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fixture_namespace": {
+          "name": "fixture_namespace",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "room_messages_case_author_client_unique": {
+          "name": "room_messages_case_author_client_unique",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "author_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "client_message_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "room_messages_case_created_idx": {
+          "name": "room_messages_case_created_idx",
+          "columns": [
+            {
+              "expression": "fixture_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "case_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "room_messages_case_id_repair_cases_id_fk": {
+          "name": "room_messages_case_id_repair_cases_id_fk",
+          "tableFrom": "room_messages",
+          "tableTo": "repair_cases",
+          "columnsFrom": [
+            "case_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "room_messages_author_user_id_users_id_fk": {
+          "name": "room_messages_author_user_id_users_id_fk",
+          "tableFrom": "room_messages",
+          "tableTo": "users",
+          "columnsFrom": [
+            "author_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "room_messages_human_type": {
+          "name": "room_messages_human_type",
+          "value": "\"room_messages\".\"message_type\" = 'human'"
+        },
+        "room_messages_content_length": {
+          "name": "room_messages_content_length",
+          "value": "char_length(\"room_messages\".\"display_content\") between 1 and 4000"
+        },
+        "room_messages_version_positive": {
+          "name": "room_messages_version_positive",
+          "value": "\"room_messages\".\"version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.case_participant_status": {
+      "name": "case_participant_status",
+      "schema": "public",
+      "values": [
+        "invited",
+        "joined",
+        "preparing",
+        "ready",
+        "paused",
+        "declined",
+        "withdrawn",
+        "complete"
+      ]
+    },
+    "public.private_case_readiness": {
+      "name": "private_case_readiness",
+      "schema": "public",
+      "values": [
+        "drafting",
+        "ready_for_structure"
+      ]
+    },
+    "public.repair_case_status": {
+      "name": "repair_case_status",
+      "schema": "public",
+      "values": [
+        "private_draft",
+        "awaiting_partner",
+        "partner_preparing",
+        "room_ready",
+        "room_active",
+        "paused",
+        "safety_hold",
+        "declined",
+        "expired",
+        "withdrawn",
+        "closed"
+      ]
+    },
+    "public.structured_reflection_confirmation_status": {
+      "name": "structured_reflection_confirmation_status",
+      "schema": "public",
+      "values": [
+        "proposed",
+        "confirmed",
+        "uncertain",
+        "rejected"
+      ]
+    },
+    "public.structured_reflection_decision_actor": {
+      "name": "structured_reflection_decision_actor",
+      "schema": "public",
+      "values": [
+        "private_ai",
+        "owner"
+      ]
+    },
+    "public.structured_reflection_item_type": {
+      "name": "structured_reflection_item_type",
+      "schema": "public",
+      "values": [
+        "observation",
+        "interpretation",
+        "feeling",
+        "need",
+        "goal",
+        "unknown"
+      ]
+    },
+    "public.structured_reflection_run_status": {
+      "name": "structured_reflection_run_status",
+      "schema": "public",
+      "values": [
+        "validated",
+        "withheld"
+      ]
+    },
+    "public.structured_reflection_source_type": {
+      "name": "structured_reflection_source_type",
+      "schema": "public",
+      "values": [
+        "ai_suggested",
+        "owner_written",
+        "owner_correction"
+      ]
+    },
+    "public.structured_reflection_uncertainty_label": {
+      "name": "structured_reflection_uncertainty_label",
+      "schema": "public",
+      "values": [
+        "direct",
+        "tentative",
+        "unknown"
+      ]
+    },
+    "public.capsule_audience": {
+      "name": "capsule_audience",
+      "schema": "public",
+      "values": [
+        "case_participants"
+      ]
+    },
+    "public.capsule_author_type": {
+      "name": "capsule_author_type",
+      "schema": "public",
+      "values": [
+        "private_ai",
+        "owner"
+      ]
+    },
+    "public.capsule_claim_type": {
+      "name": "capsule_claim_type",
+      "schema": "public",
+      "values": [
+        "observation",
+        "perspective",
+        "feeling",
+        "need",
+        "boundary",
+        "request",
+        "constraint",
+        "unknown"
+      ]
+    },
+    "public.capsule_decision": {
+      "name": "capsule_decision",
+      "schema": "public",
+      "values": [
+        "source_approve",
+        "reject",
+        "withdraw"
+      ]
+    },
+    "public.capsule_duration": {
+      "name": "capsule_duration",
+      "schema": "public",
+      "values": [
+        "until_case_closure"
+      ]
+    },
+    "public.capsule_purpose": {
+      "name": "capsule_purpose",
+      "schema": "public",
+      "values": [
+        "repair_conversation"
+      ]
+    },
+    "public.capsule_run_status": {
+      "name": "capsule_run_status",
+      "schema": "public",
+      "values": [
+        "validated",
+        "withheld"
+      ]
+    },
+    "public.capsule_version_initial_status": {
+      "name": "capsule_version_initial_status",
+      "schema": "public",
+      "values": [
+        "proposed_for_share"
+      ]
+    },
+    "public.capsule_visibility_scope": {
+      "name": "capsule_visibility_scope",
+      "schema": "public",
+      "values": [
+        "current_case"
+      ]
+    },
+    "public.principal_status": {
+      "name": "principal_status",
+      "schema": "public",
+      "values": [
+        "active",
+        "disabled"
+      ]
+    },
+    "public.case_invitation_decision": {
+      "name": "case_invitation_decision",
+      "schema": "public",
+      "values": [
+        "join",
+        "decline"
+      ]
+    },
+    "public.case_invitation_reminder_delivery_status": {
+      "name": "case_invitation_reminder_delivery_status",
+      "schema": "public",
+      "values": [
+        "pending",
+        "sent",
+        "failed_retryable"
+      ]
+    },
+    "public.case_invitation_status": {
+      "name": "case_invitation_status",
+      "schema": "public",
+      "values": [
+        "sent",
+        "joined",
+        "declined",
+        "expired",
+        "withdrawn"
+      ]
+    },
+    "public.in_product_notification_kind": {
+      "name": "in_product_notification_kind",
+      "schema": "public",
+      "values": [
+        "initial",
+        "reminder"
+      ]
+    },
+    "public.in_product_notification_status": {
+      "name": "in_product_notification_status",
+      "schema": "public",
+      "values": [
+        "pending",
+        "sent",
+        "failed_retryable",
+        "failed_final",
+        "suppressed",
+        "expired"
+      ]
+    },
+    "public.private_message_author": {
+      "name": "private_message_author",
+      "schema": "public",
+      "values": [
+        "human",
+        "private_ai"
+      ]
+    },
+    "public.private_message_status": {
+      "name": "private_message_status",
+      "schema": "public",
+      "values": [
+        "committed",
+        "invalidated"
+      ]
+    },
+    "public.private_model_run_status": {
+      "name": "private_model_run_status",
+      "schema": "public",
+      "values": [
+        "validated",
+        "withheld"
+      ]
+    },
+    "public.private_thread_purpose": {
+      "name": "private_thread_purpose",
+      "schema": "public",
+      "values": [
+        "daily_reflection"
+      ]
+    },
+    "public.private_thread_status": {
+      "name": "private_thread_status",
+      "schema": "public",
+      "values": [
+        "active",
+        "archived"
+      ]
+    },
+    "public.case_participant_readiness_action": {
+      "name": "case_participant_readiness_action",
+      "schema": "public",
+      "values": [
+        "mark_ready",
+        "return_to_preparation",
+        "invalidate"
+      ]
+    },
+    "public.relationship_decision_value": {
+      "name": "relationship_decision_value",
+      "schema": "public",
+      "values": [
+        "accept",
+        "decline"
+      ]
+    },
+    "public.relationship_proposal_status": {
+      "name": "relationship_proposal_status",
+      "schema": "public",
+      "values": [
+        "proposed",
+        "accepted_by_one",
+        "confirmed",
+        "rejected",
+        "expired",
+        "superseded"
+      ]
+    },
+    "public.relationship_status": {
+      "name": "relationship_status",
+      "schema": "public",
+      "values": [
+        "linked",
+        "paused",
+        "unlinked"
+      ]
+    },
+    "public.room_charter_mode": {
+      "name": "room_charter_mode",
+      "schema": "public",
+      "values": [
+        "listen",
+        "mention",
+        "guide"
+      ]
+    },
+    "public.room_charter_status": {
+      "name": "room_charter_status",
+      "schema": "public",
+      "values": [
+        "effective",
+        "pending",
+        "superseded"
+      ]
+    },
+    "public.room_message_status": {
+      "name": "room_message_status",
+      "schema": "public",
+      "values": [
+        "saved"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

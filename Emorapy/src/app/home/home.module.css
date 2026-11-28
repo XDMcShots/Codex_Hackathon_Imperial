@@ -1,0 +1,583 @@
+/* UX-010B: Home in the EMORAPY brand (UI v1 sections 5B and 6). Sage and pine
+   mark "only you"; clay and terracotta mark "you and your partner". */
+.homeShell {
+  width: min(100% - 3rem, 77rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-bottom: 4.5rem;
+  color: var(--ink);
+}
+
+.homeShell > :not(header) {
+  max-width: 58.75rem;
+  margin-inline: auto;
+}
+
+.greeting {
+  padding-block: 2.5rem 1.75rem;
+}
+
+.greetingDate {
+  margin: 0 0 0.25rem;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.greeting h1 {
+  max-width: none;
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: var(--heading-overview);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.privateBoundary {
+  max-width: 40rem;
+  margin: 0.7rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.inlineLink,
+.seeAll,
+.seeAllShared {
+  color: var(--private);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2rem;
+}
+
+.seeAllShared {
+  color: #8f4130;
+}
+
+.inlineLink:hover,
+.seeAll:hover {
+  color: var(--private-strong);
+}
+
+.seeAllShared:hover {
+  color: #74331f;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 17.5rem;
+  margin-bottom: 1.25rem;
+  padding: 2.25rem 2.5rem;
+  border: 1px solid #e4cfbd;
+  border-radius: 1rem;
+  background: #f2e4d7;
+}
+
+.heroArt {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  width: 25rem;
+  height: 20rem;
+  transform: translateY(-50%);
+}
+
+.heroArt circle:first-child {
+  fill: #cfe0d4;
+}
+
+.heroArt circle:last-child {
+  fill: #ecc6b0;
+  mix-blend-mode: multiply;
+}
+
+.heroCopy {
+  position: relative;
+  max-width: 33.75rem;
+}
+
+.heroMeta {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  gap: 0.75rem;
+  color: #8f4130;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatarSelf,
+.avatarPartner {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #f2e4d7;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.avatarSelf {
+  background: var(--sage);
+  color: var(--private-strong);
+}
+
+.avatarPartner {
+  margin-left: -0.5rem;
+  background: #eee1d4;
+  color: #74331f;
+}
+
+.hero h2 {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.heroBody {
+  max-width: 28.75rem;
+  margin: 0.65rem 0 0;
+  color: #3f4c47;
+  font-size: 1.06rem;
+  line-height: 1.5;
+}
+
+.heroActions {
+  display: flex;
+  margin-top: 1.6rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.heroAction,
+.heroSecondary {
+  display: inline-flex;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  align-items: center;
+  border-radius: 0.65rem;
+  background: var(--ink);
+  color: var(--surface-strong);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.heroAction:hover {
+  background: var(--ink-strong);
+}
+
+/* UX-010F: the soft second hero action. */
+.heroSecondary {
+  background: var(--surface-strong);
+  box-shadow: inset 0 0 0 1px #d8c3b1;
+  color: var(--ink);
+}
+
+.heroSecondary:hover {
+  background: #faf3ec;
+}
+
+/* UX-010C: the private-chat launcher. */
+.launcher {
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1.1rem 0.85rem 1.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.9rem;
+  background: var(--surface-strong);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.launcher:focus-within {
+  border-color: var(--private);
+  box-shadow: 0 0 0 3px rgb(46 91 76 / 25%);
+}
+
+.launcherHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.launcherHead label {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.onlyYou {
+  display: inline-flex;
+  min-height: 1.75rem;
+  padding: 0 0.7rem;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--private-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.onlyYouMark {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.launcherField {
+  display: block;
+  width: 100%;
+  min-height: 4rem;
+  max-height: 14rem;
+  padding: 0.4rem 0 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.31rem;
+  line-height: 1.45;
+  resize: none;
+}
+
+.launcherField::placeholder {
+  color: #6c7670;
+}
+
+.launcherField:focus {
+  outline: none;
+}
+
+.launcherFoot {
+  display: flex;
+  margin-top: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.suggestion {
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid #ddd5c7;
+  border-radius: 999px;
+  background: #f4efe6;
+  color: #3f4c47;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.suggestion:hover {
+  background: #ebe5d9;
+}
+
+.launcherOpen {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: none;
+  padding: 0 1.1rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--private);
+  color: var(--surface-strong);
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.launcherOpen:hover:not(:disabled) {
+  background: var(--private-strong);
+}
+
+.launcherOpen:disabled {
+  background: #e6dfd2;
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.launcherStatus {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.launcherStatus:not(:empty) {
+  margin-top: 0.6rem;
+}
+
+.availability {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.columns {
+  display: grid;
+  margin-top: 2.75rem;
+  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(23.75rem, 100%), 1fr));
+}
+
+.columnHeading {
+  display: flex;
+  margin: 0 0.25rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.columnHeading h2 {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.privateMark {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: #6f9a86;
+}
+
+.sharedMark {
+  width: 1.4rem;
+  height: 0.85rem;
+  background:
+    radial-gradient(circle at 30% 50%, #6f9a86 0.42rem, transparent 0.44rem),
+    radial-gradient(circle at 70% 50%, #d68f73 0.42rem, transparent 0.44rem);
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--surface-strong);
+  list-style: none;
+}
+
+.group li + li {
+  border-top: 1px solid #e6dfd2;
+}
+
+.row {
+  display: grid;
+  min-height: 4.25rem;
+  padding: 0.85rem 1rem;
+  align-items: center;
+  gap: 0.85rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.row:hover {
+  background: #faf6ee;
+}
+
+.tilePrivate,
+.tileShared {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.6rem;
+}
+
+.tilePrivate {
+  background: var(--sage);
+  color: var(--private);
+}
+
+.tileShared {
+  background: #f1e2d6;
+  color: #9a4632;
+}
+
+.rowText {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.rowTitle {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rowSubtitle {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.rowMeta {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-flex;
+  min-height: 1.5rem;
+  padding: 0 0.55rem;
+  align-items: center;
+  border-radius: 999px;
+  background: #f1e2d6;
+  color: #8f4130;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.columnNote {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.sharedState {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #e8d6c6;
+  border-radius: 0.75rem;
+  background: #f6ece2;
+}
+
+.sharedStatus {
+  margin: 0;
+  font-weight: 600;
+}
+
+.sharedAction {
+  justify-self: start;
+  display: inline-flex;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  align-items: center;
+  border: 1px solid #d8c3b1;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sharedAction:hover {
+  background: #faf3ec;
+}
+
+.sharedState .seeAllShared {
+  justify-self: start;
+}
+
+.group + .sharedState,
+.group + .availability {
+  margin-top: 0.85rem;
+}
+
+.agreement {
+  display: grid;
+  margin-top: 0.85rem;
+  padding: 1.1rem 1.25rem;
+  gap: 0.25rem;
+  border: 1px solid #e8d6c6;
+  border-radius: 0.75rem;
+  background: #f6ece2;
+  color: inherit;
+  text-decoration: none;
+}
+
+.agreementLabel {
+  color: #8f4130;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.agreementTitle {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.19rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+  .heroArt {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .homeShell {
+    width: min(100% - 2rem, 77rem);
+  }
+
+  .greeting {
+    padding-block: 1.75rem 1.25rem;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 1.6rem 1.4rem;
+  }
+
+  .columns {
+    margin-top: 2rem;
+  }
+
+  .launcher {
+    padding-left: 1.1rem;
+  }
+
+  .launcherFoot {
+    flex-wrap: wrap;
+  }
+
+  .launcherOpen {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroAction,
+  .heroSecondary,
+  .row,
+  .launcher,
+  .suggestion,
+  .launcherOpen {
+    transition: none;
+  }
+}

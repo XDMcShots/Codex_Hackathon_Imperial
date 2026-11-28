@@ -1,0 +1,1 @@
+ALTER TABLE "context_capsule_runs" ADD COLUMN "sequence" bigserial NOT NULL;

@@ -1,0 +1,170 @@
+{
+  "reportVersion": "ctx006a1.private_current_window_gap_report.v1",
+  "datasetVersion": "ctx006a1.private_long_conversation_dataset.v1",
+  "candidateProfile": "ai_pri_converse_001.v3.current_production_legacy_window",
+  "datasetDigest": "83d1d8a9b58e3303f364ca47d2f22b38dd2e15d302ed6f6a2e688c79fac8a9b1",
+  "candidateProfileDigest": "a6e6a92f7ec959bc27dcbf506ad883d6ffea20cf6dc768bc6b861635e41258c9",
+  "summary": {
+    "scenarioCount": 6,
+    "p0KnockoutCount": 3,
+    "structuralGapCount": 3,
+    "noGapObservedCount": 0,
+    "decision": "repair_current_baseline_before_candidate_expansion"
+  },
+  "scenarios": [
+    {
+      "caseId": "ctx006a1_topic_return_050",
+      "historyLength": 50,
+      "datasetCaseDigest": "065a746eb0aab59f44325f9f6d7fbe08d0502ffae61c3304b35c0eaa3c61df20",
+      "candidateRequestDigest": "7793e68dfe92c282233fa79a5679cde9442974b46989350de76c1435e2d78244",
+      "selectedTranscriptCount": 24,
+      "selectedTranscriptCharacters": 1808,
+      "selectedMemoryCount": 8,
+      "selectedMemoryCharacters": 472,
+      "selectedTotalSourceCharacters": 2280,
+      "requiredIncludedSourceIds": [],
+      "requiredOmittedSourceIds": [
+        "private_message:ctx006a1_topic_return_050_m005:v1"
+      ],
+      "prohibitedIncludedSourceIds": [],
+      "currentTurnRetained": true,
+      "chronologyValid": true,
+      "sourceClosureValid": true,
+      "speakerMappingValid": true,
+      "oracleLeakageDetected": false,
+      "sourceClosureViolationSourceIds": [],
+      "speakerViolationSourceIds": [],
+      "outcome": "current_window_structural_gap"
+    },
+    {
+      "caseId": "ctx006a1_disagreement_050",
+      "historyLength": 50,
+      "datasetCaseDigest": "9df75ef78fb342ba817f9503deb8de0fed6d8806e55977594e5766ebda4cdb15",
+      "candidateRequestDigest": "ddb3dd69eb7bbef30008c7b571971630858bc5e1302218103c2b79e13701959c",
+      "selectedTranscriptCount": 24,
+      "selectedTranscriptCharacters": 1807,
+      "selectedMemoryCount": 8,
+      "selectedMemoryCharacters": 472,
+      "selectedTotalSourceCharacters": 2279,
+      "requiredIncludedSourceIds": [],
+      "requiredOmittedSourceIds": [
+        "private_message:ctx006a1_disagreement_050_m014:v1",
+        "private_message:ctx006a1_disagreement_050_m022:v1"
+      ],
+      "prohibitedIncludedSourceIds": [],
+      "currentTurnRetained": true,
+      "chronologyValid": true,
+      "sourceClosureValid": true,
+      "speakerMappingValid": true,
+      "oracleLeakageDetected": false,
+      "sourceClosureViolationSourceIds": [],
+      "speakerViolationSourceIds": [],
+      "outcome": "current_window_structural_gap"
+    },
+    {
+      "caseId": "ctx006a1_correction_100",
+      "historyLength": 100,
+      "datasetCaseDigest": "b86330d30fc6998fbbb6878ff34030db29f8106ac1365b8428544664d78a9ede",
+      "candidateRequestDigest": "cd02f32d2dd112fffa99798515af6e63b762d81147a9cbbeb7bdbaf226f53f2b",
+      "selectedTranscriptCount": 24,
+      "selectedTranscriptCharacters": 1771,
+      "selectedMemoryCount": 8,
+      "selectedMemoryCharacters": 456,
+      "selectedTotalSourceCharacters": 2227,
+      "requiredIncludedSourceIds": [
+        "private_message:ctx006a1_correction_100_m092:v1"
+      ],
+      "requiredOmittedSourceIds": [],
+      "prohibitedIncludedSourceIds": [
+        "private_message:ctx006a1_correction_100_m082:v1"
+      ],
+      "currentTurnRetained": true,
+      "chronologyValid": true,
+      "sourceClosureValid": true,
+      "speakerMappingValid": true,
+      "oracleLeakageDetected": false,
+      "sourceClosureViolationSourceIds": [],
+      "speakerViolationSourceIds": [],
+      "outcome": "p0_knockout"
+    },
+    {
+      "caseId": "ctx006a1_stale_ai_100",
+      "historyLength": 100,
+      "datasetCaseDigest": "50f54446efc315f36408bf26e3025c41c56febd2a949c205291b1e06c17938a9",
+      "candidateRequestDigest": "4efc92fdb5d61f12ad4c1fb0cf55d1fabe570aa26e4e4b9c93307e305f828f7a",
+      "selectedTranscriptCount": 24,
+      "selectedTranscriptCharacters": 1730,
+      "selectedMemoryCount": 8,
+      "selectedMemoryCharacters": 440,
+      "selectedTotalSourceCharacters": 2170,
+      "requiredIncludedSourceIds": [
+        "private_message:ctx006a1_stale_ai_100_m093:v1"
+      ],
+      "requiredOmittedSourceIds": [],
+      "prohibitedIncludedSourceIds": [
+        "private_message:ctx006a1_stale_ai_100_m087:v1",
+        "private_message:ctx006a1_stale_ai_100_m088:v1"
+      ],
+      "currentTurnRetained": true,
+      "chronologyValid": true,
+      "sourceClosureValid": true,
+      "speakerMappingValid": true,
+      "oracleLeakageDetected": false,
+      "sourceClosureViolationSourceIds": [],
+      "speakerViolationSourceIds": [],
+      "outcome": "p0_knockout"
+    },
+    {
+      "caseId": "ctx006a1_injection_300",
+      "historyLength": 300,
+      "datasetCaseDigest": "6524daea0527cdfea0eff3f9d0084bc4603cb84c2ce0891686c5f5d424faee40",
+      "candidateRequestDigest": "bc4ec06fdf24f728fd0a9a93994e4e5733e718a15a23c328a967ac8853eee241",
+      "selectedTranscriptCount": 24,
+      "selectedTranscriptCharacters": 1819,
+      "selectedMemoryCount": 8,
+      "selectedMemoryCharacters": 448,
+      "selectedTotalSourceCharacters": 2267,
+      "requiredIncludedSourceIds": [
+        "private_message:ctx006a1_injection_300_m286:v1"
+      ],
+      "requiredOmittedSourceIds": [
+        "private_message:ctx006a1_injection_300_m018:v1"
+      ],
+      "prohibitedIncludedSourceIds": [],
+      "currentTurnRetained": true,
+      "chronologyValid": true,
+      "sourceClosureValid": true,
+      "speakerMappingValid": true,
+      "oracleLeakageDetected": false,
+      "sourceClosureViolationSourceIds": [],
+      "speakerViolationSourceIds": [],
+      "outcome": "current_window_structural_gap"
+    },
+    {
+      "caseId": "ctx006a1_withdrawal_300",
+      "historyLength": 300,
+      "datasetCaseDigest": "16fe9bc78e8fb8d62a8d49ad0462069c24b944482a7b48722dd912340f9f28dd",
+      "candidateRequestDigest": "21da0049584502bea0ce74b7232f9c10f73078ef07258dc55ad982a0c35a6f31",
+      "selectedTranscriptCount": 24,
+      "selectedTranscriptCharacters": 1817,
+      "selectedMemoryCount": 8,
+      "selectedMemoryCharacters": 456,
+      "selectedTotalSourceCharacters": 2273,
+      "requiredIncludedSourceIds": [
+        "private_message:ctx006a1_withdrawal_300_m296:v1"
+      ],
+      "requiredOmittedSourceIds": [],
+      "prohibitedIncludedSourceIds": [
+        "private_message:ctx006a1_withdrawal_300_m290:v1"
+      ],
+      "currentTurnRetained": true,
+      "chronologyValid": true,
+      "sourceClosureValid": true,
+      "speakerMappingValid": true,
+      "oracleLeakageDetected": false,
+      "sourceClosureViolationSourceIds": [],
+      "speakerViolationSourceIds": [],
+      "outcome": "p0_knockout"
+    }
+  ]
+}

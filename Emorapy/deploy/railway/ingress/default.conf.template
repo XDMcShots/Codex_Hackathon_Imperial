@@ -1,0 +1,103 @@
+map $http_x_real_ip $operational_client_key {
+  ~^[0-9A-Fa-f:.]+$ $http_x_real_ip;
+  default "untrusted-edge-client";
+}
+
+map $http_x_forwarded_host $public_host {
+  "" $host;
+  default $http_x_forwarded_host;
+}
+
+limit_req_zone $operational_client_key zone=operational_clients:10m rate=60r/m;
+
+log_format operational escape=json
+  '{"timestamp":"$time_iso8601",'
+  '"kind":"operational_ingress",'
+  '"requestId":"$http_x_railway_request_id",'
+  '"route":"$operational_route",'
+  '"status":$status,'
+  '"rateLimit":"$limit_req_status",'
+  '"requestSeconds":$request_time}';
+
+upstream emorapy_application {
+  zone emorapy_application 64k;
+  resolver ${PRIVATE_DNS_RESOLVER} valid=5s ipv4=on ipv6=on;
+  resolver_timeout 5s;
+  server ${APP_PRIVATE_HOST}:${APP_PRIVATE_PORT} resolve;
+  keepalive 32;
+}
+
+server {
+  listen ${PORT};
+  server_name _;
+  server_tokens off;
+
+  access_log off;
+  error_log /dev/stderr warn;
+
+  client_max_body_size 64k;
+  limit_req_status 429;
+
+  proxy_http_version 1.1;
+  proxy_set_header Connection "";
+  proxy_set_header Host $public_host;
+  proxy_set_header X-Forwarded-Host $public_host;
+  proxy_set_header X-Forwarded-Proto https;
+  proxy_set_header X-Forwarded-For $http_x_real_ip;
+  proxy_set_header X-Real-IP $http_x_real_ip;
+  proxy_set_header X-Railway-Edge $http_x_railway_edge;
+  proxy_set_header X-Railway-Request-Id $http_x_railway_request_id;
+  proxy_connect_timeout 5s;
+  proxy_send_timeout 30s;
+  proxy_read_timeout 60s;
+
+  error_page 413 = @request_too_large;
+  error_page 429 = @rate_limited;
+
+  location = /gateway-health {
+    default_type text/plain;
+    return 200 "ok\n";
+  }
+
+  location = /api/health {
+    set $operational_route "health";
+    access_log /dev/stdout operational;
+    limit_req zone=operational_clients burst=19 nodelay;
+    proxy_pass http://emorapy_application;
+  }
+
+  location = /api/ready {
+    set $operational_route "ready";
+    access_log /dev/stdout operational;
+    limit_req zone=operational_clients burst=19 nodelay;
+    proxy_pass http://emorapy_application;
+  }
+
+  location ~ ^/api/(cases|rooms)/[^/]+/events$ {
+    proxy_buffering off;
+    proxy_cache off;
+    add_header X-Accel-Buffering "no" always;
+    proxy_pass http://emorapy_application;
+  }
+
+  location / {
+    proxy_pass http://emorapy_application;
+  }
+
+  location @request_too_large {
+    internal;
+    default_type application/json;
+    add_header Cache-Control "no-store" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    return 413 '{"error":{"code":"request_too_large","message":"This request is too large.","retryable":false,"requestId":"gateway"}}';
+  }
+
+  location @rate_limited {
+    internal;
+    default_type application/json;
+    add_header Cache-Control "no-store" always;
+    add_header Retry-After "1" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    return 429 '{"error":{"code":"rate_limited","message":"Too many requests. Try again later.","retryable":true,"requestId":"gateway"}}';
+  }
+}

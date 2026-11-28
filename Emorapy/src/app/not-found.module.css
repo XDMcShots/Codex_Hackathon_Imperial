@@ -1,0 +1,58 @@
+.page {
+  width: min(100% - 2rem, 70rem);
+  min-height: 100vh;
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  min-height: 4.75rem;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wordmark {
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+}
+
+.message {
+  width: min(100%, 36rem);
+  margin: clamp(3rem, 14vh, 8rem) auto;
+}
+
+.message h1 {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: var(--heading-flow);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.message p {
+  margin: 1rem 0 2rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.primaryAction {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.7rem;
+  background: var(--ink);
+  color: var(--surface-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primaryAction:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 0.2rem;
+}

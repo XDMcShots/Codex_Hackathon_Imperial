@@ -1,0 +1,2 @@
+ALTER TABLE "model_execution_receipts" DROP CONSTRAINT "model_execution_receipts_version_check";--> statement-breakpoint
+ALTER TABLE "model_execution_receipts" ADD CONSTRAINT "model_execution_receipts_version_check" CHECK ("model_execution_receipts"."task_version" in ('1.0.0', '2.0.0', '3.0.0') and "model_execution_receipts"."prompt_version" in ('p1', 'p2') and "model_execution_receipts"."schema_version" in ('1', '2'));

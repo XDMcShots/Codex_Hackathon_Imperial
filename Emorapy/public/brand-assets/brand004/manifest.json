@@ -1,0 +1,29 @@
+{
+  "task": "EMO-TASK-BRAND-004",
+  "proposal_revision": "About Us v1; illustrated research story v3",
+  "originals_preserved": true,
+  "image_delivery": "next/image responsive optimization",
+  "assets": [
+    {
+      "file": "bridge-hero.png",
+      "bytes": 2711686,
+      "sha256": "d99e00e4d81cc69580d0012a9b89193b91360fa6ffcfb9b038333762fad6d52a",
+      "dimensions": [1774, 887],
+      "kind": "AI-generated conceptual illustration; not a real person, testimonial or clinical evidence."
+    },
+    {
+      "file": "story-reflection-v3.png",
+      "bytes": 3095194,
+      "sha256": "f9a214a8bb9ed23aaf6c31dccfd963008d9e2e8e559ebfd4e6fa8dd01bfda99f",
+      "dimensions": [1448, 1086],
+      "kind": "AI-generated conceptual illustration; not a real person, testimonial or clinical evidence."
+    },
+    {
+      "file": "story-conversation-v3.png",
+      "bytes": 2982276,
+      "sha256": "305bdc2e3a802cac3270f8c998e3aa2fddafaf13575786e1d70cd9d3c365fa3e",
+      "dimensions": [1672, 941],
+      "kind": "AI-generated conceptual illustration; not a real person, testimonial or clinical evidence."
+    }
+  ]
+}

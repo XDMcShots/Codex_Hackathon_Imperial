@@ -1,0 +1,1 @@
+DROP INDEX "room_domain_events_charter_type_unique";

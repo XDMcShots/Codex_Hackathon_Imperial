@@ -1,0 +1,1 @@
+ALTER TABLE "agreement_unresolved_records" ADD COLUMN "source_agreement_latest_version" bigint;

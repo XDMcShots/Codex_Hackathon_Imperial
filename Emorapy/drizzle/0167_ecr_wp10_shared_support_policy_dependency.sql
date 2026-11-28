@@ -1,0 +1,3 @@
+ALTER TABLE "shared_runtime_operations" ADD COLUMN "relationship_support_policy_digest" text;--> statement-breakpoint
+ALTER TABLE "shared_runtime_operations" ADD CONSTRAINT "shared_runtime_operations_support_policy_digest_check" CHECK ("shared_runtime_operations"."relationship_support_policy_digest" is null
+        or "shared_runtime_operations"."relationship_support_policy_digest" ~ '^[a-f0-9]{64}$');

@@ -1,0 +1,269 @@
+.page {
+  width: min(100% - 2rem, 88rem);
+  min-height: 100vh;
+  margin-inline: auto;
+}
+
+.closure {
+  display: grid;
+  width: min(100%, 48rem);
+  min-width: 0;
+  margin: clamp(1.75rem, 6vh, 4.5rem) auto;
+  gap: 1rem;
+}
+
+.hero,
+.record,
+.minimum,
+.draft,
+.next,
+.export {
+  min-width: 0;
+  padding: clamp(1.15rem, 4vw, 2rem);
+  border: 1px solid #b9aa96;
+  border-radius: 1rem;
+  background: #f6f0e7;
+  overflow-wrap: anywhere;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-color: #8b7560;
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.35rem;
+  background: var(--accent);
+  content: "";
+}
+
+.hero h1,
+.record h2,
+.minimum h2,
+.draft h2,
+.next h2,
+.export h2 {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-size: var(--heading-flow);
+}
+
+.hero > p:not(.eyebrow),
+.record p,
+.minimum p,
+.draft p,
+.next p,
+.export p,
+.panelBody p {
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 780;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.status {
+  display: inline-flex;
+  margin-block: 0.8rem 0;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: #e2d5c4;
+  color: var(--ink) !important;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.boundary {
+  max-width: 42rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #d7c9b7;
+}
+
+.sectionHeading {
+  display: flex;
+  min-width: 0;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sectionHeading > span {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.stageList {
+  display: grid;
+  margin: 1rem 0;
+  padding: 0;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.stageList li,
+.references dl > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #d7c9b7;
+}
+
+.references {
+  border-top: 1px solid #b9aa96;
+}
+
+.references summary,
+.panel summary {
+  padding-block: 0.85rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.references dl {
+  margin: 0;
+}
+
+.references dt,
+.references dd {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.draft textarea {
+  width: 100%;
+  min-width: 0;
+  margin-block: 0.8rem;
+  padding: 0.8rem;
+  border: 1px solid #b9aa96;
+  border-radius: 0.7rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.actions,
+.links {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.actions button,
+.links a,
+.panel button {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 2.7rem;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface-strong);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  text-align: center;
+  white-space: normal;
+}
+
+.actions button:last-child {
+  background: transparent;
+  color: var(--ink);
+}
+
+/* UX-009R: only the first next step is filled; the others stay quiet. */
+.links a:not(:first-child) {
+  border-color: var(--rule);
+  background: transparent;
+  color: var(--ink);
+}
+
+.export {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: transparent;
+}
+
+.export button {
+  min-height: 2.7rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #b9aa96;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.panel {
+  border: 1px solid #b9aa96;
+  border-radius: 0.9rem;
+  background: #f6f0e7;
+}
+
+.panel summary {
+  padding-inline: 1rem;
+}
+
+.panelBody {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid #d7c9b7;
+}
+
+.closeConfirmation {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.closeConfirmationActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.panel button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+@media (max-width: 36rem) {
+  .sectionHeading,
+  .export {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .links,
+  .actions {
+    display: grid;
+  }
+
+  .links a,
+  .actions button {
+    justify-content: center;
+  }
+}
