@@ -11,6 +11,7 @@ export type ProductAccount = Readonly<{
 
 type Props = Readonly<{
   account: ProductAccount;
+  destination?: "/dashboard" | "/private";
   intent: "sign-in" | "create-account";
   placement?: PublicAccountEntryPlacement;
   className: string | undefined;
@@ -20,12 +21,12 @@ type Props = Readonly<{
 // The unchanged root ClerkProvider supplies SDK context and legal appearance.
 export function ProductAccountAction({
   account,
+  destination = "/private",
   intent,
   placement = "navigation",
   className,
   children,
 }: Props) {
-  const chatPath = "/private";
   const analyticsAction = intent === "sign-in" ? "sign_in" : "sign_up";
   const analyticsAttributes =
     account.provider === "clerk" && !account.displayName
@@ -41,8 +42,8 @@ export function ProductAccountAction({
         className={className}
         href={
           account.provider === "demo"
-            ? `/local/session?intent=${intent}&next=private`
-            : chatPath
+            ? `/local/session?intent=${intent}&next=${destination.slice(1)}`
+            : destination
         }
       >
         {children}
@@ -56,16 +57,16 @@ export function ProductAccountAction({
   );
   return intent === "sign-in" ? (
     <SignInButton
-      forceRedirectUrl={chatPath}
-      signUpForceRedirectUrl={chatPath}
+      forceRedirectUrl={destination}
+      signUpForceRedirectUrl={destination}
       mode="modal"
     >
       {button}
     </SignInButton>
   ) : (
     <SignUpButton
-      forceRedirectUrl={chatPath}
-      signInForceRedirectUrl={chatPath}
+      forceRedirectUrl={destination}
+      signInForceRedirectUrl={destination}
       mode="modal"
     >
       {button}

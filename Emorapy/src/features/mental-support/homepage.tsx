@@ -15,7 +15,7 @@ export function MentalSupportHomepage() {
           <p>
             A space to talk through what’s on your mind and find a next step.
           </p>
-          <Link href="/start" className={styles.primary}>
+          <Link href="/start" className={styles.primary} prefetch={false}>
             Get started
           </Link>
         </div>

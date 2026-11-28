@@ -17,7 +17,7 @@ type FictionalPrincipalName = (typeof fictionalPrincipals)[number]["name"];
 
 type DemoSessionChooserProps = Readonly<{
   currentPrincipalName: FictionalPrincipalName | null;
-  destination: "/home" | "/private";
+  destination: "/dashboard" | "/home" | "/private";
   entryIntent: "sign-in" | "create-account";
 }>;
 
@@ -81,13 +81,17 @@ export function DemoSessionChooser({
     }
   }
 
-  if (destination === "/private") {
+  if (destination !== "/home") {
     const demo = fictionalPrincipals[0];
+    const dashboardDemo = destination === "/dashboard";
+    const destinationLabel = dashboardDemo ? "dashboard" : "chat";
     return (
       <div aria-busy={pendingKey !== null}>
         <h1>Try the demo</h1>
         <p>
-          Use the demo account to explore the Chat Room with fictional text.
+          Use the demo account to explore{" "}
+          {dashboardDemo ? "Mental Support" : "the Chat Room"} with fictional
+          text.
         </p>
         <button
           className={supportStyles.primary}
@@ -95,9 +99,13 @@ export function DemoSessionChooser({
           onClick={() => void startSession(demo.key, demo.name)}
           type="button"
         >
-          {pendingKey ? "Opening chat…" : "Open demo chat"}
+          {pendingKey
+            ? `Opening ${destinationLabel}…`
+            : `Open demo ${destinationLabel}`}
         </button>
-        {error ? <p role="alert">Couldn’t open demo chat. Try again.</p> : null}
+        {error ? (
+          <p role="alert">Couldn’t open demo {destinationLabel}. Try again.</p>
+        ) : null}
       </div>
     );
   }

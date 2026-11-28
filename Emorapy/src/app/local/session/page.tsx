@@ -44,11 +44,11 @@ export default async function LocalSessionHarnessPage({ searchParams }: Props) {
   const entryIntent: LocalSessionIntent =
     requestedIntent === "create-account" ? "create-account" : "sign-in";
 
-  if (next === "private") {
+  if (next === "dashboard" || next === "private") {
     return (
       <MentalSupportAccountShell>
         <DemoSessionChooser
-          destination="/private"
+          destination={`/${next}`}
           currentPrincipalName={currentPrincipalName}
           entryIntent={entryIntent}
         />

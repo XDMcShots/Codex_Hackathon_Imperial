@@ -2,14 +2,15 @@ import assert from "node:assert/strict";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { randomBytes, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdtemp, readdir, readFile } from "node:fs/promises";
+import { chmod, mkdtemp, readdir, readFile, realpath } from "node:fs/promises";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join, sep } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
+import type { TodoSnapshot } from "@/server/domain/support-workspace/contracts";
 import type {
   CommandEnvelope,
   QueryEnvelope,
@@ -119,14 +120,69 @@ async function verifyPersonalTurn(
     return { Cookie: cookie, "X-Emorapy-Expected-Principal": expectedId };
   }
 
+  const signedOutDashboard = await request("/dashboard", {
+    redirect: "manual",
+  });
+  await signedOutDashboard.body?.cancel();
+  assert.equal(signedOutDashboard.status, 307);
+  assert.equal(signedOutDashboard.headers.get("Location"), "/start");
+
+  const signInPage = await request("/start");
+  assert.equal(signInPage.status, 200);
+  assert.match(
+    await signInPage.text(),
+    /href="\/local\/session\?intent=sign-in&amp;next=dashboard"/u,
+  );
+
+  const demoPage = await request("/local/session?intent=sign-in&next=dashboard");
+  assert.equal(demoPage.status, 200);
+  assert.match(await demoPage.text(), />Open demo dashboard</u);
+
   const owner = await signIn("maya", fixture.owner.id);
+  const signedInStart = await request("/start", {
+    redirect: "manual",
+    headers: owner,
+  });
+  if (signedInStart.status === 307) {
+    assert.equal(signedInStart.headers.get("Location"), "/dashboard");
+    await signedInStart.body?.cancel();
+  } else {
+    assert.equal(signedInStart.status, 200);
+    assert.match(
+      await signedInStart.text(),
+      /<meta[^>]+http-equiv="refresh"[^>]+content="\d+;url=\/dashboard"/u,
+    );
+  }
+
+  const dashboardPage = await request("/dashboard", { headers: owner });
+  assert.equal(dashboardPage.status, 200);
+  const dashboardHtml = await dashboardPage.text();
+  for (const href of [
+    "/private",
+    "/todo",
+    "/personal-memory",
+    "/support-around-you",
+    "/fun-facts",
+  ]) {
+    assert(
+      dashboardHtml.includes(`href="${href}"`),
+      `Missing dashboard link to ${href}`,
+    );
+  }
+
+  const todoPath = "/api/support-workspace?view=todo";
+  const todo = await readSuccess<QueryEnvelope<TodoSnapshot>>(
+    await request(todoPath, { headers: owner }),
+  );
+  assert.deepEqual(todo.data, { items: [], revision: "missing" });
+
   const chatPage = await request("/private", { headers: owner });
-  await chatPage.body?.cancel();
   assert.equal(
     chatPage.status,
     200,
     "The verified session should reach Personal Chat.",
   );
+  assert.match(await chatPage.text(), /href="\/dashboard"/u);
   const thread = await readSuccess<CommandEnvelope<PrivateThreadReadModel>>(
     await request("/api/private/threads", {
       method: "POST",
@@ -232,6 +288,30 @@ async function verifyPersonalTurn(
   assert.equal(foreignRead.status, 404);
   assert.equal(foreignRun.status, 404);
 
+  const taskTitle = "Fictional prototype check: water the desk plant";
+  const updatedTodo = await readSuccess<QueryEnvelope<TodoSnapshot>>(
+    await request(todoPath, {
+      method: "POST",
+      headers: {
+        ...stranger,
+        Origin: origin,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        operation: "add",
+        revision: "missing",
+        title: taskTitle,
+      }),
+    }),
+  );
+  assert.equal(updatedTodo.data.items.length, 1);
+  assert.equal(updatedTodo.data.items[0]?.title, taskTitle);
+  assert.equal(updatedTodo.data.items[0]?.completed, false);
+  const rereadTodo = await readSuccess<QueryEnvelope<TodoSnapshot>>(
+    await request(todoPath, { headers: stranger }),
+  );
+  assert.deepEqual(rereadTodo.data, updatedTodo.data);
+
   const providerKinds: string[] = [];
   for (const filename of await readdir(receipts)) {
     const lines = await readFile(join(receipts, filename), "utf8");
@@ -267,6 +347,7 @@ async function verifyPersonalTurn(
         operation: publication.operation_state,
         publication: publication.publication_state,
         provider: providerKinds,
+        todoStorage: "verified",
         reply: reply.content,
         signedOut: signedOut.status,
         nonOwner: { read: foreignRead.status, run: foreignRun.status },
@@ -311,8 +392,20 @@ async function main() {
   assert.match(image, /^sha256:[a-f0-9]{64}$/u);
 
   const port = await availablePort();
-  const origin = `http://127.0.0.1:${port}`;
-  const receipts = await mkdtemp(join(tmpdir(), "personal-chat-provider-"));
+  // NextRequest normalizes loopback addresses to localhost for origin checks.
+  const origin = `http://localhost:${port}`;
+  const temporaryPath = tmpdir();
+  assert(isAbsolute(temporaryPath), "Use an absolute temporary directory.");
+  const temporaryDirectory = await realpath(temporaryPath);
+  const repositoryRoot = await realpath(join(projectRoot, ".."));
+  assert(
+    temporaryDirectory !== repositoryRoot &&
+      !temporaryDirectory.startsWith(`${repositoryRoot}${sep}`),
+    "Use a temporary directory outside the repository for the prototype.",
+  );
+  const receipts = await mkdtemp(
+    join(temporaryDirectory, "personal-chat-provider-"),
+  );
   const name = `personal-chat-${randomUUID()}`;
   const password = randomBytes(24).toString("hex");
   const container = docker(
@@ -376,6 +469,10 @@ async function main() {
         "tests/e2e/support/private-runtime-provider-preload.mjs",
       ),
     );
+    const supportWorkspaceRoot = await mkdtemp(
+      join(temporaryDirectory, "personal-support-workspace-"),
+    );
+    await chmod(supportWorkspaceRoot, 0o700);
     child = spawn(
       process.execPath,
       [
@@ -391,6 +488,7 @@ async function main() {
         env: {
           ...baseEnvironment,
           ...fixture.appEnvironment,
+          SUPPORT_WORKSPACE_ROOT: supportWorkspaceRoot,
           NODE_ENV: "development",
           // Next's development advisory check is skipped in offline checks.
           CI: "1",

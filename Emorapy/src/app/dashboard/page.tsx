@@ -1,0 +1,66 @@
+import { CaretRight, ChatCircle } from "@phosphor-icons/react/ssr";
+import { cookies } from "next/headers";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+
+import { MentalSupportIdentity } from "@/features/mental-support/identity";
+import styles from "@/features/mental-support/mental-support.module.css";
+import { mentalSupportTools } from "@/features/mental-support/tool-links";
+import { AuthenticatedPageFreshnessGuard } from "@/features/session/authenticated-page-freshness-guard";
+import { ClerkLogoutButton } from "@/features/session/clerk-logout-button";
+import { LogoutButton } from "@/features/session/logout-button";
+import { resolveCurrentPrincipal } from "@/server/auth/current-principal";
+import { sessionCookieName } from "@/server/auth/session-cookie";
+import { getAuthEnvironment } from "@/server/config/auth-environment";
+
+export const dynamic = "force-dynamic";
+
+export const metadata = { title: "Dashboard | Mental Support" };
+
+const features = [
+  { href: "/private", label: "Chat Room", Icon: ChatCircle },
+  ...mentalSupportTools,
+] as const;
+
+export default async function DashboardPage() {
+  const cookieStore = await cookies();
+  const principal = await resolveCurrentPrincipal(
+    cookieStore.get(sessionCookieName)?.value,
+  );
+  if (!principal) redirect("/start");
+
+  const environment = getAuthEnvironment();
+
+  return (
+    <main id="main-content" className={styles.theme}>
+      <AuthenticatedPageFreshnessGuard expectedPrincipalId={principal.id} />
+      <header className={styles.publicHeader}>
+        <MentalSupportIdentity />
+        {principal.authProvider === "clerk" &&
+        environment.provider === "clerk" ? (
+          <ClerkLogoutButton publishableKey={environment.publishableKey} />
+        ) : (
+          <LogoutButton />
+        )}
+      </header>
+      <div className={styles.dashboard}>
+        <h1 id="dashboard-title">Your dashboard</h1>
+        <nav aria-labelledby="dashboard-title">
+          <ul className={styles.featureList}>
+            {features.map(({ href, label, Icon }) => (
+              <li key={href}>
+                <Link href={href} prefetch={false}>
+                  <span className={styles.featureIcon} aria-hidden="true">
+                    <Icon size={24} />
+                  </span>
+                  {label}
+                  <CaretRight aria-hidden="true" size={16} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </main>
+  );
+}

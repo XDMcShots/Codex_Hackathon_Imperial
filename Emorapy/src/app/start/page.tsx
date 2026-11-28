@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { ProductAccountAction } from "@/features/brand/product-account-action";
 import { MentalSupportAccountShell } from "@/features/mental-support/identity";
@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Sign in | Mental Support",
-  description: "Sign in to your personal Chat Room.",
+  description: "Sign in to your Mental Support dashboard.",
   alternates: { canonical: "/start" },
 };
 
@@ -30,46 +30,32 @@ export default async function ProductEntryPage() {
   const currentPrincipal = await resolveCurrentPrincipal(
     cookieStore.get(sessionCookieName)?.value,
   );
-  const account = {
-    provider: authEnvironment.provider,
-    displayName:
-      authEnvironment.provider === "clerk"
-        ? (currentPrincipal?.displayName ?? null)
-        : null,
-  };
+  if (currentPrincipal) redirect("/dashboard");
+
+  const account = { provider: authEnvironment.provider, displayName: null };
 
   return (
     <MentalSupportAccountShell>
-      <h1>{currentPrincipal ? "Open your Chat Room" : "Sign in"}</h1>
+      <h1>Sign in</h1>
       <p>
-        {currentPrincipal
-          ? `Signed in as ${currentPrincipal.displayName}.`
-          : account.provider === "demo"
-            ? "Try the Chat Room with a demo account."
-            : "Continue to your personal Chat Room."}
+        {account.provider === "demo"
+          ? "Explore Mental Support with a demo account."
+          : "Continue to your dashboard."}
       </p>
       <div className={styles.accountActions}>
-        {currentPrincipal && account.provider === "demo" ? (
-          <Link href="/private" className={styles.primary}>
-            Continue to chat
-          </Link>
-        ) : (
+        <ProductAccountAction
+          account={account}
+          destination="/dashboard"
+          intent="sign-in"
+          placement="hero"
+          className={styles.primary}
+        >
+          {account.provider === "demo" ? "Try the demo" : "Sign in"}
+        </ProductAccountAction>
+        {account.provider === "clerk" ? (
           <ProductAccountAction
             account={account}
-            intent="sign-in"
-            placement="hero"
-            className={styles.primary}
-          >
-            {currentPrincipal
-              ? "Continue to chat"
-              : account.provider === "demo"
-                ? "Try the demo"
-                : "Sign in"}
-          </ProductAccountAction>
-        )}
-        {!currentPrincipal && account.provider === "clerk" ? (
-          <ProductAccountAction
-            account={account}
+            destination="/dashboard"
             intent="create-account"
             placement="hero"
             className={styles.secondary}
