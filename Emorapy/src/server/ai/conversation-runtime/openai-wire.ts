@@ -835,6 +835,17 @@ function validateCrossContract(
   if (!isSameJsonValue(snapshot.blocks.profiles, scope.profileProjections)) {
     invalid(["snapshot", "blocks", "profiles"]);
   }
+  if (
+    (scope.personalProfileNote !== undefined &&
+      (turn.mode !== "personal" ||
+        scope.personalProfileNote.ownerId !== turn.actorId)) ||
+    !isSameJsonValue(
+      snapshot.blocks.personalProfileNote,
+      scope.personalProfileNote,
+    )
+  ) {
+    invalid(["snapshot", "blocks", "personalProfileNote"]);
+  }
   validateMemoryCrossContract(turn, scope, snapshot);
   const sharedCaseMemory = validateSharedCaseMemoryCrossContract(
     turn,
@@ -1047,11 +1058,12 @@ function runtimeContextEnvelope(
   snapshot: ContextSnapshot,
   sharedProjection: SharedConversationWireProjection | null,
 ) {
+  const { personalProfileNote, ...contextBlocks } = snapshot.blocks;
   const baseBlocks =
-    sharedProjection === null || snapshot.blocks.sharedCaseMemory === undefined
-      ? snapshot.blocks
+    sharedProjection === null || contextBlocks.sharedCaseMemory === undefined
+      ? contextBlocks
       : {
-          ...snapshot.blocks,
+          ...contextBlocks,
           sharedCaseMemory: sharedProjection.sharedCaseMemory ?? [],
         };
   const blocks =
@@ -1076,7 +1088,17 @@ function runtimeContextEnvelope(
             throughSeq: snapshot.checkpoint.throughSeq,
             summary: snapshot.checkpoint.summary,
           },
-    blocks,
+    blocks:
+      personalProfileNote === undefined
+        ? blocks
+        : {
+            ...blocks,
+            personalProfileNote: {
+              purpose: personalProfileNote.purpose,
+              source: personalProfileNote.source,
+              text: personalProfileNote.text,
+            },
+          },
     replyToTrigger: { sourceId: turn.trigger.source.sourceId },
   };
 }

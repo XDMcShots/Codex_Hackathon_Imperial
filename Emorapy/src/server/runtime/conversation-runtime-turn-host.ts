@@ -3,6 +3,7 @@ import { isDeepStrictEqual } from "node:util";
 
 import { z } from "zod";
 
+import { ConversationRuntimeAttemptBoundaryError } from "@/server/ai/conversation-runtime/attempt-boundary";
 import {
   assembleConversationContext,
   prepareConversationContinuation,
@@ -290,6 +291,7 @@ type DispatchHandle = {
   dispatch: IssuedDispatch;
   node: HostNode;
   snapshot: ContextSnapshot;
+  scope: ScopeProjection;
   countEvidence: ConversationRuntimeCountEvidence;
   consumed: boolean;
   finish: DispatchFinishSuccess | null;
@@ -616,6 +618,7 @@ function authorizeWithOperationalBudget(
 function createDispatchBoundaryRouter(
   boundary: HardenedOpenAIResponsesRawBoundary,
   dispatches: ReadonlyMap<string, DispatchHandle>,
+  checkProfileNote: (scope: ScopeProjection) => Promise<boolean>,
 ): HardenedOpenAIResponsesRawBoundary {
   const execute: HardenedOpenAIResponsesRawBoundary["execute"] = async (
     request,
@@ -631,6 +634,16 @@ function createDispatchBoundaryRouter(
       throw new Error("No unconsumed native dispatch matches this attempt.");
     }
     handle.consumed = true;
+    if (
+      handle.scope.personalProfileNote &&
+      !(await checkProfileNote(handle.scope).catch(() => false))
+    ) {
+      // The counted request no longer matches live authority. No raw send occurred.
+      throw new ConversationRuntimeAttemptBoundaryError(
+        "request_mismatch",
+        false,
+      );
+    }
     return handle.dispatch.boundary.execute(request, executionOptions);
   };
 
@@ -3464,6 +3477,7 @@ export function createConversationRuntimeTurnHost<
           dispatch,
           node: firstNode,
           snapshot: readyAssembly.snapshot,
+          scope: activeLoaded.scope,
           countEvidence: countEvidence.data,
           consumed: false,
           finish: null,
@@ -3475,6 +3489,14 @@ export function createConversationRuntimeTurnHost<
         const routedBoundary = createDispatchBoundaryRouter(
           boundary,
           dispatches,
+          async (scope) =>
+            (
+              await contextPort.checkContextSources({
+                principalId: input.admission.principalId,
+                turn,
+                scope,
+              })
+            ).status === "current",
         );
         let activeHandle = initialHandle;
         let preparedNext: Readonly<{
@@ -3896,6 +3918,7 @@ export function createConversationRuntimeTurnHost<
               dispatch: nextDispatch,
               node: appended.node,
               snapshot: refreshed.snapshot,
+              scope: activeLoaded.scope,
               countEvidence: continuationCount.data,
               consumed: false,
               finish: null,

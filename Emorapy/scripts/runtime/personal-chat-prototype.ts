@@ -21,6 +21,7 @@ import {
   createPrivateRuntimeApplicationFixture,
   type PrivateRuntimeApplicationFixture,
 } from "../../tests/e2e/support/private-runtime-application-fixture";
+import { verifyProfileChatConnection } from "../../tests/e2e/support/private-runtime-profile-chat-check";
 
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 const baseEnvironment: NodeJS.ProcessEnv = {
@@ -30,7 +31,13 @@ const baseEnvironment: NodeJS.ProcessEnv = {
   NODE_ENV: "test",
   NEXT_TELEMETRY_DISABLED: "1",
 };
-const { values } = parseArgs({ options: { check: { type: "boolean" } } });
+const { values } = parseArgs({
+  options: {
+    check: { type: "boolean" },
+    "check-profile-chat": { type: "boolean" },
+  },
+});
+const checkProfileChat = values["check-profile-chat"];
 
 function docker(args: string[], password?: string) {
   return execFileSync("docker", args, {
@@ -496,6 +503,7 @@ async function main() {
           EMORAPY_PRIVATE_PROTOTYPE_MODE: "1",
           EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1",
           EMORAPY_PRIVATE_BROWSER_RECEIPT_DIR: receipts,
+          ...(checkProfileChat ? { EMORAPY_PRIVATE_PROFILE_CHAT_CHECK: "1" } : {}),
         },
         stdio: ["ignore", "inherit", "inherit"],
       },
@@ -525,8 +533,12 @@ async function main() {
         throw new Error("Next exited before readiness.");
       }),
     ]);
-    await verifyPersonalTurn(origin, fixture, receipts);
-    if (!values.check && !shutdown.signal.aborted) {
+    if (checkProfileChat) {
+      await verifyProfileChatConnection(origin, fixture, receipts);
+    } else {
+      await verifyPersonalTurn(origin, fixture, receipts);
+    }
+    if (!values.check && !checkProfileChat && !shutdown.signal.aborted) {
       console.log(
         `Personal Chat prototype: ${origin}/start · fictional accounts and replies only · Ctrl+C to stop`,
       );

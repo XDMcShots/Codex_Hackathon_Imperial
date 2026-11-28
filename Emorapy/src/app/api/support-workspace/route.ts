@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { NextRequest } from "next/server";
 
+import { parsePrivateConversationRuntimeEnvironment } from "@/server/config/private-conversation-runtime-environment";
 import {
   companionChangeSchema,
   memoryChangeSchema,
@@ -19,9 +20,20 @@ import {
 } from "@/server/http/authenticated-route";
 import { assertExpectedPrincipal } from "@/server/http/expected-principal";
 import { ApplicationError } from "@/shared/contracts/application-error";
+import { profileChatChangeSchema } from "@/shared/contracts/profile-chat";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+
+function profileChatAvailable() {
+  try {
+    return (
+      parsePrivateConversationRuntimeEnvironment(process.env).mode === "ecr_v1"
+    );
+  } catch {
+    return false;
+  }
+}
 
 async function withWorkspace(
   request: NextRequest,
@@ -45,7 +57,7 @@ async function withWorkspace(
 }
 
 export async function GET(request: NextRequest) {
-  return withWorkspace(request, (workspace, { view, ...target }) => {
+  return withWorkspace(request, async (workspace, { view, ...target }) => {
     if (view === "document") {
       const result = memoryRefSchema.safeParse(target);
       if (!result.success) throw new ApplicationError("invalid_request");
@@ -53,6 +65,12 @@ export async function GET(request: NextRequest) {
     }
     if (Object.keys(target).length === 0) {
       if (view === "companion") return workspace.readCompanion();
+      if (view === "profile-chat") {
+        return {
+          ...(await workspace.readProfileChatPermission()),
+          chatAvailable: profileChatAvailable(),
+        };
+      }
       if (view === "todo") return workspace.readTodo();
       if (view === "catalog") return workspace.listMemory();
     }
@@ -82,6 +100,20 @@ export async function POST(request: NextRequest) {
         return workspace.changeMemory(
           await parseAuthenticatedRequest(request, memoryChangeSchema),
         );
+      if (view === "profile-chat") {
+        const change = await parseAuthenticatedRequest(
+          request,
+          profileChatChangeSchema,
+        );
+        const chatAvailable = profileChatAvailable();
+        if (change.operation === "allow" && !chatAvailable) {
+          throw new ApplicationError("forbidden");
+        }
+        return {
+          ...(await workspace.changeProfileChatPermission(change)),
+          chatAvailable,
+        };
+      }
     }
     throw new ApplicationError("invalid_request");
   });

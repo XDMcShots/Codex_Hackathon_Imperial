@@ -305,3 +305,16 @@
     min-height: 12rem;
   }
 }
+.profileChat {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.notePreview {
+  margin: 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid currentColor;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

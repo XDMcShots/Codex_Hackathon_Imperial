@@ -28,6 +28,14 @@ pnpm prototype:personal
 
 The command runs one local smoke check using fictional accounts. It verifies dashboard access, saves and reads back a To-do item, and confirms that ECR completes the turn, publishes the reply, and lets the owner read it back. Signed-out requests and requests from the other account are rejected. After the check passes, open the `localhost` URL printed in the terminal, select **Try the demo**, then select **Open demo dashboard** to reach `/dashboard`. Choose **Chat Room** when you want to start a chat. The demo offers one sign-in. The second fictional account is used for the access and storage checks. Use fictional data only. Each launch starts To-do and Memory in a fresh private temporary directory. The OpenClaw harness executes the turn, and the local test provider returns a fixed reply. Each launch supports three generation requests, including the startup check. Press `Ctrl+C` to stop the app and its temporary database. Run `pnpm prototype:personal --check` to stop automatically after verification.
 
+Run `pnpm prototype:personal --check-profile-chat` to verify the Interview Profile connection in isolation. It checks the captured token count and generation requests as well as the reply published by ECR. The reply text is synthetic.
+
+### Interview Profile in Personal Chat
+
+After saving an Interview note, review the excerpt and allow Personal Chat to use it in future eligible replies. To revoke it, open **Memory → Profile** and select **Stop using this note**. Saving a Profile edit also ends that grant. The account-scoped `GET` and `POST /api/support-workspace?view=profile-chat` endpoint manages permission for one range of the saved Profile revision. Chat uses the excerpt only in the Personal ECR runtime (`ecr_v1`) when the conversation allows outside context.
+
+This connection changes the Personal prompt and the exact reply and summary provider profile digests. The local prototype registers synthetic approvals for the active digests. A hosted rollout requires qualification for both new digests in the target environment and an enabled private support workspace volume.
+
 ### Companion appearance
 
 Open **Companion settings** from the dashboard to choose the Cat or Capybara for your Chat Room. The choice is optional. Chat Room uses the Cat until you save a preference. You can change it from the same settings page. The avatar moves briefly when it appears and stays still if reduced motion is enabled.

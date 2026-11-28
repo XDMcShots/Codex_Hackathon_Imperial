@@ -42,6 +42,7 @@ import { loadPrivateRuntimeEffectivePreferenceProjectionUsing } from "./private-
 import { captureOrMatchPrivateRuntimePreferenceDependenciesUsing } from "./private-runtime-preference-dependencies";
 import { checkPrivateRuntimeMemoryProjectionUsing } from "./private-runtime-memory-authority";
 import { captureOrMatchPrivateRuntimeMemoryDependenciesUsing } from "./private-runtime-memory-dependencies";
+import { loadPrivateRuntimeProfileNote } from "./private-runtime-profile-note";
 import {
   supportsPrivateRuntimeMemory,
   supportsPrivateRuntimePreferences,
@@ -450,6 +451,10 @@ function identityMatchesInput(
     snapshot.availability !== "complete" ||
     snapshot.gaps.length !== 0 ||
     !isDeepStrictEqual(snapshot.blocks.profiles, scope.profileProjections) ||
+    !isDeepStrictEqual(
+      snapshot.blocks.personalProfileNote,
+      scope.personalProfileNote,
+    ) ||
     snapshot.blocks.caseBrief !== null ||
     !hasValidPrivateMemorySnapshot(
       scope,
@@ -951,6 +956,20 @@ export async function authorizePrivateRuntimeDispatchUsing(
         ? { status: "denied" }
         : { status: "unavailable" };
     }
+
+    if (
+      input.scope.personalProfileNote !== undefined &&
+      !isDeepStrictEqual(
+        input.scope.personalProfileNote,
+        await loadPrivateRuntimeProfileNote(
+          transaction,
+          input.fixtureNamespace,
+          input.principalId,
+          turn,
+        ),
+      )
+    )
+      return { status: "denied" };
 
     let executionFence: string;
     let leaseExpiresAt: string;

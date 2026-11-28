@@ -4,6 +4,7 @@ import Link from "next/link";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
 import theme from "@/features/mental-support/mental-support.module.css";
+import { ProfileChatPermission } from "@/features/support-memory/profile-chat-permission";
 import {
   requestWorkspace,
   WorkspaceRequestError,
@@ -12,6 +13,10 @@ import type {
   MemoryDocument,
   MemoryMutation,
 } from "@/server/domain/support-workspace/contracts";
+import {
+  profileChatNoteLimit,
+  type ProfileChatSelection,
+} from "@/shared/contracts/profile-chat";
 
 import {
   advanceInterview,
@@ -22,7 +27,7 @@ import {
 } from "./interview-flow";
 import styles from "./personal-interview.module.css";
 
-const noteLimit = 800;
+const noteLimit = profileChatNoteLimit;
 const documentQuery = { view: "document" };
 
 export function PersonalInterview({ principalId }: { principalId: string }) {
@@ -34,6 +39,7 @@ export function PersonalInterview({ principalId }: { principalId: string }) {
   const [draft, setDraft] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [savedNote, setSavedNote] = useState<ProfileChatSelection>();
   const [lastWrite, setLastWrite] = useState<{
     note: string;
     markdown: string;
@@ -45,12 +51,13 @@ export function PersonalInterview({ principalId }: { principalId: string }) {
     if (screen.type !== "questions" || step > 0) heading.current?.focus();
   }, [screen.type, step]);
 
-  function finish(didSave = false) {
+  function finish(selection?: ProfileChatSelection) {
     setResponse("");
     setDraft("");
     setError("");
     setLastWrite(null);
-    setScreen({ type: "done", saved: didSave });
+    setSavedNote(selection);
+    setScreen({ type: "done", saved: selection !== undefined });
   }
 
   function advance(answer: string) {
@@ -79,7 +86,11 @@ export function PersonalInterview({ principalId }: { principalId: string }) {
         (profile.markdown === lastWrite.markdown ||
           profile.markdown.startsWith(`${lastWrite.markdown}\n`))
       ) {
-        finish(true);
+        finish({
+          profileRevision: profile.revision,
+          start: lastWrite.markdown.length - note.length - 1,
+          text: note,
+        });
         return;
       }
 
@@ -90,12 +101,16 @@ export function PersonalInterview({ principalId }: { principalId: string }) {
       }
 
       setLastWrite({ note, markdown: change.markdown });
-      await requestWorkspace<MemoryMutation>(
+      const saved = await requestWorkspace<MemoryMutation>(
         principalId,
         documentQuery,
         change,
       );
-      finish(true);
+      finish({
+        profileRevision: saved.document.revision,
+        start: change.markdown.length - note.length - 1,
+        text: note,
+      });
     } catch (failure) {
       if (
         failure instanceof WorkspaceRequestError &&
@@ -121,6 +136,12 @@ export function PersonalInterview({ principalId }: { principalId: string }) {
         <h2 id="interview-done" ref={heading} tabIndex={-1}>
           {screen.saved ? "Note saved to your Profile" : "Interview finished"}
         </h2>
+        {savedNote && (
+          <ProfileChatPermission
+            principalId={principalId}
+            candidate={savedNote}
+          />
+        )}
         <Link className={theme.primary} href="/dashboard">
           Back to dashboard
         </Link>

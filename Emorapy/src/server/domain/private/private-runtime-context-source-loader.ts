@@ -21,6 +21,10 @@ import {
   type TurnIdentity,
 } from "@/server/ai/conversation-runtime/contracts/turn";
 import type { EmorapyDatabase } from "@/server/data/database";
+import {
+  personalProfileNoteSchema,
+  type PersonalProfileNote,
+} from "@/shared/contracts/profile-chat";
 import { createPrivateRuntimeCheckpointStore } from "./private-runtime-checkpoint-store";
 import type { PrivateRuntimeCheckpointGenerationProof } from "./private-runtime-compaction-contract";
 import {
@@ -37,6 +41,7 @@ import {
   supportsPrivateRuntimePreferences,
 } from "./private-runtime-capabilities";
 import { createPrivateRuntimeSourceReadPort } from "./private-runtime-source-read-port";
+import { loadPrivateRuntimeProfileNote } from "./private-runtime-profile-note";
 
 const uuidSchema = z.string().uuid();
 const positiveSafeIntegerSchema = z
@@ -71,6 +76,7 @@ const contextSourceLoadInputSchema = z
     turn: turnForContextLoadSchema,
     scopeId: z.string().min(1),
     capturedMemoryProjections: memoryProjectionsSchema.optional(),
+    capturedProfileNote: personalProfileNoteSchema.nullable().optional(),
   })
   .strict();
 
@@ -185,6 +191,7 @@ function scopeFor(
     { status: "allowed" }
   >,
   memoryProjections?: readonly PrivateMemoryProjection[],
+  personalProfileNote?: PersonalProfileNote,
 ): ScopeProjection | null {
   const scope = scopeProjectionSchema.safeParse({
     schemaVersion: "scope/1",
@@ -204,6 +211,7 @@ function scopeFor(
     profileProjections: preferenceProjection.profileProjections.map(
       (projection) => structuredClone(projection),
     ),
+    ...(personalProfileNote === undefined ? {} : { personalProfileNote }),
     ...(memoryProjections === undefined
       ? {}
       : {
@@ -530,6 +538,22 @@ export function createPrivateRuntimeContextSourceLoader(
       }
     }
 
+    const personalProfileNote =
+      input.capturedProfileNote === null
+        ? undefined
+        : await loadPrivateRuntimeProfileNote(
+            database,
+            fixtureNamespace,
+            input.principalId,
+            input.turn,
+          );
+    if (
+      input.capturedProfileNote &&
+      !isDeepStrictEqual(input.capturedProfileNote, personalProfileNote)
+    ) {
+      return { status: "authority_changed" };
+    }
+
     const scope = scopeFor(
       input.scopeId,
       input.turn,
@@ -538,6 +562,7 @@ export function createPrivateRuntimeContextSourceLoader(
       assessment.viewDigest,
       preferenceProjection,
       memoryProjections,
+      personalProfileNote,
     );
     if (scope === null) return unavailable("invalid_read");
 

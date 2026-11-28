@@ -454,6 +454,13 @@ function makeSnapshot(
       profiles: structuredClone(input.scope.profileProjections),
       caseBrief: structuredClone(input.caseBrief ?? null),
       memories: structuredClone(input.scope.memoryProjections ?? []),
+      ...(input.scope.personalProfileNote === undefined
+        ? {}
+        : {
+            personalProfileNote: structuredClone(
+              input.scope.personalProfileNote,
+            ),
+          }),
       ...(input.scope.sharedCaseMemory === undefined
         ? {}
         : {

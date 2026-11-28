@@ -12,6 +12,7 @@ import {
   type MemoryMutation,
   type MemoryRef,
 } from "@/server/domain/support-workspace/contracts";
+import { ProfileChatPermission } from "./profile-chat-permission";
 import {
   requestWorkspace,
   WorkspaceRequestError,
@@ -365,6 +366,13 @@ export function SupportMemory({ principalId }: { principalId: string }) {
               <p className={styles.hint} id="support-memory-dirty">
                 Save or discard your changes to switch files.
               </p>
+            )}
+            {document.ref.kind === "profile" && (
+              <ProfileChatPermission
+                key={`${principalId}:${document.revision}`}
+                principalId={principalId}
+                disabled={busy}
+              />
             )}
           </form>
         </div>

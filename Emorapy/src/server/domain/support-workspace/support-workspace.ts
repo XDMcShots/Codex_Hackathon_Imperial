@@ -6,6 +6,13 @@ import { z } from "zod";
 import type { CurrentPrincipal } from "@/server/auth/current-principal-contract";
 import { ApplicationError } from "@/shared/contracts/application-error";
 import type { CompanionPreference } from "@/shared/contracts/companion";
+import {
+  profileChatChangeSchema,
+  profileChatNoteLimit,
+  profileChatRevisionSchema,
+  profileChatSelectionSchema,
+  type ProfileChatPermission,
+} from "@/shared/contracts/profile-chat";
 
 import {
   caseTitleFromMarkdown,
@@ -36,6 +43,22 @@ const maxTasks = 100;
 const maxCases = 40;
 const caseIdSchema = z.uuidv4();
 const companionFilename = "COMPANION.md";
+const profileRef = { kind: "profile" } as const;
+const profileChatFilename = "PROFILE-CHAT.md";
+const profileChatHeading = "# Personal Chat Profile permission\n\n";
+const storedProfileChatPermissionSchema = z.strictObject({
+  id: z.uuidv4(),
+  selection: z
+    .strictObject({
+      profileRevision: profileChatRevisionSchema,
+      start: z.number().int().nonnegative(),
+      length: z.number().int().min(1).max(profileChatNoteLimit),
+    })
+    .nullable(),
+});
+type StoredProfileChatPermission = z.infer<
+  typeof storedProfileChatPermissionSchema
+>;
 
 function revision(markdown: string | null) {
   return markdown === null
@@ -124,6 +147,53 @@ async function readDocument(
   return { ref, title, markdown, revision: revision(markdown) };
 }
 
+async function readStoredProfileChatPermission(directory: string) {
+  const markdown = await readPrivateMarkdown(
+    path.join(directory, profileChatFilename),
+  );
+  if (markdown === null) return null;
+  if (!markdown.startsWith(profileChatHeading))
+    throw new ApplicationError("retryable_failure");
+  return storedProfileChatPermissionSchema.parse(
+    JSON.parse(markdown.slice(profileChatHeading.length)),
+  );
+}
+
+async function writeProfileChatPermission(
+  directory: string,
+  selection: StoredProfileChatPermission["selection"],
+) {
+  const permission = { id: randomUUID(), selection };
+  await replacePrivateMarkdown(
+    path.join(directory, profileChatFilename),
+    `${profileChatHeading}${JSON.stringify(permission)}\n`,
+  );
+  return permission;
+}
+
+function profileChatPermission(
+  profile: MemoryDocument,
+  stored: StoredProfileChatPermission | null,
+): ProfileChatPermission {
+  const range = stored?.selection;
+  const selected =
+    range?.profileRevision === profile.revision
+      ? profileChatSelectionSchema.safeParse({
+          profileRevision: range.profileRevision,
+          start: range.start,
+          text: profile.markdown.slice(range.start, range.start + range.length),
+        })
+      : null;
+  return {
+    revision: stored?.id ?? "missing",
+    profileRevision: profile.revision,
+    selection:
+      selected?.success && selected.data.text.length === range?.length
+        ? selected.data
+        : null,
+  };
+}
+
 async function readCatalog(directory: string): Promise<MemoryCatalog> {
   const folder = path.join(directory, "cases");
   const caseIds = (await checkDirectory(folder))
@@ -164,7 +234,7 @@ function catalogOf(cases: MemoryCatalog["cases"]): MemoryCatalog {
 }
 
 /** Bind an already verified server principal. Request bodies never supply an owner or path. */
-export function getSupportWorkspace(principal: CurrentPrincipal) {
+export function getSupportWorkspace(principal: Pick<CurrentPrincipal, "id">) {
   if (!principal?.id) throw new ApplicationError("unauthenticated");
   const ownerKey = createHash("sha256")
     .update(`personal-support\0${principal.id}`)
@@ -187,6 +257,46 @@ export function getSupportWorkspace(principal: CurrentPrincipal) {
   }
 
   return {
+    readProfileChatPermission: () =>
+      access(async (directory) => {
+        const before = await readStoredProfileChatPermission(directory);
+        const profile = await readDocument(directory, profileRef);
+        const after = await readStoredProfileChatPermission(directory);
+        // Each grant, revocation, and invalidation changes the id. Comparing both
+        // reads prevents combining a Profile with a permission that changed mid-read.
+        if (before?.id !== after?.id)
+          throw new ApplicationError("retryable_failure");
+        return profileChatPermission(profile, after);
+      }),
+    async changeProfileChatPermission(
+      input: unknown,
+    ): Promise<ProfileChatPermission> {
+      const change = validated(profileChatChangeSchema, input);
+      return await access(async (directory) => {
+        const profile = await readDocument(directory, profileRef);
+        const stored = await readStoredProfileChatPermission(directory);
+        assertRevision(change.revision, stored?.id ?? "missing");
+        if (change.operation === "revoke") {
+          return profileChatPermission(
+            profile,
+            await writeProfileChatPermission(directory, null),
+          );
+        }
+        const { profileRevision, start, text } = change.selection;
+        assertRevision(profileRevision, profile.revision);
+        if (profile.markdown.slice(start, start + text.length) !== text) {
+          throw new ApplicationError("invalid_request");
+        }
+        return profileChatPermission(
+          profile,
+          await writeProfileChatPermission(directory, {
+            profileRevision,
+            start,
+            length: text.length,
+          }),
+        );
+      }, true);
+    },
     readCompanion: () => access(readCompanion),
     async changeCompanion(input: unknown): Promise<CompanionPreference> {
       const { pet } = validated(companionChangeSchema, input);
@@ -277,6 +387,13 @@ export function getSupportWorkspace(principal: CurrentPrincipal) {
                 directory,
                 ref.kind === "memory" ? "MEMORY.md" : "PROFILE.md",
               );
+        if (ref.kind === "profile" && current.revision !== revision(markdown)) {
+          const permission = await readStoredProfileChatPermission(directory);
+          if (permission?.selection) {
+            // Invalidate before the edit so restoring identical Markdown later cannot restore permission.
+            await writeProfileChatPermission(directory, null);
+          }
+        }
         await replacePrivateMarkdown(file, markdown);
         return {
           document: { ref, title, markdown, revision: revision(markdown) },
