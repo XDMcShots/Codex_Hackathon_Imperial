@@ -14,7 +14,12 @@ import {
   canUseHomepageMia,
   homepageMiaSessionPath,
 } from "@/features/mental-support/homepage-mia-access";
+import {
+  canDictatePrivateDraft,
+  localPrivateDictationConfigured,
+} from "@/features/private-conversation/private-dictation-access";
 import { isJudgeAccessAuthorized } from "@/server/auth/judge-access-gate";
+import { sessionCookieName } from "@/server/auth/session-cookie";
 import { parseAuthEnvironment } from "@/server/config/auth-environment";
 import { parseJudgeAccessEnvironment } from "@/server/config/judge-access-environment";
 import { errorResponse } from "@/server/http/api-envelope";
@@ -121,6 +126,28 @@ const clerkProxy = clerkMiddleware(async (currentAuth, request) => {
   return NextResponse.next();
 });
 
+async function privateChatDocument(request: NextRequest) {
+  try {
+    const { resolveCurrentPrincipal } = await import(
+      "@/server/auth/current-principal"
+    );
+    const principal = await resolveCurrentPrincipal(
+      request.cookies.get(sessionCookieName)?.value,
+    );
+    if (principal && canDictatePrivateDraft(request.headers, principal)) {
+      return NextResponse.next({
+        headers: {
+          "Cache-Control": "private, no-store",
+          "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
+        },
+      });
+    }
+  } catch {
+    // The text composer keeps the default document policy on lookup failure.
+  }
+  return NextResponse.next();
+}
+
 export function proxy(request: NextRequest): NextResponse;
 export function proxy(
   request: NextRequest,
@@ -210,6 +237,20 @@ export function proxy(request: NextRequest, event?: NextFetchEvent) {
     if (
       isJudgeAccessAuthorized(request.headers.get("authorization"), environment)
     ) {
+      const destination = request.headers.get("sec-fetch-dest");
+      if (
+        event &&
+        request.method === "GET" &&
+        request.nextUrl.pathname === "/private" &&
+        !request.headers.has("rsc") &&
+        (destination === "document" ||
+          (destination === null &&
+            request.headers.get("accept")?.includes("text/html"))) &&
+        request.cookies.has(sessionCookieName) &&
+        localPrivateDictationConfigured()
+      ) {
+        return privateChatDocument(request);
+      }
       return NextResponse.next();
     }
 

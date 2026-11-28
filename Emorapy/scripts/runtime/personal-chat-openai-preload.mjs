@@ -24,9 +24,15 @@ if (process.env.EMORAPY_PRIVATE_OPENAI_LIVE === "1") {
   globalThis.mentalSupportRunLocalOpenAI = (sourceMessageId, run) =>
     turn.run(sourceMessageId, run);
   globalThis.mentalSupportIsLocalOpenAITurn = () => Boolean(turn.getStore());
+  const transcription = new AsyncLocalStorage();
+  if (env.EMORAPY_PRIVATE_DICTATION === "1") {
+    globalThis.mentalSupportTranscribeLocalOpenAI = (work) =>
+      transcription.run(true, work);
+  }
   const providerPaths = new Map([
     ["https://api.openai.com/v1/responses/input_tokens", "count"],
     ["https://api.openai.com/v1/responses", "generation"],
+    ["https://api.openai.com/v1/audio/transcriptions", "transcription"],
   ]);
   const originalFetch = globalThis.fetch.bind(globalThis);
   const receiptFile = join(receipts, `openai-${process.pid}.jsonl`);
@@ -53,7 +59,10 @@ if (process.env.EMORAPY_PRIVATE_OPENAI_LIVE === "1") {
 
     const kind = providerPaths.get(url.href);
     const sourceMessageId = turn.getStore();
-    if (!kind || method !== "POST" || !sourceMessageId) {
+    const scoped = kind === "transcription"
+      ? transcription.getStore()
+      : sourceMessageId;
+    if (!kind || method !== "POST" || !scoped) {
       throw new Error("The local OpenAI transport rejected an unscoped request.");
     }
     const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
@@ -71,7 +80,11 @@ if (process.env.EMORAPY_PRIVATE_OPENAI_LIVE === "1") {
       status: response.status,
       requestId: safeCode(response.headers.get("x-request-id")),
       responseId: safeCode(data?.id),
-      model: safeCode(data?.model),
+      model: safeCode(
+        kind === "transcription" && init?.body instanceof FormData
+          ? init.body.get("model")
+          : data?.model,
+      ),
       inputTokens: Number.isSafeInteger(data?.input_tokens) ? data.input_tokens : undefined,
       code: safeCode(data?.error?.code ?? data?.incomplete_details?.reason),
       outcome: safeCode(data?.status) ?? (response.ok ? "ok" : "http_error"),

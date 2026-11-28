@@ -11,6 +11,7 @@ import {
 } from "@/features/avatar-playback/personal-simulation-access";
 import supportStyles from "@/features/mental-support/mental-support.module.css";
 import { PrivateChat } from "@/features/private-conversation/private-chat";
+import { canDictatePrivateDraft } from "@/features/private-conversation/private-dictation-access";
 import {
   PrivateConversationFreshnessGuard,
   PrivateConversationWorkspace,
@@ -49,6 +50,7 @@ export default async function PrivateConversationPage({
   if (!principal) redirect("/start");
 
   const requestHeaders = await headers();
+  const dictationEnabled = canDictatePrivateDraft(requestHeaders, principal);
   const personalAvatarMode = canPlayPersonalAvatar(requestHeaders, principal)
     ? canRunLocalOpenAIPersonalTurn(requestHeaders, principal)
       ? "live-openai"
@@ -126,6 +128,7 @@ export default async function PrivateConversationPage({
             initialThread={entry.thread}
             initialThreadList={entry.page}
             modelProvider={getModelProcessingProvider()}
+            dictationEnabled={dictationEnabled}
             inlineSupportModules={runtime.ecrDescriptor !== undefined}
             {...(personalAvatarMode ? { personalAvatarMode } : {})}
             canStopPrivateRun={

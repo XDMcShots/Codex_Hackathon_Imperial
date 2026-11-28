@@ -51,6 +51,7 @@ const { values } = parseArgs({
     "avatar-simulation": { type: "boolean" },
     "avatar-live": { type: "boolean" },
     "openai-live": { type: "boolean" },
+    "chat-dictation": { type: "boolean" },
     "check-profile-chat": { type: "boolean" },
     "check-adaptive-interview": { type: "boolean" },
     "adaptive-interview": { type: "boolean" },
@@ -87,6 +88,10 @@ const interviewVoice = Boolean(values["interview-voice"]);
 assert(!interviewVoice || values["adaptive-interview"], "Use --interview-voice with --adaptive-interview.");
 const useOpenAI = Boolean(values["openai-live"]);
 const liveInterview = useOpenAI && values["adaptive-interview"];
+assert(
+  !values["chat-dictation"] || (useOpenAI && values["avatar-live"]),
+  "Use --chat-dictation with --avatar-live --openai-live.",
+);
 assert(
   !useOpenAI || ((values["avatar-live"] || liveInterview) && !values.check),
   "Use --openai-live with --avatar-live or --adaptive-interview.",
@@ -724,6 +729,7 @@ async function main() {
           ...(useOpenAI
             ? { EMORAPY_PRIVATE_OPENAI_LIVE: "1" }
             : { EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1" }),
+          ...(values["chat-dictation"] ? { EMORAPY_PRIVATE_DICTATION: "1" } : {}),
           EMORAPY_PRIVATE_BROWSER_RECEIPT_DIR: receipts,
           ...(interviewVoice ? { EMORAPY_INTERVIEW_ANAM_VOICE: "1" } : {}),
           ...(values["avatar-simulation"]

@@ -11,6 +11,7 @@ export function usePrivateNavigationProtection(
   hasUnconfirmedThread = false,
   isBusyNow?: () => boolean,
   isUnconfirmedThreadNow?: () => boolean,
+  leaveFullDocument = false,
 ) {
   function confirmLeave() {
     if (busy || isBusyNow?.()) {
@@ -35,6 +36,7 @@ export function usePrivateNavigationProtection(
     return true;
   }
   useEffect(() => {
+    let proceedingToDocument = false;
     function click(event: MouseEvent) {
       if (
         event.defaultPrevented ||
@@ -65,9 +67,19 @@ export function usePrivateNavigationProtection(
       if (!confirmLeave()) {
         event.preventDefault();
         event.stopPropagation();
+      } else if (leaveFullDocument && destination.pathname !== window.location.pathname) {
+        // An SPA navigation would retain the Chat Room's microphone policy.
+        event.preventDefault();
+        event.stopPropagation();
+        proceedingToDocument = true;
+        window.location.assign(destination.href);
       }
     }
     function beforeUnload(event: BeforeUnloadEvent) {
+      if (proceedingToDocument) {
+        proceedingToDocument = false;
+        return;
+      }
       if (
         !draft.trim() &&
         !busy &&

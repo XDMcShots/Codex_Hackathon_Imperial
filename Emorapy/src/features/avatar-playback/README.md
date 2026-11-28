@@ -116,6 +116,23 @@ profiles for this fictional run. These approvals are local and do not qualify
 any hosted environment. Transport receipts record statuses and provider IDs in
 a private temporary directory without request text or credentials.
 
+### Optional microphone dictation
+
+Add `--chat-dictation` to the live OpenAI and Avatar launcher flags. The
+authorized fictional owner gets **Record** in the Chat Room composer. Open
+**Chat Room** from the dashboard so the browser loads its microphone policy.
+The camera stays disabled. **Stop & transcribe** releases the microphone and
+sends one clip of up to one minute to OpenAI's
+[`gpt-4o-mini-transcribe` endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create).
+**Discard** releases the microphone and drops the clip. The application holds
+audio in memory and does not write it to the workspace, database, or receipts.
+
+The transcript appends to the editable draft. Review it and select **Send** to
+run ordinary Personal Chat. **Enable voice** still controls whether Mia reads
+the published reply. Closing or leaving the room releases the microphone and
+cancels a pending transcription. A cancelled upload may already have reached
+OpenAI.
+
 ## Personal Interview voice
 
 In an approved fictional loopback workspace, run `pnpm prototype:personal --adaptive-interview --interview-voice` with the existing Anam development binding. Interview can also use the separately approved local OpenAI binding with `--openai-live`.

@@ -94,6 +94,7 @@ import { requestPrivateCommand } from "./private-run-request";
 import { PersonalChatInterview } from "./personal-chat-interview";
 import { PersonalChatModuleView } from "./personal-chat-module";
 import { PersonalChatTodo } from "./personal-chat-todo";
+import { PrivateDictation } from "./private-dictation";
 
 type CommandEnvelope<T> = Readonly<{ data: T }>;
 type ErrorEnvelope = Readonly<{ error?: Readonly<{ message?: string }> }>;
@@ -127,6 +128,7 @@ type Props = Readonly<{
   modelProvider: ModelProcessingProvider;
   canStopPrivateRun?: boolean;
   personalAvatarMode?: "live" | "live-openai" | "simulation";
+  dictationEnabled?: boolean;
 }>;
 
 type PrivateStopRequestBinding = Readonly<{
@@ -625,6 +627,7 @@ export function PrivateChat({
   modelProvider,
   canStopPrivateRun = false,
   personalAvatarMode,
+  dictationEnabled = false,
 }: Props) {
   const denySession = useConversationSessionDenial();
   const isPrivateStopped = usePrivateConversationStopped();
@@ -673,6 +676,7 @@ export function PrivateChat({
   // UX-010C: text carried from the Home launcher arrives as unsent text.
   const [carriedText] = useState(() => peekCarriedPrivateDraft(principal.id));
   const [draft, setDraft] = useState(carriedText ?? "");
+  const currentDraft = useRef(draft);
   const avatarEnabled =
     personal &&
     (personalAvatarMode === "live" || personalAvatarMode === "live-openai");
@@ -886,6 +890,7 @@ export function PrivateChat({
     threadCreationHold !== null,
     () => sourceSensitiveRequest.current,
     () => threadCreationHoldRef.current !== null,
+    dictationEnabled,
   );
 
   useEffect(() => {
@@ -941,6 +946,7 @@ export function PrivateChat({
 
   function updateDraft(value: string) {
     draftRevision.current += 1;
+    currentDraft.current = value;
     setDraft(value);
   }
 
@@ -2859,6 +2865,7 @@ export function PrivateChat({
   const chatPromptExceedsLimit =
     draftWithChatPrompt !== null &&
     draftWithChatPrompt.length > maxPrivateMessageLength;
+  const dictationDisabled = chatPromptsDisabled || Boolean(isPrivateStopped?.());
   const companionResponding =
     status === "reflecting" ||
     status === "stopping_run" ||
@@ -3956,6 +3963,26 @@ export function PrivateChat({
                     Dismiss prompt
                   </button>
                 </div>
+              ) : null}
+              {dictationEnabled ? (
+                <PrivateDictation
+                  key={JSON.stringify([principal.id, thread?.id, dictationDisabled])}
+                  principalId={principal.id}
+                  threadId={thread?.id}
+                  disabled={dictationDisabled}
+                  hasDraft={draft.length > 0}
+                  addTranscript={(text) => {
+                    if (!isPrivateViewCurrent()) return false;
+                    const previous = currentDraft.current;
+                    const next = previous
+                      ? `${previous}\n\n${text}`
+                      : text;
+                    if (next.length > maxPrivateMessageLength) return false;
+                    updateDraft(next);
+                    composer.current?.focus();
+                    return true;
+                  }}
+                />
               ) : null}
               <div className={styles.composerFooter}>
                 <button

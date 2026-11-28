@@ -5,13 +5,14 @@ import {
   FileText,
   PawPrint,
 } from "@phosphor-icons/react/ssr";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
 import styles from "@/features/mental-support/mental-support.module.css";
 import { mentalSupportTools } from "@/features/mental-support/tool-links";
+import { canDictatePrivateDraft } from "@/features/private-conversation/private-dictation-access";
 import { AuthenticatedPageFreshnessGuard } from "@/features/session/authenticated-page-freshness-guard";
 import { ClerkLogoutButton } from "@/features/session/clerk-logout-button";
 import { LogoutButton } from "@/features/session/logout-button";
@@ -39,6 +40,7 @@ export default async function DashboardPage() {
   if (!principal) redirect("/start");
 
   const environment = getAuthEnvironment();
+  const chatNeedsDocument = canDictatePrivateDraft(await headers(), principal);
 
   return (
     <main id="main-content" className={styles.theme}>
@@ -56,17 +58,27 @@ export default async function DashboardPage() {
         <h1 id="dashboard-title">Your dashboard</h1>
         <nav aria-labelledby="dashboard-title">
           <ul className={styles.featureList}>
-            {features.map(({ href, label, Icon }) => (
-              <li key={href}>
-                <Link href={href} prefetch={false}>
+            {features.map(({ href, label, Icon }) => {
+              const tile = (
+                <>
                   <span className={styles.featureIcon} aria-hidden="true">
                     <Icon size={24} />
                   </span>
                   {label}
                   <CaretRight aria-hidden="true" size={16} />
-                </Link>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li key={href}>
+                  {href === "/private" && chatNeedsDocument ? (
+                    // Microphone policy is set only on the Chat Room document.
+                    <a href="/private">{tile}</a>
+                  ) : (
+                    <Link href={href} prefetch={false}>{tile}</Link>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </div>
