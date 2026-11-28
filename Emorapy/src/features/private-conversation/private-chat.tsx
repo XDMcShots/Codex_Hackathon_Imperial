@@ -2730,17 +2730,16 @@ export function PrivateChat({
     <button
       className={styles.personalToolsToggle}
       type="button"
-      aria-label={personalToolsLabel}
-      title={personalToolsLabel}
       aria-expanded={personalToolsOpen}
       aria-controls={personalToolsId}
       onClick={() => setPersonalToolsOpen((open) => !open)}
     >
       <SidebarSimpleIcon
         aria-hidden="true"
-        size={20}
+        size={18}
         weight={personalToolsOpen ? "fill" : "regular"}
       />
+      <span>{personalToolsLabel}</span>
     </button>
   ) : null;
 

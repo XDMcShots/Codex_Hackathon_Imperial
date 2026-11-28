@@ -946,16 +946,23 @@
 }
 
 .personalToolsToggle {
-  display: inline-grid;
-  width: 2.75rem;
-  height: 2.75rem;
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   flex-shrink: 0;
-  place-items: center;
-  padding: 0;
-  border: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--rule);
   border-radius: 0.45rem;
   background: transparent;
   color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.15;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1067,6 +1074,23 @@
 
   .personalEmpty {
     margin-top: clamp(1rem, 7dvh, 3rem);
+  }
+}
+
+@media (max-width: 23rem) {
+  .personalWorkspace .chatHeader h1 {
+    font-size: 1.125rem;
+  }
+
+  .personalToolsToggle {
+    gap: 0.15rem;
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
+    white-space: normal;
+  }
+
+  .personalToolsToggle > span {
+    inline-size: min-content;
   }
 }
 
