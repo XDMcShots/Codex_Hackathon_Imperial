@@ -175,6 +175,11 @@ function createEcrRuntime(
   if (operationalBudget.profileId === "disabled") {
     throw new EnvironmentConfigurationError(["RUNTIME_BUDGET_PROFILE"]);
   }
+  const isLocalOpenAITurn = (
+    globalThis as typeof globalThis & {
+      mentalSupportIsLocalOpenAITurn?: () => boolean;
+    }
+  ).mentalSupportIsLocalOpenAITurn;
 
   const boundaryProfile = {
     credentialProfileKey: input.openAI.OPENAI_CREDENTIAL_PROFILE_KEY,
@@ -224,6 +229,13 @@ function createEcrRuntime(
     database: input.database,
     fixtureNamespace: input.applicationEnvironment.DEMO_FIXTURE_NAMESPACE,
     operationalBudget,
+    ...(input.environment.EMORAPY_PRIVATE_OPENAI_LIVE === "1" &&
+    input.environment.NODE_ENV === "development" &&
+    input.environment.APP_ENV === "test" &&
+    input.environment.AUTH_PROVIDER === "demo" &&
+    typeof isLocalOpenAITurn === "function"
+      ? { omitModelRequestCountLimits: isLocalOpenAITurn }
+      : {}),
     leaseDurationMs: input.deployment.leaseDurationMs,
     sourceContentReadBatchSize: product.sourceContentReadBatchSize,
     maxMemorySourceRows: product.maxMemorySourceRows,

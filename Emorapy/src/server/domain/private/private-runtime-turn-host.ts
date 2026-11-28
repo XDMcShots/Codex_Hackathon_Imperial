@@ -118,6 +118,7 @@ export type CreatePrivateRuntimeTurnHostOptions = Readonly<{
     RuntimeBudgetEnvironment,
     { profileId: "disabled" }
   >;
+  omitModelRequestCountLimits?: CommonHostOptions["omitModelRequestCountLimits"];
   leaseDurationMs: number;
   sourceContentReadBatchSize: number;
   maxMemorySourceRows?: number;
@@ -150,6 +151,9 @@ export function createPrivateRuntimeTurnHost(
         ? {}
         : { reserveReplyUsageWithin: options.reserveReplyUsageWithin }),
       ...(operationalBudget === undefined ? {} : { operationalBudget }),
+      ...(options.omitModelRequestCountLimits === undefined
+        ? {}
+        : { omitModelRequestCountLimits: options.omitModelRequestCountLimits }),
       policy: options.policy,
       providerProfile: options.providerProfile,
       boundary,

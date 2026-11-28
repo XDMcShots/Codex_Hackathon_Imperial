@@ -23,12 +23,11 @@ if (process.env.EMORAPY_PRIVATE_OPENAI_LIVE === "1") {
   const turn = new AsyncLocalStorage();
   globalThis.mentalSupportRunLocalOpenAI = (sourceMessageId, run) =>
     turn.run(sourceMessageId, run);
+  globalThis.mentalSupportIsLocalOpenAITurn = () => Boolean(turn.getStore());
   const providerPaths = new Map([
     ["https://api.openai.com/v1/responses/input_tokens", "count"],
     ["https://api.openai.com/v1/responses", "generation"],
   ]);
-  const limits = { count: 6, generation: 4 };
-  const used = { count: 0, generation: 0 };
   const originalFetch = globalThis.fetch.bind(globalThis);
   const receiptFile = join(receipts, `openai-${process.pid}.jsonl`);
   const safeCode = (value) =>
@@ -59,11 +58,6 @@ if (process.env.EMORAPY_PRIVATE_OPENAI_LIVE === "1") {
     }
     const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
     const base = { provider: "openai", kind, sourceMessageId, clientRequestId: safeCode(headers.get("X-Client-Request-Id")) };
-    if (used[kind] >= limits[kind]) {
-      record({ ...base, outcome: "local_request_limit" });
-      throw new Error("The local OpenAI request limit was reached.");
-    }
-    used[kind]++;
     let response;
     try {
       response = await originalFetch(input, { ...init, redirect: "error" });

@@ -139,6 +139,7 @@ export function createModelBudgetRepository(options: {
   database: EmorapyDatabase;
   environment: ActiveEnvironment;
   now?: () => Date;
+  omitRequestCountLimits?: () => boolean;
 }) {
   const profile = requireActiveProfile(options.environment.profileId);
   const environmentName = options.environment.environmentName;
@@ -240,7 +241,13 @@ export function createModelBudgetRepository(options: {
       descriptor: CounterDescriptor;
       usedUnits: number;
     }> = [];
+    const omitRequestCountLimits = options.omitRequestCountLimits?.() === true;
     for (const descriptor of counters) {
+      if (
+        omitRequestCountLimits &&
+        descriptor.boundary !== "environment_spend_day"
+      )
+        continue;
       await transaction
         .insert(runtimeModelBudgetCounters)
         .values({

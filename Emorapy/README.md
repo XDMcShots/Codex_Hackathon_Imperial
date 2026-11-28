@@ -28,6 +28,8 @@ pnpm prototype:personal
 
 The command runs one local smoke check using fictional accounts. It verifies dashboard access, saves and reads back a To-do item, and confirms that ECR completes the turn, publishes the reply, and lets the owner read it back. Signed-out requests and requests from the other account are rejected. After the check passes, open the `localhost` URL printed in the terminal, select **Try the demo**, then select **Open demo dashboard** to reach `/dashboard`. Choose **Chat Room** when you want to start a chat. The demo offers one sign-in. The second fictional account is used for the access and storage checks. Use fictional data only. Each launch starts To-do and Memory in a fresh private temporary directory. The OpenClaw harness executes the turn, and the local test provider returns a fixed reply. Each launch supports three generation requests, including the startup check. Press `Ctrl+C` to stop the app and its temporary database. Run `pnpm prototype:personal --check` to stop automatically after verification.
 
+With the approved OpenAI project and Anam development credentials, run `pnpm prototype:personal --avatar-live --openai-live` for interactive fictional Chat. OpenAI token counting and reply generation have no local request-count quota in this mode. The runtime's spend ceiling and OpenAI project limits still apply. Each launch creates a separate workspace and database.
+
 Run `pnpm prototype:personal --check-profile-chat` to verify the Interview Profile connection in isolation. It checks the captured token count and generation requests as well as the reply published by ECR. The reply text is synthetic.
 
 ### Saved To-do in Personal Chat

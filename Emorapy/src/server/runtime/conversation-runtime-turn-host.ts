@@ -406,6 +406,7 @@ export type CreateConversationRuntimeTurnHostOptions<
     RuntimeBudgetEnvironment,
     { profileId: "disabled" }
   >;
+  omitModelRequestCountLimits?: () => boolean;
   reserveReplyUsageWithin?: ConversationRuntimeReplyUsageDispatchPort;
   policy: ConversationPolicy;
   providerProfile: FrozenConversationRuntimeProviderProfile;
@@ -1032,6 +1033,11 @@ export function createConversationRuntimeTurnHost<
           ? createModelBudgetRepository({
               database: options.database,
               environment: operationalBudgetEnvironment,
+              ...(options.omitModelRequestCountLimits === undefined
+                ? {}
+                : {
+                    omitRequestCountLimits: options.omitModelRequestCountLimits,
+                  }),
             })
           : null;
         factoryIsValid = true;
