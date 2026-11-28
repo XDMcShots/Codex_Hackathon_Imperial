@@ -1,3 +1,4 @@
+import type { ClerkMiddlewareOptions } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse, type NextFetchEvent } from "next/server";
 import {
   afterEach,
@@ -19,16 +20,18 @@ const clerkHarness = vi.hoisted(() => ({
   handler: undefined as ClerkHandler | undefined,
   auth: undefined as unknown,
   request: undefined as NextRequest | undefined,
+  options: undefined as ClerkMiddlewareOptions | undefined,
 }));
 
 vi.mock("@clerk/nextjs/server", () => ({
-  clerkMiddleware: (handler: unknown) => {
+  clerkMiddleware: (handler: unknown, options?: ClerkMiddlewareOptions) => {
     clerkHarness.handler = handler as ClerkHandler;
     return async (request: NextRequest, event: NextFetchEvent) => {
       if (!clerkHarness.handler) {
         throw new Error("Clerk handler was not installed.");
       }
       clerkHarness.request = request;
+      clerkHarness.options = options;
       const accept = request.headers.get("accept");
       const secFetchDest = request.headers.get("sec-fetch-dest");
       const isDocumentRequest =
@@ -59,6 +62,8 @@ beforeEach(() => {
   vi.stubEnv("CLERK_SECRET_KEY", "sk_test_synthetic");
   vi.stubEnv("CLERK_JUDGE_MAYA_USER_ID", "user_syntheticMaya");
   vi.stubEnv("CLERK_JUDGE_DANIEL_USER_ID", "user_syntheticDaniel");
+  clerkHarness.request = undefined;
+  clerkHarness.options = undefined;
 });
 
 afterEach(() => {
@@ -85,6 +90,90 @@ async function runProxy(
 
   return (await proxy(request, {} as NextFetchEvent)) as NextResponse;
 }
+
+function configureProductionClerk(baseUrl: string | undefined) {
+  vi.stubEnv("APP_ENV", "production");
+  vi.stubEnv("APP_BASE_URL", baseUrl);
+  vi.stubEnv("LOG_LEVEL", "info");
+  vi.stubEnv("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY", "pk_live_synthetic");
+  vi.stubEnv("CLERK_SECRET_KEY", "sk_live_synthetic");
+  vi.stubEnv("CLERK_JUDGE_MAYA_USER_ID", undefined);
+  vi.stubEnv("CLERK_JUDGE_DANIEL_USER_ID", undefined);
+}
+
+describe("Production Clerk authorized parties", () => {
+  it("passes only the configured HTTPS origin and preserves signed-out API handling", async () => {
+    configureProductionClerk("https://trusted.example.test:8443/entry");
+    const { auth } = authenticatedState(false);
+    clerkHarness.auth = auth;
+
+    const response = await runProxy("/api/private/threads", {
+      host: "untrusted.example.test",
+      "x-forwarded-host": "forwarded.example.test",
+      origin: "https://another.example.test",
+    });
+
+    expect(clerkHarness.options?.authorizedParties).toEqual([
+      "https://trusted.example.test:8443",
+    ]);
+    expect(response.status).toBe(401);
+    expect(response.headers.get("content-type")).toBe("application/json");
+    expect(auth).toHaveBeenCalledOnce();
+  });
+
+  it("keeps sign-in public with a valid origin", async () => {
+    configureProductionClerk("https://emorapy.com");
+    const { auth, protect } = authenticatedState(false);
+    clerkHarness.auth = auth;
+
+    expect((await runProxy("/sign-in")).status).toBe(200);
+    expect(clerkHarness.options?.authorizedParties).toEqual([
+      "https://emorapy.com",
+    ]);
+    expect(auth).not.toHaveBeenCalled();
+    expect(protect).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["missing", undefined],
+    ["malformed", "not a URL"],
+    ["non-HTTPS", "http://emorapy.com"],
+  ])("fails closed when the configured origin is %s", async (_label, url) => {
+    configureProductionClerk(url);
+    const { auth } = authenticatedState(true);
+    clerkHarness.auth = auth;
+
+    const response = await runProxy("/api/private/threads");
+    expect(response.status).toBe(503);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(clerkHarness.request).toBeUndefined();
+    expect(auth).not.toHaveBeenCalled();
+    expect((await runProxy("/about")).status).toBe(200);
+  });
+
+  it("preserves disabled authentication ahead of production origin validation", async () => {
+    configureProductionClerk(undefined);
+    vi.stubEnv("AUTH_PROVIDER", "disabled");
+    const response = await runProxy("/private");
+    expect(response.status).toBe(503);
+    expect(await response.text()).toContain("Authentication is inactive");
+    expect(clerkHarness.request).toBeUndefined();
+  });
+
+  it.each(["local", "hosted_demo"])(
+    "leaves %s Clerk without a production origin restriction",
+    async (profile) => {
+      vi.stubEnv("APP_ENV", profile);
+      vi.stubEnv("APP_BASE_URL", "http://localhost:3000");
+      const { auth } = authenticatedState(true);
+      clerkHarness.auth = auth;
+
+      expect((await runProxy("/api/private/threads")).status).toBe(200);
+      expect(clerkHarness.options).toBeUndefined();
+      expect(auth).toHaveBeenCalledOnce();
+    },
+  );
+});
 
 describe("Clerk API authentication transport", () => {
   it("admits only exact GET/PUT public preference controls without widening API access", async () => {

@@ -1,4 +1,4 @@
-import { clerkMiddleware } from "@clerk/nextjs/server";
+import { clerkMiddleware, type ClerkMiddlewareAuth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse, type NextFetchEvent } from "next/server";
 
 import {
@@ -21,6 +21,7 @@ import {
 import { isJudgeAccessAuthorized } from "@/server/auth/judge-access-gate";
 import { sessionCookieName } from "@/server/auth/session-cookie";
 import { parseAuthEnvironment } from "@/server/config/auth-environment";
+import { parseCoreEnvironment } from "@/server/config/environment";
 import { parseJudgeAccessEnvironment } from "@/server/config/judge-access-environment";
 import { errorResponse } from "@/server/http/api-envelope";
 import { ApplicationError } from "@/shared/contracts/application-error";
@@ -104,7 +105,10 @@ function apiUnauthenticatedResponse() {
   return response;
 }
 
-const clerkProxy = clerkMiddleware(async (currentAuth, request) => {
+async function handleClerkRequest(
+  currentAuth: ClerkMiddlewareAuth,
+  request: NextRequest,
+) {
   if (isPublicClerkPath(request.nextUrl.pathname)) {
     return NextResponse.next();
   }
@@ -124,7 +128,9 @@ const clerkProxy = clerkMiddleware(async (currentAuth, request) => {
 
   await currentAuth.protect();
   return NextResponse.next();
-});
+}
+
+const clerkProxy = clerkMiddleware(handleClerkRequest);
 
 async function privateChatDocument(request: NextRequest) {
   try {
@@ -226,10 +232,19 @@ export function proxy(request: NextRequest, event?: NextFetchEvent) {
       );
     }
     if (authEnvironment.provider === "clerk") {
+      if (!event) return unavailableResponse();
+      const runner =
+        authEnvironment.principalMode === "production"
+          ? clerkMiddleware(handleClerkRequest, {
+              authorizedParties: [
+                new URL(parseCoreEnvironment(process.env).APP_BASE_URL).origin,
+              ],
+            })
+          : clerkProxy;
       const clerkRequest = isApiRequestPath(request.nextUrl.pathname)
         ? createClerkApiRequest(request)
         : request;
-      return event ? clerkProxy(clerkRequest, event) : unavailableResponse();
+      return runner(clerkRequest, event);
     }
 
     const environment = parseJudgeAccessEnvironment(process.env);
