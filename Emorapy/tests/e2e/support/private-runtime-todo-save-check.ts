@@ -128,10 +128,10 @@ export async function verifyPersonalChatTodoSave(
     };
   }
 
-  async function suggest(text: string) {
+  async function suggest(text: string, title = "Take a two-minute walk") {
     const { message, reply } = await chat(text);
     assert.equal(message.personalTodoAction?.kind, "suggestion");
-    assert.equal(message.personalTodoAction.title, "Take a two-minute walk");
+    assert.equal(message.personalTodoAction.title, title);
     return {
       reply,
       decision: {
@@ -154,8 +154,9 @@ export async function verifyPersonalChatTodoSave(
   );
   assert.deepEqual(await readTodo(), initial);
 
-  // This exact human message is submitted when the owner selects Suggest an activity.
-  const confirmation = await suggest(personalTodoSuggestionRequest);
+  const directRequest = "幫我加一個去吃美食的Todo";
+  const directTitle = "去吃美食";
+  const confirmation = await suggest(directRequest, directTitle);
   assert.deepEqual(await readTodo(), initial);
   await denied(
     await request(decisionPath, undefined, confirmation),
@@ -188,7 +189,7 @@ export async function verifyPersonalChatTodoSave(
   assert.deepEqual(added.items, [
     {
       id: confirmation.reply.messageId,
-      title: "Take a two-minute walk",
+      title: directTitle,
       completed: false,
     },
   ]);
@@ -220,9 +221,8 @@ export async function verifyPersonalChatTodoSave(
   );
   assert.deepEqual(await readTodo(), removed);
 
-  const directRequest =
-    "Could you suggest a small next step to add to my To-do list?";
-  const dismissed = await suggest(directRequest);
+  // The activity button submits this separate request for a model suggestion.
+  const dismissed = await suggest(personalTodoSuggestionRequest);
   assert.deepEqual(
     await data(
       await request(decisionPath, owner, {
@@ -239,7 +239,9 @@ export async function verifyPersonalChatTodoSave(
   await denied(await request(decisionPath, owner, dismissed), 404, "not_found");
   assert.deepEqual(await readTodo(), removed);
 
-  const stale = await suggest(directRequest);
+  const suggestionRequest =
+    "Could you suggest a small next step to add to my To-do list?";
+  const stale = await suggest(suggestionRequest);
   const concurrent = await data<TodoSnapshot>(
     await request(todoPath, owner, {
       operation: "add",
@@ -250,7 +252,7 @@ export async function verifyPersonalChatTodoSave(
   await denied(await request(decisionPath, owner, stale), 409, "stale_version");
   assert.deepEqual(await readTodo(), concurrent);
 
-  const revoked = await suggest(directRequest);
+  const revoked = await suggest(suggestionRequest);
   await denied(await request(decisionPath, owner, stale), 404, "not_found");
   const revocation = await fixture.connection.pool.query(
     "update private_runtime_publications set state = 'revoked' where fixture_namespace = $1 and thread_id = $2 and output_message_id = $3",
@@ -281,6 +283,6 @@ export async function verifyPersonalChatTodoSave(
   assert.deepEqual(await readTodo(), concurrent);
   assert.deepEqual(await data(await request(todoPath, other)), initial);
   console.log(
-    "Personal Chat To-do save check passed: published invitation and suggestions, owner confirmation, duplicate and removed-task replay, dismissal, stale revisions, revocation, account separation, and withheld output.",
+    "Personal Chat To-do save check passed: published direct Cantonese request and activity suggestions, owner confirmation, duplicate and removed-task replay, dismissal, stale revisions, revocation, account separation, and withheld output.",
   );
 }

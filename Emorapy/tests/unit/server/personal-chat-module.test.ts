@@ -103,6 +103,41 @@ describe("Personal Chat To-do action routing", () => {
   });
 
   it.each([
+    ["幫我加一個去吃美食的Todo", "去吃美食"],
+    ["可唔可以幫我加個去食好嘢嘅 To-do？", "去食好嘢"],
+    ["請幫我把買牛奶加到我的待辦清單", "買牛奶"],
+    ["Add buy milk to my to-do list", "buy milk"],
+    ["Could you add Call my sister to my To-do list?", "Call my sister"],
+  ])("preserves the one task named in a direct request: %s", (request, title) => {
+    const exact = { kind: "suggestion", title } as const;
+    expect(resolvePersonalTodoCandidate(request, exact, null)).toEqual(exact);
+    expect(resolvePersonalTodoCandidate(request, suggestion, null)).toBeNull();
+    expect(resolvePersonalTodoCandidate(request, invite, null)).toBeNull();
+    expect(resolvePersonalTodoCandidate(request, null, null)).toBeNull();
+    expect(
+      resolvePersonalTodoCandidate(request, exact, "support_offer"),
+    ).toBeNull();
+  });
+
+  it.each([
+    ["What's on my to-do list?", "buy milk"],
+    ["What did I add to my to-do list?", "buy milk"],
+    ["Add a task to my to-do list", "a task"],
+    ["I added buy milk to my to-do list yesterday", "buy milk"],
+    ["“Add buy milk to my to-do list”", "buy milk"],
+    ["Please don’t add buy milk to my to-do list", "buy milk"],
+    ["我之前話幫我加一個去吃美食的Todo", "去吃美食"],
+    ["「幫我加一個去吃美食的Todo」", "去吃美食"],
+    ["唔好幫我加一個去吃美食的Todo", "去吃美食"],
+    ["多久沒看我的Todo？", "去吃美食"],
+    ["Could we talk about what a To-do list means?", "talk"],
+  ])("does not route ordinary mentions to a save card: %s", (request, title) => {
+    expect(
+      resolvePersonalTodoCandidate(request, { kind: "suggestion", title }, null),
+    ).toBeNull();
+  });
+
+  it.each([
     "No, thanks.",
     "Please just listen, I need a moment.",
     "I only want to talk.",

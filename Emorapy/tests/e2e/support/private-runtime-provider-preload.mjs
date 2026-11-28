@@ -177,7 +177,11 @@ if (enabled) {
       userVisibleText: "It sounds like today has felt long.",
       todoAction: { kind: "invite" },
     },
-    ...Array.from({ length: 4 }, () => ({
+    {
+      userVisibleText: "可以把去吃美食當作一個小目標。",
+      todoAction: { kind: "suggestion", title: "去吃美食" },
+    },
+    ...Array.from({ length: 3 }, () => ({
       userVisibleText: "A little time away from the desk could be one option.",
       todoAction: todoSuggestion,
     })),
@@ -192,7 +196,7 @@ if (enabled) {
     {
       userVisibleText: "Synthetic safety output must stay withheld.",
       safetyCheckRequested: true,
-      todoAction: todoSuggestion,
+      todoAction: { kind: "suggestion", title: "去吃美食" },
     },
   ];
   const featuredReplies = saveTodoChatCheck
