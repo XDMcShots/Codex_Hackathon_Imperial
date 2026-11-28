@@ -862,6 +862,10 @@
   grid-template-columns: clamp(12rem, 19vw, 17rem) minmax(0, 1fr);
 }
 
+.personalLayout:has(> nav[hidden]) {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
 .personalWorkspace {
   display: flex;
   min-width: 0;
@@ -926,6 +930,33 @@
   font-size: clamp(1.3rem, 3vw, 1.9rem);
 }
 
+.personalChatHeading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.personalToolsToggle {
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.personalToolsToggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.personalToolsToggle:hover,
 .personalWorkspace .chatHeaderActions button:not(:disabled):hover {
   border-radius: 0.45rem;
   background: var(--sage);

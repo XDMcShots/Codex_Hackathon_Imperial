@@ -4,12 +4,14 @@ import {
   ClockCounterClockwise,
   Feather,
   Info,
+  SidebarSimpleIcon,
   Sparkle,
 } from "@phosphor-icons/react";
 import Link from "next/link";
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -624,6 +626,8 @@ export function PrivateChat({
 }: Props) {
   const denySession = useConversationSessionDenial();
   const isPrivateStopped = usePrivateConversationStopped();
+  const personalToolsId = useId();
+  const [personalToolsOpen, setPersonalToolsOpen] = useState(true);
   const mountedPrivateChat = useRef(true);
   useEffect(() => {
     mountedPrivateChat.current = true;
@@ -2663,10 +2667,31 @@ export function PrivateChat({
     }
   }
 
+  const personalToolsLabel = personalToolsOpen ? "Hide tools" : "Show tools";
+  const personalToolsToggle = personal ? (
+    <button
+      className={styles.personalToolsToggle}
+      type="button"
+      aria-label={personalToolsLabel}
+      title={personalToolsLabel}
+      aria-expanded={personalToolsOpen}
+      aria-controls={personalToolsId}
+      onClick={() => setPersonalToolsOpen((open) => !open)}
+    >
+      <SidebarSimpleIcon
+        aria-hidden="true"
+        size={20}
+        weight={personalToolsOpen ? "fill" : "regular"}
+      />
+    </button>
+  ) : null;
+
   function withPersonalTools(content: ReactNode, disabled: boolean) {
     return personal ? (
       <>
         <MentalSupportTools
+          id={personalToolsId}
+          hidden={!personalToolsOpen}
           onDraftPrompt={
             inlineSupportModules
               ? (text) => {
@@ -2692,6 +2717,7 @@ export function PrivateChat({
   if (deniedPrivateThread && deniedPrivateThread.thread === thread) {
     return withPersonalTools(
       <section role="alert">
+        {personalToolsToggle}
         <p>
           {deniedPrivateThread.status === 401
             ? "Sign in to continue."
@@ -2716,6 +2742,7 @@ export function PrivateChat({
   if (unknownPrivateAction) {
     return withPersonalTools(
       <section role="alert">
+        {personalToolsToggle}
         <h1 ref={newConversationUnknownHeading} tabIndex={-1}>
           {unknownPrivateAction === "archive"
             ? "Archive could not be confirmed"
@@ -2857,7 +2884,8 @@ export function PrivateChat({
       >
         <div className={styles.chatIntro}>
           <div className={styles.chatHeader}>
-            <div>
+            <div className={personal ? styles.personalChatHeading : undefined}>
+              {personalToolsToggle}
               <h1
                 id="private-chat-title"
                 ref={conversationHeading}

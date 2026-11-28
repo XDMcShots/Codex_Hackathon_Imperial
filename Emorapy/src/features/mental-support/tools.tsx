@@ -17,14 +17,23 @@ const chatPrompts = {
 } as const;
 
 export function MentalSupportTools({
+  id,
+  hidden,
   onDraftPrompt,
   draftPromptDisabled,
 }: Readonly<{
+  id: string;
+  hidden: boolean;
   onDraftPrompt: ((text: string) => void) | undefined;
   draftPromptDisabled: boolean;
 }>) {
   return (
-    <nav className={styles.tools} aria-label="Support tools">
+    <nav
+      id={id}
+      className={styles.tools}
+      aria-label="Support tools"
+      hidden={hidden}
+    >
       <h2>Tools</h2>
       <ul>
         {mentalSupportTools.map(({ href, label, Icon }) => {
