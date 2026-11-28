@@ -1,0 +1,82 @@
+import { randomUUID } from "node:crypto";
+import type { NextRequest } from "next/server";
+
+import {
+  memoryChangeSchema,
+  memoryRefSchema,
+  todoChangeSchema,
+} from "@/server/domain/support-workspace/contracts";
+import { getSupportWorkspace } from "@/server/domain/support-workspace/support-workspace";
+import {
+  errorResponse,
+  privateNoStore,
+  queryResponse,
+} from "@/server/http/api-envelope";
+import {
+  authenticatedRoutePrincipal,
+  parseAuthenticatedRequest,
+} from "@/server/http/authenticated-route";
+import { assertExpectedPrincipal } from "@/server/http/expected-principal";
+import { ApplicationError } from "@/shared/contracts/application-error";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+async function withWorkspace(
+  request: NextRequest,
+  operation: (
+    workspace: ReturnType<typeof getSupportWorkspace>,
+    query: Record<string, string>,
+  ) => Promise<unknown>,
+) {
+  try {
+    const principal = await authenticatedRoutePrincipal(request);
+    assertExpectedPrincipal(request, principal.id);
+    const entries = [...request.nextUrl.searchParams];
+    const query = Object.fromEntries(entries);
+    if (Object.keys(query).length !== entries.length)
+      throw new ApplicationError("invalid_request");
+    const data = await operation(getSupportWorkspace(principal), query);
+    return privateNoStore(queryResponse(data));
+  } catch (error) {
+    return privateNoStore(errorResponse(error, randomUUID()));
+  }
+}
+
+export async function GET(request: NextRequest) {
+  return withWorkspace(request, (workspace, { view, ...target }) => {
+    if (view === "document") {
+      const result = memoryRefSchema.safeParse(target);
+      if (!result.success) throw new ApplicationError("invalid_request");
+      return workspace.readMemory(result.data);
+    }
+    if (Object.keys(target).length === 0) {
+      if (view === "todo") return workspace.readTodo();
+      if (view === "catalog") return workspace.listMemory();
+    }
+    throw new ApplicationError("invalid_request");
+  });
+}
+
+export async function POST(request: NextRequest) {
+  return withWorkspace(request, async (workspace, { view, ...target }) => {
+    const origin = request.headers.get("origin");
+    if (
+      (origin && origin !== request.nextUrl.origin) ||
+      request.headers.get("sec-fetch-site") === "cross-site"
+    ) {
+      throw new ApplicationError("forbidden");
+    }
+    if (Object.keys(target).length === 0) {
+      if (view === "todo")
+        return workspace.changeTodo(
+          await parseAuthenticatedRequest(request, todoChangeSchema),
+        );
+      if (view === "document")
+        return workspace.changeMemory(
+          await parseAuthenticatedRequest(request, memoryChangeSchema),
+        );
+    }
+    throw new ApplicationError("invalid_request");
+  });
+}
