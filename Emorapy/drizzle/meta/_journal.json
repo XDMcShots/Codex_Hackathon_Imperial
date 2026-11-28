@@ -1268,6 +1268,13 @@
       "when": 1795562706840,
       "tag": "0180_ecr_wp13_d7_approved_entitlement",
       "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "7",
+      "when": 1795870971968,
+      "tag": "0181_personal_chat_modules",
+      "breakpoints": true
     }
   ]
 }

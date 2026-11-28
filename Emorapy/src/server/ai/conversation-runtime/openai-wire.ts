@@ -27,7 +27,10 @@ import {
   toolResultSchema,
   type ConversationRuntimeToolCall,
 } from "@/server/ai/conversation-runtime/contracts/read-tools";
-import { privateProductOutputTextFormat } from "@/server/ai/conversation-runtime/private-product-output";
+import {
+  isPrivateProductOutputFormat,
+  privateProductOutputTextFormat,
+} from "@/server/ai/conversation-runtime/private-product-output";
 import {
   conversationProductOutputTextFormat,
   sharedProductOutputFormatName,
@@ -814,7 +817,7 @@ function validateCrossContract(
     invalid(["snapshot", "blocks", "relationshipSupportPolicy"]);
   }
   if (
-    (profile.responseFormat === "emorapy_private_result_v1" &&
+    (isPrivateProductOutputFormat(profile.responseFormat) &&
       turn.mode !== "personal") ||
     (profile.responseFormat === sharedProductOutputFormatName &&
       turn.mode !== "shared") ||
@@ -1367,12 +1370,11 @@ export function buildConversationResponseRequest(
     reasoning: { effort: profile.reasoningEffort },
     service_tier: profile.serviceTier,
     text: {
-      format:
-        profile.responseFormat === "emorapy_private_result_v1"
-          ? privateProductOutputTextFormat()
-          : profile.responseFormat === sharedProductOutputFormatName
-            ? conversationProductOutputTextFormat(sharedProductOutputFormatName)
-            : { type: "text" },
+      format: isPrivateProductOutputFormat(profile.responseFormat)
+        ? privateProductOutputTextFormat(profile.responseFormat)
+        : profile.responseFormat === sharedProductOutputFormatName
+          ? conversationProductOutputTextFormat(sharedProductOutputFormatName)
+          : { type: "text" },
       verbosity: profile.verbosity,
     },
     safety_identifier: safetyIdentifier,

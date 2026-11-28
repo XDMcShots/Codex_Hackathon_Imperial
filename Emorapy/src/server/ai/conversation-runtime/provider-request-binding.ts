@@ -5,7 +5,10 @@ import {
   conversationModelProfileSchema,
   sharedCaseBriefMaintenanceResponseFormatName,
 } from "@/server/ai/conversation-runtime/contracts/context";
-import { privateProductOutputTextFormat } from "@/server/ai/conversation-runtime/private-product-output";
+import {
+  isPrivateProductOutputFormat,
+  privateProductOutputTextFormat,
+} from "@/server/ai/conversation-runtime/private-product-output";
 import {
   conversationProductOutputTextFormat,
   sharedProductOutputFormatName,
@@ -296,14 +299,15 @@ function createBinding(
   const isMaintenanceProfile =
     modelProfile.responseFormat ===
     sharedCaseBriefMaintenanceResponseFormatName;
-  const expectedResponseFormat =
-    modelProfile.responseFormat === "emorapy_private_result_v1"
-      ? privateProductOutputTextFormat()
-      : modelProfile.responseFormat === sharedProductOutputFormatName
-        ? conversationProductOutputTextFormat(sharedProductOutputFormatName)
-        : isMaintenanceProfile
-          ? sharedCaseBriefMaintenanceTextFormat()
-          : { type: "text" };
+  const expectedResponseFormat = isPrivateProductOutputFormat(
+    modelProfile.responseFormat,
+  )
+    ? privateProductOutputTextFormat(modelProfile.responseFormat)
+    : modelProfile.responseFormat === sharedProductOutputFormatName
+      ? conversationProductOutputTextFormat(sharedProductOutputFormatName)
+      : isMaintenanceProfile
+        ? sharedCaseBriefMaintenanceTextFormat()
+        : { type: "text" };
   if (
     fields.model !== modelProfile.requestedModel ||
     fields.reasoningEffort !== modelProfile.reasoningEffort ||
@@ -312,7 +316,7 @@ function createBinding(
     !isDeepStrictEqual(fields.responseFormat, expectedResponseFormat) ||
     isMaintenanceRequest !== isMaintenanceProfile ||
     (input.requestKind === "summary" &&
-      (modelProfile.responseFormat === "emorapy_private_result_v1" ||
+      (isPrivateProductOutputFormat(modelProfile.responseFormat) ||
         modelProfile.responseFormat === sharedProductOutputFormatName)) ||
     !positiveSafeIntegerSchema.safeParse(maxOutputTokens).success ||
     (input.requestKind !== "summary" &&

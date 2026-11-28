@@ -371,6 +371,7 @@ export function createPrivateConversationService(options: Options) {
         version: privateMessages.version,
         authorType: privateMessages.authorType,
         content: privateMessages.content,
+        personalChatModule: privateMessages.personalChatModule,
         createdAt: privateMessages.createdAt,
         modelRunId: privateMessages.modelRunId,
         contextSegmentId: privateMessages.contextSegmentId,
@@ -585,6 +586,9 @@ export function createPrivateConversationService(options: Options) {
         version: message.version,
         authorType: message.authorType,
         content: message.content,
+        ...(message.personalChatModule
+          ? { personalChatModule: message.personalChatModule }
+          : {}),
         createdAt: message.createdAt.toISOString(),
         rememberedContext: message.modelRunId
           ? (rememberedContextByRun.get(message.modelRunId) ?? []).map(

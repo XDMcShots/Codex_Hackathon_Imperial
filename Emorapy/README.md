@@ -54,6 +54,16 @@ The system instructions prioritize the current request and the latest explicit c
 
 Run `pnpm prototype:personal --check-workspace-chat` for the isolated, fictional Next/Postgres check. This connection changes the Personal policy to `ecr_personal_policy_v7`. The configuration digest changes the exact **reply and summary** provider profile digests and their capacity revisions. Before hosted use, qualify and approve both exact provider profiles in the target environment, including reply token counting and generation. The prototype supplies synthetic approvals for its own profiles.
 
+### Companion support and Fun Facts in Chat Room
+
+Personal Chat starts by listening and responding gently. Relevant history and preferences the person has approved can guide wording and timing. The companion leaves decisions with the person and honors a request to just listen. The guidance draws on safety, trust, and choice in [SAMHSA’s trauma-informed principles](https://www.samhsa.gov/mental-health/trauma-violence/trauma-informed-approaches-programs).
+
+Use **Fun Facts** and **Support Around You** in the Chat Room tools menu to send a preset request in the current chat. The composer keeps its draft. You can also ask **“What are some fun facts about mental health?”** or **“Show me human support options in England”**. Fun Facts also recognizes common direct requests that mix Cantonese and English. The sourced fact or directory appears beneath the reply. The directory shows an example map of support types. When the companion offers options, choose **Show England options**, **I’m outside England**, or **No thanks**. These choices apply to the current view and stay in the browser. England is the only supported catalog area.
+
+The Personal ECR profile uses `ecr_personal_policy_v8` and the strict `emorapy_private_result_v2` reply schema. A model can offer human support with a boolean. The publication transaction validates the profile and recognizes a bounded set of direct requests in the current human message. It stores only an optional module identifier on the committed assistant message. Migration `0181_personal_chat_modules.sql` adds the nullable column and admits the new reply format to the existing safety receipt check. Existing messages and v1 results remain readable. A safety signal follows the existing withheld path and has no attached module.
+
+Run `pnpm prototype:personal --check-companion-chat` for fictional Next/Postgres verification of the published transcript, captured count and generation requests, declines, and withheld safety output. The exact **reply and summary** provider profiles and capacity revisions change with the v8 configuration digest. Apply the migration and qualify and approve the exact profiles in the target environment before hosted use, including the v2 token-count and generation paths and tool continuation. The prototype uses synthetic approvals and replies.
+
 ### Companion appearance
 
 Open **Companion settings** from the dashboard to choose the Cat or Capybara for your Chat Room. The choice is optional. Chat Room uses the Cat until you save a preference. You can change it from the same settings page. The avatar moves briefly when it appears and stays still if reduced motion is enabled.

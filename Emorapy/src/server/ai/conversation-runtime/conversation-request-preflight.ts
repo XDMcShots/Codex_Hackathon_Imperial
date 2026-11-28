@@ -7,7 +7,10 @@ import {
   attemptObservationSchema,
   type AttemptObservation,
 } from "@/server/ai/conversation-runtime/contracts/outcome";
-import { privateProductOutputTextFormat } from "@/server/ai/conversation-runtime/private-product-output";
+import {
+  isPrivateProductOutputFormat,
+  privateProductOutputTextFormat,
+} from "@/server/ai/conversation-runtime/private-product-output";
 import {
   conversationProductOutputTextFormat,
   sharedProductOutputFormatName,
@@ -259,10 +262,15 @@ function validateRequest(
     hasOnlyKeys(request.text.format, ["type"]) &&
     Object.keys(request.text.format).length === 1 &&
     request.text.format.type === "text";
-  const privateProductFormat = isDeepStrictEqual(
-    request.text.format,
-    privateProductOutputTextFormat(),
-  );
+  const formatName = isRecord(request.text.format)
+    ? request.text.format.name
+    : undefined;
+  const privateProductFormat =
+    isPrivateProductOutputFormat(formatName) &&
+    isDeepStrictEqual(
+      request.text.format,
+      privateProductOutputTextFormat(formatName),
+    );
   const sharedProductFormat = isDeepStrictEqual(
     request.text.format,
     conversationProductOutputTextFormat(sharedProductOutputFormatName),

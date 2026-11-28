@@ -515,6 +515,7 @@ export const conversationModelProfileSchema = z
       .enum([
         "plain_text",
         "emorapy_private_result_v1",
+        "emorapy_private_result_v2",
         "emorapy_shared_result_v1",
         sharedCaseBriefMaintenanceResponseFormatName,
       ])

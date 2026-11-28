@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { useId } from "react";
 
 import {
   wellbeingFacts,
@@ -18,24 +19,29 @@ function FactSource({ source }: Readonly<{ source: WellbeingFact["source"] }>) {
   );
 }
 
-export function FactCollection() {
+export function FactCollection({
+  compact = false,
+}: Readonly<{ compact?: boolean }>) {
+  const titleId = useId();
   return (
-    <div className={styles.collection}>
-      <article className={styles.featured} aria-labelledby={featured.id}>
-        <h2 id={featured.id}>{featured.title}</h2>
+    <div className={compact ? styles.compactCollection : styles.collection}>
+      <article className={styles.featured} aria-labelledby={titleId}>
+        <h2 id={titleId}>{featured.title}</h2>
         <p>{featured.description}</p>
         <FactSource source={featured.source} />
       </article>
 
-      <ul className={styles.otherFacts} aria-label="More wellbeing facts">
-        {otherFacts.map(({ id, title, description, source }) => (
-          <li key={id}>
-            <h2>{title}</h2>
-            <p>{description}</p>
-            <FactSource source={source} />
-          </li>
-        ))}
-      </ul>
+      {!compact ? (
+        <ul className={styles.otherFacts} aria-label="More wellbeing facts">
+          {otherFacts.map(({ id, title, description, source }) => (
+            <li key={id}>
+              <h2>{title}</h2>
+              <p>{description}</p>
+              <FactSource source={source} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }

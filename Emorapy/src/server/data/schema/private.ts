@@ -16,6 +16,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 import { users } from "./identity";
+import type { PersonalChatModule } from "@/shared/contracts/personal-chat-module";
 
 export const privateThreadPurpose = pgEnum("private_thread_purpose", [
   "daily_reflection",
@@ -247,6 +248,9 @@ export const privateMessages = pgTable(
       .references(() => users.id, { onDelete: "restrict" }),
     authorType: privateMessageAuthor("author_type").notNull(),
     content: text("content").notNull(),
+    personalChatModule: text(
+      "personal_chat_module",
+    ).$type<PersonalChatModule>(),
     clientMessageId: text("client_message_id"),
     modelRunId: uuid("model_run_id").references(
       (): AnyPgColumn => privateModelRuns.id,
@@ -347,6 +351,13 @@ export const privateMessages = pgTable(
     check(
       "private_messages_content_length",
       sql`char_length(${table.content}) between 1 and 4000`,
+    ),
+    check(
+      "private_messages_personal_chat_module_shape",
+      sql`${table.personalChatModule} is null or (
+        ${table.authorType} = 'private_ai' and
+        ${table.personalChatModule} in ('fun_fact', 'support_offer', 'support_area_selection', 'england_support')
+      )`,
     ),
     check(
       "private_messages_version_positive",

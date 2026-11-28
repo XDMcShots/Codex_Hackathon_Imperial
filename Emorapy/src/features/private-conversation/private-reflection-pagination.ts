@@ -2,6 +2,7 @@ import type {
   PrivateRunHistoryReadModel,
   PrivateThreadReadModel,
 } from "@/shared/contracts/private-conversation";
+import { personalChatModules } from "@/shared/contracts/personal-chat-module";
 
 export function applyReflectionReadback(
   current: PrivateThreadReadModel | null,
@@ -121,6 +122,11 @@ export function isPrivateThreadReadModel(
       Number.isSafeInteger(item.version) &&
       (item.authorType === "human" || item.authorType === "private_ai") &&
       typeof item.content === "string" &&
+      (item.personalChatModule === undefined ||
+        (item.authorType === "private_ai" &&
+          personalChatModules.some(
+            (module) => module === item.personalChatModule,
+          ))) &&
       typeof item.createdAt === "string" &&
       Array.isArray(item.rememberedContext) &&
       item.rememberedContext.every(

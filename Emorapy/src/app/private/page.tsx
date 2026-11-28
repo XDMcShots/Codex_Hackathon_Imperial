@@ -5,7 +5,6 @@ import { notFound, redirect } from "next/navigation";
 
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
 import supportStyles from "@/features/mental-support/mental-support.module.css";
-import { MentalSupportTools } from "@/features/mental-support/tools";
 import { PrivateChat } from "@/features/private-conversation/private-chat";
 import {
   PrivateConversationFreshnessGuard,
@@ -106,7 +105,6 @@ export default async function PrivateConversationPage({
           </div>
         </header>
         <div className={styles.personalLayout}>
-          <MentalSupportTools />
           <PrivateChat
             key={`${principal.id}:${entry.thread?.id ?? "empty"}`}
             personal
@@ -115,6 +113,7 @@ export default async function PrivateConversationPage({
             initialThread={entry.thread}
             initialThreadList={entry.page}
             modelProvider={getModelProcessingProvider()}
+            inlineSupportModules={runtime.ecrDescriptor !== undefined}
             canStopPrivateRun={
               typeof runtime.stopPrivateConversationRun === "function"
             }

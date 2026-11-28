@@ -24,6 +24,7 @@ import {
 import { verifyProfileChatConnection } from "../../tests/e2e/support/private-runtime-profile-chat-check";
 import { verifyTodoChatConnection } from "../../tests/e2e/support/private-runtime-todo-chat-check";
 import { verifyWorkspaceChatConnection } from "../../tests/e2e/support/private-runtime-workspace-chat-check";
+import { verifyCompanionChat } from "../../tests/e2e/support/private-runtime-companion-chat-check";
 
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 const baseEnvironment: NodeJS.ProcessEnv = {
@@ -39,12 +40,14 @@ const { values } = parseArgs({
     "check-profile-chat": { type: "boolean" },
     "check-todo-chat": { type: "boolean" },
     "check-workspace-chat": { type: "boolean" },
+    "check-companion-chat": { type: "boolean" },
   },
 });
 const checkProfileChat = values["check-profile-chat"];
 const checkTodoChat = values["check-todo-chat"];
 const checkWorkspaceChat = values["check-workspace-chat"];
-const focusedChecks = [checkProfileChat, checkTodoChat, checkWorkspaceChat].filter(
+const checkCompanionChat = values["check-companion-chat"];
+const focusedChecks = [checkProfileChat, checkTodoChat, checkWorkspaceChat, checkCompanionChat].filter(
   Boolean,
 );
 assert(focusedChecks.length <= 1, "Choose one focused Chat check.");
@@ -518,6 +521,7 @@ async function main() {
           ...(checkWorkspaceChat
             ? { EMORAPY_PRIVATE_WORKSPACE_CHAT_CHECK: "1" }
             : {}),
+          ...(checkCompanionChat ? { EMORAPY_PRIVATE_COMPANION_CHAT_CHECK: "1" } : {}),
         },
         stdio: ["ignore", "inherit", "inherit"],
       },
@@ -553,6 +557,8 @@ async function main() {
       await verifyTodoChatConnection(origin, fixture, receipts);
     } else if (checkWorkspaceChat) {
       await verifyWorkspaceChatConnection(origin, fixture, receipts);
+    } else if (checkCompanionChat) {
+      await verifyCompanionChat(origin, fixture, receipts);
     } else {
       await verifyPersonalTurn(origin, fixture, receipts);
     }

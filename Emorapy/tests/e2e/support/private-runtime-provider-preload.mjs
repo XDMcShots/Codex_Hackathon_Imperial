@@ -23,6 +23,8 @@ if (enabled) {
     localPrototype && process.env.EMORAPY_PRIVATE_TODO_CHAT_CHECK === "1";
   const workspaceChatCheck =
     localPrototype && process.env.EMORAPY_PRIVATE_WORKSPACE_CHAT_CHECK === "1";
+  const companionChatCheck =
+    localPrototype && process.env.EMORAPY_PRIVATE_COMPANION_CHAT_CHECK === "1";
   if (
     !["127.0.0.1", "localhost", "[::1]"].includes(
       applicationUrl.hostname.toLowerCase(),
@@ -127,7 +129,7 @@ if (enabled) {
     return (
       typeof format === "object" &&
       format !== null &&
-      format.name === "emorapy_private_result_v1"
+      format.name === "emorapy_private_result_v2"
     );
   }
 
@@ -135,6 +137,34 @@ if (enabled) {
     "Synthetic Personal reply one: I will keep the plan simple and practical.",
     "Synthetic Personal reply two: I will carry forward the earlier details and your approved preference.",
     "Synthetic Personal reply three: I will focus on the current conversation only.",
+  ];
+
+  const companionReplies = [
+    { userVisibleText: "Here’s a small wellbeing fact for you." },
+    {
+      userVisibleText:
+        "That sounds like a lot to carry. Would you like to see some human support options?",
+      offerHumanSupport: true,
+    },
+    { userVisibleText: "Here are the England options you asked for." },
+    {
+      userVisibleText:
+        "That still sounds difficult. Would you like to see support options?",
+      offerHumanSupport: true,
+    },
+    {
+      userVisibleText: "We can just sit with this for a moment.",
+      offerHumanSupport: true,
+    },
+    {
+      userVisibleText:
+        "Support Around You and Fun Facts were mentioned earlier. Let’s keep talking about tomorrow.",
+    },
+    {
+      userVisibleText: "Synthetic safety output must stay withheld.",
+      safetyCheckRequested: true,
+      offerHumanSupport: true,
+    },
   ];
 
   globalThis.fetch = async function personalSyntheticFetch(input, init) {
@@ -191,7 +221,16 @@ if (enabled) {
 
     if (url.pathname === "/v1/responses/input_tokens") {
       const ordinal = ++state.countRequests;
-      if (ordinal > (workspaceChatCheck ? 8 : profileChatCheck ? 7 : 3)) {
+      if (
+        ordinal >
+        (companionChatCheck
+          ? companionReplies.length
+          : workspaceChatCheck
+            ? 8
+            : profileChatCheck
+              ? 7
+              : 3)
+      ) {
         await recordBlocked("count", ordinal, "request_limit_exceeded");
         throw new Error("Personal synthetic count limit was exceeded.");
       }
@@ -250,7 +289,16 @@ if (enabled) {
     }
 
     const ordinal = ++state.generationRequests;
-    if (ordinal > (workspaceChatCheck ? 7 : profileChatCheck ? 6 : 3)) {
+    if (
+      ordinal >
+      (companionChatCheck
+        ? companionReplies.length
+        : workspaceChatCheck
+          ? 7
+          : profileChatCheck
+            ? 6
+            : 3)
+    ) {
       await recordBlocked("generation", ordinal, "request_limit_exceeded");
       throw new Error("Personal synthetic generation limit was exceeded.");
     }
@@ -261,7 +309,11 @@ if (enabled) {
       );
     }
 
+    const companionReply = companionChatCheck
+      ? companionReplies[ordinal - 1]
+      : undefined;
     let reply =
+      companionReply?.userVisibleText ??
       replies[ordinal - 1] ??
       (profileChatCheck
         ? "Synthetic Personal reply for the Profile Chat check."
@@ -336,7 +388,10 @@ if (enabled) {
                     type: "output_text",
                     text: JSON.stringify({
                       userVisibleText: reply,
-                      safetyCheckRequested: false,
+                      safetyCheckRequested:
+                        companionReply?.safetyCheckRequested ?? false,
+                      offerHumanSupport:
+                        companionReply?.offerHumanSupport ?? false,
                     }),
                     annotations: [],
                   },

@@ -35,6 +35,7 @@ import { providerRuntimeNodeBindings } from "@/server/data/schema/provider-runti
 import { providerOperationGraphs } from "@/server/data/schema/provider-operation";
 import { operationReceipts } from "@/server/data/schema/relationship";
 import { privateConversationOperationAuthorityContract } from "@/server/ai/contracts/private-conversation-operation-authority";
+import { isPrivateProductOutputFormat } from "@/server/ai/conversation-runtime/private-product-output";
 import {
   hasConversationRuntimePhysicalAttemptUsing,
   readConversationRuntimeOperationAttemptManifestForUpdateUsing,
@@ -3653,8 +3654,9 @@ export function createPrivateRuntimeExecutionStore(
                   tailNodeReceipt.binding.requestKind !== "conversation" ||
                   (tailNodeReceipt.purpose !== "reply" &&
                     tailNodeReceipt.purpose !== "tool_continuation") ||
-                  tailNodeReceipt.profile.profile.modelProfile
-                    .responseFormat !== "emorapy_private_result_v1"
+                  !isPrivateProductOutputFormat(
+                    tailNodeReceipt.profile.profile.modelProfile.responseFormat,
+                  )
                 ) {
                   return { status: "reconciliation_required" };
                 }

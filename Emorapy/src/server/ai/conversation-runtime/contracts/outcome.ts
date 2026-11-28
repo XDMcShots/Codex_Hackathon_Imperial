@@ -111,6 +111,7 @@ export const replyCandidateSchema = z
     text: z.string().min(1),
     citedSourceRefs: z.array(sourceRefSchema),
     proposedCaseDelta: caseDeltaSchema.nullable(),
+    offerHumanSupport: z.boolean().optional(),
   })
   .strict();
 

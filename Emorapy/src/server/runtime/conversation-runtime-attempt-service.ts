@@ -57,6 +57,7 @@ import {
   type FrozenConversationRuntimeProviderProfile,
 } from "@/server/ai/conversation-runtime/provider-request-binding";
 import { contentFreeCanonicalDigest } from "@/server/ai/provider-control/provider-execution-profile";
+import { isPrivateProductOutputFormat } from "@/server/ai/conversation-runtime/private-product-output";
 import type { EmorapyDatabase } from "@/server/data/database";
 import {
   providerAvailabilityGates,
@@ -626,8 +627,9 @@ function resultPayloadMatchesAdmission(
     observation.purpose === observationPurpose &&
     resultKindMatchesPurpose &&
     (payload.outcomeKind !== "safety_signal" ||
-      profile.profile.modelProfile.responseFormat ===
-        "emorapy_private_result_v1" ||
+      isPrivateProductOutputFormat(
+        profile.profile.modelProfile.responseFormat,
+      ) ||
       profile.profile.modelProfile.responseFormat ===
         "emorapy_shared_result_v1") &&
     (!successfulKind ||

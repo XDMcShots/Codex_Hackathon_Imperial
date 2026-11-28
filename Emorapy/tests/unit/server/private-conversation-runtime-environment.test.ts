@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { buildConversationResponseRequest } from "@/server/ai/conversation-runtime/openai-wire";
-import { privateProductOutputTextFormat } from "@/server/ai/conversation-runtime/private-product-output";
+import {
+  personalCompanionOutputFormatName,
+  privateProductOutputTextFormat,
+} from "@/server/ai/conversation-runtime/private-product-output";
 import { createHardenedOpenAIResponsesRawBoundary } from "@/server/ai/openai/hardened-openai-responses-boundary";
 import { EnvironmentConfigurationError } from "@/server/config/environment";
 import type { OpenAIEnvironment } from "@/server/config/openai-environment";
@@ -164,7 +167,9 @@ describe("private conversation runtime environment", () => {
     );
     expect(request.instructions).toContain("choose one small next step");
     expect(request.instructions).not.toMatch(/EMORAPY|relationship-support/);
-    expect(request.text?.format).toEqual(privateProductOutputTextFormat());
+    expect(request.text?.format).toEqual(
+      privateProductOutputTextFormat(personalCompanionOutputFormatName),
+    );
   });
 
   it("reports missing or malformed policy without exposing its contents", () => {

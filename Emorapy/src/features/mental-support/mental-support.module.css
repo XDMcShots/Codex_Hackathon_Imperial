@@ -309,7 +309,7 @@
   list-style: none;
 }
 
-.tools a {
+.tools :is(a, button) {
   display: flex;
   min-height: 2.75rem;
   align-items: center;
@@ -321,7 +321,24 @@
   text-decoration: none;
 }
 
-.tools a:hover {
+.tools button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tools button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.tools a:hover,
+.tools button:not(:disabled):hover {
   background: var(--sage);
 }
 
@@ -345,7 +362,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .tools a {
+  .tools :is(a, button) {
     padding-inline: 0.4rem;
     gap: 0.4rem;
     font-size: 0.87rem;

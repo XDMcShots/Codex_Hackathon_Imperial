@@ -7,7 +7,7 @@ import {
   MapPin,
   UsersThree,
 } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import {
   englandSupportResources,
@@ -24,7 +24,14 @@ const pinIcon = {
   community: UsersThree,
 } satisfies Record<ResourceId, typeof Chats>;
 
-export function SupportDirectory() {
+export function SupportDirectory({
+  compact = false,
+}: Readonly<{ compact?: boolean }>) {
+  const id = useId();
+  const mapTitle = `${id}-map-title`;
+  const mapCaption = `${id}-map-caption`;
+  const optionsTitle = `${id}-options-title`;
+  const resultsId = `${id}-results`;
   const [selection, setSelection] = useState<ResourceId | null>(null);
   const selectedResource = englandSupportResources.find(
     (resource) => resource.id === selection,
@@ -38,14 +45,18 @@ export function SupportDirectory() {
   }
 
   return (
-    <div className={styles.directory}>
-      <section className={styles.mapPanel} aria-labelledby="support-map-title">
+    <div className={compact ? styles.compactDirectory : styles.directory}>
+      <section className={styles.mapPanel} aria-labelledby={mapTitle}>
         <div className={styles.mapHeader}>
           <MapPin aria-hidden="true" size={22} weight="duotone" />
           <div>
-            <h2 id="support-map-title">London, England</h2>
-            <p id="support-map-caption">
-              Example map. Pins represent support types.
+            <h2 id={mapTitle}>
+              {compact ? "Example map · London, England" : "London, England"}
+            </h2>
+            <p id={mapCaption}>
+              {compact
+                ? "Pins represent types of support."
+                : "Example map. Pins represent support types."}
             </p>
           </div>
         </div>
@@ -53,7 +64,7 @@ export function SupportDirectory() {
           className={styles.map}
           role="group"
           aria-label="Support map pins"
-          aria-describedby="support-map-caption"
+          aria-describedby={mapCaption}
         >
           <div className={styles.streetGrid} aria-hidden="true" />
           <div className={styles.river} aria-hidden="true" />
@@ -67,7 +78,7 @@ export function SupportDirectory() {
                 data-resource={id}
                 aria-label={`${category} map pin`}
                 aria-pressed={selection === id}
-                aria-controls="support-results"
+                aria-controls={resultsId}
                 onClick={() => toggleSelection(id)}
               >
                 <span className={styles.pinHead}>
@@ -80,9 +91,9 @@ export function SupportDirectory() {
         </div>
       </section>
 
-      <section aria-labelledby="support-options-title">
-        <h2 className={styles.resultsTitle} id="support-options-title">
-          Support options
+      <section aria-labelledby={optionsTitle}>
+        <h2 className={styles.resultsTitle} id={optionsTitle}>
+          {compact ? "Support Around You · England" : "Support options"}
         </h2>
         <div
           className={styles.filters}
@@ -93,7 +104,7 @@ export function SupportDirectory() {
             type="button"
             className={styles.filter}
             aria-pressed={selection === null}
-            aria-controls="support-results"
+            aria-controls={resultsId}
             onClick={() => setSelection(null)}
           >
             All
@@ -104,7 +115,7 @@ export function SupportDirectory() {
               type="button"
               className={styles.filter}
               aria-pressed={selection === id}
-              aria-controls="support-results"
+              aria-controls={resultsId}
               onClick={() => setSelection(id)}
             >
               {category}
@@ -116,7 +127,7 @@ export function SupportDirectory() {
             ? `Showing ${selectedResource.title}.`
             : `Showing all ${englandSupportResources.length} support options.`}
         </p>
-        <ul className={styles.results} id="support-results">
+        <ul className={styles.results} id={resultsId}>
           {resources.map(({ id, title, description, linkLabel, source }) => (
             <li className={styles.result} key={id}>
               <h3>{title}</h3>

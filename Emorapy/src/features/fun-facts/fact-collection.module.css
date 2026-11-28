@@ -33,6 +33,25 @@
   line-height: 1.5;
 }
 
+.compactCollection .featured {
+  padding: 0.85rem 1rem;
+}
+
+.compactCollection .featured h2 {
+  max-width: none;
+  margin-bottom: 0.45rem;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+.compactCollection .featured p {
+  margin-bottom: 0.2rem;
+  font-size: 0.94rem;
+}
+
 .otherFacts {
   margin: 0;
   padding: 0;

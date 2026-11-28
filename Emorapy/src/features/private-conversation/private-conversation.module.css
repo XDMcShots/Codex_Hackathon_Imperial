@@ -616,6 +616,38 @@
   background: transparent;
   padding-inline: 0;
 }
+
+.chatModule {
+  --resource-rule: #ccd7e8;
+  --resource-surface: #fff;
+  --resource-ink: #242f44;
+  --resource-muted: #495670;
+  --resource-accent: #2d4ac4;
+
+  margin-block: 0.75rem 0;
+}
+
+.chatModuleChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chatModuleChoices button {
+  min-height: 2.75rem;
+  padding-inline: 0.7rem;
+  border: 1px solid var(--resource-rule);
+  border-radius: 0.65rem;
+  background: var(--resource-surface);
+  color: var(--resource-ink);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.chatModuleChoices button:hover {
+  border-color: var(--resource-accent);
+}
 .ownMessage > div {
   background: var(--sage);
   border: 0;

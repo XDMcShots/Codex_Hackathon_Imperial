@@ -20,6 +20,7 @@ import {
   type SourceRef,
 } from "@/server/ai/conversation-runtime/contracts/turn";
 import { privateConversationOperationAuthorityContract } from "@/server/ai/contracts/private-conversation-operation-authority";
+import { personalCompanionOutputFormatName } from "@/server/ai/conversation-runtime/private-product-output";
 import type { EmorapyDatabase } from "@/server/data/database";
 import {
   privateRuntimeOperations,
@@ -44,6 +45,7 @@ import {
   type CapturedPrivateRuntimeDispatch,
 } from "./private-runtime-dispatch-authority";
 import { mapPrivateRuntimePublicationRow } from "./private-runtime-publication-read-model";
+import { resolvePersonalChatModule } from "./personal-chat-module";
 import { loadPrivateSourceViewUsing } from "./private-runtime-source-read-port";
 import { loadPrivateRuntimeEffectivePreferenceProjectionUsing } from "./private-runtime-preference-projection";
 import { captureOrMatchPrivateRuntimePreferenceDependenciesUsing } from "./private-runtime-preference-dependencies";
@@ -536,6 +538,15 @@ export function createPrivateRuntimePublicationStore(
           .orderBy(desc(providerRuntimeNodeBindings.ordinal))
           .limit(1);
         if (tailNode?.nodeId !== node.nodeId) abort("conflict");
+        const hasCompanionOutput =
+          node.profile.profile.modelProfile.responseFormat ===
+          personalCompanionOutputFormatName;
+        if (
+          hasCompanionOutput !==
+          (outcome.reply.offerHumanSupport !== undefined)
+        ) {
+          abort("conflict");
+        }
         const identity = dispatchIdentityFromNode(registration, node);
         const dispatchInput = dispatchInputFromPublish(
           input,
@@ -950,8 +961,9 @@ export function createPrivateRuntimePublicationStore(
             };
           },
         );
+        const triggerSource = sourceById.get(triggerMessage.id);
         if (
-          dependencyEntries.length === 0 ||
+          !triggerSource ||
           !input.snapshot.dependencies.some((reference) =>
             isDeepStrictEqual(reference, input.turn.trigger.source),
           ) ||
@@ -1025,6 +1037,12 @@ export function createPrivateRuntimePublicationStore(
             ownerUserId: input.principalId,
             authorType: "private_ai",
             content: replyInput.outcome.reply.text,
+            personalChatModule: hasCompanionOutput
+              ? resolvePersonalChatModule(
+                  triggerSource.content,
+                  outcome.reply.offerHumanSupport,
+                )
+              : null,
             clientMessageId: null,
             modelRunId: operation.operationId,
             status: "committed",

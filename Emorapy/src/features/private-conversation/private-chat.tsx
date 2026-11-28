@@ -13,6 +13,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type ReactNode,
 } from "react";
 import { focusAuthenticatedPage } from "@/features/session/focus-authenticated-page";
 
@@ -20,6 +21,7 @@ import { companionLabel } from "@/features/ai-naming/ai-names";
 import { ConversationDrawer } from "@/features/chats/conversation-drawer";
 import { ConversationList } from "@/features/chats/conversation-list";
 import { CompanionAvatar } from "@/features/companion/companion-avatar";
+import { MentalSupportTools } from "@/features/mental-support/tools";
 import {
   useConversationSessionDenial,
   usePrivateConversationStopped,
@@ -83,6 +85,7 @@ import {
   type PrivateRunKeyBinding,
 } from "./private-run-conflict";
 import { requestPrivateCommand } from "./private-run-request";
+import { PersonalChatModuleView } from "./personal-chat-module";
 
 type CommandEnvelope<T> = Readonly<{ data: T }>;
 type ErrorEnvelope = Readonly<{ error?: Readonly<{ message?: string }> }>;
@@ -91,7 +94,7 @@ type FrozenPrivateMessage = Readonly<{
   threadId: string;
   expectedVersion: number;
   body: string;
-  revision: number;
+  revision: number | null;
   carriedFromHome: boolean;
 }>;
 type WithdrawalCommandData = Readonly<{
@@ -105,6 +108,7 @@ type WithdrawalCommandData = Readonly<{
 type Props = Readonly<{
   conversationIndex?: ConversationIndex;
   personal?: boolean;
+  inlineSupportModules?: boolean;
   companionPet?: CompanionPet;
   principal: Readonly<{ id: string; displayName: string }>;
   initialThread: PrivateThreadReadModel | null;
@@ -599,6 +603,7 @@ function isWithdrawalAcknowledgment(
 }
 
 export function PrivateChat({
+  inlineSupportModules = false,
   conversationIndex,
   personal = false,
   companionPet = "cat",
@@ -812,6 +817,17 @@ export function PrivateChat({
   } = useChatTranscript(
     `${thread?.id ?? "empty"}:${thread?.status ?? "empty"}`,
     `${thread?.version ?? 0}:${thread?.messages[0]?.id ?? ""}:${thread?.messages.length ?? 0}`,
+  );
+  const revealInTranscript = useCallback(
+    (element: HTMLElement) => {
+      const viewport = element.closest<HTMLElement>(`.${styles.transcript}`);
+      if (!viewport) return;
+      const sectionTop = element.getBoundingClientRect().top;
+      viewport.scrollTop +=
+        sectionTop - viewport.getBoundingClientRect().top - 12;
+      onTranscriptScroll();
+    },
+    [onTranscriptScroll],
   );
   const activityTrigger = useRef<HTMLButtonElement>(null);
   const detailsTrigger = useRef<HTMLButtonElement>(null);
@@ -2253,7 +2269,7 @@ export function PrivateChat({
     }
   }
 
-  async function sendMessage() {
+  async function sendMessage(shortcutText?: string) {
     if (
       isPrivateMutationBlocked() ||
       sourceSensitiveRequest.current ||
@@ -2265,7 +2281,7 @@ export function PrivateChat({
       denySession?.();
       return;
     }
-    const text = draft.trim();
+    const text = shortcutText ?? draft.trim();
     if (
       !text ||
       thread?.status === "archived" ||
@@ -2276,8 +2292,9 @@ export function PrivateChat({
       return;
     }
 
-    const submittedRevision = draftRevision.current;
-    const submittedFromHome = carriedFromHome;
+    const submittedRevision =
+      shortcutText === undefined ? draftRevision.current : null;
+    const submittedFromHome = shortcutText === undefined && carriedFromHome;
     const flowSequence = ++messageFlowSequence.current;
     clearErrors();
     followOwnMessage();
@@ -2631,8 +2648,24 @@ export function PrivateChat({
     }
   }
 
+  function withPersonalTools(content: ReactNode, disabled: boolean) {
+    return personal ? (
+      <>
+        <MentalSupportTools
+          onChatRequest={
+            inlineSupportModules ? (text) => void sendMessage(text) : undefined
+          }
+          chatRequestDisabled={disabled}
+        />
+        {content}
+      </>
+    ) : (
+      content
+    );
+  }
+
   if (deniedPrivateThread && deniedPrivateThread.thread === thread) {
-    return (
+    return withPersonalTools(
       <section role="alert">
         <p>
           {deniedPrivateThread.status === 401
@@ -2650,12 +2683,13 @@ export function PrivateChat({
         >
           {deniedPrivateThread.status === 401 ? "Sign in" : "Return to chats"}
         </Link>
-      </section>
+      </section>,
+      true,
     );
   }
 
   if (unknownPrivateAction) {
-    return (
+    return withPersonalTools(
       <section role="alert">
         <h1 ref={newConversationUnknownHeading} tabIndex={-1}>
           {unknownPrivateAction === "archive"
@@ -2700,7 +2734,8 @@ export function PrivateChat({
         <button type="button" onClick={() => window.location.reload()}>
           Reload
         </button>
-      </section>
+      </section>,
+      true,
     );
   }
 
@@ -2717,7 +2752,7 @@ export function PrivateChat({
           ?.id
       : undefined;
 
-  return (
+  const chat = (
     <div
       className={
         personal
@@ -3145,6 +3180,19 @@ export function PrivateChat({
                         )}
                       </p>
                       <p className={styles.messageContent}>{message.content}</p>
+                      {!own && personal && message.personalChatModule ? (
+                        <PersonalChatModuleView
+                          module={message.personalChatModule}
+                          focusComposer={() =>
+                            composer.current?.focus({ preventScroll: true })
+                          }
+                          revealInTranscript={revealInTranscript}
+                          canRespond={
+                            thread.status === "active" &&
+                            thread.messages.at(-1)?.id === message.id
+                          }
+                        />
+                      ) : null}
                       {own ? (
                         <MessageTime
                           className={styles.ownMessageTime}
@@ -3676,5 +3724,12 @@ export function PrivateChat({
         </div>
       </section>
     </div>
+  );
+  return withPersonalTools(
+    chat,
+    chatControlsBusy ||
+      threadSelectionBlocked ||
+      thread?.status === "archived" ||
+      confirmingLifecycle === "new_conversation",
   );
 }

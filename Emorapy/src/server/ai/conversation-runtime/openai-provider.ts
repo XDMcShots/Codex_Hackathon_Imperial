@@ -24,7 +24,10 @@ import {
   buildSharedCaseBriefMaintenanceResponseRequest,
   SharedCaseBriefMaintenanceWireError,
 } from "@/server/ai/conversation-runtime/shared-case-brief-maintenance-wire";
-import { parsePrivateProductOutputText } from "@/server/ai/conversation-runtime/private-product-output";
+import {
+  isPrivateProductOutputFormat,
+  parsePrivateProductOutputText,
+} from "@/server/ai/conversation-runtime/private-product-output";
 import {
   parseConversationProductOutputText,
   sharedProductOutputFormatName,
@@ -197,6 +200,7 @@ type ParsedProviderOutput =
       kind: "content";
       text: string;
       calls: readonly ConversationRuntimeToolCall[];
+      offerHumanSupport?: boolean;
     }>
   | Readonly<{ ok: true; kind: "safety_signal" }>
   | Readonly<{
@@ -483,16 +487,19 @@ function parseOutput(
 
   const text = textParts.join("");
   if (
-    responseFormat === "emorapy_private_result_v1" ||
+    isPrivateProductOutputFormat(responseFormat) ||
     responseFormat === sharedProductOutputFormatName
   ) {
-    const isSharedFormat = responseFormat === sharedProductOutputFormatName;
+    const privateOutput =
+      isPrivateProductOutputFormat(responseFormat) && textParts.length > 0
+        ? parsePrivateProductOutputText(text, responseFormat)
+        : null;
     const parsed =
       textParts.length === 0
         ? null
-        : isSharedFormat
+        : responseFormat === sharedProductOutputFormatName
           ? parseConversationProductOutputText(text)
-          : parsePrivateProductOutputText(text);
+          : privateOutput;
     if (parsed?.safetyCheckRequested) {
       return { ok: true, kind: "safety_signal" };
     }
@@ -511,7 +518,15 @@ function parseOutput(
           textParts.length === 0 ? "empty_output" : "provider_invalid_response",
       };
     }
-    return { ok: true, kind: "content", text: parsed.userVisibleText, calls };
+    return {
+      ok: true,
+      kind: "content",
+      text: parsed.userVisibleText,
+      calls,
+      ...(privateOutput?.offerHumanSupport !== undefined
+        ? { offerHumanSupport: privateOutput.offerHumanSupport }
+        : {}),
+    };
   }
   if (text.trim().length === 0 && calls.length === 0) {
     return { ok: false, reason: "empty_output" };
@@ -1038,6 +1053,9 @@ export async function executeOpenAIConversation(
     text: parsedOutput.text,
     citedSourceRefs: [],
     proposedCaseDelta: null,
+    ...(parsedOutput.offerHumanSupport !== undefined
+      ? { offerHumanSupport: parsedOutput.offerHumanSupport }
+      : {}),
   };
   return { kind: "reply", observation: capturedObservation, reply };
 }

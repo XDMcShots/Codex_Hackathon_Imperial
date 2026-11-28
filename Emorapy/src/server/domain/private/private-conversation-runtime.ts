@@ -2,7 +2,10 @@ import {
   createConversationInputTokenCounter,
   createProfileQualifiedConversationInputTokenCounter,
 } from "@/server/ai/conversation-runtime/conversation-input-token-counter";
-import { privateProductOutputTextFormat } from "@/server/ai/conversation-runtime/private-product-output";
+import {
+  personalCompanionOutputFormatName,
+  privateProductOutputTextFormat,
+} from "@/server/ai/conversation-runtime/private-product-output";
 import {
   createHardenedOpenAIInputTokenCountBoundary,
   createHardenedOpenAIResponsesRawBoundary,
@@ -202,7 +205,9 @@ function createEcrRuntime(
   const countInput = createProfileQualifiedConversationInputTokenCounter({
     countInput: providerCountInput,
     providerProfiles: product.providerProfiles,
-    replyOutputFormat: privateProductOutputTextFormat(),
+    replyOutputFormat: privateProductOutputTextFormat(
+      personalCompanionOutputFormatName,
+    ),
     isProfileReady: (profile) =>
       isConversationRuntimeProviderProfileReadyUsing({
         database: input.database,

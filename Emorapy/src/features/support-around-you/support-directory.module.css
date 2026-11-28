@@ -5,6 +5,47 @@
   gap: clamp(1.5rem, 4vw, 3rem);
 }
 
+.compactDirectory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.compactDirectory .mapHeader {
+  padding: 0.7rem 0.75rem;
+}
+
+.compactDirectory .mapHeader h2,
+.compactDirectory .resultsTitle {
+  font-size: 1rem;
+}
+
+.compactDirectory .mapHeader p {
+  font-size: 0.84rem;
+}
+
+.compactDirectory .map {
+  min-height: 11rem;
+}
+
+.compactDirectory .pin {
+  gap: 0.15rem;
+}
+
+.compactDirectory .pin[data-resource="talking-therapies"] {
+  top: 72%;
+}
+
+.compactDirectory .pinHead {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.compactDirectory .pinLabel {
+  padding-inline: 0.3rem;
+  font-size: 0.76rem;
+}
+
 .mapPanel {
   overflow: hidden;
   border: 1px solid var(--resource-rule);

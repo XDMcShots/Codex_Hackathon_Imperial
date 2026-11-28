@@ -1,3 +1,5 @@
+import type { PersonalChatModule } from "./personal-chat-module";
+
 export const privateResetContinuityPreviewVersion =
   "private_reset_continuity_preview.v1" as const;
 export const privateCurrentSegmentOnlyEffectPreviewVersion =
@@ -20,6 +22,7 @@ export type PrivateMessageReadModel = Readonly<{
   version: number;
   authorType: "human" | "private_ai";
   content: string;
+  personalChatModule?: PersonalChatModule;
   createdAt: string;
   rememberedContext: readonly Readonly<{
     itemId: string;
