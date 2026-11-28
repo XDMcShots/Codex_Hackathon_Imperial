@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HerbGrade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="sidebar" aria-label="Main">
+      <a class="brand" href="#/herbs">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8B04A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg>
+        <span>HerbGrade</span>
+      </a>
+      <div id="nav-links" class="nav-links"></div>
+      <p class="nav-note">Prototype only. Scores, candidate compounds, grade cutoffs and supply estimates need validation.</p>
+    </nav>
+    <main id="view" class="view" tabindex="-1">
+      <p class="loading">Loading data…</p>
+    </main>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

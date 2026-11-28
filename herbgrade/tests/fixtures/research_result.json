@@ -1,0 +1,462 @@
+{
+ "subject": {
+  "id": "manuka-honey",
+  "label": "Manuka honey",
+  "terms": [
+   "manuka honey",
+   "Leptospermum scoparium honey",
+   "medical-grade honey"
+  ],
+  "markers": [
+   "methylglyoxal"
+  ],
+  "source": "lexicon",
+  "usedMarkerFallback": false
+ },
+ "hypothesis": {
+  "text": "Manuka honey is good for the lungs",
+  "claim": "benefit",
+  "terms": [
+   "lung",
+   "pulmonary",
+   "respiratory",
+   "asthma",
+   "cough",
+   "bronchitis",
+   "COPD",
+   "pneumonia",
+   "airway",
+   "upper respiratory tract infection"
+  ],
+  "outcomes": [
+   {
+    "id": "respiratory",
+    "label": "Lungs and breathing"
+   }
+  ]
+ },
+ "options": {
+  "sources": [
+   "europepmc",
+   "pubmed",
+   "openalex",
+   "trials"
+  ],
+  "perSource": 40,
+  "yearFrom": null
+ },
+ "verdict": {
+  "key": "leaning",
+  "label": "Some human support, not conclusive",
+  "score": 65,
+  "confidence": "low",
+  "tally": {
+   "human": {
+    "supports": 7.5,
+    "against": 4.0
+   },
+   "lab": {
+    "supports": 1.4,
+    "against": 0.0
+   }
+  },
+  "counts": {
+   "found": 6,
+   "onTopic": 6,
+   "human": 3,
+   "trials": 1,
+   "trialsWithResults": 0
+  },
+  "byDesign": {
+   "meta-analysis": {
+    "label": "Systematic review / meta-analysis",
+    "total": 1,
+    "supports": 1
+   },
+   "rct": {
+    "label": "Randomised controlled trial",
+    "total": 1,
+    "against": 1
+   },
+   "clinical": {
+    "label": "Other human study",
+    "total": 1,
+    "supports": 1
+   },
+   "animal": {
+    "label": "Animal study",
+    "total": 1,
+    "supports": 1
+   },
+   "in-vitro": {
+    "label": "Lab (cells / microbes)",
+    "total": 1,
+    "supports": 1
+   },
+   "review": {
+    "label": "Narrative review",
+    "total": 1,
+    "unclear": 1
+   }
+  },
+  "routes": {
+   "unclear": 1,
+   "topical": 1,
+   "oral": 1
+  },
+  "caveats": [
+   "1 registered trial(s) are still under way, so the picture may change."
+  ],
+  "method": "rules"
+ },
+ "ai": {
+  "available": true,
+  "used": true,
+  "verdict": "mixed",
+  "verdictLabel": "Mixed human evidence",
+  "answer": "FIXTURE answer.",
+  "keyFindings": [
+   {
+    "text": "FIXTURE finding",
+    "cite": [
+     "PMID:90000006"
+    ]
+   }
+  ],
+  "gaps": [
+   "FIXTURE gap"
+  ],
+  "bestNextStudy": "FIXTURE study",
+  "model": "test-model"
+ },
+ "papers": [
+  {
+   "pmid": "90000006",
+   "pmcid": null,
+   "doi": "10.0000/fixture.6",
+   "title": "FIXTURE: Honey for acute cough: a systematic review and meta-analysis",
+   "abstract": "Across 12 randomised trials, including manuka honey, significantly reduced cough frequency compared with usual care.",
+   "sections": [],
+   "journal": "Fixture Evidence Reviews",
+   "year": 2023,
+   "pubTypes": [
+    "review"
+   ],
+   "authors": "T. Theta",
+   "citedBy": 40,
+   "openAccess": true,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/90000006/",
+   "sources": [
+    "OpenAlex"
+   ],
+   "id": "PMID:90000006",
+   "design": "meta-analysis",
+   "designLabel": "Systematic review / meta-analysis",
+   "designReason": "text: \"systematic review\"",
+   "human": true,
+   "route": "unclear",
+   "relevance": 3,
+   "onTopic": true,
+   "noAbstract": false,
+   "method": "rules",
+   "direction": "supports",
+   "hedged": false,
+   "cues": {
+    "positive": [
+     "significantly reduced"
+    ],
+    "negative": [],
+    "harm": []
+   },
+   "keySentence": "Across 12 randomised trials, including manuka honey, significantly reduced cough frequency compared with usual care."
+  },
+  {
+   "pmid": "90000001",
+   "pmcid": null,
+   "doi": "10.0000/fixture.1",
+   "title": "FIXTURE: Randomised placebo-controlled trial of manuka honey sinus rinse in chronic rhinosinusitis",
+   "abstract": "Background: Manuka honey has antibacterial activity. Methods: Patients with chronic rhinosinusitis were randomised to manuka honey sinus rinse or saline for 30 days. Results: Manuka honey rinse did not significantly improve symptom scores compared with saline. Conclusions: Manuka honey sinus rinse was not superior to saline for airway symptoms.",
+   "sections": [
+    {
+     "label": "Background",
+     "text": "Manuka honey has antibacterial activity."
+    },
+    {
+     "label": "Methods",
+     "text": "Patients with chronic rhinosinusitis were randomised to manuka honey sinus rinse or saline for 30 days."
+    },
+    {
+     "label": "Results",
+     "text": "Manuka honey rinse did not significantly improve symptom scores compared with saline."
+    },
+    {
+     "label": "Conclusions",
+     "text": "Manuka honey sinus rinse was not superior to saline for airway symptoms."
+    }
+   ],
+   "journal": "Fixture Journal of Otolaryngology",
+   "year": 2019,
+   "pubTypes": [
+    "Randomized Controlled Trial",
+    "Journal Article"
+   ],
+   "authors": "Alpha A, Beta B, Gamma C, Delta D.",
+   "citedBy": 12,
+   "openAccess": false,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/90000001/",
+   "sources": [
+    "Europe PMC",
+    "PubMed"
+   ],
+   "id": "PMID:90000001",
+   "design": "rct",
+   "designLabel": "Randomised controlled trial",
+   "designReason": "publication type: Randomized Controlled Trial",
+   "human": true,
+   "route": "topical",
+   "relevance": 3,
+   "onTopic": true,
+   "noAbstract": false,
+   "method": "rules",
+   "direction": "against",
+   "hedged": false,
+   "cues": {
+    "positive": [],
+    "negative": [
+     "not superior",
+     "not significantly",
+     "did not significantly improve"
+    ],
+    "harm": []
+   },
+   "keySentence": "Manuka honey sinus rinse was not superior to saline for airway symptoms."
+  },
+  {
+   "pmid": "90000005",
+   "pmcid": "PMC9000005",
+   "doi": "10.0000/fixture.5",
+   "title": "FIXTURE: Manuka honey for night-time cough in children with upper respiratory tract infection: an open-label clinical study",
+   "abstract": "Methods: Children aged 2-12 with cough were given 10 ml of manuka honey orally at bedtime. Results: Cough frequency was significantly reduced compared with baseline. Conclusion: Manuka honey may relieve night-time cough; controlled trials are needed.",
+   "sections": [
+    {
+     "label": "Methods",
+     "text": "Children aged 2-12 with cough were given 10 ml of manuka honey orally at bedtime."
+    },
+    {
+     "label": "Results",
+     "text": "Cough frequency was significantly reduced compared with baseline."
+    },
+    {
+     "label": "Conclusion",
+     "text": "Manuka honey may relieve night-time cough; controlled trials are needed."
+    }
+   ],
+   "journal": "Fixture Paediatrics",
+   "year": 2018,
+   "pubTypes": [
+    "Journal Article",
+    "Clinical Trial"
+   ],
+   "authors": "",
+   "citedBy": null,
+   "openAccess": false,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/90000005/",
+   "sources": [
+    "PubMed"
+   ],
+   "id": "PMID:90000005",
+   "design": "clinical",
+   "designLabel": "Other human study",
+   "designReason": "publication type: Clinical Trial",
+   "human": true,
+   "route": "oral",
+   "relevance": 4,
+   "onTopic": true,
+   "noAbstract": false,
+   "method": "rules",
+   "direction": "supports",
+   "hedged": true,
+   "cues": {
+    "positive": [
+     "significantly reduced"
+    ],
+    "negative": [],
+    "harm": []
+   },
+   "keySentence": "Manuka honey may relieve night-time cough; controlled trials are needed."
+  },
+  {
+   "pmid": "90000003",
+   "pmcid": null,
+   "doi": null,
+   "title": "FIXTURE: Manuka honey attenuates lipopolysaccharide-induced acute lung injury in mice",
+   "abstract": "Mice received oral manuka honey for 7 days before lipopolysaccharide challenge. Manuka honey attenuated lung inflammation and reduced pulmonary edema compared with controls.",
+   "sections": [],
+   "journal": "Fixture Pharmacology",
+   "year": 2020,
+   "pubTypes": [
+    "Journal Article"
+   ],
+   "authors": "Zeta Z.",
+   "citedBy": 8,
+   "openAccess": false,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/90000003/",
+   "sources": [
+    "Europe PMC"
+   ],
+   "id": "PMID:90000003",
+   "design": "animal",
+   "designLabel": "Animal study",
+   "designReason": "text: \"mice\"",
+   "human": false,
+   "route": "oral",
+   "relevance": 4,
+   "onTopic": true,
+   "noAbstract": false,
+   "method": "rules",
+   "direction": "supports",
+   "hedged": false,
+   "cues": {
+    "positive": [
+     "attenuated",
+     "reduced"
+    ],
+    "negative": [],
+    "harm": []
+   },
+   "keySentence": "Manuka honey attenuated lung inflammation and reduced pulmonary edema compared with controls."
+  },
+  {
+   "pmid": "90000002",
+   "pmcid": null,
+   "doi": "10.0000/fixture.2",
+   "title": "FIXTURE: Manuka honey inhibits Pseudomonas aeruginosa biofilms from cystic fibrosis lung isolates",
+   "abstract": "We tested manuka honey against 30 Pseudomonas aeruginosa isolates from cystic fibrosis lung sputum in vitro. Manuka honey significantly reduced biofilm biomass and showed strong antibacterial activity at 10% w/v. These results suggest potential for inhaled honey formulations.",
+   "sections": [],
+   "journal": "Fixture Microbiology",
+   "year": 2021,
+   "pubTypes": [
+    "research-article",
+    "Journal Article",
+    "article"
+   ],
+   "authors": "Epsilon E.",
+   "citedBy": 30,
+   "openAccess": true,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/90000002/",
+   "sources": [
+    "Europe PMC",
+    "OpenAlex"
+   ],
+   "id": "PMID:90000002",
+   "design": "in-vitro",
+   "designLabel": "Lab (cells / microbes)",
+   "designReason": "text: \"biofilms\"",
+   "human": false,
+   "route": "lab-only",
+   "relevance": 4,
+   "onTopic": true,
+   "noAbstract": false,
+   "method": "rules",
+   "direction": "supports",
+   "hedged": true,
+   "cues": {
+    "positive": [
+     "significantly reduced",
+     "showed strong antibacterial"
+    ],
+    "negative": [],
+    "harm": []
+   },
+   "keySentence": "We tested manuka honey against 30 Pseudomonas aeruginosa isolates from cystic fibrosis lung sputum in vitro."
+  },
+  {
+   "pmid": "90000004",
+   "pmcid": null,
+   "doi": null,
+   "title": "FIXTURE: Manuka honey in respiratory medicine: a narrative overview",
+   "abstract": "This review summarises reported uses of manuka honey for cough and respiratory infection.",
+   "sections": [],
+   "journal": "Fixture Reviews",
+   "year": 2022,
+   "pubTypes": [
+    "Review",
+    "Journal Article"
+   ],
+   "authors": "Eta H.",
+   "citedBy": 3,
+   "openAccess": true,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/90000004/",
+   "sources": [
+    "Europe PMC"
+   ],
+   "id": "PMID:90000004",
+   "design": "review",
+   "designLabel": "Narrative review",
+   "designReason": "publication type: Review",
+   "human": false,
+   "route": "unclear",
+   "relevance": 4,
+   "onTopic": true,
+   "noAbstract": false,
+   "method": "rules",
+   "direction": "unclear",
+   "hedged": false,
+   "cues": {
+    "positive": [],
+    "negative": [],
+    "harm": []
+   },
+   "keySentence": "This review summarises reported uses of manuka honey for cough and respiratory infection."
+  }
+ ],
+ "trials": [
+  {
+   "nct": "NCT90000001",
+   "title": "FIXTURE: Nebulised manuka honey in bronchiectasis",
+   "status": "RECRUITING",
+   "start": "2024-03",
+   "studyType": "INTERVENTIONAL",
+   "phases": [
+    "PHASE2"
+   ],
+   "enrollment": 60,
+   "conditions": [
+    "Bronchiectasis"
+   ],
+   "interventions": [
+    "Manuka honey (nebulised)"
+   ],
+   "summary": "A fixture trial summary.",
+   "hasResults": false,
+   "url": "https://clinicaltrials.gov/study/NCT90000001"
+  }
+ ],
+ "sourceStatus": {
+  "openalex": {
+   "name": "OpenAlex",
+   "ok": true,
+   "count": 2,
+   "seconds": 0.0
+  },
+  "pubmed": {
+   "name": "PubMed",
+   "ok": true,
+   "count": 2,
+   "seconds": 0.0
+  },
+  "europepmc": {
+   "name": "Europe PMC",
+   "ok": true,
+   "count": 4,
+   "seconds": 0.0
+  },
+  "trials": {
+   "name": "ClinicalTrials.gov",
+   "ok": true,
+   "count": 1
+  }
+ },
+ "generatedAt": "2026-11-28T14:55:20+00:00",
+ "seconds": 0.0
+}

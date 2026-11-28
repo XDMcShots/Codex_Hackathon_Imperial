@@ -1,0 +1,29 @@
+{
+ "_fixture": "FIXTURE: invented counts for offline tests.",
+ "meta": {
+  "count": 610,
+  "groups_count": 4
+ },
+ "group_by": [
+  {
+   "key": "https://openalex.org/I0000001",
+   "key_display_name": "University of Waikato",
+   "count": 31
+  },
+  {
+   "key": "https://openalex.org/I0000002",
+   "key_display_name": "Mahidol University",
+   "count": 24
+  },
+  {
+   "key": "https://openalex.org/I0000003",
+   "key_display_name": "University of Auckland",
+   "count": 11
+  },
+  {
+   "key": "https://openalex.org/I0000101",
+   "key_display_name": "Comvita (New Zealand)",
+   "count": 6
+  }
+ ]
+}

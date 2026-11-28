@@ -1,0 +1,564 @@
+{
+ "_about": "Vocabulary for the Research screen. 'subjects' adds things that are not in the plants file (bee products etc.) with their search synonyms. 'outcomes' maps everyday words in a hypothesis ('lungs', 'gut') to search terms. 'claims' detects whether a hypothesis says something helps or harms. Edit freely; no code change needed.",
+ "subjects": {
+  "manuka-honey": {
+   "label": "Manuka honey",
+   "terms": [
+    "manuka honey",
+    "Leptospermum scoparium honey",
+    "medical-grade honey"
+   ],
+   "markers": [
+    "methylglyoxal"
+   ]
+  },
+  "honey": {
+   "label": "Honey",
+   "terms": [
+    "honey"
+   ],
+   "markers": []
+  },
+  "stingless-bee-honey": {
+   "label": "Stingless bee honey",
+   "terms": [
+    "stingless bee honey",
+    "Trigona honey",
+    "Tetragonula honey",
+    "kelulut honey"
+   ],
+   "markers": []
+  },
+  "longan-honey": {
+   "label": "Longan honey",
+   "terms": [
+    "longan honey"
+   ],
+   "markers": []
+  },
+  "propolis": {
+   "label": "Propolis",
+   "terms": [
+    "propolis"
+   ],
+   "markers": [
+    "caffeic acid phenethyl ester"
+   ]
+  },
+  "royal-jelly": {
+   "label": "Royal jelly",
+   "terms": [
+    "royal jelly"
+   ],
+   "markers": [
+    "10-hydroxy-2-decenoic acid"
+   ]
+  }
+ },
+ "outcomes": [
+  {
+   "id": "respiratory",
+   "label": "Lungs and breathing",
+   "triggers": [
+    "lung",
+    "lungs",
+    "respiratory",
+    "breathing",
+    "breath",
+    "cough",
+    "asthma",
+    "copd",
+    "bronch",
+    "pneumon",
+    "airway",
+    "sinus",
+    "cystic fibrosis",
+    "throat"
+   ],
+   "terms": [
+    "lung",
+    "pulmonary",
+    "respiratory",
+    "asthma",
+    "cough",
+    "bronchitis",
+    "COPD",
+    "pneumonia",
+    "airway",
+    "upper respiratory tract infection"
+   ]
+  },
+  {
+   "id": "digestive",
+   "label": "Gut and digestion",
+   "triggers": [
+    "gut",
+    "stomach",
+    "digest",
+    "bowel",
+    "colon",
+    "ulcer",
+    "gastric",
+    "diarrh",
+    "constipat",
+    "ibs",
+    "microbiome",
+    "nausea",
+    "intestin"
+   ],
+   "terms": [
+    "gastrointestinal",
+    "gastric",
+    "peptic ulcer",
+    "colitis",
+    "diarrhea",
+    "constipation",
+    "irritable bowel",
+    "gut microbiota",
+    "nausea",
+    "dyspepsia"
+   ]
+  },
+  {
+   "id": "liver",
+   "label": "Liver",
+   "triggers": [
+    "liver",
+    "hepat",
+    "fatty liver",
+    "nafld"
+   ],
+   "terms": [
+    "liver",
+    "hepatic",
+    "hepatoprotective",
+    "hepatotoxicity",
+    "non-alcoholic fatty liver"
+   ]
+  },
+  {
+   "id": "skin",
+   "label": "Skin and wounds",
+   "triggers": [
+    "skin",
+    "wound",
+    "burn",
+    "acne",
+    "eczema",
+    "scar",
+    "dermat",
+    "ulcers on",
+    "healing",
+    "psoria"
+   ],
+   "terms": [
+    "wound healing",
+    "burn",
+    "skin",
+    "acne",
+    "dermatitis",
+    "eczema",
+    "diabetic foot ulcer",
+    "psoriasis",
+    "scar"
+   ]
+  },
+  {
+   "id": "inflammation",
+   "label": "Inflammation and joints",
+   "triggers": [
+    "inflam",
+    "joint",
+    "arthritis",
+    "osteoarthritis",
+    "pain",
+    "swelling",
+    "rheumat"
+   ],
+   "terms": [
+    "inflammation",
+    "anti-inflammatory",
+    "arthritis",
+    "osteoarthritis",
+    "rheumatoid arthritis",
+    "pain",
+    "joint"
+   ]
+  },
+  {
+   "id": "infection",
+   "label": "Bacterial infection",
+   "triggers": [
+    "bacteria",
+    "bacterial",
+    "infection",
+    "antibiotic",
+    "antimicrobial",
+    "mrsa",
+    "germs",
+    "staph"
+   ],
+   "terms": [
+    "antibacterial",
+    "antimicrobial",
+    "bacterial infection",
+    "MRSA",
+    "Staphylococcus aureus",
+    "antibiotic resistance",
+    "biofilm"
+   ]
+  },
+  {
+   "id": "viral",
+   "label": "Viruses and immunity",
+   "triggers": [
+    "virus",
+    "viral",
+    "covid",
+    "flu",
+    "influenza",
+    "cold",
+    "immune",
+    "immunity",
+    "herpes",
+    "dengue"
+   ],
+   "terms": [
+    "antiviral",
+    "virus",
+    "influenza",
+    "COVID-19",
+    "SARS-CoV-2",
+    "common cold",
+    "immune",
+    "immunomodulatory",
+    "herpes"
+   ]
+  },
+  {
+   "id": "metabolic",
+   "label": "Blood sugar and weight",
+   "triggers": [
+    "blood sugar",
+    "glucose",
+    "diabet",
+    "insulin",
+    "weight",
+    "obesity",
+    "fat loss",
+    "metabolic"
+   ],
+   "terms": [
+    "diabetes",
+    "blood glucose",
+    "glycemic",
+    "insulin resistance",
+    "obesity",
+    "body weight",
+    "metabolic syndrome"
+   ]
+  },
+  {
+   "id": "cardio",
+   "label": "Heart and blood vessels",
+   "triggers": [
+    "heart",
+    "cardio",
+    "blood pressure",
+    "hypertension",
+    "cholesterol",
+    "lipid",
+    "circulation",
+    "stroke"
+   ],
+   "terms": [
+    "cardiovascular",
+    "blood pressure",
+    "hypertension",
+    "cholesterol",
+    "lipid profile",
+    "atherosclerosis",
+    "endothelial"
+   ]
+  },
+  {
+   "id": "brain",
+   "label": "Brain, memory and mood",
+   "triggers": [
+    "brain",
+    "memory",
+    "cognit",
+    "focus",
+    "alzheimer",
+    "dementia",
+    "mood",
+    "anxiety",
+    "depress",
+    "stress",
+    "sleep",
+    "insomnia"
+   ],
+   "terms": [
+    "cognitive",
+    "memory",
+    "Alzheimer",
+    "dementia",
+    "neuroprotective",
+    "anxiety",
+    "depression",
+    "sleep",
+    "stress"
+   ]
+  },
+  {
+   "id": "cancer",
+   "label": "Cancer",
+   "triggers": [
+    "cancer",
+    "tumor",
+    "tumour",
+    "carcino",
+    "chemo",
+    "leukemia"
+   ],
+   "terms": [
+    "cancer",
+    "tumor",
+    "anticancer",
+    "carcinoma",
+    "chemotherapy",
+    "chemoprevention"
+   ]
+  },
+  {
+   "id": "oral",
+   "label": "Mouth and teeth",
+   "triggers": [
+    "teeth",
+    "tooth",
+    "gum",
+    "dental",
+    "oral",
+    "mouth",
+    "plaque",
+    "gingiv",
+    "mucositis"
+   ],
+   "terms": [
+    "oral health",
+    "dental plaque",
+    "gingivitis",
+    "periodontal",
+    "oral mucositis",
+    "caries"
+   ]
+  },
+  {
+   "id": "kidney",
+   "label": "Kidneys and urinary tract",
+   "triggers": [
+    "kidney",
+    "renal",
+    "urinary",
+    "bladder",
+    "uti"
+   ],
+   "terms": [
+    "kidney",
+    "renal",
+    "nephroprotective",
+    "urinary tract infection"
+   ]
+  },
+  {
+   "id": "antioxidant",
+   "label": "Oxidative stress and ageing",
+   "triggers": [
+    "antioxidant",
+    "oxidative",
+    "free radical",
+    "ageing",
+    "aging",
+    "anti-aging",
+    "longevity"
+   ],
+   "terms": [
+    "antioxidant",
+    "oxidative stress",
+    "aging",
+    "free radical"
+   ]
+  },
+  {
+   "id": "reproductive",
+   "label": "Fertility and hormones",
+   "triggers": [
+    "fertil",
+    "libido",
+    "sperm",
+    "menstru",
+    "period pain",
+    "menopaus",
+    "hormon",
+    "breast milk",
+    "lactat",
+    "erectile",
+    "pregnan"
+   ],
+   "terms": [
+    "fertility",
+    "libido",
+    "menstrual",
+    "menopause",
+    "lactation",
+    "breast milk",
+    "erectile dysfunction",
+    "estrogenic"
+   ]
+  },
+  {
+   "id": "bone",
+   "label": "Bones and muscles",
+   "triggers": [
+    "bone",
+    "osteopor",
+    "muscle",
+    "cramp",
+    "joint stiff",
+    "cartilage"
+   ],
+   "terms": [
+    "bone",
+    "osteoporosis",
+    "bone density",
+    "muscle",
+    "skeletal muscle",
+    "sarcopenia"
+   ]
+  },
+  {
+   "id": "eye",
+   "label": "Eyes",
+   "triggers": [
+    "eye",
+    "eyes",
+    "vision",
+    "sight",
+    "cataract",
+    "retina",
+    "macular"
+   ],
+   "terms": [
+    "eye",
+    "vision",
+    "cataract",
+    "retina",
+    "macular degeneration",
+    "ocular"
+   ]
+  },
+  {
+   "id": "safety",
+   "label": "Safety and side effects",
+   "triggers": [
+    "safe",
+    "safety",
+    "side effect",
+    "toxic",
+    "harm",
+    "dangerous",
+    "interaction",
+    "pregnan"
+   ],
+   "terms": [
+    "safety",
+    "toxicity",
+    "adverse effects",
+    "adverse events",
+    "herb-drug interaction",
+    "pregnancy"
+   ]
+  }
+ ],
+ "claims": {
+  "harm": [
+   "harmful",
+   "toxic",
+   "dangerous",
+   "bad for",
+   "damages",
+   "damage",
+   "unsafe",
+   "causes",
+   "side effect",
+   "worsens",
+   "raises the risk"
+  ],
+  "benefit": [
+   "good for",
+   "helps",
+   "help",
+   "improves",
+   "improve",
+   "reduces",
+   "reduce",
+   "prevents",
+   "prevent",
+   "treats",
+   "treat",
+   "cures",
+   "cure",
+   "heals",
+   "heal",
+   "boosts",
+   "boost",
+   "protects",
+   "protect",
+   "lowers",
+   "lower",
+   "fights",
+   "fight",
+   "relieves",
+   "relieve",
+   "works",
+   "effective",
+   "benefit"
+  ]
+ },
+ "stopwords": [
+  "a",
+  "an",
+  "the",
+  "is",
+  "are",
+  "be",
+  "for",
+  "of",
+  "to",
+  "and",
+  "or",
+  "in",
+  "on",
+  "with",
+  "it",
+  "that",
+  "this",
+  "does",
+  "do",
+  "can",
+  "really",
+  "very",
+  "good",
+  "bad",
+  "shit",
+  "stuff",
+  "like",
+  "my",
+  "your",
+  "people",
+  "humans",
+  "body",
+  "health",
+  "healthy"
+ ]
+}

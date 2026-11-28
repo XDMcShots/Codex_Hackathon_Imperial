@@ -1,0 +1,60 @@
+{
+ "_about": "DEMO grade bands for the hero herbs. Thresholds are placeholders to show how grading works; set real ones from validated lab data before any use. Unit is mg of marker per kg of product.",
+ "unit": "mg/kg",
+ "schemes": {
+  "boesenbergia-rotunda": {
+   "product": "Krachai honey",
+   "code": "PA",
+   "bands": [
+    20,
+    50,
+    100
+   ]
+  },
+  "curcuma-longa": {
+   "product": "Turmeric honey",
+   "code": "CU",
+   "bands": [
+    500,
+    1000,
+    2000
+   ]
+  },
+  "zingiber-officinale": {
+   "product": "Ginger honey",
+   "code": "GI",
+   "bands": [
+    100,
+    250,
+    500
+   ]
+  },
+  "centella-asiatica": {
+   "product": "Gotu kola extract",
+   "code": "AS",
+   "bands": [
+    1000,
+    2500,
+    5000
+   ]
+  },
+  "cymbopogon-citratus": {
+   "product": "Lemongrass honey",
+   "code": "CT",
+   "bands": [
+    50,
+    150,
+    300
+   ]
+  },
+  "zingiber-cassumunar": {
+   "product": "Plai balm",
+   "code": "CD",
+   "bands": [
+    500,
+    1500,
+    3000
+   ]
+  }
+ }
+}

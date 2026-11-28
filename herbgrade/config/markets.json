@@ -1,0 +1,91 @@
+{
+  "_about": "Market Matcher rules. For each market the first rule whose 'when' matches wins. 'when' can test form (honey | extract | cosmetic), herbIn and herbNotIn (plant ids). Figures come from the concept doc's sources; fits are a first-pass judgement to confirm with a regulatory adviser.",
+  "forms": [
+    {"id": "honey", "label": "Herb-infused honey"},
+    {"id": "extract", "label": "Graded extract / supplement"},
+    {"id": "cosmetic", "label": "Cosmetic / topical"}
+  ],
+  "fitOrder": ["Strong", "Possible", "Check first", "Later"],
+  "markets": [
+    {
+      "id": "th", "name": "Thailand", "priority": 1,
+      "route": "Thai FDA food or herbal registration (confirm category)",
+      "evidence": "USD 1.36bn herbal retail market in 2025; consumers pay 20%+ more for tested products",
+      "source": "https://www.nationthailand.com/health-wellness/40070704",
+      "rules": [
+        {"when": {}, "fit": "Strong", "why": "Home proof market: test the grade and price premium here first."}
+      ]
+    },
+    {
+      "id": "cn", "name": "China", "priority": 1,
+      "route": "Cross-border e-commerce (positive list, personal use)",
+      "evidence": "43% of Asia-Pacific herbal supplements; Thailand-China protocol opens bee products beyond honey",
+      "source": "https://www.opsmoac.go.th/guangzhou-news-files-472891791032",
+      "rules": [
+        {"when": {"form": "cosmetic"}, "fit": "Possible", "why": "Cosmetics need separate filing; start with food channels."},
+        {"when": {}, "fit": "Strong", "why": "Sell via Tmall Global or JD Worldwide without Blue Hat registration."}
+      ]
+    },
+    {
+      "id": "tw", "name": "Taiwan", "priority": 1,
+      "route": "Standard food import",
+      "evidence": "Largest buyer of Thai honey: USD 7.4m in 2023",
+      "source": "https://oec.world/profile/bilateral-product/honey/reporter/tha",
+      "rules": [
+        {"when": {"form": "honey"}, "fit": "Strong", "why": "Existing Thai honey buyers; a graded honey stands out."},
+        {"when": {}, "fit": "Possible", "why": "Smaller supplement market than Japan or China."}
+      ]
+    },
+    {
+      "id": "jp", "name": "Japan", "priority": 1,
+      "route": "Foods with Function Claims notification to the Consumer Affairs Agency",
+      "evidence": "21% of Asia-Pacific herbal supplements; fastest-growing Thai honey buyer 2022-23",
+      "source": "https://food.chemlinked.com/news/food-news/japan-proposes-to-amend-health-supplement-rules-after-kobayashi-incident",
+      "rules": [
+        {"when": {"form": "honey"}, "fit": "Possible", "why": "Sell as food; function claims need an FFC notification and evidence."},
+        {"when": {}, "fit": "Strong", "why": "FFC lets an extract carry a function claim backed by your evidence."}
+      ]
+    },
+    {
+      "id": "us", "name": "United States", "priority": 2,
+      "route": "Structure/function claim notice to FDA within 30 days, plus disclaimer",
+      "evidence": "USD 5.55m of Thai honey in 2023; North America is ~41% of herbal supplement revenue",
+      "source": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/structurefunction-claims",
+      "rules": [
+        {"when": {"form": "extract"}, "fit": "Strong", "why": "Supplement route is fast: substantiate, notify, add the disclaimer."},
+        {"when": {}, "fit": "Possible", "why": "Sell as food; keep the grade to the measured compound."}
+      ]
+    },
+    {
+      "id": "gcc", "name": "Saudi Arabia / Gulf", "priority": 2,
+      "route": "SFDA-approved establishment, halal",
+      "evidence": "Thai honey exporters already on the SFDA approved list",
+      "source": "https://sfda.gov.sa/sites/default/files/2021-08/Thailand-honey.pdf",
+      "rules": [
+        {"when": {"form": "honey"}, "fit": "Strong", "why": "Premium honey culture; halal herb honey fits."},
+        {"when": {}, "fit": "Later", "why": "Build the honey line first."}
+      ]
+    },
+    {
+      "id": "idmy", "name": "Indonesia / Malaysia", "priority": 2,
+      "route": "Halal certification and local notification",
+      "evidence": "USD 1.94m of Thai honey to Indonesia in 2023",
+      "source": "https://oec.world/profile/bilateral-product/honey/reporter/tha",
+      "rules": [
+        {"when": {"form": "cosmetic"}, "fit": "Possible", "why": "Halal cosmetics demand; check local notification."},
+        {"when": {}, "fit": "Possible", "why": "Familiar herbs and jamu-style tonics; halal needed."}
+      ]
+    },
+    {
+      "id": "eu", "name": "EU / UK", "priority": 3,
+      "route": "Novel Food Catalogue check; EFSA authorisation if novel",
+      "evidence": "Germany 24% and UK 18% of Europe's herbal supplements",
+      "source": "https://doi.org/10.3390/laws13010010",
+      "rules": [
+        {"when": {"herbIn": ["boesenbergia-rotunda", "centella-asiatica", "zingiber-cassumunar", "tiliacora-triandra"]}, "fit": "Check first", "why": "Confirm the herb in the EU Novel Food Catalogue before planning."},
+        {"when": {"form": "extract", "herbNotIn": ["zingiber-officinale", "curcuma-longa", "cymbopogon-citratus", "allium-sativum", "piper-nigrum", "cinnamomum-verum", "syzygium-aromaticum"]}, "fit": "Check first", "why": "Concentrated extracts of herbs not widely eaten in Europe risk novel-food status."},
+        {"when": {}, "fit": "Later", "why": "Strict on botanicals; lead with herbs already eaten in Europe."}
+      ]
+    }
+  ]
+}

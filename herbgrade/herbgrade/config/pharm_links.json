@@ -1,0 +1,16 @@
+{
+  "_about": "How the 70 core plants link to PHARM records. By default a core plant links to every PHARM record with the same Latin binomial. 'synonyms' adds accepted alternative names PHARM uses (each checked by hand). 'exclude' blocks a wrong link by PHARM record id. A Thai-name fallback is tried last, but only when the genus also matches.",
+  "synonyms": {
+    "ocimum-sanctum": ["Ocimum tenuiflorum"],
+    "musa-paradisiaca": ["Musa sapientum"],
+    "zingiber-cassumunar": ["Zingiber montanum"],
+    "telosma-cordata": ["Telosma minor"],
+    "basella-alba": ["Basella rubra"],
+    "sesamum-indicum": ["Sesamum orientale"],
+    "zanthoxylum-rhetsa": ["Zanthoxylum limonella"],
+    "solanum-stramoniifolium": ["Solanum stramonifolium"],
+    "persicaria-odorata": ["Polygonum odoratum"],
+    "lycopersicon-esculentum": ["Solanum lycopersicum"]
+  },
+  "exclude": {}
+}

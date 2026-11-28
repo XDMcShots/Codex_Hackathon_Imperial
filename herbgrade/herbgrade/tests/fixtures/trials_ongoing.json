@@ -1,0 +1,107 @@
+{
+ "_fixture": "FIXTURE: invented counts for offline tests. Real organisation names are used only to test the name matching.",
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT90000002",
+     "briefTitle": "FIXTURE: Manuka honey dressing for diabetic foot ulcers"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING",
+     "startDateStruct": {
+      "date": "2026-02"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 240
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Diabetic foot ulcer"
+     ]
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "name": "Manuka honey dressing"
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Mahidol University",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Comvita",
+       "class": "INDUSTRY"
+      }
+     ]
+    },
+    "descriptionModule": {
+     "briefSummary": "A fixture trial summary."
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT90000003",
+     "briefTitle": "FIXTURE: Honey lozenges and cough in children"
+    },
+    "statusModule": {
+     "overallStatus": "NOT_YET_RECRUITING",
+     "startDateStruct": {
+      "date": "2027-01"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 120
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Cough"
+     ]
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "name": "Honey lozenge"
+      }
+     ]
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "FIXTURE Children's Hospital",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Nestl\u00e9 Health Science",
+       "class": "INDUSTRY"
+      }
+     ]
+    },
+    "descriptionModule": {
+     "briefSummary": "A fixture trial summary."
+    }
+   },
+   "hasResults": false
+  }
+ ]
+}
