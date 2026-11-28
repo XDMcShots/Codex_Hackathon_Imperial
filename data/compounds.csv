@@ -1,0 +1,39 @@
+herb_id,compound,compound_class,concentration,unit,source_url,reference
+pandan,Flavonoids,Flavonoids,,,,"Reshidan, Abd Muid & Mamikutty (2019)"
+pandan,phenolic acids,phenolic acids,,,,"Reshidan, Abd Muid & Mamikutty (2019)"
+pandan,alkaloids,alkaloids,,,,"Reshidan, Abd Muid & Mamikutty (2019)"
+turmeric,curcumin,Polyphenol,,,,Hewlings & Kalman (2017); Rahaman et al. (2021)
+turmeric,alkaloids,alkaloids,,,,Hewlings & Kalman (2017); Rahaman et al. (2021)
+turmeric,flavonoids,flavonoids,,,,Hewlings & Kalman (2017); Rahaman et al. (2021)
+turmeric,terpenoids,terpenoids,,,,Hewlings & Kalman (2017); Rahaman et al. (2021)
+ginger,[6]-gingerol,,,,,Karunakaran & Sadanandan (2019)
+ginger,phellandrene,monoterpenes,,,,Karunakaran & Sadanandan (2019)
+ginger,camphene,monoterpenes,,,,Karunakaran & Sadanandan (2019)
+ginger,cineole,monoterpenes,,,,Karunakaran & Sadanandan (2019)
+ginger,citral,monoterpenes,,,,Karunakaran & Sadanandan (2019)
+ginger,borneol,monoterpenes,,,,Karunakaran & Sadanandan (2019)
+ginger,zingiberol,sesquiterpenes,,,,Karunakaran & Sadanandan (2019)
+ginger,zingiberene,sesquiterpenes,,,,Karunakaran & Sadanandan (2019)
+ginger,zingiberenol,sesquiterpenes,,,,Karunakaran & Sadanandan (2019)
+ginger,sesquiphellandrene,sesquiterpenes,,,,Karunakaran & Sadanandan (2019)
+ginger,β-bisabolene,sesquiterpenes,,,,Karunakaran & Sadanandan (2019)
+garlic,alliin,Organosulfur compounds,,,,Shao et al. (2020); Rouf et al. (2020)
+garlic,allicin,Organosulfur compounds,,,,Shao et al. (2020); Rouf et al. (2020)
+garlic,γ-glutamylcysteine derivatives,γ-glutamylcysteine derivatives,,,,Shao et al. (2020); Rouf et al. (2020)
+sweet-basil,Linalool,,,,,"Shahrajabian, Sun & Cheng (2020)"
+sweet-basil,methyl chavicol,,,,,"Shahrajabian, Sun & Cheng (2020)"
+sweet-basil,eugenol,,,,,"Shahrajabian, Sun & Cheng (2020)"
+sweet-basil,bergamotene,,,,,"Shahrajabian, Sun & Cheng (2020)"
+sweet-basil,methyl cinnamate,,,,,"Shahrajabian, Sun & Cheng (2020)"
+sweet-basil,flavonoids,flavonoids,,,,"Shahrajabian, Sun & Cheng (2020)"
+sweet-basil,steroids,steroids,,,,"Shahrajabian, Sun & Cheng (2020)"
+sweet-basil,saponins,saponins,,,,"Shahrajabian, Sun & Cheng (2020)"
+sweet-basil,tannin,tannin,,,,"Shahrajabian, Sun & Cheng (2020)"
+lemongrass,citral,Essential oils,,,,Oladeji et al. (2019)
+lemongrass,myrcene,Essential oils,,,,Oladeji et al. (2019)
+lemongrass,geraniol,Essential oils,,,,Oladeji et al. (2019)
+lemongrass,citronellol,Essential oils,,,,Oladeji et al. (2019)
+lemongrass,α-oxobisabolene,,,,,Oladeji et al. (2019)
+lemongrass,cymbopogonol,terpenoids,,,,Oladeji et al. (2019)
+lemongrass,cymbopogone,terpenoids,,,,Oladeji et al. (2019)
+lemongrass,flavonoids,flavonoids,,,,Oladeji et al. (2019)

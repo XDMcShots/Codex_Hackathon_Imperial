@@ -1,0 +1,7 @@
+partner_id,name,type,capabilities,region,cost_band_thb,typical_weeks
+mock-metro-bioassay,Mock Metro Bioassay Lab,lab,phytochemical_assay; in_vitro_bioassay,Central,75000-150000,4-8
+mock-north-natural-products,Mock North Natural Products Unit,university,phytochemical_assay; in_vitro_bioassay; animal_study,North,125000-320000,6-14
+mock-central-clinical,Mock Central Clinical Research Unit,hospital,clinical_trial_unit; thai_cohort_access,Central,420000-900000,14-28
+mock-east-clinical,Mock Eastern Clinical Nutrition Unit,university,clinical_trial_unit; thai_cohort_access; sensory_panel,East,540000-1100000,16-32
+mock-south-product,Mock Southern Product Testing Lab,lab,phytochemical_assay; dermal_irritation; sensory_panel,South,95000-180000,5-10
+mock-northeast-preclinical,Mock Northeast Preclinical Centre,university,in_vitro_bioassay; animal_study,Northeast,150000-350000,8-16
