@@ -8,6 +8,7 @@ import { chromium, expect } from "@playwright/test";
 import {
   createInterviewPolicy,
   interviewTask,
+  localInterviewAccess,
 } from "@/server/domain/private/interview/personal-interview-policy";
 import type {
   MemoryDocument,
@@ -42,8 +43,19 @@ function getPolicy(fixture: PrivateRuntimeApplicationFixture) {
 
 export async function qualifyAdaptiveInterview(
   fixture: PrivateRuntimeApplicationFixture,
+  liveEnvironment?: Readonly<Record<string, string>>,
 ) {
-  const { profile } = getPolicy(fixture);
+  const { profile } = liveEnvironment
+    ? createInterviewPolicy(liveEnvironment, noFetch)
+    : getPolicy(fixture);
+  if (liveEnvironment)
+    assert.deepEqual(localInterviewAccess(liveEnvironment), {
+      mode: "openai",
+      ownerId: fixture.owner.id,
+    });
+  const reasonCode = liveEnvironment
+    ? "local_fictional_openai_interview_profile_approval"
+    : "synthetic_personal_interview_profile_approval";
   assert.notEqual(
     profile.digest,
     fixture.descriptor.providerProfiles.reply.digest,
@@ -54,15 +66,14 @@ export async function qualifyAdaptiveInterview(
   }).registerProfileGate({
     profile,
     decision: {
-      reasonCode: "synthetic_personal_interview_profile_approval",
+      reasonCode,
       decisionDigest: createHash("sha256")
-        .update(
-          `synthetic_personal_interview:${fixture.fixtureNamespace}:${profile.digest}`,
-        )
+        .update(`${reasonCode}:${fixture.fixtureNamespace}:${profile.digest}`)
         .digest("hex"),
     },
   });
   assert.equal(registration.status, "registered");
+  return profile.digest;
 }
 
 type ProviderReceipt = {

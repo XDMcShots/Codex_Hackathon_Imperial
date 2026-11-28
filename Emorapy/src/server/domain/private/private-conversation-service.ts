@@ -58,6 +58,7 @@ import { createPrivateContinuityDecision } from "@/server/domain/private/private
 import { createPrivateContextModeTransitionService } from "@/server/domain/private/private-context-mode-transition-service";
 import { createPrivateConversationLifecycleService } from "@/server/domain/private/private-conversation-lifecycle-service";
 import { createPrivateConversationLifecycleTransitionService } from "@/server/domain/private/private-conversation-lifecycle-transition-service";
+import type { LocalInterviewAccess } from "@/server/domain/private/interview/personal-interview-policy";
 import { createPrivateConversationReadService } from "@/server/domain/private/private-conversation-read-service";
 import {
   convergeExpiredPrivateReflection,
@@ -130,7 +131,7 @@ type Options = Readonly<{
   privateContinuityDecisionWriterEnabled?: boolean;
   privateContinuityDecisionPolicyAvailable?: boolean;
   privateLifecycleEnabled?: boolean;
-  personalInterviewActionEnabled?: boolean;
+  personalInterviewActionAccess?: LocalInterviewAccess | null;
   cursorSecret?: string;
 }>;
 
@@ -296,7 +297,7 @@ export function createPrivateConversationService(options: Options) {
         fixtureNamespace: options.fixtureNamespace,
         cursorSecret: options.cursorSecret,
         privateLifecycleEnabled,
-        personalInterviewActionEnabled: options.personalInterviewActionEnabled === true,
+        personalInterviewActionAccess: options.personalInterviewActionAccess ?? null,
       })
     : null;
   const activeConversationSources = new Map<

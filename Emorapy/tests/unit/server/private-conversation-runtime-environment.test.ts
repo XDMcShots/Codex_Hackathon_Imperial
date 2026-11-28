@@ -9,6 +9,11 @@ import { createHardenedOpenAIResponsesRawBoundary } from "@/server/ai/openai/har
 import { EnvironmentConfigurationError } from "@/server/config/environment";
 import type { OpenAIEnvironment } from "@/server/config/openai-environment";
 import { parsePrivateConversationRuntimeEnvironment } from "@/server/config/private-conversation-runtime-environment";
+import type { CurrentPrincipal } from "@/server/auth/current-principal-contract";
+import {
+  localInterviewAccess,
+  localInterviewAccessForPrincipal,
+} from "@/server/domain/private/interview/personal-interview-policy";
 import { createPrivateRuntimeProductPolicy } from "@/server/domain/private/private-runtime-product-policy";
 import { personalWireInput } from "../../fixtures/conversation-runtime/wire";
 
@@ -254,5 +259,89 @@ describe("private conversation runtime environment", () => {
         }),
       );
     }
+  });
+});
+
+describe("local real OpenAI Interview availability", () => {
+  const owner: CurrentPrincipal = {
+    id: "fixture-owner",
+    displayName: "Fictional owner",
+    avatarKey: "maya",
+    fictional: true,
+    authProvider: "demo",
+    connectionCode: null,
+    sessionExpiresAt: null,
+    availableActions: ["sign_out"],
+  };
+  const environment = {
+    ...configuredEnvironment(validPolicy()),
+    NODE_ENV: "development",
+    APP_ENV: "test",
+    AUTH_PROVIDER: "demo",
+    APP_BASE_URL: "http://localhost:57017",
+    MODEL_PROVIDER: "openai",
+    EMORAPY_PRIVATE_PROTOTYPE_MODE: "1",
+    EMORAPY_PRIVATE_OPENAI_LIVE: "1",
+    EMORAPY_ADAPTIVE_INTERVIEW_OPENAI_LIVE: "1",
+    PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID: owner.id,
+    OPENAI_API_KEY: "sk-offline-test-only",
+    OPENAI_ATTESTED_ORGANIZATION: "test-org",
+    OPENAI_ATTESTED_PROJECT: "test-project",
+  };
+
+  it("requires both live flags, the approved binding, and development loopback", () => {
+    expect(localInterviewAccess(environment)).toEqual({
+      mode: "openai",
+      ownerId: owner.id,
+    });
+    for (const override of [
+      { EMORAPY_ADAPTIVE_INTERVIEW_OPENAI_LIVE: undefined },
+      { EMORAPY_PRIVATE_OPENAI_LIVE: undefined },
+      { OPENAI_ATTESTED_PROJECT: undefined },
+      { NODE_ENV: "production" },
+      { APP_ENV: "production" },
+      { APP_BASE_URL: "https://app.example.com" },
+      { EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1" },
+    ])
+      expect(localInterviewAccess({ ...environment, ...override })).toBeNull();
+  });
+
+  it("uses the existing loopback request and fictional owner authority", () => {
+    const headers = new Headers({ host: "localhost:57017" });
+    expect(
+      localInterviewAccessForPrincipal(headers, owner, environment)?.mode,
+    ).toBe("openai");
+    expect(
+      localInterviewAccessForPrincipal(
+        headers,
+        { ...owner, id: "other" },
+        environment,
+      ),
+    ).toBeNull();
+    expect(
+      localInterviewAccessForPrincipal(
+        headers,
+        { ...owner, fictional: false },
+        environment,
+      ),
+    ).toBeNull();
+    headers.set("x-forwarded-for", "198.51.100.2");
+    expect(
+      localInterviewAccessForPrincipal(headers, owner, environment),
+    ).toBeNull();
+  });
+
+  it("keeps the existing synthetic fixture distinct", () => {
+    expect(
+      localInterviewAccess({
+        ...environment,
+        NODE_ENV: undefined,
+        EMORAPY_PRIVATE_OPENAI_LIVE: undefined,
+        EMORAPY_ADAPTIVE_INTERVIEW_OPENAI_LIVE: undefined,
+        EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1",
+        EMORAPY_ADAPTIVE_INTERVIEW_CHECK: "1",
+        OPENAI_API_KEY: "synthetic-personal-browser-0123456789abcdef",
+      }),
+    ).toEqual({ mode: "synthetic" });
   });
 });

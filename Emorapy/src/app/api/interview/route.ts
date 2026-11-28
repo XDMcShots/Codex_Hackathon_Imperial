@@ -6,7 +6,8 @@ import { getDatabaseConnection } from "@/server/data/database";
 import { createInterviewHarness } from "@/server/domain/private/interview/personal-interview-harness";
 import {
   interviewSyntheticFetch,
-  localInterviewEnabled,
+  localInterviewAccess,
+  localInterviewAccessForPrincipal,
 } from "@/server/domain/private/interview/personal-interview-policy";
 import { createInterviewService } from "@/server/domain/private/interview/personal-interview-service";
 import {
@@ -28,7 +29,7 @@ let service: ReturnType<typeof createInterviewService> | undefined;
 
 export async function POST(request: NextRequest) {
   try {
-    if (!localInterviewEnabled()) throw new ApplicationError("not_found");
+    if (!localInterviewAccess()) throw new ApplicationError("not_found");
     const origin = request.headers.get("origin");
     if (
       (origin && origin !== request.nextUrl.origin) ||
@@ -39,19 +40,32 @@ export async function POST(request: NextRequest) {
 
     const session = await authenticatedRouteSession(request);
     assertExpectedPrincipal(request, session.principal.id);
-    if (
-      !session.principal.fictional ||
-      session.principal.authProvider !== "demo"
-    ) {
-      throw new ApplicationError("not_found");
-    }
+    const access = localInterviewAccessForPrincipal(
+      request.headers,
+      session.principal,
+    );
+    if (!access) throw new ApplicationError("not_found");
 
     const input = await parseAuthenticatedRequest(
       request,
       interviewCommandSchema,
     );
+    const runLocalOpenAI = (
+      globalThis as typeof globalThis & {
+        mentalSupportRunLocalOpenAI?: <T>(
+          sourceMessageId: string,
+          run: () => Promise<T>,
+        ) => Promise<T>;
+      }
+    ).mentalSupportRunLocalOpenAI;
+    if (access.mode === "openai" && typeof runLocalOpenAI !== "function")
+      throw new ApplicationError("model_unavailable");
+
     if (!service) {
-      const fetch = Reflect.get(globalThis, interviewSyntheticFetch) as unknown;
+      const fetch =
+        access.mode === "openai"
+          ? globalThis.fetch
+          : (Reflect.get(globalThis, interviewSyntheticFetch) as unknown);
       if (typeof fetch !== "function")
         throw new ApplicationError("model_unavailable");
       const runTurn = createInterviewHarness({
@@ -63,7 +77,13 @@ export async function POST(request: NextRequest) {
       });
       service = createInterviewService({ runTurn });
     }
-    return privateNoStore(queryResponse(await service(session, input)));
+    const interview = service;
+    const execute = () => interview(session, input);
+    const result =
+      access.mode === "openai" && runLocalOpenAI
+        ? await runLocalOpenAI(input.requestId, execute)
+        : await execute();
+    return privateNoStore(queryResponse(result));
   } catch (error) {
     return privateNoStore(errorResponse(error, randomUUID()));
   }

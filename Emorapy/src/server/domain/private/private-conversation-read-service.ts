@@ -23,6 +23,7 @@ import {
 } from "@/server/domain/private/private-conversation-read-cursor";
 import { privateConversationRunSafetyPrecedence } from "@/server/domain/private/private-conversation-run-order";
 import { hasVisiblePrivateReply } from "@/server/domain/private/private-conversation-recovery-read";
+import type { LocalInterviewAccess } from "@/server/domain/private/interview/personal-interview-policy";
 import { isPersonalInterviewRequest } from "@/server/domain/private/interview/personal-interview-request";
 import { readCurrentPersonalReplyUsing } from "@/server/domain/private/private-current-personal-reply";
 import { readPersonalTodoActionUsing } from "@/server/domain/private/private-personal-chat-todo";
@@ -48,7 +49,7 @@ type Options = Readonly<{
   fixtureNamespace: string;
   cursorSecret: string;
   privateLifecycleEnabled: boolean;
-  personalInterviewActionEnabled?: boolean;
+  personalInterviewActionAccess?: LocalInterviewAccess | null;
 }>;
 
 type PrivateReadTransaction = Parameters<
@@ -553,8 +554,10 @@ export function createPrivateConversationReadService(options: Options) {
               },
             )
           : undefined;
+        const interviewAccess = options.personalInterviewActionAccess;
         const interviewReply =
-          options.personalInterviewActionEnabled &&
+          (interviewAccess?.mode === "synthetic" ||
+            interviewAccess?.ownerId === ownerUserId) &&
           thread.status === "active" &&
           thread.contextMode === "ordinary" &&
           latest?.authorType === "private_ai" &&

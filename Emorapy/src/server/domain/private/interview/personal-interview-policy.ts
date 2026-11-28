@@ -1,3 +1,5 @@
+import { canRunLocalOpenAIPersonalTurn } from "@/features/avatar-playback/personal-simulation-access";
+import type { CurrentPrincipal } from "@/server/auth/current-principal-contract";
 import { freezeConversationRuntimeProviderProfile } from "@/server/ai/conversation-runtime/provider-request-binding";
 import {
   personalInterviewOutputFormatName,
@@ -28,33 +30,79 @@ export const interviewSyntheticFetch = Symbol.for(
   "emorapy.personal-interview.synthetic-fetch",
 );
 
-export function localInterviewEnabled(environment: Environment = process.env) {
+export type LocalInterviewAccess =
+  | Readonly<{ mode: "synthetic" }>
+  | Readonly<{ mode: "openai"; ownerId: string }>;
+
+export function localInterviewAccess(
+  environment: Environment = process.env,
+): LocalInterviewAccess | null {
   try {
     const origin = new URL(environment.APP_BASE_URL ?? "");
-    return (
-      environment.APP_ENV === "test" &&
-      environment.AUTH_PROVIDER === "demo" &&
-      environment.MODEL_PROVIDER === "openai" &&
-      environment.EMORAPY_PRIVATE_PROTOTYPE_MODE === "1" &&
-      environment.EMORAPY_ADAPTIVE_INTERVIEW_CHECK === "1" &&
-      environment.EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD === "1" &&
-      /^synthetic-personal-browser-[a-f0-9]{16}$/u.test(
-        environment.OPENAI_API_KEY ?? "",
-      ) &&
-      origin.protocol === "http:" &&
-      ["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname) &&
-      parsePrivateConversationRuntimeEnvironment(environment).mode === "ecr_v1"
-    );
+    if (
+      environment.APP_ENV !== "test" ||
+      environment.AUTH_PROVIDER !== "demo" ||
+      environment.MODEL_PROVIDER !== "openai" ||
+      environment.EMORAPY_PRIVATE_PROTOTYPE_MODE !== "1" ||
+      origin.protocol !== "http:" ||
+      !["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname) ||
+      parsePrivateConversationRuntimeEnvironment(environment).mode !== "ecr_v1"
+    )
+      return null;
+
+    const synthetic =
+      environment.EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD === "1";
+    const key = environment.OPENAI_API_KEY ?? "";
+    if (synthetic) {
+      return environment.EMORAPY_ADAPTIVE_INTERVIEW_CHECK === "1" &&
+        environment.EMORAPY_PRIVATE_OPENAI_LIVE !== "1" &&
+        environment.EMORAPY_ADAPTIVE_INTERVIEW_OPENAI_LIVE !== "1" &&
+        /^synthetic-personal-browser-[a-f0-9]{16}$/u.test(key)
+        ? { mode: "synthetic" }
+        : null;
+    }
+
+    const ownerId = environment.PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID;
+    if (
+      environment.NODE_ENV !== "development" ||
+      environment.EMORAPY_ADAPTIVE_INTERVIEW_OPENAI_LIVE !== "1" ||
+      environment.EMORAPY_PRIVATE_OPENAI_LIVE !== "1" ||
+      environment.EMORAPY_ADAPTIVE_INTERVIEW_CHECK === "1" ||
+      !/^http:\/\/(localhost|127\.0\.0\.1):\d{1,5}$/u.test(
+        environment.APP_BASE_URL ?? "",
+      ) ||
+      !ownerId ||
+      !key.startsWith("sk-") ||
+      !environment.OPENAI_ATTESTED_ORGANIZATION?.trim() ||
+      !environment.OPENAI_ATTESTED_PROJECT?.trim()
+    )
+      return null;
+    return { mode: "openai", ownerId };
   } catch {
-    return false;
+    return null;
   }
+}
+
+export function localInterviewAccessForPrincipal(
+  headers: Headers,
+  principal: CurrentPrincipal,
+  environment: Environment = process.env,
+) {
+  if (!principal.fictional || principal.authProvider !== "demo") return null;
+  const access = localInterviewAccess(environment);
+  if (
+    access?.mode === "openai" &&
+    !canRunLocalOpenAIPersonalTurn(headers, principal, environment)
+  )
+    return null;
+  return access;
 }
 
 export function createInterviewPolicy(
   environment: Environment,
   fetch: typeof globalThis.fetch,
 ) {
-  if (!localInterviewEnabled(environment))
+  if (!localInterviewAccess(environment))
     throw new ApplicationError("not_found");
   const runtime = parsePrivateConversationRuntimeEnvironment(environment);
   const openAI = parseOpenAIEnvironment(environment);

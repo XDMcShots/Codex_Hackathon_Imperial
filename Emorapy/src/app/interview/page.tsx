@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
@@ -9,7 +9,7 @@ import styles from "@/features/personal-interview/personal-interview.module.css"
 import { AuthenticatedPageFreshnessGuard } from "@/features/session/authenticated-page-freshness-guard";
 import { resolveCurrentPrincipal } from "@/server/auth/current-principal";
 import { sessionCookieName } from "@/server/auth/session-cookie";
-import { localInterviewEnabled } from "@/server/domain/private/interview/personal-interview-policy";
+import { localInterviewAccessForPrincipal } from "@/server/domain/private/interview/personal-interview-policy";
 
 export const dynamic = "force-dynamic";
 
@@ -25,10 +25,10 @@ export default async function InterviewPage({
     cookieStore.get(sessionCookieName)?.value,
   );
   if (!principal) redirect("/start");
-  const adaptiveEnabled =
-    principal.fictional &&
-    principal.authProvider === "demo" &&
-    localInterviewEnabled();
+  const adaptiveEnabled = localInterviewAccessForPrincipal(
+    await headers(),
+    principal,
+  );
   const { from } = await searchParams;
   if (
     (Array.isArray(from) ? from.includes("chat") : from === "chat") &&

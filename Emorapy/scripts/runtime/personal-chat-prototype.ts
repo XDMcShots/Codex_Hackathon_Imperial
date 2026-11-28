@@ -83,9 +83,10 @@ assert(
   "Choose one Avatar mode with the ordinary Personal Chat fixture.",
 );
 const useOpenAI = Boolean(values["openai-live"]);
+const liveInterview = useOpenAI && values["adaptive-interview"];
 assert(
-  !useOpenAI || (values["avatar-live"] && !values.check),
-  "Use --openai-live with --avatar-live and the interactive fictional Chat Room.",
+  !useOpenAI || ((values["avatar-live"] || liveInterview) && !values.check),
+  "Use --openai-live with --avatar-live or --adaptive-interview.",
 );
 const localOpenAI = useOpenAI
   ? {
@@ -656,9 +657,24 @@ async function main() {
       appOrigin: origin,
       ...(localOpenAI ? { localOpenAI } : {}),
     });
-    if (adaptiveInterview && !checkAdaptiveInterview) {
-      await qualifyAdaptiveInterview(fixture);
-    }
+    const liveInterviewEnvironment = liveInterview
+      ? {
+          NODE_ENV: "development",
+          EMORAPY_PRIVATE_PROTOTYPE_MODE: "1",
+          EMORAPY_PRIVATE_OPENAI_LIVE: "1",
+          EMORAPY_ADAPTIVE_INTERVIEW_OPENAI_LIVE: "1",
+          PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID: fixture.owner.id,
+        }
+      : undefined;
+    const interviewProfileDigest = adaptiveInterview && !checkAdaptiveInterview
+      ? await qualifyAdaptiveInterview(
+          fixture,
+          liveInterviewEnvironment && {
+            ...fixture.appEnvironment,
+            ...liveInterviewEnvironment,
+          },
+        )
+      : undefined;
     const preload = pathToFileURL(
       join(
         projectRoot,
@@ -688,7 +704,8 @@ async function main() {
         env: {
           ...baseEnvironment,
           ...fixture.appEnvironment,
-          ...(adaptiveInterview ? adaptiveInterviewEnvironment : {}),
+          ...(liveInterviewEnvironment ??
+            (adaptiveInterview ? adaptiveInterviewEnvironment : {})),
           ...(checkAdaptiveInterview
             ? { EMORAPY_PRIVATE_INTERVIEW_JOURNEY_ASSERTIONS: "1" }
             : {}),
@@ -752,7 +769,7 @@ async function main() {
       }),
     ]);
     if (useOpenAI) {
-      assert(localOpenAI && liveApiKey);
+      assert(localOpenAI && (liveApiKey || liveInterview));
       console.log(JSON.stringify({
         provider: "openai",
         scope: "local-fictional-only",
@@ -763,6 +780,7 @@ async function main() {
         profileDigests: {
           reply: fixture.descriptor.providerProfiles.reply.digest,
           summary: fixture.descriptor.providerProfiles.summary.digest,
+          ...(interviewProfileDigest ? { interview: interviewProfileDigest } : {}),
         },
         transportReceipts: receipts,
       }));

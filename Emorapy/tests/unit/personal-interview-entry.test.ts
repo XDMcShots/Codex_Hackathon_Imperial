@@ -3,13 +3,21 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import InterviewPage from "@/app/interview/page";
 import { isPersonalInterviewRequest } from "@/server/domain/private/interview/personal-interview-request";
 
-const { resolveCurrentPrincipal, localInterviewEnabled } = vi.hoisted(() => ({
-  resolveCurrentPrincipal: vi.fn(),
-  localInterviewEnabled: vi.fn(() => false),
-}));
+const { resolveCurrentPrincipal, localInterviewAccessForPrincipal } =
+  vi.hoisted(() => ({
+    resolveCurrentPrincipal: vi.fn(),
+    localInterviewAccessForPrincipal:
+      vi.fn<
+        (
+          headers: Headers,
+          principal: { fictional: boolean; authProvider: string },
+        ) => { mode: "synthetic" } | null
+      >(),
+  }));
 
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),
+  headers: async () => new Headers(),
 }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
@@ -21,7 +29,7 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("@/server/auth/current-principal", () => ({ resolveCurrentPrincipal }));
 vi.mock("@/server/domain/private/interview/personal-interview-policy", () => ({
-  localInterviewEnabled,
+  localInterviewAccessForPrincipal,
 }));
 
 describe("Personal Chat Interview requests", () => {
@@ -53,7 +61,7 @@ describe("Interview entry from Chat", () => {
     InterviewPage({ searchParams: Promise.resolve({ from: "chat" }) });
 
   beforeEach(() => {
-    localInterviewEnabled.mockReturnValue(false);
+    localInterviewAccessForPrincipal.mockReturnValue(null);
     resolveCurrentPrincipal.mockResolvedValue({
       id: "fictional-owner",
       fictional: true,
@@ -69,7 +77,12 @@ describe("Interview entry from Chat", () => {
   });
 
   it("requires the signed-in fictional demo account and enabled adaptive Interview", async () => {
-    localInterviewEnabled.mockReturnValue(true);
+    localInterviewAccessForPrincipal.mockImplementation(
+      (_headers, principal) =>
+        principal.fictional && principal.authProvider === "demo"
+          ? { mode: "synthetic" }
+          : null,
+    );
     await expect(chatEntry()).resolves.toBeDefined();
     resolveCurrentPrincipal.mockResolvedValueOnce({
       id: "hosted-owner",
