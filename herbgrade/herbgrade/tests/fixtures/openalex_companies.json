@@ -1,0 +1,24 @@
+{
+ "_fixture": "FIXTURE: invented counts for offline tests. Real organisation names are used only to test the name matching.",
+ "meta": {
+  "count": 95,
+  "groups_count": 3
+ },
+ "group_by": [
+  {
+   "key": "https://openalex.org/I0000101",
+   "key_display_name": "Comvita (New Zealand)",
+   "count": 28
+  },
+  {
+   "key": "https://openalex.org/I0000102",
+   "key_display_name": "Nestl\u00e9 (Switzerland)",
+   "count": 4
+  },
+  {
+   "key": "https://openalex.org/I0000103",
+   "key_display_name": "FIXTURE Honey Labs Ltd",
+   "count": 7
+  }
+ ]
+}

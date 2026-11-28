@@ -1,3 +1,55 @@
-{"studies":[
- {"protocolSection":{"identificationModule":{"nctId":"NCT90000001","briefTitle":"FIXTURE: Nebulised manuka honey in bronchiectasis"},"statusModule":{"overallStatus":"RECRUITING","startDateStruct":{"date":"2024-03"}},"designModule":{"studyType":"INTERVENTIONAL","phases":["PHASE2"],"enrollmentInfo":{"count":60}},"conditionsModule":{"conditions":["Bronchiectasis"]},"armsInterventionsModule":{"interventions":[{"name":"Manuka honey (nebulised)"}]},"descriptionModule":{"briefSummary":"A fixture trial summary."}},"hasResults":false}
-]}
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT90000001",
+     "briefTitle": "FIXTURE: Nebulised manuka honey in bronchiectasis"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING",
+     "startDateStruct": {
+      "date": "2024-03"
+     }
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 60
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Bronchiectasis"
+     ]
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "name": "Manuka honey (nebulised)"
+      }
+     ]
+    },
+    "descriptionModule": {
+     "briefSummary": "A fixture trial summary."
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "University of Auckland",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Comvita",
+       "class": "INDUSTRY"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  }
+ ]
+}

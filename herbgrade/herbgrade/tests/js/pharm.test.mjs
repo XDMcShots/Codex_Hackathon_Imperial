@@ -88,7 +88,7 @@ test('atlas renders list and a detail with activities from a loaded shard', asyn
   const { readFileSync } = await import('node:fs');
   s.atlas.shards['0007'] = JSON.parse(readFileSync(new URL('../../app/data/pharm/0007.json', import.meta.url)));
   const html = atlas.render(ctx('atlas', 'pharm-0007', s));
-  assert.ok(html.includes('Boesenbergia rotunda'));
+  assert.ok(html.replace(/<[^>]+>/g, '').includes('Boesenbergia rotunda'));
   assert.ok(html.includes('All biological activities'));
   assert.ok(html.includes('antibacterial activity'));
   for (const f of ['core', 'food', 'nosafety']) { const s2 = state(); s2.atlas.filter = f; s2.atlas.area = 'liver'; s2.atlas.sort = 'area'; atlas.render(ctx('atlas', null, s2)); }

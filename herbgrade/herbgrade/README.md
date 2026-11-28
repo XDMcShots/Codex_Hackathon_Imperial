@@ -1,6 +1,6 @@
 # HerbGrade prototype
 
-HerbGrade takes the manuka honey model (one measurable marker compound, graded on every batch) and applies it to Thai herbs. It links Thai dishes to their herbs, the herbs to their compounds and lab evidence, and the resulting products to export markets.
+HerbGrade explores whether a lot-by-lot marker grading approach, the manuka honey model, could help Thai herb products. It links Thai dishes to their herbs, candidate compounds and recorded evidence, checks what published research and running trials say, shows who is researching each herb, and gives early planning tools for batch checks and export markets. Candidate markers, scores and grade cutoffs are demo values that still need validation; the app does not certify products or prove health effects.
 
 This prototype is built from the Thai food datasets, the Mahidol University PHARM database and a curated Thai traditional medicine evidence file:
 
@@ -43,32 +43,34 @@ The app is plain HTML, CSS and JavaScript modules: no framework, no build step, 
 Run the tests:
 
 ```bash
-python3 -m unittest discover -s tests    # data pipeline, PHARM ingest, research engine, server (91 tests)
-node --test tests/js/*.test.mjs          # scoring, opportunity, grading, markets, research, evidence, every view (45 tests)
+python3 -m unittest discover -s tests    # data pipeline, PHARM ingest, research engine, server (107 tests)
+node --test tests/js/*.test.mjs          # scoring, opportunity, grading, markets, research, evidence, every view (52 tests)
 ```
 
 The npm script shortcuts (`npm run build:data`, `npm start`, `npm test`) run these same commands.
 
 ## Screens
 
-The left rail follows the workflow in three stages, with Thai labels under each screen. The app opens on **Opportunities**.
+The left rail tells the story of a product in four numbered stages, with Thai labels under each screen. The app opens on **Grade a batch**, the face of the product.
 
-**1 Discover**
-- **Opportunities**: a chromatogram of all PHARM research across 17 health areas sits at the top. Click a peak to rank the 1,149 plants for that area by research depth, focus, breadth and food familiarity. Each row shows the plant's own research fingerprint, harm-research share, curated human studies and drug interactions. Shortlist plants, export the shortlist, or send any plant to Research with a hypothesis filled in.
-- **Plant atlas**: all 1,149 PHARM plants by Thai, English or Latin name, with the research fingerprint, every activity linked to PHARM's references, safety topics and any curated evidence.
-- **Core herbs**: the 70 plants from the plants file, with compounds, lab evidence, dishes, PHARM research and curated Thai evidence.
-- **Dishes**: all 324 dishes with their ingredients and linked herbs.
+**1 Grade**
+- **Grade a batch** (home): pick a product, enter a lab result for one lot and watch the jar: its seal and the HPLC trace printed on its label update, and the band steps show "This batch falls here". Bands are lower-inclusive, upper-exclusive (for example `20 to <50 mg/kg`). The scan card uses honest demo states ("Not entered", "Not connected in prototype"), and a panel explains what a marker compound is and what the demo leaves out. Next-step cards lead to Research, Evidence and Markets for the same herb.
 
 **2 Prove**
-- **Evidence**: the curated Thai evidence library. An interaction checker matches a herb or food against a medicine. The library groups the 107 records (human studies, interactions, formulas, marker chemistry, lab and animal, herb summaries, gaps, sources), strongest evidence first. Every finding is shown next to its limits.
-- **Research**: write a hypothesis ("manuka honey is good for the lungs") and get a verdict weighed from published studies, with hand-checked Thai evidence listed separately. See *Research engine* below.
-- **Potency index**: ranks the 70 plants for a grading programme with five weights.
+- **Research**: write a hypothesis ("manuka honey is good for the lungs") and get a verdict weighed from published studies. Under the verdict, **Who is researching** shows big tech, research companies, leading universities and research institutes working on the subject, the trials still running, and which organisations are behind the papers found. See *Research engine* below.
+- **Evidence**: the curated Thai evidence library and the interaction checker. Every finding is shown next to its limits.
 
-**3 Make**
-- **Grade a batch**: enter a lab result and watch the jar update: its grade seal and the HPLC trace printed on its label (the marker peak rises with the result). Shows the assay method on file from the evidence library, plus the scan page. Plai balm (Compound D) is now one of the schemes.
-- **Markets**: fit, regulatory route and evidence for 8 markets.
+**3 Discover**
+- **Opportunities**: a chromatogram of all PHARM research across 17 health areas. Click a peak to rank the 1,149 plants for that area. Each row shows the plant's research fingerprint, harm-research share, curated human studies and drug interactions.
+- **Pilot shortlist** (was Potency index): compares the 70 core herbs for a possible grading pilot with a rough, adjustable planning score. Each row's bar shows the points each input adds. Missing supply data is left out and the other weights are rescaled. It is not a measure of potency, efficacy or quality.
+- **Plant atlas**: all 1,149 PHARM plants, with research fingerprints, activities, safety topics and curated evidence.
+- **Core herbs**: the 70 plants from the plants file, with compounds, lab evidence, a **research evidence map** (citations per topic), grouped citation lists with verified paper links where checked, dishes, PHARM research and curated evidence. Botanical names are set properly: genus and epithets italic, authors roman.
+- **Dishes**: all 324 dishes with their ingredients and linked herbs.
 
-**Data quality** reports what the build found in every source, including the evidence file.
+**4 Sell**
+- **Markets**: fit, regulatory route and evidence for 8 markets. Opens on the herb you came from.
+
+**Data quality** reports what the build found in every source.
 
 ## Design
 
@@ -99,7 +101,7 @@ The score measures how much research exists, not whether a plant works. PHARM co
 
 PHARM also feeds the rest of the app:
 - The **Core herbs** screen shows each core herb's PHARM profile.
-- The **Potency Index** gains a fifth component, research depth.
+- The **Pilot shortlist** includes research depth as one of its inputs.
 - The **Research screen** accepts any of the 1,149 plants, including by Thai name ("กระชาย"). Its results include an "Already in the Mahidol PHARM database" card with the matching activities and links.
 
 **Data use.** The PHARM data belongs to Mahidol University's Faculty of Pharmacy. Check its terms of use before any commercial use or redistribution of this export.
@@ -131,6 +133,17 @@ Results are merged by PMID, DOI or title, and cached for 7 days in `.cache/resea
 
 **5. Optional AI reading (OpenAI).** With `OPENAI_API_KEY` set, an OpenAI model (default `gpt-6.2-sol`, called through the Chat Completions API in JSON mode) re-reads the top 30 abstracts to correct the design and direction calls. It then writes a plain-English answer with key findings, gaps and the study that would settle the question. Every citation is checked against the papers actually retrieved, and invented ids are dropped. Change the model with `OPENAI_MODEL`. Point `OPENAI_BASE_URL` at an OpenAI-compatible endpoint (for example a company proxy) if needed, and set `OPENAI_ORG_ID` / `OPENAI_PROJECT_ID` to bill a specific organisation or project. Each search makes two model calls.
 
+**6. Who is researching it.** Alongside the paper search, four more free lookups run in parallel (they are the "Who is researching it" option under *Search options*, on by default):
+
+| Lookup | What it adds |
+| --- | --- |
+| OpenAlex works on the subject, grouped by author institution | How many works each institution has on the subject, all years |
+| The same, from the start of the year two years ago | Which institutions are active now |
+| The same, companies only (`authorships.institutions.type:company`) | Companies publishing on it, including ones not on the list |
+| ClinicalTrials.gov trials of the subject that are recruiting, starting soon or running | Research under way now, with lead sponsors and collaborators |
+
+Author affiliations on the retrieved papers (PubMed, Europe PMC, OpenAlex) are matched too, so each organisation shows how many of the papers in the search are its own, and papers carry organisation tags ("Show its papers here" filters the list). Names are sorted into **Big tech**, **Research companies** (pharma, herbal medicine makers, nutrition and consumer health, CROs), **Leading universities** (Thai universities flagged) and **Research institutes** by the patterns in `config/research_orgs.json`; edit that file to add organisations. Being listed means an organisation's people published on, or sponsor a running trial of, the subject. It says nothing about what they found and is not an endorsement. Counts roll several OpenAlex institutions into one organisation, so they are approximate.
+
 Export: copy a text summary, or download the papers as CSV or the full result as JSON. The last 8 searches are kept under "Recent".
 
 **Limits.** It reads titles and abstracts, not full papers. Keyword classification is right most of the time but not always, which is what the "why" notes and the AI pass are for. A verdict is a starting point for review, not medical advice and not a substantiated health claim for a label.
@@ -149,8 +162,9 @@ config/
   pharm_areas.json        PHARM activity -> health area, safety, non-medical and food patterns
   pharm_links.json        synonyms linking core herbs to PHARM records
 server.py                 serves the app, /api/research and /api/ai/check; reads .env
+config/research_orgs.json organisations for "Who is researching": big tech, companies, universities, institutes
 .env.example              OpenAI and contact settings to copy into .env (git-ignored)
-research/                 research engine: sources, lexicon, classify, verdict, llm, cache, pipeline
+research/                 research engine: sources, lexicon, classify, verdict, llm, cache, pipeline, orgs (who is researching)
 data/raw/                 the source files, unchanged
 scripts/build_data.py     cleans, joins and validates the data -> app/data/ (calls build_pharm.py)
 scripts/build_pharm.py    PHARM ingest -> app/data/atlas.json, app/data/pharm/*.json, pharm_quality.json
@@ -179,14 +193,14 @@ tests/fixtures/           INVENTED API responses for offline tests; never real r
   - `paste`: *inferred.* A curry paste is expanded into its usual herbs. **193 links.**
   - `recipe`: *inferred.* The typical herbs of a dish whose ingredients just say "herbs" (for example Tom Yam). **31 links.**
 
-  Inferred links can be switched off on Core herbs and the Potency index.
+  Inferred links can be switched off on Core herbs and the Pilot shortlist.
 - Writes `quality.json`, which records gaps: 77 dishes list only "herbs", 180 dishes (mostly desserts) link to no herb, and supply data is missing for every plant.
 
 ## What is real and what is demo
 
 - **Real:** everything taken from the four CSVs, the dish–herb links that come from named ingredients or the plants file, and the market figures in `config/markets.json`, each with a source link.
 - **Judgement, to check:** the marker compound chosen for each plant (picked from the plants file's phytochemicals column), the curry paste and recipe expansions, and the market fit rules.
-- **Demo only:** the grade bands in `config/grading.json`, the default lot result, and supply (set to 0.5 for every plant until real data is added).
+- **Demo only:** the grade bands in `config/grading.json` and the default lot result. Supply is unknown for every plant and is left out of the pilot shortlist score until real sourcing data is added.
 
 The lab evidence is in-vitro and animal work from the cited studies, not clinical proof. The grade states a measured compound level, never a health effect.
 

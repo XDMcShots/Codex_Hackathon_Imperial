@@ -1,7 +1,8 @@
-// Potency Index scoring. Pure functions: no DOM, so they run in Node tests too.
+// Pilot shortlist scoring. Pure functions: no DOM, so they run in Node tests too.
+// The score is a planning aid for choosing herbs to pilot, not a measure of potency, efficacy or quality.
 
 export const DEFAULT_WEIGHTS = { evidence: 35, heritage: 15, marker: 20, supply: 15, depth: 15 };
-export const UNKNOWN_SUPPLY = 0.5;
+export const COMPONENTS = ['evidence', 'heritage', 'marker', 'supply', 'depth'];
 
 /** Evidence score 0-7: antibacterial strains positive (0-4) + 2 if antiviral data + 1 if anti-inflammatory assay. */
 export function evidenceScore(plant) {
@@ -20,26 +21,35 @@ export function heritageScore(count, maxCount) {
   return Math.log(1 + count) / Math.log(1 + maxCount);
 }
 
-/** The four component scores, each 0-1. */
+/** The component scores, each 0-1. A component is null when its data is missing. */
 export function components(plant, maxCount, includeInferred = true) {
   return {
     evidence: evidenceScore(plant) / 7,
     heritage: heritageScore(dishCount(plant, includeInferred), maxCount),
     marker: plant.marker ? 1 : 0,
-    supply: plant.supply ?? UNKNOWN_SUPPLY,
+    // Missing supply is unknown, not an average: it is left out and the other weights are renormalised.
+    supply: plant.supply ?? null,
     // research depth from the PHARM database (0 when the plant isn't in PHARM)
     depth: plant.pharm ? plant.pharm.depth : 0,
   };
 }
 
-/** Weighted index 0-100. Weights are relative: they need not sum to 100. */
+/** Components that count: data present and weight above zero. */
+export function activeKeys(comp, weights = DEFAULT_WEIGHTS) {
+  return Object.keys(weights).filter((k) => comp[k] != null && weights[k] > 0);
+}
+
+/** Points each component adds to the 0-100 score (they sum to the score before rounding). */
+export function contributions(comp, weights = DEFAULT_WEIGHTS) {
+  const keys = activeKeys(comp, weights);
+  const total = keys.reduce((sum, k) => sum + weights[k], 0);
+  return Object.fromEntries(Object.keys(weights).map((k) => [k, total > 0 && keys.includes(k) ? (100 * weights[k] * comp[k]) / total : 0]));
+}
+
+/** Weighted score 0-100 over the components with data. Weights are relative: they need not sum to 100. */
 export function potencyIndex(comp, weights = DEFAULT_WEIGHTS) {
-  const wd = weights.depth || 0;
-  const total = weights.evidence + weights.heritage + weights.marker + weights.supply + wd;
-  if (total <= 0) return 0;
-  const sum = weights.evidence * comp.evidence + weights.heritage * comp.heritage
-    + weights.marker * comp.marker + weights.supply * comp.supply + wd * (comp.depth || 0);
-  return Math.round((100 * sum) / total);
+  const parts = contributions(comp, weights);
+  return Math.round(Object.values(parts).reduce((a, b) => a + b, 0));
 }
 
 /** Rank all plants by index, highest first. Ties break by evidence, then name. */

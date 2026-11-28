@@ -1,5 +1,5 @@
 // Plant Atlas: all 1,149 plants in the Mahidol University PHARM database.
-import { esc, join, chip, options, plantName } from '../lib/dom.js';
+import { esc, join, chip, options, plantName, botanicalNameHtml } from '../lib/dom.js';
 import { loadShard } from '../data.js';
 import { atlasName } from '../lib/opportunity.js';
 import { loadShortlist, saveShortlist, toggle } from '../lib/shortlist.js';
@@ -101,7 +101,7 @@ function detailHtml(c) {
   const listed = c.state.shortlist.includes(r.id);
   return `<article class="card detail">
     <div class="detail-head">
-      <h2>${esc(name(c, r))}<span class="latin">${esc(r.scientificName)}</span></h2>
+      <h2>${esc(name(c, r))}<span class="h2-latin">${botanicalNameHtml(r.scientificName)}</span></h2>
       <p class="sub"><span lang="th">${esc(r.thaiNames.join(', '))}</span>${r.englishNames.length ? `. Also called ${esc(r.englishNames.join(', '))}` : ''}.</p>
       <p class="note">${esc(r.family)} family${r.subfamily ? `, ${esc(r.subfamily)}` : ''}. PHARM record ${esc(r.recordId)}.</p>
       <div class="row" style="margin-top:6px">

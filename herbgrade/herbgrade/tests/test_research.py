@@ -376,3 +376,22 @@ class ServerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DotenvTests(unittest.TestCase):
+    def test_inline_comments_and_quotes(self):
+        import os, tempfile, importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location("srv", Path(__file__).resolve().parent.parent / "server.py")
+        srv = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(srv)
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / ".env"
+            f.write_text('A_T1=gpt-6.1-terra         # cheaper one\nA_T2="quoted # keeps hash"\nA_T3=plain\nexport A_T4 = spaced  \n', encoding="utf-8")
+            for k in ("A_T1", "A_T2", "A_T3", "A_T4"):
+                os.environ.pop(k, None)
+            srv.load_dotenv(f)
+            self.assertEqual(os.environ["A_T1"], "gpt-6.1-terra")
+            self.assertEqual(os.environ["A_T2"], "quoted # keeps hash")
+            self.assertEqual(os.environ["A_T3"], "plain")
+            self.assertEqual(os.environ["A_T4"], "spaced")

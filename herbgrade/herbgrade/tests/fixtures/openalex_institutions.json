@@ -1,0 +1,49 @@
+{
+ "_fixture": "FIXTURE: invented counts for offline tests. Real organisation names are used only to test the name matching.",
+ "meta": {
+  "count": 2140,
+  "groups_count": 8
+ },
+ "group_by": [
+  {
+   "key": "https://openalex.org/I0000001",
+   "key_display_name": "University of Waikato",
+   "count": 142
+  },
+  {
+   "key": "https://openalex.org/I0000002",
+   "key_display_name": "Mahidol University",
+   "count": 61
+  },
+  {
+   "key": "https://openalex.org/I0000003",
+   "key_display_name": "University of Auckland",
+   "count": 55
+  },
+  {
+   "key": "https://openalex.org/I0000004",
+   "key_display_name": "Harvard University",
+   "count": 12
+  },
+  {
+   "key": "https://openalex.org/I0000005",
+   "key_display_name": "FIXTURE Regional Institute of Bees",
+   "count": 40
+  },
+  {
+   "key": "https://openalex.org/I0000006",
+   "key_display_name": "Google (United States)",
+   "count": 2
+  },
+  {
+   "key": "https://openalex.org/I0000007",
+   "key_display_name": "National Institutes of Health",
+   "count": 9
+  },
+  {
+   "key": "unknown",
+   "key_display_name": "unknown",
+   "count": 300
+  }
+ ]
+}

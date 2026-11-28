@@ -458,5 +458,396 @@
   }
  },
  "generatedAt": "2026-11-28T14:55:20+00:00",
- "seconds": 0.0
+ "seconds": 0.0,
+ "landscape": {
+  "recentFrom": 2024,
+  "totals": {
+   "works": 2140,
+   "recentWorks": 610,
+   "companyWorks": 95,
+   "ongoingTrials": 3
+  },
+  "groups": [
+   {
+    "id": "tech",
+    "label": "Big tech",
+    "thai": "บริษัทเทคโนโลยีรายใหญ่",
+    "orgs": [
+     {
+      "name": "Google and DeepMind",
+      "group": "tech",
+      "thai": false,
+      "works": 2,
+      "recentWorks": 0,
+      "openalexNames": [
+       "Google (United States)"
+      ],
+      "papers": [
+       {
+        "id": "PMID:90000002",
+        "title": "FIXTURE: Manuka honey inhibits Pseudomonas aeruginosa biofilms from cystic fibrosis lung isolates",
+        "year": 2021,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/90000002/"
+       }
+      ],
+      "paperCount": 1,
+      "trials": [],
+      "latestYear": 2021,
+      "active": false
+     }
+    ]
+   },
+   {
+    "id": "companies",
+    "label": "Research companies",
+    "thai": "บริษัทวิจัยและเวชภัณฑ์",
+    "orgs": [
+     {
+      "name": "Comvita (manuka honey)",
+      "group": "companies",
+      "thai": false,
+      "works": 28,
+      "recentWorks": 6,
+      "openalexNames": [
+       "Comvita (New Zealand)"
+      ],
+      "papers": [
+       {
+        "id": "PMID:90000001",
+        "title": "FIXTURE: Randomised placebo-controlled trial of manuka honey sinus rinse in chronic rhinosinusitis",
+        "year": 2019,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/90000001/"
+       }
+      ],
+      "paperCount": 1,
+      "trials": [
+       {
+        "nct": "NCT90000002",
+        "title": "FIXTURE: Manuka honey dressing for diabetic foot ulcers",
+        "status": "RECRUITING",
+        "role": "Collaborator",
+        "url": "https://clinicaltrials.gov/study/NCT90000002"
+       },
+       {
+        "nct": "NCT90000001",
+        "title": "FIXTURE: Nebulised manuka honey in bronchiectasis",
+        "status": "RECRUITING",
+        "role": "Collaborator",
+        "url": "https://clinicaltrials.gov/study/NCT90000001"
+       }
+      ],
+      "latestYear": 2019,
+      "active": true
+     },
+     {
+      "name": "Nestlé",
+      "group": "companies",
+      "thai": false,
+      "works": 4,
+      "recentWorks": 0,
+      "openalexNames": [
+       "Nestlé (Switzerland)"
+      ],
+      "papers": [],
+      "paperCount": 0,
+      "trials": [
+       {
+        "nct": "NCT90000003",
+        "title": "FIXTURE: Honey lozenges and cough in children",
+        "status": "NOT_YET_RECRUITING",
+        "role": "Collaborator",
+        "url": "https://clinicaltrials.gov/study/NCT90000003"
+       }
+      ],
+      "latestYear": null,
+      "active": true
+     }
+    ]
+   },
+   {
+    "id": "universities",
+    "label": "Leading universities",
+    "thai": "มหาวิทยาลัยชั้นนำ",
+    "orgs": [
+     {
+      "name": "Mahidol University",
+      "group": "universities",
+      "thai": true,
+      "works": 61,
+      "recentWorks": 24,
+      "openalexNames": [
+       "Mahidol University"
+      ],
+      "papers": [
+       {
+        "id": "PMID:90000001",
+        "title": "FIXTURE: Randomised placebo-controlled trial of manuka honey sinus rinse in chronic rhinosinusitis",
+        "year": 2019,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/90000001/"
+       }
+      ],
+      "paperCount": 1,
+      "trials": [
+       {
+        "nct": "NCT90000002",
+        "title": "FIXTURE: Manuka honey dressing for diabetic foot ulcers",
+        "status": "RECRUITING",
+        "role": "Lead sponsor",
+        "url": "https://clinicaltrials.gov/study/NCT90000002"
+       }
+      ],
+      "latestYear": 2019,
+      "active": true
+     },
+     {
+      "name": "University of Auckland",
+      "group": "universities",
+      "thai": false,
+      "works": 55,
+      "recentWorks": 11,
+      "openalexNames": [
+       "University of Auckland"
+      ],
+      "papers": [],
+      "paperCount": 0,
+      "trials": [
+       {
+        "nct": "NCT90000001",
+        "title": "FIXTURE: Nebulised manuka honey in bronchiectasis",
+        "status": "RECRUITING",
+        "role": "Lead sponsor",
+        "url": "https://clinicaltrials.gov/study/NCT90000001"
+       }
+      ],
+      "latestYear": null,
+      "active": true
+     },
+     {
+      "name": "University of Waikato",
+      "group": "universities",
+      "thai": false,
+      "works": 142,
+      "recentWorks": 31,
+      "openalexNames": [
+       "University of Waikato"
+      ],
+      "papers": [
+       {
+        "id": "PMID:90000002",
+        "title": "FIXTURE: Manuka honey inhibits Pseudomonas aeruginosa biofilms from cystic fibrosis lung isolates",
+        "year": 2021,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/90000002/"
+       }
+      ],
+      "paperCount": 1,
+      "trials": [],
+      "latestYear": 2021,
+      "active": true
+     },
+     {
+      "name": "Harvard University",
+      "group": "universities",
+      "thai": false,
+      "works": 12,
+      "recentWorks": 0,
+      "openalexNames": [
+       "Harvard University"
+      ],
+      "papers": [],
+      "paperCount": 0,
+      "trials": [],
+      "latestYear": null,
+      "active": false
+     },
+     {
+      "name": "University of Oxford",
+      "group": "universities",
+      "thai": false,
+      "works": 0,
+      "recentWorks": 0,
+      "openalexNames": [],
+      "papers": [
+       {
+        "id": "PMID:90000001",
+        "title": "FIXTURE: Randomised placebo-controlled trial of manuka honey sinus rinse in chronic rhinosinusitis",
+        "year": 2019,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/90000001/"
+       }
+      ],
+      "paperCount": 1,
+      "trials": [],
+      "latestYear": 2019,
+      "active": false
+     }
+    ]
+   },
+   {
+    "id": "institutes",
+    "label": "Research institutes",
+    "thai": "สถาบันวิจัย",
+    "orgs": [
+     {
+      "name": "US National Institutes of Health",
+      "group": "institutes",
+      "thai": false,
+      "works": 9,
+      "recentWorks": 0,
+      "openalexNames": [
+       "National Institutes of Health"
+      ],
+      "papers": [],
+      "paperCount": 0,
+      "trials": [],
+      "latestYear": null,
+      "active": false
+     }
+    ]
+   }
+  ],
+  "otherCompanies": [
+   {
+    "name": "FIXTURE Honey Labs Ltd",
+    "works": 7,
+    "recentWorks": 0
+   }
+  ],
+  "mostActive": [
+   {
+    "name": "University of Waikato",
+    "works": 142,
+    "recentWorks": 31,
+    "group": "universities",
+    "org": "University of Waikato",
+    "thai": false
+   },
+   {
+    "name": "Mahidol University",
+    "works": 61,
+    "recentWorks": 24,
+    "group": "universities",
+    "org": "Mahidol University",
+    "thai": true
+   },
+   {
+    "name": "University of Auckland",
+    "works": 55,
+    "recentWorks": 11,
+    "group": "universities",
+    "org": "University of Auckland",
+    "thai": false
+   },
+   {
+    "name": "FIXTURE Regional Institute of Bees",
+    "works": 40,
+    "recentWorks": 0,
+    "group": null,
+    "org": null,
+    "thai": false
+   },
+   {
+    "name": "Harvard University",
+    "works": 12,
+    "recentWorks": 0,
+    "group": "universities",
+    "org": "Harvard University",
+    "thai": false
+   },
+   {
+    "name": "National Institutes of Health",
+    "works": 9,
+    "recentWorks": 0,
+    "group": "institutes",
+    "org": "US National Institutes of Health",
+    "thai": false
+   },
+   {
+    "name": "Google (United States)",
+    "works": 2,
+    "recentWorks": 0,
+    "group": "tech",
+    "org": "Google and DeepMind",
+    "thai": false
+   }
+  ],
+  "ongoingTrials": [
+   {
+    "nct": "NCT90000002",
+    "title": "FIXTURE: Manuka honey dressing for diabetic foot ulcers",
+    "status": "RECRUITING",
+    "start": "2026-02",
+    "phases": [
+     "PHASE3"
+    ],
+    "enrollment": 240,
+    "url": "https://clinicaltrials.gov/study/NCT90000002",
+    "sponsor": "Mahidol University",
+    "sponsorClass": "University or other",
+    "collaborators": [
+     "Comvita"
+    ],
+    "orgs": [
+     "Mahidol University",
+     "Comvita (manuka honey)"
+    ]
+   },
+   {
+    "nct": "NCT90000001",
+    "title": "FIXTURE: Nebulised manuka honey in bronchiectasis",
+    "status": "RECRUITING",
+    "start": "2024-03",
+    "phases": [
+     "PHASE2"
+    ],
+    "enrollment": 60,
+    "url": "https://clinicaltrials.gov/study/NCT90000001",
+    "sponsor": "University of Auckland",
+    "sponsorClass": "University or other",
+    "collaborators": [
+     "Comvita"
+    ],
+    "orgs": [
+     "University of Auckland",
+     "Comvita (manuka honey)"
+    ]
+   },
+   {
+    "nct": "NCT90000003",
+    "title": "FIXTURE: Honey lozenges and cough in children",
+    "status": "NOT_YET_RECRUITING",
+    "start": "2027-01",
+    "phases": [
+     "PHASE2"
+    ],
+    "enrollment": 120,
+    "url": "https://clinicaltrials.gov/study/NCT90000003",
+    "sponsor": "FIXTURE Children's Hospital",
+    "sponsorClass": "University or other",
+    "collaborators": [
+     "Nestlé Health Science"
+    ],
+    "orgs": [
+     "Nestlé"
+    ]
+   }
+  ],
+  "status": {
+   "recent": {
+    "name": "OpenAlex institutions since 2024",
+    "ok": true
+   },
+   "companies": {
+    "name": "OpenAlex companies",
+    "ok": true
+   },
+   "all": {
+    "name": "OpenAlex institutions, all years",
+    "ok": true
+   },
+   "ongoing": {
+    "name": "ClinicalTrials.gov ongoing trials",
+    "ok": true
+   }
+  }
+ },
+ "fixture": true
 }

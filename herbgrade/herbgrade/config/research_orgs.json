@@ -1,0 +1,685 @@
+{
+  "_about": "Organisations the Research screen picks out when it shows who is researching a herb or product. Each 'match' is a case-insensitive regular expression tested against institution, affiliation and trial-sponsor names from OpenAlex, PubMed, Europe PMC and ClinicalTrials.gov. Keep patterns specific: 'Meta' alone would match 'meta-analysis' and 'Amazon' would match the rainforest. 'thai': true marks Thai organisations. Add organisations here; no code change is needed.",
+  "groups": [
+    {
+      "id": "tech",
+      "label": "Big tech",
+      "thai": "บริษัทเทคโนโลยีรายใหญ่",
+      "orgs": [
+        {
+          "name": "Google and DeepMind",
+          "match": "\\bgoogle\\b|deepmind|alphabet inc|verily life|calico life|isomorphic labs"
+        },
+        {
+          "name": "Microsoft",
+          "match": "\\bmicrosoft\\b"
+        },
+        {
+          "name": "Meta",
+          "match": "meta platforms|\\bmeta ai\\b|facebook ai|facebook inc|^meta \\("
+        },
+        {
+          "name": "Amazon",
+          "match": "amazon\\.com|amazon web services|amazon research|\\baws ai\\b|^amazon \\("
+        },
+        {
+          "name": "Apple",
+          "match": "\\bapple inc|\\bapple \\(united states\\)"
+        },
+        {
+          "name": "IBM",
+          "match": "\\bibm\\b"
+        },
+        {
+          "name": "NVIDIA",
+          "match": "\\bnvidia\\b"
+        },
+        {
+          "name": "OpenAI",
+          "match": "\\bopenai\\b"
+        },
+        {
+          "name": "Tencent",
+          "match": "\\btencent\\b"
+        },
+        {
+          "name": "Alibaba",
+          "match": "\\balibaba\\b|damo academy"
+        },
+        {
+          "name": "Baidu",
+          "match": "\\bbaidu\\b"
+        },
+        {
+          "name": "Huawei",
+          "match": "\\bhuawei\\b"
+        },
+        {
+          "name": "Samsung (electronics and research)",
+          "match": "samsung electronics|samsung advanced institute|samsung research"
+        },
+        {
+          "name": "ByteDance",
+          "match": "\\bbytedance\\b"
+        },
+        {
+          "name": "Insilico Medicine",
+          "match": "insilico medicine"
+        }
+      ]
+    },
+    {
+      "id": "companies",
+      "label": "Research companies",
+      "thai": "บริษัทวิจัยและเวชภัณฑ์",
+      "orgs": [
+        {
+          "name": "Pfizer",
+          "match": "\\bpfizer\\b"
+        },
+        {
+          "name": "Novartis",
+          "match": "\\bnovartis\\b"
+        },
+        {
+          "name": "Roche and Genentech",
+          "match": "hoffmann-la roche|\\broche\\b|genentech"
+        },
+        {
+          "name": "GSK",
+          "match": "\\bgsk\\b|glaxosmithkline"
+        },
+        {
+          "name": "Sanofi",
+          "match": "\\bsanofi\\b"
+        },
+        {
+          "name": "AstraZeneca",
+          "match": "astrazeneca"
+        },
+        {
+          "name": "Merck and MSD",
+          "match": "merck sharp|\\bmsd\\b|merck & co|merck kgaa|\\bmerck\\b"
+        },
+        {
+          "name": "Johnson & Johnson and Janssen",
+          "match": "johnson & johnson|johnson and johnson|\\bjanssen\\b"
+        },
+        {
+          "name": "Bayer",
+          "match": "\\bbayer\\b"
+        },
+        {
+          "name": "Takeda",
+          "match": "\\btakeda\\b"
+        },
+        {
+          "name": "Eli Lilly",
+          "match": "eli lilly|lilly research"
+        },
+        {
+          "name": "Novo Nordisk",
+          "match": "novo nordisk"
+        },
+        {
+          "name": "AbbVie",
+          "match": "\\babbvie\\b"
+        },
+        {
+          "name": "Abbott",
+          "match": "\\babbott\\b"
+        },
+        {
+          "name": "Boehringer Ingelheim",
+          "match": "boehringer"
+        },
+        {
+          "name": "Astellas",
+          "match": "\\bastellas\\b"
+        },
+        {
+          "name": "Daiichi Sankyo",
+          "match": "daiichi"
+        },
+        {
+          "name": "Tsumura (Kampo herbal medicines)",
+          "match": "\\btsumura\\b"
+        },
+        {
+          "name": "Schwabe (herbal medicines)",
+          "match": "\\bschwabe\\b"
+        },
+        {
+          "name": "Bionorica (herbal medicines)",
+          "match": "\\bbionorica\\b"
+        },
+        {
+          "name": "Indena (botanical extracts)",
+          "match": "\\bindena\\b"
+        },
+        {
+          "name": "Sabinsa",
+          "match": "\\bsabinsa\\b"
+        },
+        {
+          "name": "Himalaya Wellness",
+          "match": "himalaya (wellness|drug|global)"
+        },
+        {
+          "name": "Dabur",
+          "match": "\\bdabur\\b"
+        },
+        {
+          "name": "Nestlé",
+          "match": "nestl[eé]"
+        },
+        {
+          "name": "Unilever",
+          "match": "\\bunilever\\b"
+        },
+        {
+          "name": "Danone",
+          "match": "\\bdanone\\b"
+        },
+        {
+          "name": "dsm-firmenich",
+          "match": "\\bdsm\\b|firmenich"
+        },
+        {
+          "name": "Givaudan",
+          "match": "\\bgivaudan\\b"
+        },
+        {
+          "name": "Symrise",
+          "match": "\\bsymrise\\b"
+        },
+        {
+          "name": "IFF",
+          "match": "international flavors|\\biff\\b"
+        },
+        {
+          "name": "Kerry",
+          "match": "kerry group|kerry ingredients"
+        },
+        {
+          "name": "Ajinomoto",
+          "match": "\\bajinomoto\\b"
+        },
+        {
+          "name": "Suntory",
+          "match": "\\bsuntory\\b"
+        },
+        {
+          "name": "Kao",
+          "match": "kao corporation|\\bkao corp"
+        },
+        {
+          "name": "Amway and Nutrilite",
+          "match": "\\bamway\\b|nutrilite"
+        },
+        {
+          "name": "Herbalife",
+          "match": "\\bherbalife\\b"
+        },
+        {
+          "name": "Procter & Gamble",
+          "match": "procter|\\bp&g\\b"
+        },
+        {
+          "name": "L'Oréal",
+          "match": "l.or[eé]al"
+        },
+        {
+          "name": "Beiersdorf",
+          "match": "\\bbeiersdorf\\b"
+        },
+        {
+          "name": "Shiseido",
+          "match": "\\bshiseido\\b"
+        },
+        {
+          "name": "Haleon",
+          "match": "\\bhaleon\\b"
+        },
+        {
+          "name": "Reckitt",
+          "match": "\\breckitt\\b"
+        },
+        {
+          "name": "Comvita (manuka honey)",
+          "match": "\\bcomvita\\b"
+        },
+        {
+          "name": "Manuka Health",
+          "match": "manuka health"
+        },
+        {
+          "name": "Blackmores",
+          "match": "\\bblackmores\\b"
+        },
+        {
+          "name": "Mega Lifesciences",
+          "match": "mega lifesciences|mega we care"
+        },
+        {
+          "name": "Khaolaor Laboratories",
+          "match": "khaolaor"
+        },
+        {
+          "name": "Government Pharmaceutical Organization (Thailand)",
+          "match": "government pharmaceutical organi[sz]ation",
+          "thai": true
+        },
+        {
+          "name": "IQVIA",
+          "match": "\\biqvia\\b"
+        },
+        {
+          "name": "Labcorp and Covance",
+          "match": "\\blabcorp\\b|\\bcovance\\b"
+        },
+        {
+          "name": "ICON",
+          "match": "\\bicon plc\\b|icon clinical"
+        },
+        {
+          "name": "Parexel",
+          "match": "\\bparexel\\b"
+        },
+        {
+          "name": "Charles River",
+          "match": "charles river lab"
+        }
+      ]
+    },
+    {
+      "id": "universities",
+      "label": "Leading universities",
+      "thai": "มหาวิทยาลัยชั้นนำ",
+      "orgs": [
+        {
+          "name": "Mahidol University",
+          "match": "mahidol",
+          "thai": true
+        },
+        {
+          "name": "Chulalongkorn University",
+          "match": "chulalongkorn",
+          "thai": true
+        },
+        {
+          "name": "Chiang Mai University",
+          "match": "chiang mai univ",
+          "thai": true
+        },
+        {
+          "name": "Khon Kaen University",
+          "match": "khon kaen",
+          "thai": true
+        },
+        {
+          "name": "Prince of Songkla University",
+          "match": "prince of songkla",
+          "thai": true
+        },
+        {
+          "name": "Kasetsart University",
+          "match": "kasetsart",
+          "thai": true
+        },
+        {
+          "name": "Thammasat University",
+          "match": "thammasat",
+          "thai": true
+        },
+        {
+          "name": "Naresuan University",
+          "match": "naresuan",
+          "thai": true
+        },
+        {
+          "name": "Burapha University",
+          "match": "burapha",
+          "thai": true
+        },
+        {
+          "name": "Mae Fah Luang University",
+          "match": "mae fah luang",
+          "thai": true
+        },
+        {
+          "name": "Srinakharinwirot University",
+          "match": "srinakharinwirot",
+          "thai": true
+        },
+        {
+          "name": "Silpakorn University",
+          "match": "silpakorn",
+          "thai": true
+        },
+        {
+          "name": "Walailak University",
+          "match": "walailak",
+          "thai": true
+        },
+        {
+          "name": "Suranaree University of Technology",
+          "match": "suranaree",
+          "thai": true
+        },
+        {
+          "name": "King Mongkut's universities",
+          "match": "king mongkut",
+          "thai": true
+        },
+        {
+          "name": "Rangsit University",
+          "match": "rangsit",
+          "thai": true
+        },
+        {
+          "name": "Ubon Ratchathani University",
+          "match": "ubon ratchathani",
+          "thai": true
+        },
+        {
+          "name": "Mahasarakham University",
+          "match": "mahasarakham",
+          "thai": true
+        },
+        {
+          "name": "Harvard University",
+          "match": "harvard"
+        },
+        {
+          "name": "Stanford University",
+          "match": "stanford"
+        },
+        {
+          "name": "MIT",
+          "match": "massachusetts institute of technology|\\bmit\\b"
+        },
+        {
+          "name": "University of Oxford",
+          "match": "university of oxford|oxford university"
+        },
+        {
+          "name": "University of Cambridge",
+          "match": "university of cambridge|cambridge university"
+        },
+        {
+          "name": "Imperial College London",
+          "match": "imperial college"
+        },
+        {
+          "name": "University College London",
+          "match": "university college london|\\bucl\\b"
+        },
+        {
+          "name": "King's College London",
+          "match": "king.s college london"
+        },
+        {
+          "name": "Johns Hopkins University",
+          "match": "johns hopkins"
+        },
+        {
+          "name": "Yale University",
+          "match": "\\byale\\b"
+        },
+        {
+          "name": "Columbia University",
+          "match": "columbia university"
+        },
+        {
+          "name": "Princeton University",
+          "match": "princeton"
+        },
+        {
+          "name": "University of California",
+          "match": "university of california|\\bucla\\b|\\bucsf\\b|uc berkeley|uc san diego|uc davis"
+        },
+        {
+          "name": "Caltech",
+          "match": "california institute of technology|caltech"
+        },
+        {
+          "name": "University of Pennsylvania",
+          "match": "university of pennsylvania"
+        },
+        {
+          "name": "Duke University",
+          "match": "duke university"
+        },
+        {
+          "name": "Cornell University",
+          "match": "cornell"
+        },
+        {
+          "name": "University of Michigan",
+          "match": "university of michigan"
+        },
+        {
+          "name": "University of Toronto",
+          "match": "university of toronto"
+        },
+        {
+          "name": "McGill University",
+          "match": "mcgill"
+        },
+        {
+          "name": "Karolinska Institutet",
+          "match": "karolinska"
+        },
+        {
+          "name": "ETH Zurich and EPFL",
+          "match": "eth z[uü]rich|swiss federal institute of technology|\\bepfl\\b"
+        },
+        {
+          "name": "University of Copenhagen",
+          "match": "university of copenhagen"
+        },
+        {
+          "name": "Wageningen University",
+          "match": "wageningen"
+        },
+        {
+          "name": "Heidelberg University",
+          "match": "heidelberg univ|universit[aä]t heidelberg"
+        },
+        {
+          "name": "Technical University of Munich and LMU",
+          "match": "technical university of munich|technische universit[aä]t m[uü]nchen|ludwig.maximilians"
+        },
+        {
+          "name": "Charité Berlin",
+          "match": "charit[eé]"
+        },
+        {
+          "name": "KU Leuven",
+          "match": "leuven"
+        },
+        {
+          "name": "University of Tokyo",
+          "match": "university of tokyo"
+        },
+        {
+          "name": "Kyoto University",
+          "match": "kyoto university"
+        },
+        {
+          "name": "Osaka University",
+          "match": "osaka university"
+        },
+        {
+          "name": "National University of Singapore",
+          "match": "national university of singapore"
+        },
+        {
+          "name": "Nanyang Technological University",
+          "match": "nanyang technological"
+        },
+        {
+          "name": "Tsinghua University",
+          "match": "tsinghua"
+        },
+        {
+          "name": "Peking University",
+          "match": "peking university"
+        },
+        {
+          "name": "Fudan University",
+          "match": "fudan"
+        },
+        {
+          "name": "Zhejiang University",
+          "match": "zhejiang university"
+        },
+        {
+          "name": "Shanghai Jiao Tong University",
+          "match": "shanghai jiao tong"
+        },
+        {
+          "name": "University of Hong Kong",
+          "match": "university of hong kong"
+        },
+        {
+          "name": "Seoul National University",
+          "match": "seoul national university"
+        },
+        {
+          "name": "University of Melbourne",
+          "match": "university of melbourne"
+        },
+        {
+          "name": "University of Sydney",
+          "match": "university of sydney"
+        },
+        {
+          "name": "University of Queensland",
+          "match": "university of queensland"
+        },
+        {
+          "name": "Monash University",
+          "match": "monash"
+        },
+        {
+          "name": "University of Auckland",
+          "match": "university of auckland"
+        },
+        {
+          "name": "University of Otago",
+          "match": "otago"
+        },
+        {
+          "name": "University of Waikato",
+          "match": "waikato"
+        },
+        {
+          "name": "Massey University",
+          "match": "massey university"
+        }
+      ]
+    },
+    {
+      "id": "institutes",
+      "label": "Research institutes",
+      "thai": "สถาบันวิจัย",
+      "orgs": [
+        {
+          "name": "Department of Medical Sciences (Thailand)",
+          "match": "department of medical sciences.*(thailand|nonthaburi|ministry of public health)",
+          "thai": true
+        },
+        {
+          "name": "Department of Thai Traditional and Alternative Medicine",
+          "match": "thai traditional and alternative medicine",
+          "thai": true
+        },
+        {
+          "name": "NSTDA and BIOTEC (Thailand)",
+          "match": "\\bnstda\\b|national science and technology development agency|\\bbiotec\\b|national center for genetic engineering",
+          "thai": true
+        },
+        {
+          "name": "Chulabhorn Research Institute",
+          "match": "chulabhorn",
+          "thai": true
+        },
+        {
+          "name": "TISTR (Thailand)",
+          "match": "\\btistr\\b|thailand institute of scientific",
+          "thai": true
+        },
+        {
+          "name": "US National Institutes of Health",
+          "match": "national institutes of health|\\bnih\\b|nccih|national cancer institute(?!.*thailand)"
+        },
+        {
+          "name": "Max Planck Society",
+          "match": "max planck"
+        },
+        {
+          "name": "Institut Pasteur",
+          "match": "institut pasteur|pasteur institute"
+        },
+        {
+          "name": "CNRS and INSERM",
+          "match": "\\bcnrs\\b|\\binserm\\b"
+        },
+        {
+          "name": "CSIRO",
+          "match": "\\bcsiro\\b"
+        },
+        {
+          "name": "A*STAR",
+          "match": "a\\*star|agency for science, technology and research"
+        },
+        {
+          "name": "RIKEN",
+          "match": "\\briken\\b"
+        },
+        {
+          "name": "Chinese Academy of Sciences",
+          "match": "chinese academy of sciences"
+        },
+        {
+          "name": "China Academy of Chinese Medical Sciences",
+          "match": "academy of chinese medical sciences"
+        },
+        {
+          "name": "Mayo Clinic",
+          "match": "mayo clinic"
+        },
+        {
+          "name": "Memorial Sloan Kettering",
+          "match": "sloan.kettering"
+        },
+        {
+          "name": "MD Anderson Cancer Center",
+          "match": "md anderson"
+        },
+        {
+          "name": "Broad Institute",
+          "match": "broad institute"
+        },
+        {
+          "name": "Francis Crick Institute",
+          "match": "francis crick"
+        },
+        {
+          "name": "Wellcome Sanger Institute",
+          "match": "wellcome sanger|sanger institute"
+        },
+        {
+          "name": "Plant & Food Research (NZ)",
+          "match": "plant (&|and) food research"
+        },
+        {
+          "name": "World Health Organization",
+          "match": "world health organi[sz]ation"
+        }
+      ]
+    }
+  ]
+}

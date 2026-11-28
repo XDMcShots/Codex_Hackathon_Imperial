@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import llm
+from . import llm, orgs
 from .cache import Cache
 from .classify import DESIGNS, classify_paper
 from .http import Http
@@ -104,6 +104,7 @@ def merge_papers(lists: list[list[dict]]) -> list[dict]:
                     existing["abstract"] = p["abstract"]
                 existing["pubTypes"] = list(dict.fromkeys(existing["pubTypes"] + p["pubTypes"]))
                 existing["openAccess"] = existing["openAccess"] or p["openAccess"]
+                existing["affiliations"] = list(dict.fromkeys(existing.get("affiliations", []) + p.get("affiliations", [])))[:60]
                 if p.get("pmid") and "pubmed" in (p.get("url") or ""):
                     existing["url"] = p["url"]
             for k in keys:
@@ -127,7 +128,8 @@ def run_research(subject: str, hypothesis: str = "", sources: list[str] | None =
     plants = plants if plants is not None else load_plants()
     atlas = atlas if atlas is not None else load_atlas()
     http = http or Http(Cache(DEFAULT_CACHE))
-    sources = [s for s in (sources or ["europepmc", "pubmed", "openalex", "trials"]) if s in PAPER_SOURCES or s == "trials"]
+    sources = [s for s in (sources or ["europepmc", "pubmed", "openalex", "trials", "orgs"])
+               if s in PAPER_SOURCES or s in ("trials", "orgs")]
 
     subj = resolve_subject(subject, plants, lexicon, atlas)
     hyp = parse_hypothesis(hypothesis, subj, lexicon)
@@ -147,8 +149,11 @@ def run_research(subject: str, hypothesis: str = "", sources: list[str] | None =
             return []
 
     paper_keys = [s for s in sources if s in PAPER_SOURCES]
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    recent_from = datetime.now(timezone.utc).year - orgs.RECENT_YEARS + 1
+    with ThreadPoolExecutor(max_workers=6) as pool:
         futures = {k: pool.submit(run_source, k, subj.terms) for k in paper_keys}
+        # who is researching the subject: four more lookups, in parallel with the paper searches
+        signals_future = pool.submit(orgs.fetch_signals, http, subj.terms, recent_from) if "orgs" in sources else None
         trials_future = pool.submit(search_trials, http, subj.terms, outcome_terms, 20, year_from) if "trials" in sources else None
         results = [futures[k].result() for k in paper_keys]
         trials = []
@@ -158,6 +163,8 @@ def run_research(subject: str, hypothesis: str = "", sources: list[str] | None =
                 status["trials"] = {"name": "ClinicalTrials.gov", "ok": True, "count": len(trials)}
             except Exception as e:
                 status["trials"] = {"name": "ClinicalTrials.gov", "ok": False, "count": 0, "error": str(e)[:200]}
+
+        signals = signals_future.result() if signals_future else None
 
     papers = merge_papers(results)
     used_marker = False
@@ -207,6 +214,18 @@ def run_research(subject: str, hypothesis: str = "", sources: list[str] | None =
         except Exception as e:
             ai["error"] = str(e)[:300]
 
+    landscape = None
+    if signals is not None:
+        try:
+            landscape = orgs.build_landscape(http, subj.terms, papers, trials, signals=signals)
+            ok = sum(1 for v in landscape["status"].values() if v["ok"])
+            status["orgs"] = {"name": "Who is researching", "ok": ok > 0, "count": sum(len(g["orgs"]) for g in landscape["groups"]),
+                              **({} if ok else {"error": "; ".join(v.get("error", "") for v in landscape["status"].values())[:200]})}
+        except Exception as e:
+            status["orgs"] = {"name": "Who is researching", "ok": False, "count": 0, "error": str(e)[:200]}
+    for p in papers:
+        p.pop("affiliations", None)  # raw strings are only needed to find organisations
+
     prior = pharm_prior(subj.pharm_records, [o["id"] for o in hyp.outcomes]) if subj.pharm_records else None
     curated = curated_evidence(subj.id, subj.pharm_records)
 
@@ -222,7 +241,9 @@ def run_research(subject: str, hypothesis: str = "", sources: list[str] | None =
         "ai": ai,
         "papers": papers,
         "trials": trials,
+        "landscape": landscape,
         "sourceStatus": status,
+        "fixture": bool(getattr(http, "fixture", False)),
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "seconds": round(time.time() - started, 1),
     }

@@ -32,3 +32,33 @@ export const isInferred = (source) => source === 'paste' || source === 'recipe';
 
 /** Display name for a plant: English name, falling back to the local name. */
 export const plantName = (p) => p.english || p.local;
+
+/**
+ * Format a botanical taxon name: genus/species and infraspecific rank + epithet
+ * are italic; nomenclatural author citations stay roman. The supplied authority
+ * string is preserved verbatim and should follow IPNI's standard author forms.
+ */
+export function botanicalNameHtml(name) {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (parts.length < 2) return esc(name);
+  const italic = (s, cls = 'taxon-name') => `<i class="${cls}">${esc(s)}</i>`;
+  const html = [italic(parts[0]), ' '];
+  let i = 1;
+  if (parts[i] === '×' || parts[i].toLowerCase() === 'x') {
+    html.push(`<span class="taxon-hybrid">×</span> `);
+    i += 1;
+  }
+  if (parts[i]) html.push(italic(parts[i]));
+  i += 1;
+  const ranks = new Set(['subsp.', 'ssp.', 'var.', 'f.', 'forma']);
+  while (i < parts.length) {
+    if (ranks.has(parts[i]) && parts[i + 1]) {
+      html.push(` ${italic(`${parts[i]} ${parts[i + 1]}`, 'taxon-rank')}`);
+      i += 2;
+    } else {
+      html.push(` <span class="taxon-author">${esc(parts[i])}</span>`);
+      i += 1;
+    }
+  }
+  return `<span class="latin">${html.join('')}</span>`;
+}

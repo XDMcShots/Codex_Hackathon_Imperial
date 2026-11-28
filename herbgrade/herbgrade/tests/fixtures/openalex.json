@@ -1,4 +1,132 @@
-{"meta":{"count":2},"results":[
- {"id":"https://openalex.org/W0000000002","doi":"https://doi.org/10.0000/fixture.2","display_name":"FIXTURE: Manuka honey inhibits Pseudomonas aeruginosa biofilms from cystic fibrosis lung isolates","publication_year":2021,"type":"article","ids":{"openalex":"https://openalex.org/W0000000002","doi":"https://doi.org/10.0000/fixture.2"},"primary_location":{"source":{"display_name":"Fixture Microbiology"}},"cited_by_count":31,"open_access":{"is_oa":true},"authorships":[{"author":{"display_name":"E. Epsilon"}}],"abstract_inverted_index":{"We":[0],"tested":[1],"manuka":[2],"honey":[3]}},
- {"id":"https://openalex.org/W0000000006","doi":"https://doi.org/10.0000/fixture.6","display_name":"FIXTURE: Honey for acute cough: a systematic review and meta-analysis","publication_year":2023,"type":"review","ids":{"openalex":"https://openalex.org/W0000000006","pmid":"https://pubmed.ncbi.nlm.nih.gov/90000006"},"primary_location":{"source":{"display_name":"Fixture Evidence Reviews"}},"cited_by_count":40,"open_access":{"is_oa":true},"authorships":[{"author":{"display_name":"T. Theta"}}],"abstract_inverted_index":{"Across":[0],"12":[1],"randomised":[2],"trials,":[3],"honey,":[4],"including":[5],"manuka":[6],"honey,":[7],"significantly":[8],"reduced":[9],"cough":[10],"frequency":[11],"compared":[12],"with":[13],"usual":[14],"care.":[15]}}
-]}
+{
+ "meta": {
+  "count": 2
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W0000000002",
+   "doi": "https://doi.org/10.0000/fixture.2",
+   "display_name": "FIXTURE: Manuka honey inhibits Pseudomonas aeruginosa biofilms from cystic fibrosis lung isolates",
+   "publication_year": 2021,
+   "type": "article",
+   "ids": {
+    "openalex": "https://openalex.org/W0000000002",
+    "doi": "https://doi.org/10.0000/fixture.2"
+   },
+   "primary_location": {
+    "source": {
+     "display_name": "Fixture Microbiology"
+    }
+   },
+   "cited_by_count": 31,
+   "open_access": {
+    "is_oa": true
+   },
+   "authorships": [
+    {
+     "author": {
+      "display_name": "E. Epsilon"
+     },
+     "institutions": [
+      {
+       "display_name": "Google (United States)",
+       "type": "company"
+      },
+      {
+       "display_name": "University of Waikato",
+       "type": "education"
+      }
+     ]
+    }
+   ],
+   "abstract_inverted_index": {
+    "We": [
+     0
+    ],
+    "tested": [
+     1
+    ],
+    "manuka": [
+     2
+    ],
+    "honey": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "https://openalex.org/W0000000006",
+   "doi": "https://doi.org/10.0000/fixture.6",
+   "display_name": "FIXTURE: Honey for acute cough: a systematic review and meta-analysis",
+   "publication_year": 2023,
+   "type": "review",
+   "ids": {
+    "openalex": "https://openalex.org/W0000000006",
+    "pmid": "https://pubmed.ncbi.nlm.nih.gov/90000006"
+   },
+   "primary_location": {
+    "source": {
+     "display_name": "Fixture Evidence Reviews"
+    }
+   },
+   "cited_by_count": 40,
+   "open_access": {
+    "is_oa": true
+   },
+   "authorships": [
+    {
+     "author": {
+      "display_name": "T. Theta"
+     }
+    }
+   ],
+   "abstract_inverted_index": {
+    "Across": [
+     0
+    ],
+    "12": [
+     1
+    ],
+    "randomised": [
+     2
+    ],
+    "trials,": [
+     3
+    ],
+    "honey,": [
+     7
+    ],
+    "including": [
+     5
+    ],
+    "manuka": [
+     6
+    ],
+    "significantly": [
+     8
+    ],
+    "reduced": [
+     9
+    ],
+    "cough": [
+     10
+    ],
+    "frequency": [
+     11
+    ],
+    "compared": [
+     12
+    ],
+    "with": [
+     13
+    ],
+    "usual": [
+     14
+    ],
+    "care.": [
+     15
+    ]
+   }
+  }
+ ]
+}

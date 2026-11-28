@@ -49,6 +49,13 @@ REF_COLUMNS = [
     "Refs (phytochemicals)", "Refs (medicinal uses)", "Refs (anti-inflammatory)",
     "Refs (antibacterial)", "Refs (antiviral)",
 ]
+REF_GROUP_LABELS = {
+    "Refs (phytochemicals)": "Phytochemistry",
+    "Refs (medicinal uses)": "Traditional use & pharmacology",
+    "Refs (anti-inflammatory)": "Anti-inflammatory assays",
+    "Refs (antibacterial)": "Antibacterial tests",
+    "Refs (antiviral)": "Antiviral tests",
+}
 REGION_MAP = {"Northern": "North", "Southern": "South"}
 EMPTY = {"", "–", "-", "—"}
 
@@ -108,7 +115,11 @@ def build_plants(rows: list[dict[str, str]], extra: dict) -> list[dict]:
         antiviral = clean(r.get("Antiviral activity"))
         ai_model = clean(r.get("Anti-inflammatory: assay/model"))
 
-        refs = sorted({ref for col in REF_COLUMNS for ref in split_refs(clean(r.get(col)))})
+        # citations grouped by topic (for the evidence map on Core herbs), and the full de-duplicated list
+        reference_groups = {
+            REF_GROUP_LABELS[col]: sorted(set(split_refs(clean(r.get(col))))) for col in REF_COLUMNS
+        }
+        refs = sorted({ref for group in reference_groups.values() for ref in group})
 
         plants.append({
             "id": pid,
@@ -147,6 +158,7 @@ def build_plants(rows: list[dict[str, str]], extra: dict) -> list[dict]:
                 "referenceCount": len(refs),
             },
             "references": refs,
+            "referenceGroups": reference_groups,
             "marker": ex.get("marker"),
             "supply": ex.get("supply"),
             "hero": bool(ex.get("hero")),

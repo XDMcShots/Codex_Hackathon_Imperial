@@ -11,7 +11,7 @@
      <AbstractText Label="RESULTS">Manuka honey rinse did not significantly improve symptom scores compared with saline.</AbstractText>
      <AbstractText Label="CONCLUSIONS">Manuka honey sinus rinse was not superior to saline for airway symptoms.</AbstractText>
     </Abstract>
-    <AuthorList><Author><LastName>Alpha</LastName><Initials>A</Initials></Author><Author><LastName>Beta</LastName><Initials>B</Initials></Author></AuthorList>
+    <AuthorList><Author><LastName>Alpha</LastName><Initials>A</Initials><AffiliationInfo><Affiliation>Faculty of Pharmacy, Mahidol University, Bangkok, Thailand.</Affiliation></AffiliationInfo></Author><Author><LastName>Beta</LastName><Initials>B</Initials><AffiliationInfo><Affiliation>Department of Medicine, University of Oxford, Oxford, UK.</Affiliation></AffiliationInfo></Author></AuthorList>
     <PublicationTypeList><PublicationType>Journal Article</PublicationType><PublicationType>Randomized Controlled Trial</PublicationType></PublicationTypeList>
    </Article>
   </MedlineCitation>

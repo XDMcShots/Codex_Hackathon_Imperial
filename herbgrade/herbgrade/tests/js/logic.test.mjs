@@ -28,6 +28,8 @@ test('potencyIndex weights are relative', () => {
   assert.equal(potencyIndex(comp, { evidence: 1, heritage: 1, marker: 1, supply: 1 }), 63);
   assert.equal(potencyIndex(comp, { evidence: 2, heritage: 2, marker: 2, supply: 2 }), 63);
   assert.equal(potencyIndex(comp, { evidence: 0, heritage: 0, marker: 0, supply: 0 }), 0);
+  // missing supply is excluded and the remaining weights renormalised
+  assert.equal(potencyIndex({ evidence: 1, heritage: 0, marker: 1, supply: null }, { evidence: 1, heritage: 1, marker: 1, supply: 1 }), 67);
 });
 
 test('rankPlants puts stronger evidence first and can ignore inferred links', () => {
@@ -48,7 +50,7 @@ test('gradeFor picks the right band, edges included', () => {
   assert.equal(gradeFor('abc', scheme).level, 0);
   assert.equal(gradeFor(-5, scheme).level, 0);
   assert.equal(bandsFor(scheme).length, 4);
-  assert.equal(rangeLabel(bandsFor(scheme)[1], 'mg/kg'), '20 to 49 mg/kg');
+  assert.equal(rangeLabel(bandsFor(scheme)[1], 'mg/kg'), '20 to <50 mg/kg');
 });
 
 test('market rules: first match wins and herb lists apply', () => {

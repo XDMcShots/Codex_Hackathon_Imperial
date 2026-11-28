@@ -1,5 +1,5 @@
 // Herb Explorer: all 70 plants with their compounds, lab evidence and linked dishes.
-import { esc, join, chip, options, SOURCE_LABEL, isInferred, plantName } from '../lib/dom.js';
+import { esc, join, chip, options, SOURCE_LABEL, isInferred, plantName, botanicalNameHtml } from '../lib/dom.js';
 import { evidenceScore, dishCount } from '../lib/scoring.js';
 import { fingerprintSVG, fingerprintLabels, fingerprintSummary } from '../lib/fingerprint.js';
 import { curatedPanel } from '../lib/evidence.js';
@@ -28,6 +28,53 @@ const FILTER_FN = {
 
 const SORTS = [['evidence', 'Evidence score'], ['dishes', 'Dish count'], ['name', 'Name'], ['no', 'Plants file order']];
 
+// Manually checked primary-paper links for citations in the plants file. Extend only after matching
+// author, year, plant and study topic against an authoritative record (DOI, publisher or PubMed).
+const VERIFIED_PAPERS = {
+  'cymbopogon-citratus|Oladeji et al. (2019)': ['https://doi.org/10.1016/j.sciaf.2019.e00137', 'Phytochemistry and pharmacological activities of Cymbopogon citratus: A review'],
+  'cymbopogon-citratus|Subramaniam, Yew & Sivasamugham (2020)': ['https://doi.org/10.1016/j.sajce.2020.05.010', 'Antibacterial activity of Cymbopogon citratus against clinically important bacteria'],
+  'cymbopogon-citratus|Rosmalena et al. (2019)': ['https://doi.org/10.3390/pathogens8020085', 'The antiviral effect of Indonesian medicinal plant extracts against dengue virus in vitro and in silico'],
+};
+
+function referenceItem(p, ref) {
+  const paper = VERIFIED_PAPERS[`${p.id}|${ref}`];
+  return paper
+    ? `<li><a href="${esc(paper[0])}" target="_blank" rel="noopener noreferrer" title="${esc(paper[1])}">${esc(ref)}</a> <span class="tag green-tag">Verified paper link</span></li>`
+    : `<li>${esc(ref)} <span class="note">Paper link not verified yet</span></li>`;
+}
+
+/** Spider map of citation coverage by topic. Coverage in the dataset, not evidence strength. */
+export function spiderMap(p) {
+  const groups = Object.entries(p.referenceGroups || {});
+  if (groups.filter(([, refs]) => refs.length).length < 2) return '';
+  const cx = 230, cy = 150, radius = 92, max = 5;
+  const ang = (i) => -Math.PI / 2 + (i * Math.PI * 2) / groups.length;
+  const pt = (i, v) => {
+    const r = (radius * Math.min(v, max)) / max;
+    return `${(cx + Math.cos(ang(i)) * r).toFixed(1)},${(cy + Math.sin(ang(i)) * r).toFixed(1)}`;
+  };
+  const rings = [1, 2, 3, 4, 5].map((n) => `<polygon class="spider-grid" points="${groups.map((_, i) => pt(i, n)).join(' ')}"/>`).join('');
+  const axes = groups.map(([label, refs], i) => {
+    const a = ang(i);
+    const end = `x2="${(cx + Math.cos(a) * radius).toFixed(1)}" y2="${(cy + Math.sin(a) * radius).toFixed(1)}"`;
+    const lx = cx + Math.cos(a) * (radius + 30);
+    const ly = cy + Math.sin(a) * (radius + 22) + 4;
+    const anchor = Math.abs(Math.cos(a)) < 0.2 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end';
+    const rv = (radius * Math.min(refs.length, max)) / max + 11;
+    return `<line class="spider-axis" x1="${cx}" y1="${cy}" ${end}/>`
+      + `<text class="spider-count" text-anchor="middle" x="${(cx + Math.cos(a) * rv).toFixed(1)}" y="${(cy + Math.sin(a) * rv + 4).toFixed(1)}">${refs.length}</text>`
+      + `<text class="spider-label" text-anchor="${anchor}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">${esc(label)}</text>`;
+  }).join('');
+  const area = groups.map(([, refs], i) => pt(i, refs.length)).join(' ');
+  const lists = groups.map(([label, refs]) => `<div class="spider-refgroup"><strong>${esc(label)} (${refs.length})</strong>
+    ${refs.length ? `<ul class="refs">${join(refs, (ref) => referenceItem(p, ref))}</ul>` : '<p class="note">No citations recorded for this topic.</p>'}</div>`).join('');
+  return `<section class="field spider-section"><div class="k">Research evidence map</div>
+    <p class="note">Each axis counts the distinct citations recorded for one topic, on a 0 to 5 scale (higher counts are capped on the chart). It shows coverage in the source dataset, not strength, safety or clinical effect.</p>
+    <svg class="spider" viewBox="-80 0 620 300" role="img" aria-label="Citations by topic for ${esc(plantName(p))}"><title>Research citations by topic</title>
+      <desc>${esc(groups.map(([l, r]) => `${l}: ${r.length}`).join('; '))}</desc>${rings}${axes}<polygon class="spider-area" points="${area}"/></svg>
+    <div class="spider-refs">${lists}</div></section>`;
+}
+
 function visiblePlants({ data, state }) {
   const s = state.herbs;
   const q = s.q.trim().toLowerCase();
@@ -50,7 +97,7 @@ function listHtml(c) {
   return `<div class="count">${list.length} of ${c.data.plants.length} plants</div>
     <div class="scroll-list">${join(list, (p) => `
       <a class="item ${p.id === selected ? 'on' : ''}" href="#/herbs/${esc(p.id)}">
-        <span><span class="t">${esc(plantName(p))}</span><span class="s"><span lang="th">${esc(p.thai)}</span>, <i>${esc(p.binomial)}</i></span></span>
+        <span><span class="t">${esc(plantName(p))}</span><span class="s"><span lang="th">${esc(p.thai)}</span>, ${botanicalNameHtml(p.binomial)}</span></span>
         <span class="score" title="Evidence score out of 7">${evidenceScore(p)}/7</span>
         ${p.pharm ? fingerprintSVG(p.pharm.areaRefs, { w: 300, h: 22, baseline: false, label: `Research fingerprint for ${plantName(p)}` }) : ''}
       </a>`) || '<p class="note">No plants match.</p>'}</div>`;
@@ -99,7 +146,7 @@ function detailHtml(c) {
   const s = c.state.herbs;
   return `<article class="card detail">
     <div class="detail-head">
-      <h2>${esc(plantName(p))}<span class="latin">${esc(p.botanical)}</span></h2>
+      <h2>${esc(plantName(p))}<span class="h2-latin">${botanicalNameHtml(p.botanical)}</span></h2>
       <p class="sub"><span lang="th">${esc(p.thai)}</span>, known locally as ${esc(p.local)}. ${esc(p.family)} family.</p>
       <div class="row" style="margin-top:4px">
         ${p.hero ? '<span class="badge green">Hero herb</span>' : ''}
@@ -126,6 +173,7 @@ function detailHtml(c) {
     ${field('Phytochemicals', p.phytochemicals)}
     ${field('Pharmacological properties', p.pharmacology)}
     ${field('Ethnomedicinal uses', p.ethnomedicinalUses)}
+    ${spiderMap(p)}
     ${field('Food preparation', p.foodPreparation ? `${p.foodPreparation}${p.partUsedAsFood ? `. Part eaten: ${p.partUsedAsFood}` : ''}` : null)}
     <div class="field">
       <div class="row" style="justify-content:space-between">
@@ -136,7 +184,7 @@ function detailHtml(c) {
     </div>
     ${pharmHtml(p, c)}
     ${curatedPanel(c.data, { core: p.id, atlas: p.pharm ? `pharm-${p.pharm.records[0]}` : null })}
-    ${p.references.length ? `<details><summary class="note">References (${p.references.length})</summary><ul class="refs">${join(p.references, (r) => `<li>${esc(r)}</li>`)}</ul></details>` : ''}
+    ${p.references.length ? `<details><summary class="note">All source citations (${p.references.length})</summary><ul class="refs">${join(p.references, (r) => referenceItem(p, r))}</ul></details>` : ''}
     <p class="note">Lab and animal evidence as recorded in thai_food_plants_database.csv. Not clinical proof.</p>
   </article>`;
 }

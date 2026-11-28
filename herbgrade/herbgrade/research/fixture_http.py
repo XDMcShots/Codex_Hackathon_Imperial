@@ -9,11 +9,15 @@ from .cache import NullCache
 from .http import FetchError, Http
 
 FIX = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
-ROUTES = (("europepmc", "europepmc.json"), ("esearch", "pubmed_esearch.json"), ("efetch", "pubmed_efetch.xml"),
+ROUTES = (("authorships.institutions.type", "openalex_companies.json"),
+          ("from_publication_date", "openalex_institutions_recent.json"), ("group_by", "openalex_institutions.json"),
+          ("overallStatus", "trials_ongoing.json"), ("europepmc", "europepmc.json"), ("esearch", "pubmed_esearch.json"), ("efetch", "pubmed_efetch.xml"),
           ("openalex", "openalex.json"), ("clinicaltrials", "trials.json"))
 
 
 class FixtureHttp(Http):
+    fixture = True  # results built from these responses are flagged as test data
+
     def __init__(self, fail=None):
         super().__init__(NullCache())
         self.fail = set(fail or ())

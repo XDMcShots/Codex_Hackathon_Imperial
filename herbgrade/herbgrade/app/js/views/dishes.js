@@ -36,7 +36,7 @@ function detailHtml(c) {
   const sorted = [...d.plants].sort((a, b) => Number(isInferred(a.source)) - Number(isInferred(b.source)));
   return `<article class="card detail">
     <div class="detail-head">
-      <h2>${esc(d.name)}<span class="latin" lang="th" style="font-style:normal">${esc(d.thai)}</span></h2>
+      <h2>${esc(d.name)}<span class="h2-latin" lang="th">${esc(d.thai)}</span></h2>
       <p class="sub">A ${esc(d.course.toLowerCase())} from ${esc(d.province)}, ${esc(d.region)}${d.regionRaw !== d.region ? ` (listed as "${esc(d.regionRaw)}")` : ''}.</p>
     </div>
     <div class="field"><div class="k">Ingredients</div>

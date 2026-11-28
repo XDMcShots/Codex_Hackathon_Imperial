@@ -5,7 +5,7 @@
     python3 server.py --port 8080
 
 API
-    GET  /api/health                  {"ok": true, "ai": bool, "sources": [...]}
+    GET  /api/health                  {"ok": true, "ai": bool, "sources": [...]}  ("orgs" = who is researching)
     POST /api/research                body: {"subject", "hypothesis", "sources"?, "perSource"?, "yearFrom"?, "useAI"?}
     GET  /api/research?subject=..&hypothesis=..   same, for quick tests in a browser
     GET  /api/ai/check                {"ok": bool, "model", "error"?}: one tiny OpenAI call to test the key
@@ -71,10 +71,10 @@ def parse_request(params: dict) -> dict:
     if not subject:
         raise ValueError("'subject' is required")
     hypothesis = str(params.get("hypothesis", "")).strip()[:300]
-    sources = params.get("sources") or ["europepmc", "pubmed", "openalex", "trials"]
+    sources = params.get("sources") or ["europepmc", "pubmed", "openalex", "trials", "orgs"]
     if isinstance(sources, str):
         sources = [s for s in sources.split(",") if s]
-    allowed = set(PAPER_SOURCES) | {"trials"}
+    allowed = set(PAPER_SOURCES) | {"trials", "orgs"}
     sources = [s for s in sources if s in allowed]
     if not sources:
         raise ValueError(f"'sources' must include one of {sorted(allowed)}")
@@ -116,7 +116,7 @@ class Handler(SimpleHTTPRequestHandler):
         if url.path == "/api/health":
             return self._json(200, {"ok": True, "ai": llm.available(), "provider": "OpenAI" if llm.available() else None,
                                     "model": llm._model() if llm.available() else None,
-                                    "sources": [*PAPER_SOURCES, "trials"]})
+                                    "sources": [*PAPER_SOURCES, "trials", "orgs"]})
         if url.path == "/api/research":
             params = {k: v[0] for k, v in urllib.parse.parse_qs(url.query).items()}
             return self._research(params)

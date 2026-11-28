@@ -38,8 +38,9 @@ def paper(**kw) -> dict:
     """Common paper shape. Missing fields default to empty."""
     base = {"pmid": None, "pmcid": None, "doi": None, "title": "", "abstract": "", "sections": [],
             "journal": "", "year": None, "pubTypes": [], "authors": "", "citedBy": None,
-            "openAccess": False, "url": None, "sources": []}
+            "openAccess": False, "url": None, "sources": [], "affiliations": []}
     base.update(kw)
+    base["affiliations"] = list(dict.fromkeys(a.strip() for a in base["affiliations"] if a and a.strip()))[:40]
     if base["doi"]:
         base["doi"] = base["doi"].lower().removeprefix("https://doi.org/")
     if not base["url"]:
@@ -70,6 +71,20 @@ def search_europe_pmc(http, subject_terms, outcome_terms, limit=40, year_from=No
     return parse_europe_pmc(http.get_json(url))
 
 
+def europe_pmc_affiliations(r: dict) -> list[str]:
+    """Author affiliations from a Europe PMC 'core' record (two layouts exist)."""
+    out = []
+    for a in ((r.get("authorList") or {}).get("author") or []):
+        if a.get("affiliation"):
+            out.append(a["affiliation"])
+        for d in ((a.get("authorAffiliationDetailsList") or {}).get("authorAffiliation") or []):
+            if d.get("affiliation"):
+                out.append(d["affiliation"])
+    if r.get("affiliation"):
+        out.append(r["affiliation"])
+    return out
+
+
 def parse_europe_pmc(data: dict) -> list[dict]:
     out = []
     for r in data.get("resultList", {}).get("result", []):
@@ -82,6 +97,7 @@ def parse_europe_pmc(data: dict) -> list[dict]:
             pubTypes=list((r.get("pubTypeList") or {}).get("pubType", []) or []),
             authors=r.get("authorString", ""), citedBy=r.get("citedByCount"),
             openAccess=r.get("isOpenAccess") == "Y", sources=["Europe PMC"],
+            affiliations=europe_pmc_affiliations(r),
         ))
     return out
 
@@ -141,6 +157,7 @@ def parse_pubmed_xml(xml_text: str) -> list[dict]:
             pubTypes=[_text(p) for p in a.findall("PublicationTypeList/PublicationType")],
             authors=", ".join(authors[:3]) + (" et al." if len(authors) > 3 else ""),
             sources=["PubMed"],
+            affiliations=[_text(x) for x in a.findall("AuthorList/Author/AffiliationInfo/Affiliation")],
         ))
     return out
 
@@ -185,6 +202,7 @@ def parse_openalex(data: dict) -> list[dict]:
             authors=", ".join(a.get("author", {}).get("display_name", "") for a in (w.get("authorships") or [])[:3]),
             citedBy=w.get("cited_by_count"), openAccess=bool((w.get("open_access") or {}).get("is_oa")),
             sources=["OpenAlex"],
+            affiliations=[i.get("display_name", "") for a in (w.get("authorships") or []) for i in (a.get("institutions") or [])],
         ))
     return out
 
@@ -219,6 +237,10 @@ def parse_trials(data: dict) -> list[dict]:
             "interventions": [i.get("name", "") for i in p.get("armsInterventionsModule", {}).get("interventions", []) or []],
             "summary": strip_tags(p.get("descriptionModule", {}).get("briefSummary", ""))[:600],
             "hasResults": bool(s.get("hasResults")),
+            "sponsor": {"name": (p.get("sponsorCollaboratorsModule", {}).get("leadSponsor") or {}).get("name", ""),
+                        "class": (p.get("sponsorCollaboratorsModule", {}).get("leadSponsor") or {}).get("class", "")},
+            "collaborators": [{"name": c.get("name", ""), "class": c.get("class", "")}
+                              for c in p.get("sponsorCollaboratorsModule", {}).get("collaborators", []) or []],
             "url": f"https://clinicaltrials.gov/study/{nct}" if nct else None,
         })
     return out

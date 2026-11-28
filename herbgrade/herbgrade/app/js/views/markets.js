@@ -22,6 +22,8 @@ function tableHtml({ data, state }) {
 
 export function render(c) {
   const s = c.state.markets;
+  // arriving from Grade a batch or a herb page (#/markets/<herb id>) preselects that herb
+  if (c.route.id && c.route.id !== s.routeHerb && c.data.plantById.has(c.route.id)) { s.herb = c.route.id; s.routeHerb = c.route.id; }
   const heroes = c.data.plants.filter((p) => p.hero);
   const others = c.data.plants.filter((p) => !p.hero).sort((a, b) => plantName(a).localeCompare(plantName(b)));
   const isHero = heroes.some((p) => p.id === s.herb);
@@ -31,7 +33,7 @@ export function render(c) {
     <div class="row">
       ${join(heroes, (p) => chip(plantName(p), s.herb === p.id, 'herb', p.id))}
       <select class="select" data-change="herb" aria-label="Other herb">
-        <option value="" ${isHero ? 'selected' : ''}>Other herb…</option>
+        <option value="" ${isHero ? 'selected' : ''}>Other herb</option>
         ${options(others.map((p) => [p.id, plantName(p)]), isHero ? null : s.herb)}
       </select>
     </div>

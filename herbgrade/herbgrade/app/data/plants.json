@@ -34,6 +34,21 @@
    "Bilal & Hossain (2019)",
    "Nayak et al. (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Nayak et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Bilal & Hossain (2019)",
+    "Nayak et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Bilal & Hossain (2019)",
+    "Nayak et al. (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -94,6 +109,19 @@
   "references": [
    "Ounjaijean et al. (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Ounjaijean et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Ounjaijean et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Ounjaijean et al. (2018)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -385,6 +413,22 @@
    "Kothari, Lee & Kim (2020)",
    "Marefati et al. (2021)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kothari, Lee & Kim (2020)",
+    "Marefati et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Kothari, Lee & Kim (2020)",
+    "Marefati et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Anyaegbunam et al. (2019)",
+    "Enejiyon et al. (2020)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Quercetin",
   "supply": null,
   "hero": false,
@@ -467,6 +511,15 @@
   "references": [
    "Saraswathi et al. (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Saraswathi et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": "Allyl propyl disulphide",
   "supply": null,
   "hero": false,
@@ -537,6 +590,24 @@
    "Rouf et al. (2020)",
    "Shao et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Rouf et al. (2020)",
+    "Shao et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Hussein, Hameed & Hadi (2017)",
+    "Rouf et al. (2020)",
+    "Shao et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Shao et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Magryś, Olender & Tchórzewska (2021)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Allicin",
   "supply": null,
   "hero": false,
@@ -1079,6 +1150,26 @@
    "Khairullah et al. (2021)",
    "Salehi et al. (2019b)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Emad et al. (2020)",
+    "Khairullah et al. (2021)",
+    "Salehi et al. (2019b)"
+   ],
+   "Traditional use & pharmacology": [
+    "Emad et al. (2020)",
+    "Khairullah et al. (2021)",
+    "Salehi et al. (2019b)"
+   ],
+   "Anti-inflammatory assays": [
+    "Emad et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Aboody (2021)",
+    "Salehi et al. (2019b)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Apigenin",
   "supply": null,
   "hero": false,
@@ -1171,6 +1262,26 @@
    "Soyingbe, Mongalo & Makhafola (2018)",
    "Sun et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Hafiz et al. (2020)",
+    "Sun et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Hafiz et al. (2020)",
+    "Ramli, Xian & Mutalib (2020)",
+    "Sun et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Hafiz et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Soyingbe, Mongalo & Makhafola (2018)"
+   ],
+   "Antiviral tests": [
+    "Garber, Barnard & Pickrell (2021)"
+   ]
+  },
   "marker": "Asiaticoside",
   "supply": null,
   "hero": true,
@@ -1260,6 +1371,25 @@
    "Kothalawala et al. (2020)",
    "Sari, Bellatasie & Ifora (2021)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kothalawala et al. (2020)",
+    "Sari, Bellatasie & Ifora (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Kothalawala et al. (2020)",
+    "Sari, Bellatasie & Ifora (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kothalawala et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Ali & Malik (2020)"
+   ],
+   "Antiviral tests": [
+    "Fayyad, Ibrahim & Yaakob (2017)"
+   ]
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -1473,6 +1603,22 @@
    "Srinivasan (2018)",
    "Wongkattiya et al. (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kang et al. (2019)",
+    "Srinivasan (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Srinivasan (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kang et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Wongkattiya et al. (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Cuminaldehyde",
   "supply": null,
   "hero": false,
@@ -1676,6 +1822,22 @@
    "Prabha, Athoibi & Dsouza (2019)",
    "Thomas et al. (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Thomas et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Prabha, Athoibi & Dsouza (2019)",
+    "Thomas et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Prabha, Athoibi & Dsouza (2019)"
+   ],
+   "Antibacterial tests": [
+    "Dalukdeniya & Rathnayaka (2017)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "(E)-2-dodecenal",
   "supply": null,
   "hero": false,
@@ -1742,6 +1904,17 @@
   "references": [
    "Nguyen (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Nguyen (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Nguyen (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -1804,6 +1977,21 @@
    "Chaurasiya et al. (2021)",
    "Deka et al. (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Chaurasiya et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chaurasiya et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Arokoyo et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Deka et al. (2017)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -1882,6 +2070,26 @@
    "Sharma et al. (2020)",
    "Ukaegbu-Obi, Anyaegbunam & Enya (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Sharma et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Haddad et al. (2020)",
+    "Kong et al. (2021)",
+    "Sharma et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Norahmad et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Ukaegbu-Obi, Anyaegbunam & Enya (2018)"
+   ],
+   "Antiviral tests": [
+    "Haddad et al. (2020)",
+    "Sathyapalan et al. (2020)"
+   ]
+  },
   "marker": "Papain",
   "supply": null,
   "hero": false,
@@ -1980,6 +2188,21 @@
    "Ganesh, Muthusamy & Jaganathan (2018)",
    "Kanimathi et al. (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Adhikari & Paul (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Adhikari & Paul (2018)",
+    "Kanimathi et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Ganesh, Muthusamy & Jaganathan (2018)",
+    "Kanimathi et al. (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Glucocapparin",
   "supply": null,
   "hero": false,
@@ -2044,6 +2267,17 @@
   "references": [
    "Santo et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Santo et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Santo et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -2111,6 +2345,17 @@
   "references": [
    "Do et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Do et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Do et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -2174,6 +2419,21 @@
    "Laboni et al. (2017)",
    "Namchaiw et al. (2021)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Harshitha, Prasanthi & Ramarao (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Laboni et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Namchaiw et al. (2021)"
+   ],
+   "Antibacterial tests": [
+    "Laboni et al. (2017)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -2251,6 +2511,25 @@
    "Salehi et al. (2019a)",
    "Shaban & Sahu (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kulczynski & Gramza-Michałowska (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Bahramsoltani et al. (2017)",
+    "Kulczynski & Gramza-Michałowska (2019)",
+    "Salehi et al. (2019a)",
+    "Shaban & Sahu (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Dong et al. (2021)",
+    "Park et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Dash & Ghosh (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -2343,6 +2622,25 @@
    "Vista et al. (2020)",
    "Ünal et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Villarreal-La Torre et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Villarreal-La Torre et al. (2020)",
+    "Ünal et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Ünal et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Villarreal-La Torre et al. (2020)"
+   ],
+   "Antiviral tests": [
+    "Angamuthu et al. (2019)",
+    "Vista et al. (2020)"
+   ]
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -2430,6 +2728,20 @@
    "Dash & Ghosh (2018)",
    "Tyagi, Sharma & Shrivastava (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Tyagi, Sharma & Shrivastava (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Tyagi, Sharma & Shrivastava (2017)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Ahmed & Ashiq (2018)",
+    "Dash & Ghosh (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Cucurbitacin B",
   "supply": null,
   "hero": false,
@@ -2500,6 +2812,20 @@
    "Panicker (2020)",
    "Shendge & Belemkar (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Shendge & Belemkar (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Panicker (2020)",
+    "Shendge & Belemkar (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Palash et al. (2017)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -2574,6 +2900,22 @@
    "Meeprathom, Jongrattanavit & Kooprasertying (2018)",
    "Sen, Chakraborty & Kalita (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Barua, Yasmin & Buragohain (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Kviecinski et al. (2017)",
+    "Sen, Chakraborty & Kalita (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kviecinski et al. (2017)"
+   ],
+   "Antibacterial tests": [
+    "Meeprathom, Jongrattanavit & Kooprasertying (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Betulinic acid",
   "supply": null,
   "hero": false,
@@ -2640,6 +2982,22 @@
    "Jantan et al. (2019)",
    "Li et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Jantan et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Jantan et al. (2019)",
+    "Li et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Li et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Ashalatha, Hemalatha & Raveesha (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Gallic acid",
   "supply": null,
   "hero": false,
@@ -2726,6 +3084,21 @@
    "El-Taher et al. (2021)",
    "Thongwat, Ganranoo & Chokchaisiri (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Aye et al. (2019)",
+    "El-Taher et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Aye et al. (2019)",
+    "El-Taher et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": [
+    "Thongwat, Ganranoo & Chokchaisiri (2017)"
+   ]
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -2793,6 +3166,23 @@
    "Oguis et al. (2019)",
    "Yanti et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Gollen, Mehla & Gupta (2018)",
+    "Oguis et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Gollen, Mehla & Gupta (2018)",
+    "Oguis et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Yanti et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Mahmad et al. (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Ternatins (anthocyanins)",
   "supply": null,
   "hero": false,
@@ -2863,6 +3253,21 @@
    "Lee et al. (2019)",
    "Sagolshemcha & Singh (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Lee et al. (2019)",
+    "Sagolshemcha & Singh (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Lee et al. (2019)",
+    "Sagolshemcha & Singh (2017)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Chakraverty et al. (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -2918,6 +3323,25 @@
    "Zayed, Sallam & Shetta (2018)",
    "Zayed, Wu & Sallam (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Xu et al. (2018)",
+    "Zayed, Wu & Sallam (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Zayed, Sallam & Shetta (2018)",
+    "Zayed, Wu & Sallam (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Chatchanayuenyong, Sujayanont & Vuttivirojana (2018)"
+   ],
+   "Antibacterial tests": [
+    "Umaru, Samling & Umaru (2018)"
+   ],
+   "Antiviral tests": [
+    "Kaushik et al. (2018)"
+   ]
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -2997,6 +3421,25 @@
    "Saleh et al. (2021)",
    "Sevindik (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Chhikara et al. (2018)",
+    "Saleh et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chhikara et al. (2018)",
+    "Saleh et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Gui et al. (2019)",
+    "Sevindik (2018)"
+   ],
+   "Antibacterial tests": [
+    "Ghasemzadeh et al. (2018)",
+    "Muhialdin, Abdul Rani & Hussin (2020)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "1,2,4-trithiolane",
   "supply": null,
   "hero": false,
@@ -3067,6 +3510,23 @@
    "Mohiuddin (2019)",
    "Noviany et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Mohiuddin (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Aye et al. (2019)",
+    "Mohiuddin (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Karale et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Anantaworasakul et al. (2017)",
+    "Noviany et al. (2020)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -3141,6 +3601,22 @@
    "Nas, Oyeyi & Ali (2018)",
    "Ntandou et al. (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Ntandou et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Nas, Oyeyi & Ali (2018)",
+    "Ntandou et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Ntandou et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Nas, Oyeyi & Ali (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -3230,6 +3706,25 @@
    "Leya & Anitha (2019)",
    "Okoh et al. (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Komakech et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Borquaye et al. (2020)",
+    "Komakech et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Borquaye et al. (2020)",
+    "Leya & Anitha (2019)"
+   ],
+   "Antibacterial tests": [
+    "Adeniyi et al. (2017)"
+   ],
+   "Antiviral tests": [
+    "Okoh et al. (2017)"
+   ]
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -3371,6 +3866,24 @@
    "Parhusip et al. (2019)",
    "Yoneshiro et al. (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Dutta et al. (2018)",
+    "Le et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Dutta et al. (2018)",
+    "Le et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Yoneshiro et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Dayoh & Rahayu (2021)",
+    "Parhusip et al. (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -3419,6 +3932,22 @@
    "Potue et al. (2020)",
    "Rodanant et al. (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Juanda et al. (2019)",
+    "Rodanant et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Juanda et al. (2019)",
+    "Rodanant et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Potue et al. (2020)",
+    "Rodanant et al. (2017)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -3460,6 +3989,17 @@
   "references": [
    "Sevindik (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Sevindik (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Sevindik (2018)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": "Menthol",
   "supply": null,
   "hero": false,
@@ -3548,6 +4088,22 @@
    "Kaur et al. (2020)",
    "Mittal, Kumar & Chahal (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kaur et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Almatroodi et al. (2020)",
+    "Kaur et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Mittal, Kumar & Chahal (2018)"
+   ],
+   "Antiviral tests": [
+    "Ghoke et al. (2018)"
+   ]
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -3642,6 +4198,23 @@
    "Jesuwenu & Michael (2017)",
    "Melo et al. (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Ajayi et al. (2017)",
+    "Alabi et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Alabi et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Alabi et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Jesuwenu & Michael (2017)",
+    "Melo et al. (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Rosmarinic acid",
   "supply": null,
   "hero": false,
@@ -3716,6 +4289,20 @@
    "Chetia et al. (2021)",
    "Marrelli et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Marrelli et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chetia et al. (2021)",
+    "Marrelli et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Chetia et al. (2021)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Linalool",
   "supply": null,
   "hero": false,
@@ -3791,6 +4378,21 @@
    "Shahrajabian, Sun & Cheng (2020)",
    "Takeuchi et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Shahrajabian, Sun & Cheng (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Shahrajabian, Sun & Cheng (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Takeuchi et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Juliet et al. (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Methyl chavicol",
   "supply": null,
   "hero": false,
@@ -3880,6 +4482,24 @@
    "Parham et al. (2020)",
    "Schink et al. (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Parham et al. (2020)",
+    "Schink et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Parham et al. (2020)",
+    "Schink et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Schink et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Kwak, Kim & Kim (2017)",
+    "Parham et al. (2020)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Trans-cinnamaldehyde",
   "supply": null,
   "hero": false,
@@ -3991,6 +4611,21 @@
    "Lee et al. (2017a)",
    "Maleki et al. (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Islas et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Islas et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Lee et al. (2017a)"
+   ],
+   "Antibacterial tests": [
+    "Maleki et al. (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Nimbin",
   "supply": null,
   "hero": false,
@@ -4079,6 +4714,23 @@
    "Uthpala & Raveesha (2019)",
    "Wisidsri & Thungmungmee (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Iram et al. (2017)",
+    "Kumari et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Iram et al. (2017)",
+    "Kumari et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Wisidsri & Thungmungmee (2019)"
+   ],
+   "Antibacterial tests": [
+    "Uthpala & Raveesha (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -4158,6 +4810,26 @@
    "Pasachan et al. (2021)",
    "Weerawatanakorn et al. (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Pasachan et al. (2021)",
+    "Weerawatanakorn et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Makinde et al. (2019)",
+    "Pasachan et al. (2021)",
+    "Weerawatanakorn et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Weerawatanakorn et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Makinde et al. (2019)"
+   ],
+   "Antiviral tests": [
+    "Arjin et al. (2020)"
+   ]
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -4244,6 +4916,28 @@
    "Saleem, Saleem & Akhtar (2020)",
    "Xu, Chen & Guo (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Jaja-Chimedza et al. (2017)",
+    "Saleem, Saleem & Akhtar (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Jaja-Chimedza et al. (2017)",
+    "Saleem, Saleem & Akhtar (2020)",
+    "Xu, Chen & Guo (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Saleem, Saleem & Akhtar (2020)"
+   ],
+   "Antibacterial tests": [
+    "Bancessi et al. (2020)"
+   ],
+   "Antiviral tests": [
+    "Adamu et al. (2020)",
+    "Ashraf et al. (2017)",
+    "Nasr-Eldin, Abdelhamid & Baraka (2017)"
+   ]
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -4322,6 +5016,17 @@
   "references": [
    "Shubham et al. (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Shubham et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Shubham et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -4416,6 +5121,23 @@
    "Matulyte et al. (2020)",
    "Suthisamphat et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Matulyte et al. (2020)",
+    "Suthisamphat et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Suthisamphat et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Suthisamphat et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Dzotam et al. (2018)",
+    "Kiarsi et al. (2020)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Myristicin",
   "supply": null,
   "hero": false,
@@ -4512,6 +5234,23 @@
    "Moemenbellah-Fard et al. (2020)",
    "Sugihartini et al. (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Batiha et al. (2020a)"
+   ],
+   "Traditional use & pharmacology": [
+    "Batiha et al. (2020a)"
+   ],
+   "Anti-inflammatory assays": [
+    "Sugihartini et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Moemenbellah-Fard et al. (2020)"
+   ],
+   "Antiviral tests": [
+    "Mehmood, Farooq & Youusaf (2020)"
+   ]
+  },
   "marker": "Eugenol",
   "supply": null,
   "hero": false,
@@ -4619,6 +5358,23 @@
    "Qamar et al. (2021)",
    "Sharma et al. (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Abdin et al. (2020)",
+    "Qamar et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Abdin et al. (2020)",
+    "Qamar et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Abdin et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Sharma et al. (2017)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -4688,6 +5444,19 @@
    "Aimvijarn et al. (2018)",
    "Rivas-García et al. (2021)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Aimvijarn et al. (2018)",
+    "Rivas-García et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Aimvijarn et al. (2018)",
+    "Rivas-García et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -4735,6 +5504,20 @@
    "Reshidan, Abd Muid & Mamikutty (2019)",
    "Shukor et al. (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Reshidan, Abd Muid & Mamikutty (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Reshidan, Abd Muid & Mamikutty (2019)",
+    "Shukor et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Reshidan, Abd Muid & Mamikutty (2019)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -4835,6 +5618,22 @@
    "Deme, Narasimhulu & Parthasarathy (2018)",
    "Wu et al. (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Deme, Narasimhulu & Parthasarathy (2018)",
+    "Wu et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Afroz et al. (2019)",
+    "Deme, Narasimhulu & Parthasarathy (2018)",
+    "Wu et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Deme, Narasimhulu & Parthasarathy (2018)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": "Sesamin",
   "supply": null,
   "hero": false,
@@ -4933,6 +5732,22 @@
    "Fikri & Purnama (2020)",
    "Kuttinath, Haritha & Rammohan (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Arif & Shetty (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Arif & Shetty (2020)",
+    "Fikri & Purnama (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Desnita et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Kuttinath, Haritha & Rammohan (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -5013,6 +5828,28 @@
    "Stojanović-Radić et al. (2019)",
    "Tiwari, Mahadik & Gabhe (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Joshi, Shrestha & Adhikari (2018)",
+    "Tiwari, Mahadik & Gabhe (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Joshi, Shrestha & Adhikari (2018)",
+    "Stojanović-Radić et al. (2019)",
+    "Tiwari, Mahadik & Gabhe (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kim et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Hikal (2018)",
+    "Reshmi & Raj (2020)"
+   ],
+   "Antiviral tests": [
+    "Nag & Chowdhury (2020)",
+    "Priya & Kumari (2017)"
+   ]
+  },
   "marker": "Piperine",
   "supply": null,
   "hero": false,
@@ -5250,6 +6087,23 @@
    "Junairiah & Zuraidassanaaz (2020)",
    "Sundar et al. (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Junairiah & Zuraidassanaaz (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Bactiar & Fahami (2019)",
+    "Fauzy et al. (2019)",
+    "Sundar et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Sundar et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Ibrahim & Nazir (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -5326,6 +6180,17 @@
   "references": [
    "Dai et al. (2015)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Dai et al. (2015)"
+   ],
+   "Traditional use & pharmacology": [
+    "Dai et al. (2015)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -5394,6 +6259,21 @@
    "Rosmalena et al. (2019)",
    "Subramaniam, Yew & Sivasamugham (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Oladeji et al. (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Oladeji et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Subramaniam, Yew & Sivasamugham (2020)"
+   ],
+   "Antiviral tests": [
+    "Rosmalena et al. (2019)"
+   ]
+  },
   "marker": "Citral",
   "supply": null,
   "hero": true,
@@ -5633,6 +6513,22 @@
    "Ridzuan & Wan Salleh (2019)",
    "Řebíčková et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Chansiw et al. (2018)",
+    "Ridzuan & Wan Salleh (2019)",
+    "Řebíčková et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chansiw et al. (2018)",
+    "Ridzuan & Wan Salleh (2019)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Chansiw et al. (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -5680,6 +6576,20 @@
    "Azhdarzadeh & Hojjati (2016)",
    "Shen et al. (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Azhdarzadeh & Hojjati (2016)",
+    "Shen et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Shen et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Shen et al. (2017)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": "Linalool",
   "supply": null,
   "hero": false,
@@ -5731,6 +6641,27 @@
    "Sreepian et al. (2019)",
    "Srifuengfung et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Anuchapreeda et al. (2020)",
+    "Kidarn et al. (2018)"
+   ],
+   "Traditional use & pharmacology": [
+    "Anuchapreeda et al. (2020)",
+    "Kidarn et al. (2018)",
+    "Pattarachotanant & Tencomnao (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Anuchapreeda et al. (2020)",
+    "Buakaew et al. (2021)",
+    "Kidarn et al. (2018)"
+   ],
+   "Antibacterial tests": [
+    "Sreepian et al. (2019)",
+    "Srifuengfung et al. (2020)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Citronellal",
   "supply": null,
   "hero": false,
@@ -5951,6 +6882,21 @@
    "Kasim et al. (2020)",
    "Zage, Tajo & Ali (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Jain, Arora & Popli (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Jain, Arora & Popli (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Kasim et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Zage, Tajo & Ali (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Limonene",
   "supply": null,
   "hero": false,
@@ -6093,6 +7039,22 @@
    "Maduka & Ikpa (2021)",
    "Soonwera & Phasomkusolsil (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Duangyod et al. (2020)",
+    "Maduka & Ikpa (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Duangyod et al. (2020)",
+    "Maduka & Ikpa (2021)",
+    "Soonwera & Phasomkusolsil (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Imphat et al. (2021)"
+   ],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": "Sabinene",
   "supply": null,
   "hero": false,
@@ -6155,6 +7117,17 @@
   "references": [
    "Batiha et al. (2020b)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Batiha et al. (2020b)"
+   ],
+   "Traditional use & pharmacology": [
+    "Batiha et al. (2020b)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": "Capsaicin",
   "supply": null,
   "hero": false,
@@ -6504,6 +7477,15 @@
   "references": [
    "Hafiz et al. (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [],
+   "Traditional use & pharmacology": [],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": [
+    "Hafiz et al. (2017)"
+   ]
+  },
   "marker": "Capsaicin",
   "supply": null,
   "hero": false,
@@ -6587,6 +7569,19 @@
    "Mozos et al. (2018)",
    "Shamshirgaran et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Ali et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Mozos et al. (2018)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [
+    "Shamshirgaran et al. (2020)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Lycopene",
   "supply": null,
   "hero": false,
@@ -6678,6 +7673,21 @@
   "references": [
    "Svobodova et al. (2017)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Svobodova et al. (2017)"
+   ],
+   "Traditional use & pharmacology": [
+    "Svobodova et al. (2017)"
+   ],
+   "Anti-inflammatory assays": [
+    "Svobodova et al. (2017)"
+   ],
+   "Antibacterial tests": [
+    "Svobodova et al. (2017)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -6743,6 +7753,24 @@
    "Lee et al. (2017b)",
    "Obiang et al. (2019)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Darkwah et al. (2020)",
+    "Lacmago et al. (2021)",
+    "Lee et al. (2017b)"
+   ],
+   "Traditional use & pharmacology": [
+    "Darkwah et al. (2020)",
+    "Innih, Agu & Eze (2018)"
+   ],
+   "Anti-inflammatory assays": [
+    "Lee et al. (2017b)"
+   ],
+   "Antibacterial tests": [
+    "Obiang et al. (2019)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": null,
   "supply": null,
   "hero": false,
@@ -6811,6 +7839,17 @@
   "references": [
    "Khairullah et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Khairullah et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Khairullah et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [],
+   "Antibacterial tests": [],
+   "Antiviral tests": []
+  },
   "marker": "1'-acetoxyeugenol acetate",
   "supply": null,
   "hero": false,
@@ -7039,6 +8078,27 @@
    "Mohan et al. (2020a)",
    "Rosdianto et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Kanjanasirirat et al. (2020)",
+    "Mohan et al. (2020a)",
+    "Rosdianto et al. (2020)"
+   ],
+   "Traditional use & pharmacology": [
+    "Kanjanasirirat et al. (2020)",
+    "Mohan et al. (2020a)",
+    "Rosdianto et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Mohan et al. (2020a)"
+   ],
+   "Antibacterial tests": [
+    "Atun, Handayani & Rakhmawati (2018)"
+   ],
+   "Antiviral tests": [
+    "Kanjanasirirat et al. (2020)"
+   ]
+  },
   "marker": "Panduratin A",
   "supply": null,
   "hero": true,
@@ -7135,6 +8195,25 @@
    "Praditya et al. (2019)",
    "Rahaman et al. (2021)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Hewlings & Kalman (2017)",
+    "Rahaman et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Hewlings & Kalman (2017)",
+    "Rahaman et al. (2021)"
+   ],
+   "Anti-inflammatory assays": [
+    "Lee et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Praditya et al. (2019)"
+   ],
+   "Antiviral tests": [
+    "Ichsyani et al. (2017)"
+   ]
+  },
   "marker": "Curcumin",
   "supply": null,
   "hero": true,
@@ -7307,6 +8386,24 @@
    "Li et al. (2019)",
    "Taechowisan, Suttichokthanakorn & Phutdhawong (2018)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Han et al. (2021)"
+   ],
+   "Traditional use & pharmacology": [
+    "Chongmelaxme et al. (2017)",
+    "Han et al. (2021)",
+    "Li et al. (2019)"
+   ],
+   "Anti-inflammatory assays": [
+    "Leelarungrayub, Manorsoi & Manorsoi (2017)",
+    "Li et al. (2019)"
+   ],
+   "Antibacterial tests": [
+    "Taechowisan, Suttichokthanakorn & Phutdhawong (2018)"
+   ],
+   "Antiviral tests": []
+  },
   "marker": "Compound D / DMPBD",
   "supply": null,
   "hero": false,
@@ -7413,6 +8510,25 @@
    "Mutthuraj et al. (2020)",
    "Wang et al. (2020)"
   ],
+  "referenceGroups": {
+   "Phytochemistry": [
+    "Karunakaran & Sadanandan (2019)"
+   ],
+   "Traditional use & pharmacology": [
+    "Dissanayake, Waliwita & Liyanage (2020)",
+    "Mutthuraj et al. (2020)"
+   ],
+   "Anti-inflammatory assays": [
+    "Mutthuraj et al. (2020)"
+   ],
+   "Antibacterial tests": [
+    "Beristain-Bauza et al. (2019)"
+   ],
+   "Antiviral tests": [
+    "Kaushik et al. (2020)",
+    "Wang et al. (2020)"
+   ]
+  },
   "marker": "[6]-gingerol",
   "supply": null,
   "hero": true,

@@ -24,11 +24,13 @@ import { DEFAULT_OPP_WEIGHTS } from './lib/opportunity.js';
 
 const VIEWS = { herbs, dishes, atlas, opportunity, evidence, research, potency, grade, markets, data: quality };
 
-// The rail follows the real workflow, so its stages are numbered.
+// The rail follows the story of a product: grade it, prove what it can claim, find the next herbs, then sell.
+// It is a real sequence, so its stages are numbered.
 const NAV = [
-  { step: 1, label: 'Discover', thai: 'ค้นหา', items: [['opportunity', 'Opportunities', 'โอกาส'], ['atlas', 'Plant atlas', 'แผนที่พืช'], ['herbs', 'Core herbs', 'สมุนไพรหลัก'], ['dishes', 'Dishes', 'อาหาร']] },
-  { step: 2, label: 'Prove', thai: 'พิสูจน์', items: [['evidence', 'Evidence', 'หลักฐาน'], ['research', 'Research', 'งานวิจัย'], ['potency', 'Potency', 'ศักยภาพ']] },
-  { step: 3, label: 'Make', thai: 'ผลิต', items: [['grade', 'Grade a batch', 'ให้เกรด'], ['markets', 'Markets', 'ตลาด']] },
+  { step: 1, label: 'Grade', thai: 'ให้เกรด', items: [['grade', 'Grade a batch', 'ให้เกรดผลิตภัณฑ์']] },
+  { step: 2, label: 'Prove', thai: 'พิสูจน์', items: [['research', 'Research', 'งานวิจัย'], ['evidence', 'Evidence', 'หลักฐาน']] },
+  { step: 3, label: 'Discover', thai: 'ค้นหา', items: [['opportunity', 'Opportunities', 'โอกาส'], ['potency', 'Pilot shortlist', 'รายชื่อนำร่อง'], ['atlas', 'Plant atlas', 'แผนที่พืช'], ['herbs', 'Core herbs', 'สมุนไพรหลัก'], ['dishes', 'Dishes', 'อาหาร']] },
+  { step: 4, label: 'Sell', thai: 'ขาย', items: [['markets', 'Markets', 'ตลาด']] },
 ];
 
 const state = {
@@ -44,9 +46,9 @@ const state = {
   shortlistLoaded: false,
   research: {
     subject: 'manuka-honey', subjectText: '', hypothesis: 'Manuka honey is good for the lungs',
-    sources: { europepmc: true, pubmed: true, openalex: true, trials: true }, perSource: 40, yearFrom: '',
+    sources: { europepmc: true, pubmed: true, openalex: true, trials: true, orgs: true }, perSource: 40, yearFrom: '',
     useAI: true, showAdvanced: false, loading: false, error: null, result: null, health: null, history: [],
-    filter: { design: '', direction: '', onTopic: true, human: false }, sort: 'strength', showAll: false, routeSubject: null,
+    filter: { design: '', direction: '', onTopic: true, human: false, org: '' }, sort: 'strength', showAll: false, routeSubject: null,
   },
 };
 
@@ -55,8 +57,8 @@ const viewEl = document.getElementById('view');
 const navEl = document.getElementById('nav-links');
 
 function route() {
-  const [name = 'opportunity', id = null] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-  return { name: VIEWS[name] ? name : 'opportunity', id };
+  const [name = 'grade', id = null] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  return { name: VIEWS[name] ? name : 'grade', id };
 }
 
 function ctx() {
@@ -80,7 +82,7 @@ function renderNav(current) {
     </div>`).join('') + `<div class="nav-group nav-end">${navLink(['data', 'Data quality', 'คุณภาพข้อมูล'], current)}</div>`;
   // on phones the rail is a horizontal strip: keep the current screen in view
   const on = navEl.querySelector('.nav-link.on');
-  if (on && window.matchMedia('(max-width: 860px)').matches) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (on && window.matchMedia('(max-width: 860px)').matches) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 function render() {

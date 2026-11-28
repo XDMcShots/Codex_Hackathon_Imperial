@@ -7,11 +7,13 @@ import {
 } from '../lib/research.js';
 
 import { evidenceCard } from '../lib/evidence.js';
+import { landscapeHtml, landscapeSummary } from '../lib/landscape.js';
 
 export const title = 'Research';
 
 const SOURCES = [
   ['europepmc', 'Europe PMC'], ['pubmed', 'PubMed'], ['openalex', 'OpenAlex'], ['trials', 'ClinicalTrials.gov'],
+  ['orgs', 'Who is researching it'],
 ];
 const HISTORY_KEY = 'herbgrade.research.history';
 let controller = null;
@@ -143,6 +145,19 @@ function pharmHtml(c, r) {
   </section>`;
 }
 
+function nextHtml(c, r) {
+  const id = r.subject.id;
+  const scheme = c.data.grading.schemes[id];
+  const plant = c.data.plantById.get(id);
+  if (!plant && !scheme) return '';
+  return `<section class="next-steps" aria-label="Next steps">
+    ${scheme ? `<a class="next" href="#/grade"><span class="next-k">Back to the product</span><strong>Grade a batch of ${esc(scheme.product)}</strong>
+      <span class="note">Enter a lab result for ${esc(plant ? plantName(plant) : r.subject.label)}</span></a>` : ''}
+    <a class="next" href="#/evidence/herb:${esc(id)}"><span class="next-k">Next</span><strong>Hand-checked Thai evidence</strong><span class="note">Records with their limits, and interactions with medicines</span></a>
+    ${plant ? `<a class="next" href="#/markets/${esc(id)}"><span class="next-k">Then</span><strong>Markets for ${esc(plantName(plant))}</strong><span class="note">Fit and regulatory route in 8 markets</span></a>` : ''}
+  </section>`;
+}
+
 function curatedHtml(c, r) {
   const list = (r.curated || []).map((x) => (c.data.evidenceById && c.data.evidenceById.get(x.id)) || { ...x, recordId: x.id, core: [], atlas: [] });
   if (!list.length) return '';
@@ -207,6 +222,7 @@ function paperHtml(p) {
       ${p.method === 'ai' ? '<span class="badge amber">AI-read</span>' : ''}
       ${p.onTopic ? '' : '<span class="badge">Background</span>'}
     </div>
+    ${(p.orgs || []).length ? `<div class="row" style="gap:4px">${join(p.orgs, (o) => `<span class="tag">${esc(o)}</span>`)}</div>` : ''}
     <h4><a href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.title)}</a></h4>
     <div class="note">${esc(meta)}.${p.citedBy ? ` Cited ${p.citedBy} times.` : ''} Found in ${esc(p.sources.join(', '))}.${p.openAccess ? ' Open access.' : ''}</div>
     ${p.aiNote ? `<p class="ai-note">${esc(p.aiNote)}</p>` : ''}
@@ -221,8 +237,8 @@ function paperHtml(p) {
 function papersHtml(c) {
   const s = rs(c);
   const r = s.result;
-  const list = sortPapers(filterPapers(r.papers, s.filter), s.sort);
-  return `<div class="count">${list.length} of ${r.papers.length} papers</div>
+  const list = sortPapers(filterPapers(r.papers, s.filter), s.sort).filter((p) => !s.filter.org || (p.orgs || []).includes(s.filter.org));
+  return `<div class="count">${list.length} of ${r.papers.length} papers${s.filter.org ? `, with authors at ${esc(s.filter.org)} <button class="linkish" data-action="orgFilter" data-value="">Show all</button>` : ''}</div>
     ${join(list.slice(0, s.showAll ? list.length : 25), paperHtml) || '<p class="note">No papers match these filters.</p>'}
     ${!s.showAll && list.length > 25 ? `<button class="btn ghost" data-action="showAll">Show all ${list.length}</button>` : ''}`;
 }
@@ -248,7 +264,10 @@ function resultsHtml(c) {
   if (!r) return '';
   const f = s.filter;
   return `
+    ${r.fixture ? '<div class="callout red"><strong>Test data.</strong> This result was built from invented offline fixtures (server started with --fixtures). Papers, counts and trials are not real.</div>' : ''}
     ${verdictHtml(r)}
+    ${landscapeHtml(r.landscape, r.subject.label)}
+    ${nextHtml(c, r)}
     ${curatedHtml(c, r)}
     ${pharmHtml(c, r)}
     ${aiHtml(r)}
@@ -346,6 +365,7 @@ async function run(c) {
   Object.assign(s, { loading: true, error: null, showAll: false });
   c.rerender();
   try {
+    s.filter.org = '';
     s.result = await runResearch(params, controller.signal);
     s.filter = { design: '', direction: '', onTopic: true, human: false };
     const entry = { ...params, subjectLabel: s.result.subject.label, subjectId: s.subject, subjectText: s.subjectText };
@@ -362,6 +382,11 @@ async function run(c) {
 
 export const actions = {
   run: (el, c) => run(c),
+  orgFilter: (el, c) => {
+    rs(c).filter.org = el.dataset.value || '';
+    c.refresh('paper-list');
+    if (el.dataset.value) document.getElementById('paper-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  },
   checkAI: async (el, c) => {
     const out = document.getElementById('ai-check');
     if (out) out.textContent = 'Checking the key';
@@ -396,7 +421,9 @@ export const actions = {
     run(c);
   },
   copy: async (el, c) => {
-    try { await navigator.clipboard.writeText(summaryText(rs(c).result)); el.textContent = 'Copied'; } catch { el.textContent = 'Copy failed'; }
+    const r = rs(c).result;
+    const extra = r.landscape ? `\n\nWho is researching: ${landscapeSummary(r.landscape, r.subject.label)}` : '';
+    try { await navigator.clipboard.writeText(summaryText(r) + extra); el.textContent = 'Copied'; } catch { el.textContent = 'Copy failed'; }
   },
   csv: (el, c) => { const r = rs(c).result; download(`${fileStem(r)}.csv`, toCSV(r), 'text/csv'); },
   json: (el, c) => { const r = rs(c).result; download(`${fileStem(r)}.json`, JSON.stringify(r, null, 1), 'application/json'); },

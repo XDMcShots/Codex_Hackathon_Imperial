@@ -24,5 +24,5 @@ export function gradeFor(value, scheme) {
 export function rangeLabel(band, unit) {
   if (band.level === 0) return `under ${band.max} ${unit}`;
   if (band.max === Infinity) return `${band.min}+ ${unit}`;
-  return `${band.min} to ${band.max - 1} ${unit}`;
+  return `${band.min} to <${band.max} ${unit}`;  // lower-inclusive, upper-exclusive
 }

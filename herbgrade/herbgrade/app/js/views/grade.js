@@ -1,5 +1,6 @@
-// Grade a batch: enter a lab result and see the graded product, its label trace and the scan page.
-import { esc, join, options, plantName } from '../lib/dom.js';
+// Grade a batch: the front page. Enter a lab result for one lot and see which example band it falls in,
+// on the jar's seal and the trace printed on its label. Bands and markers are demo values, not specifications.
+import { esc, join, options, plantName, botanicalNameHtml } from '../lib/dom.js';
 import { bandsFor, gradeFor, rangeLabel } from '../lib/grading.js';
 
 export const title = 'Grade a batch';
@@ -13,8 +14,9 @@ function current({ data, state }) {
 
 function bandsHtml(c) {
   const { scheme, unit, band } = current(c);
-  return join(bandsFor(scheme), (b) =>
-    `<div class="band ${b.level === band.level ? 'on' : ''}"><span>${esc(b.label)}</span><span>${esc(rangeLabel(b, unit))}</span></div>`);
+  return `<ol class="grade-steps" aria-label="Example grading cutoffs">${join(bandsFor(scheme), (b) => `
+    <li class="grade-step ${b.level === band.level ? 'on' : ''}"><span>${esc(b.level === 0 ? 'Below the first cutoff' : `Band ${b.label}`)}</span>
+      <strong>${esc(rangeLabel(b, unit))}</strong>${b.level === band.level ? '<span class="grade-step-current">This batch falls here</span>' : ''}</li>`)}</ol>`;
 }
 
 /** Simple string hash, so each lot gets its own (decorative) code pattern and trace noise. */
@@ -102,7 +104,7 @@ function jarSVG(c) {
     <path d="M72 168 Q180 158 288 168 V352 Q180 342 72 352Z" fill="url(#paper)"/>
     <path d="M72 168 Q180 158 288 168" fill="none" stroke="#1D2C55" stroke-width="3"/>
     <path d="M72 352 Q180 342 288 352" fill="none" stroke="#1D2C55" stroke-width="3"/>
-    <text x="96" y="196" class="lbl-text" font-size="11" fill="#4B5A7C">HerbGrade · Demo batch</text>
+    <text x="96" y="196" class="lbl-text" font-size="11" fill="#4B5A7C">HerbGrade, Thailand. Demo lot</text>
     <text x="96" y="222" class="lbl-title" font-size="${titleSize}">${esc(scheme.product)}</text>
     <text x="96" y="240" class="lbl-text" font-size="11.5" font-style="italic" fill="#4B5A7C">${esc(plant.binomial)}</text>
     <!-- seal -->
@@ -131,17 +133,20 @@ function resultHtml(c) {
   const kitchen = directDishes.length
     ? `Used in ${directDishes.slice(0, 3).join(', ')}${directDishes.length > 3 ? ` and ${directDishes.length - 3} more dishes` : ''}.`
     : `${(plant.foodPreparation || 'Traditional Thai food plant').replace(/[.\s]+$/, '')}.`;
-  return `<div class="shelf"><div class="batch-preview-title">Product label <span>Demo batch</span></div>${jarSVG(c)}</div>
+  const method = plant.curated?.markerEvidence?.[0];
+  return `<div class="shelf">${jarSVG(c)}</div>
     <div class="scan" aria-live="polite">
       ${codePattern(hash(s.lot))}
       <div>
-        <div style="font-weight:600">${band.level === 0 ? 'Below the lowest grade' : `Grade ${esc(band.label)}`}</div>
-        <p class="note">This lot measured ${esc(s.value)} ${esc(unit)} of ${esc(plant.marker)}. The label shows the grade for this demo batch.</p>
+        <div class="row" style="justify-content:space-between"><strong>${band.level === 0 ? 'Below the lowest band' : `Example band ${esc(band.label)}`}</strong><span class="badge amber">Demo</span></div>
+        <p class="note">Lot ${esc(s.lot)}: ${esc(s.value)} ${esc(unit)} of ${esc(plant.marker)}, as entered. In a live system the code would open this lot's certificate.</p>
         <div class="meta" style="margin-top:10px">
-          <div><div class="k">Origin</div>Province to be set</div>
-          <div><div class="k">Lab</div>Accredited lab to be set</div>
+          <div><div class="k">Herb</div>${esc(plantName(plant))}, ${botanicalNameHtml(plant.botanical)}</div>
+          <div><div class="k">Origin</div>Not entered</div>
+          <div><div class="k">Lab and method</div>${method ? `Method on file: ${esc(method.method.split(';')[0])}` : 'Not entered'}</div>
+          <div><div class="k">Certificate</div>Not connected in prototype</div>
         </div>
-        <p class="note" style="margin-top:8px">${esc(kitchen)} The grade states a measured compound level, not a health effect. The code is a demo pattern.</p>
+        <p class="note" style="margin-top:8px">${esc(kitchen)} This shows a proposed compound level. It does not establish potency, a health effect or a certified grade.</p>
       </div>
     </div>`;
 }
@@ -156,36 +161,51 @@ function methodHtml(plant) {
       <a href="#/evidence/${esc(m.record)}">Record ${esc(m.record)}</a></p>`)}</div>`;
 }
 
+function nextStepsHtml(c, plant, scheme) {
+  const ev = c.data.evidence ? (c.data.evidence.byCore[plant.id] || []).length : 0;
+  return `<section class="next-steps" aria-label="Next steps">
+    <a class="next" href="#/research/${esc(plant.id)}"><span class="next-k">Next</span><strong>Check the research on ${esc(plantName(plant))}</strong>
+      <span class="note">Published studies, ongoing trials and who is researching it</span></a>
+    <a class="next" href="#/evidence/herb:${esc(plant.id)}"><span class="next-k">Then</span><strong>Hand-checked Thai evidence</strong>
+      <span class="note">${ev ? `${ev} record${ev === 1 ? '' : 's'} on file, with their limits` : 'Interactions with medicines and what is on file'}</span></a>
+    <a class="next" href="#/markets/${esc(plant.id)}"><span class="next-k">Then</span><strong>Where ${esc(scheme.product)} could sell</strong>
+      <span class="note">Fit and regulatory route in 8 markets</span></a>
+  </section>`;
+}
+
 export function render(c) {
   const { s, scheme, plant, unit } = current(c);
   const herbs = Object.keys(c.data.grading.schemes).map((id) => [id, `${plantName(c.data.plantById.get(id))}: ${c.data.grading.schemes[id].product}`]);
   return `
-    <header class="batch-cover">
-      <div class="batch-intro">
-        <p class="batch-section">Grade a batch <span lang="th">/ ให้เกรดผลิตภัณฑ์</span></p>
-        <h1>${esc(scheme.product)}</h1>
-        <p class="batch-species"><i>${esc(plant.binomial)}</i> <span lang="th">${esc(plant.thai)}</span></p>
-      </div>
-      ${s.herb === 'boesenbergia-rotunda'
-        ? '<img src="assets/krachai.jpg" alt="Illustrative portrait of Thai fingerroot with golden cut rhizomes">'
-        : `<div class="batch-symbol" aria-hidden="true">${esc(scheme.code)}</div>`}
-    </header>
-    <div class="grade batch-workbench">
+    <header class="page-head"><h1>Grade a product batch<span class="th" lang="th">ให้เกรดผลิตภัณฑ์ตามสารสำคัญ</span></h1>
+      <p>The manuka model for Thai herbs: measure one marker compound in every lot and grade it. Enter a lab result and the jar's seal and the trace printed on its label update.
+        This helps a supplier and a buyer discuss a future specification. It is not a certified grade.</p></header>
+    <div class="grade">
       <div class="card lot">
-        <h2>Batch details</h2>
         <label>Herb and product
           <select class="select" data-change="herb">${options(herbs, s.herb)}</select></label>
         <label>Lot ID
           <input class="input" type="text" value="${esc(s.lot)}" data-input="lot"></label>
-        <label>${esc(plant.marker)} in ${esc(unit)}, from the lab
+        <label>Amount of ${esc(plant.marker)} in the finished product (${esc(unit)})
           <input class="input" type="number" min="0" step="any" value="${esc(s.value)}" data-input="value" style="font-family:var(--display);font-size:20px;font-weight:600"></label>
-        <div><div class="note" style="font-weight:600;margin-bottom:6px">Grade bands (demo)</div>
-          <div class="bands" id="grade-bands">${bandsHtml(c)}</div></div>
+        <div><div class="note" style="font-weight:600;margin-bottom:6px">Example cutoffs, not validated</div>
+          <div id="grade-bands">${bandsHtml(c)}</div></div>
         ${methodHtml(plant)}
-
       </div>
       <div id="grade-result">${resultHtml(c)}</div>
-    </div>`;
+    </div>
+    ${nextStepsHtml(c, plant, scheme)}
+    <section class="panel grade-explainer" aria-label="What is a marker compound?">
+      <div class="explain-cols">
+        <div><h3>What is a marker compound?</h3>
+          <p>A named chemical that a lab can measure in a product, shown here as milligrams per kilogram of finished product. It helps compare batches for consistency.
+            It may not be the main active ingredient, and measuring it does not prove a health benefit.</p></div>
+        <div><h3>What this demo leaves out</h3>
+          <p>The compound choices and cutoffs are placeholders. A real buyer specification needs an agreed product and sample basis, a validated analytical method,
+            and evidence that the compound suits the purpose. For ${esc(plantName(plant))} the prototype proposes ${esc(plant.marker)} for ${esc(scheme.product)}.
+            The marker is set in config/plants_extra.json${plant.markerSource ? ` or taken from evidence record ${esc(plant.markerSource)}` : ''}; the cutoffs in config/grading.json.</p></div>
+      </div>
+    </section>`;
 }
 
 export const parts = { 'grade-result': resultHtml, 'grade-bands': bandsHtml };
