@@ -14,6 +14,7 @@ import {
 } from "@/features/avatar-playback/playback";
 import {
   canPlayPersonalAvatar,
+  canRunLocalOpenAIPersonalTurn,
   canSimulatePersonalReply,
 } from "@/features/avatar-playback/personal-simulation-access";
 import { ReplyPlayback } from "@/features/avatar-playback/reply-playback";
@@ -89,6 +90,40 @@ describe("local Avatar playback", () => {
     };
     expect(canPlayPersonalAvatar(headers, principal, enabled)).toBe(false);
     expect(canPlayPersonalAvatar(headers, principal, live)).toBe(true);
+    const liveOpenAI = {
+      ...live,
+      EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: undefined,
+      EMORAPY_PRIVATE_OPENAI_LIVE: "1",
+    };
+    expect(canRunLocalOpenAIPersonalTurn(headers, principal, live)).toBe(false);
+    expect(canRunLocalOpenAIPersonalTurn(headers, principal, liveOpenAI)).toBe(
+      true,
+    );
+    expect(canPlayPersonalAvatar(headers, principal, liveOpenAI)).toBe(true);
+    expect(
+      canRunLocalOpenAIPersonalTurn(headers, principal, {
+        ...liveOpenAI,
+        EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1",
+      }),
+    ).toBe(false);
+    for (const override of [
+      { APP_ENV: "hosted_demo" },
+      { NODE_ENV: "production" },
+      { PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID: "another-owner" },
+    ]) {
+      expect(
+        canRunLocalOpenAIPersonalTurn(headers, principal, {
+          ...liveOpenAI,
+          ...override,
+        }),
+      ).toBe(false);
+      expect(
+        canPlayPersonalAvatar(headers, principal, {
+          ...liveOpenAI,
+          ...override,
+        }),
+      ).toBe(false);
+    }
     for (const override of [
       { APP_ENV: "hosted_demo" },
       { NODE_ENV: "production" },
@@ -128,6 +163,9 @@ describe("local Avatar playback", () => {
     headers.set("x-forwarded-for", "192.0.2.8");
     expect(canSimulatePersonalReply(headers, principal, enabled)).toBe(false);
     expect(canPlayPersonalAvatar(headers, principal, live)).toBe(false);
+    expect(canRunLocalOpenAIPersonalTurn(headers, principal, liveOpenAI)).toBe(
+      false,
+    );
   });
 
   it("renders Text first, waits for sound, sends the fixture once, and stops independently", async () => {

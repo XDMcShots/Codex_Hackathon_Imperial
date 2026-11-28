@@ -13,7 +13,10 @@ import {
   personalAvatarFixtureSource,
   personalAvatarVoiceId,
 } from "@/features/avatar-playback/personal-avatar-fixture";
-import { canPlayPersonalAvatar } from "@/features/avatar-playback/personal-simulation-access";
+import {
+  canPlayPersonalAvatar,
+  canRunLocalOpenAIPersonalTurn,
+} from "@/features/avatar-playback/personal-simulation-access";
 import { getDatabaseEnvironment } from "@/server/config/database-environment";
 import { getDatabaseConnection } from "@/server/data/database";
 import { readCurrentPersonalReplyUsing } from "@/server/domain/private/private-current-personal-reply";
@@ -91,8 +94,9 @@ async function handle(
     );
     if (
       !reply ||
-      reply.content !== personalAvatarFixtureReply ||
-      reply.sourceContent !== personalAvatarFixtureSource
+      (!canRunLocalOpenAIPersonalTurn(request.headers, principal) &&
+        (reply.content !== personalAvatarFixtureReply ||
+          reply.sourceContent !== personalAvatarFixtureSource))
     ) {
       return status(404);
     }

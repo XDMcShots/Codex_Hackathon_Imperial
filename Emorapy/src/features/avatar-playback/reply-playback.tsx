@@ -31,6 +31,7 @@ type ReplyPlaybackProps = {
   createSession: CreateAvatarPlaybackSession;
   simulation?: boolean;
   showTranscript?: boolean;
+  showSpeechPreview?: boolean;
   avatarName?: string;
   standbyImage?: string;
 };
@@ -40,6 +41,7 @@ export function ReplyPlayback({
   createSession,
   simulation = false,
   showTranscript = true,
+  showSpeechPreview = false,
   avatarName,
   standbyImage,
 }: ReplyPlaybackProps) {
@@ -144,6 +146,15 @@ export function ReplyPlayback({
               ? "Simulation. No audio or video is streamed."
               : "Anam will receive this reply to generate audio and video."}
           </p>
+          {showSpeechPreview && replyText ? (
+            <p
+              className={styles.speechPreview}
+              tabIndex={0}
+              aria-label="Reply to be shared with Anam"
+            >
+              {replyText}
+            </p>
+          ) : null}
           <div className={styles.controls}>
             {status === "sound-blocked" ? (
               <button type="button" onClick={playback.enableSound}>

@@ -2,7 +2,7 @@ import type { CurrentPrincipal } from "@/server/auth/current-principal-contract"
 
 const loopback = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 
-function isPersonalAvatarFixture(
+function isPersonalPrototype(
   headers: Headers,
   principal: CurrentPrincipal,
   env: Readonly<Record<string, string | undefined>> = process.env,
@@ -16,7 +16,6 @@ function isPersonalAvatarFixture(
     env.AUTH_PROVIDER === "demo" &&
     env.PRIVATE_CONVERSATION_RUNTIME_MODE === "ecr_v1" &&
     env.EMORAPY_PRIVATE_PROTOTYPE_MODE === "1" &&
-    env.EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD === "1" &&
     principal.authProvider === "demo" &&
     principal.fictional &&
     host !== null &&
@@ -35,7 +34,21 @@ export function canSimulatePersonalReply(
 ) {
   return (
     env.PERSONAL_CHAT_AVATAR_SIMULATION_PRINCIPAL_ID === principal.id &&
-    isPersonalAvatarFixture(headers, principal, env)
+    env.EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD === "1" &&
+    isPersonalPrototype(headers, principal, env)
+  );
+}
+
+export function canRunLocalOpenAIPersonalTurn(
+  headers: Headers,
+  principal: CurrentPrincipal,
+  env: Readonly<Record<string, string | undefined>> = process.env,
+) {
+  return (
+    env.EMORAPY_PRIVATE_OPENAI_LIVE === "1" &&
+    env.EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD !== "1" &&
+    env.PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID === principal.id &&
+    isPersonalPrototype(headers, principal, env)
   );
 }
 
@@ -47,6 +60,8 @@ export function canPlayPersonalAvatar(
   return (
     env.PERSONAL_CHAT_AVATAR_LIVE_PRINCIPAL_ID === principal.id &&
     Boolean(env.ANAM_AVATAR_PLAYBACK_DEV_API_KEY?.trim()) &&
-    isPersonalAvatarFixture(headers, principal, env)
+    (canRunLocalOpenAIPersonalTurn(headers, principal, env) ||
+      (env.EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD === "1" &&
+        isPersonalPrototype(headers, principal, env)))
   );
 }

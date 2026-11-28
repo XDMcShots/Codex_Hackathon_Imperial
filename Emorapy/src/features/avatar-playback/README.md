@@ -84,3 +84,27 @@ Before enabling hosted playback, decide how to enforce the authorized text and
 revocation at the provider boundary, review processing and retention including
 derived chat context, confirm supported termination permissions and usage
 limits, and verify playback and remote Stop in the intended hosted environment.
+
+## Personal Chat with real OpenAI
+
+In an isolated checkout, have an approved local launcher supply `OPENAI_API_KEY`,
+`OPENAI_ATTESTED_ORGANIZATION`, `OPENAI_ATTESTED_PROJECT`, and
+`ANAM_AVATAR_PLAYBACK_DEV_API_KEY` in process memory. Start the loopback app with
+`pnpm prototype:personal --avatar-live --openai-live`. Use Node 24 and the local
+`postgres:18-alpine` image. Keep the terminal open and use the printed sign-in
+URL. Sign into Maya’s fictional account, open **Chat Room**, and type a short
+fictional message. The ordinary Personal ECR run uses OpenAI `gpt-5.6-luna` for
+input token counting and for the reply, with its typed output and publication
+checks. Use fictional content throughout, including any context brought into
+Chat Room. The launcher skips the startup turn and caps the process at six
+count requests and four generations.
+
+Choose **AI Avatar · Mia** after the reply appears. Review the exact text in
+the preview. **Play reply** sends that published text to Anam for Mia to read
+in Dana’s voice. Text remains in the conversation. Confirm included allowance
+and that no Anam session is active before Play. The same one-attempt limit,
+30-second session cap, and local and remote termination checks described
+above apply. The isolated database registers the exact reply and summary
+profiles for this fictional run. These approvals are local and do not qualify
+any hosted environment. Transport receipts record statuses and provider IDs in
+a private temporary directory without request text or credentials.

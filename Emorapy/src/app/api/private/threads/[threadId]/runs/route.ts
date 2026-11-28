@@ -6,6 +6,7 @@ import {
   scheduleAccountAnalytics,
   scheduleProductAnalyticsFailure,
 } from "@/server/analytics/analytics-runtime";
+import { canRunLocalOpenAIPersonalTurn } from "@/features/avatar-playback/personal-simulation-access";
 import {
   fakeModelFixtureIds,
   type FakeModelFixtureId,
@@ -99,6 +100,24 @@ export async function POST(request: NextRequest, context: RouteContext) {
       request,
       runPrivateConversationRequestSchema,
     );
+    const liveOpenAI = process.env.EMORAPY_PRIVATE_OPENAI_LIVE === "1";
+    const runLocalOpenAI = (
+      globalThis as typeof globalThis & {
+        mentalSupportRunLocalOpenAI?: <T>(
+          sourceMessageId: string,
+          run: () => Promise<T>,
+        ) => Promise<T>;
+      }
+    ).mentalSupportRunLocalOpenAI;
+    if (
+      liveOpenAI &&
+      (!runLocalOpenAI ||
+        !canRunLocalOpenAIPersonalTurn(request.headers, principal) ||
+        body.taskId !== "AI-PRI-CONVERSE-001" ||
+        request.headers.has("X-Emorapy-Fake-Outcome"))
+    ) {
+      throw new ApplicationError("not_found");
+    }
     const runtime = getPrivateConversationRuntime();
     const run =
       body.taskId === "AI-PRI-REFLECT-001"
@@ -109,13 +128,18 @@ export async function POST(request: NextRequest, context: RouteContext) {
     analyticsPrincipalId = principal.id;
     let result: Awaited<ReturnType<typeof run>>;
     try {
-      result = await run(
-        principal.id,
-        threadId,
-        body.sourceMessageId,
-        fixture,
-        idempotencyKey,
-      );
+      const execute = () =>
+        run(
+          principal.id,
+          threadId,
+          body.sourceMessageId,
+          fixture,
+          idempotencyKey,
+        );
+      result =
+        liveOpenAI && runLocalOpenAI
+          ? await runLocalOpenAI(body.sourceMessageId, execute)
+          : await execute();
     } catch (error) {
       if (body.taskId === "AI-PRI-CONVERSE-001")
         scheduleProductAnalyticsFailure({

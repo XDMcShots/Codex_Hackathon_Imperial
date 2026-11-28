@@ -6,6 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import { MentalSupportIdentity } from "@/features/mental-support/identity";
 import {
   canPlayPersonalAvatar,
+  canRunLocalOpenAIPersonalTurn,
   canSimulatePersonalReply,
 } from "@/features/avatar-playback/personal-simulation-access";
 import supportStyles from "@/features/mental-support/mental-support.module.css";
@@ -49,7 +50,9 @@ export default async function PrivateConversationPage({
 
   const requestHeaders = await headers();
   const personalAvatarMode = canPlayPersonalAvatar(requestHeaders, principal)
-    ? "live"
+    ? canRunLocalOpenAIPersonalTurn(requestHeaders, principal)
+      ? "live-openai"
+      : "live"
     : canSimulatePersonalReply(requestHeaders, principal)
       ? "simulation"
       : undefined;

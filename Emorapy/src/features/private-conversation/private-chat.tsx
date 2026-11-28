@@ -122,7 +122,7 @@ type Props = Readonly<{
   initialThreadList: PrivateThreadListReadModel;
   modelProvider: ModelProcessingProvider;
   canStopPrivateRun?: boolean;
-  personalAvatarMode?: "live" | "simulation";
+  personalAvatarMode?: "live" | "live-openai" | "simulation";
 }>;
 
 type PrivateStopRequestBinding = Readonly<{
@@ -3149,9 +3149,12 @@ export function PrivateChat({
           ) : null}
         </div>
 
-        {personal && personalAvatarMode === "live" ? (
+        {personal &&
+        (personalAvatarMode === "live" ||
+          personalAvatarMode === "live-openai") ? (
           <PersonalReplyAvatar
             principalId={principal.id}
+            showSpeechPreview={personalAvatarMode === "live-openai"}
             {...(avatarReply ? { reply: avatarReply } : {})}
           />
         ) : null}

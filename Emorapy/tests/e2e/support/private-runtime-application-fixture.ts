@@ -28,29 +28,25 @@ function scopedNamespace(base: string, suffix: string): string {
   return `${prefix}-personal-${suffix}`;
 }
 
-function personalDeploymentPolicy(suffix: string) {
+function personalDeploymentPolicy(suffix: string, liveOpenAI: boolean) {
+  const capacity = {
+    window: 4_096,
+    maxInputTokens: liveOpenAI ? 3_500 : 2_048,
+    compactionTriggerTokens: liveOpenAI ? 3_072 : 1_700,
+    safetyMargin: 128,
+  };
   return {
     schemaVersion: "ecr_personal_deployment/3" as const,
-    revision: `personal-browser-deployment-${suffix}`,
+    revision: `personal-${liveOpenAI ? "local-openai" : "browser"}-deployment-${suffix}`,
     expectedPrivateModel: privateModel,
     allowedReturnedModels: [privateModel],
     reply: {
-      maxOutputTokens: 128,
-      capacity: {
-        window: 4_096,
-        maxInputTokens: 2_048,
-        compactionTriggerTokens: 1_700,
-        safetyMargin: 128,
-      },
+      maxOutputTokens: liveOpenAI ? 256 : 128,
+      capacity,
     },
     summary: {
       maxOutputTokens: 256,
-      capacity: {
-        window: 4_096,
-        maxInputTokens: 2_048,
-        compactionTriggerTokens: 1_700,
-        safetyMargin: 128,
-      },
+      capacity,
     },
     retention: { reserveTokens: 128, keepRecentTokens: 64 },
     maxCompactionPasses: 1,
@@ -97,6 +93,11 @@ export type PrivateRuntimeApplicationFixture = Readonly<{
 
 export async function createPrivateRuntimeApplicationFixture(input: {
   appOrigin: string;
+  localOpenAI?: Readonly<{
+    apiKey: string;
+    organization: string;
+    project: string;
+  }>;
 }): Promise<PrivateRuntimeApplicationFixture> {
   const databaseEnvironment = parseTestDatabaseEnvironment(process.env);
   const { databaseMajor } = await attestTestDatabaseTarget(
@@ -108,7 +109,15 @@ export async function createPrivateRuntimeApplicationFixture(input: {
     suffix,
   );
   const keyPrefix = `personal-browser-${suffix}`;
-  const policy = personalDeploymentPolicy(suffix);
+  const { localOpenAI } = input;
+  if (localOpenAI && !/^http:\/\/localhost:\d{1,5}$/u.test(input.appOrigin)) {
+    throw new Error("The local OpenAI fixture requires a loopback app.");
+  }
+  const policy = personalDeploymentPolicy(suffix, Boolean(localOpenAI));
+  const gateSource = localOpenAI
+    ? "local_fictional_openai"
+    : "synthetic_personal_browser";
+  const gateDigestScope = localOpenAI ? gateSource : "personal-browser";
   const appEnvironment = Object.freeze({
     APP_ENV: "test",
     APP_BASE_URL: input.appOrigin,
@@ -118,16 +127,19 @@ export async function createPrivateRuntimeApplicationFixture(input: {
     SESSION_SIGNING_SECRET: secret(),
     LOG_LEVEL: "error",
     MODEL_PROVIDER: "openai",
-    OPENAI_API_KEY: `synthetic-personal-browser-${suffix}`,
+    OPENAI_API_KEY:
+      localOpenAI?.apiKey ?? `synthetic-personal-browser-${suffix}`,
     OPENAI_CREDENTIAL_PROFILE_KEY: "openai_primary_v1",
-    OPENAI_ATTESTED_ORGANIZATION: "synthetic-personal-org",
-    OPENAI_ATTESTED_PROJECT: "synthetic-personal-project",
+    OPENAI_ATTESTED_ORGANIZATION:
+      localOpenAI?.organization ?? "synthetic-personal-org",
+    OPENAI_ATTESTED_PROJECT:
+      localOpenAI?.project ?? "synthetic-personal-project",
     OPENAI_SAFETY_IDENTIFIER_SECRET: secret(),
     OPENAI_MODEL_PRIVATE: privateModel,
     OPENAI_MODEL_SHARED: "gpt-5.6-sol",
     OPENAI_REASONING_EFFORT: "low",
     OPENAI_STORE: "false",
-    MODEL_TIMEOUT_MS: "5000",
+    MODEL_TIMEOUT_MS: localOpenAI ? "20000" : "5000",
     PRIVATE_CONVERSATION_RUNTIME_MODE: "ecr_v1",
     PRIVATE_CONVERSATION_RUNTIME_POLICY_JSON: JSON.stringify(policy),
     CTX_PRIVATE_LIFECYCLE_V1_ENABLED: "true",
@@ -187,13 +199,13 @@ export async function createPrivateRuntimeApplicationFixture(input: {
         state: "available",
         revision: 1,
         notBefore: null,
-        reasonCode: "synthetic_personal_browser_availability",
+        reasonCode: `${gateSource}_availability`,
         decisionDigest: digest(
-          `personal-browser-availability:${fixtureNamespace}`,
+          `${gateDigestScope}-availability:${fixtureNamespace}`,
         ),
       });
     if (!availability.gateId) {
-      throw new Error("Expected the synthetic Personal availability gate.");
+      throw new Error("Expected the isolated Personal availability gate.");
     }
 
     for (const role of ["reply", "summary"] as const) {
@@ -201,14 +213,14 @@ export async function createPrivateRuntimeApplicationFixture(input: {
       const registration = await attemptService.registerProfileGate({
         profile,
         decision: {
-          reasonCode: "synthetic_personal_browser_profile_approval",
+          reasonCode: `${gateSource}_profile_approval`,
           decisionDigest: digest(
-            `personal-browser-profile:${fixtureNamespace}:${profile.digest}`,
+            `${gateDigestScope}-profile:${fixtureNamespace}:${profile.digest}`,
           ),
         },
       });
       if (registration.status !== "registered") {
-        throw new Error("Expected the synthetic Personal profile gate.");
+        throw new Error("Expected the isolated Personal profile gate.");
       }
     }
 

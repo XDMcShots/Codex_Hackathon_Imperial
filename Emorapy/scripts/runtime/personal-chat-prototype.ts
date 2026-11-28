@@ -49,6 +49,7 @@ const { values } = parseArgs({
     check: { type: "boolean" },
     "avatar-simulation": { type: "boolean" },
     "avatar-live": { type: "boolean" },
+    "openai-live": { type: "boolean" },
     "check-profile-chat": { type: "boolean" },
     "check-adaptive-interview": { type: "boolean" },
     "check-todo-chat": { type: "boolean" },
@@ -72,6 +73,22 @@ assert(
     (!(values["avatar-live"] || values["avatar-simulation"]) ||
       focusedChecks.length === 0),
   "Choose one Avatar mode with the ordinary Personal Chat fixture.",
+);
+const useOpenAI = Boolean(values["openai-live"]);
+assert(
+  !useOpenAI || (values["avatar-live"] && !values.check),
+  "Use --openai-live with --avatar-live and the interactive fictional Chat Room.",
+);
+const localOpenAI = useOpenAI
+  ? {
+      apiKey: process.env.OPENAI_API_KEY?.trim() ?? "",
+      organization: process.env.OPENAI_ATTESTED_ORGANIZATION?.trim() ?? "",
+      project: process.env.OPENAI_ATTESTED_PROJECT?.trim() ?? "",
+    }
+  : undefined;
+assert(
+  !localOpenAI || (localOpenAI.apiKey && localOpenAI.organization && localOpenAI.project),
+  "The live prototype requires the approved OpenAI project credential and attestation.",
 );
 const liveApiKey = values["avatar-live"]
   ? process.env.ANAM_AVATAR_PLAYBACK_DEV_API_KEY?.trim()
@@ -629,13 +646,16 @@ async function main() {
     Object.assign(process.env, databaseEnvironment);
     fixture = await createPrivateRuntimeApplicationFixture({
       appOrigin: origin,
+      ...(localOpenAI ? { localOpenAI } : {}),
     });
     const preload = pathToFileURL(
       join(
         projectRoot,
-        checkAdaptiveInterview
-          ? "tests/e2e/support/personal-interview-provider-preload.mjs"
-          : "tests/e2e/support/private-runtime-provider-preload.mjs",
+        useOpenAI
+          ? "scripts/runtime/personal-chat-openai-preload.mjs"
+          : checkAdaptiveInterview
+            ? "tests/e2e/support/personal-interview-provider-preload.mjs"
+            : "tests/e2e/support/private-runtime-provider-preload.mjs",
       ),
     );
     const supportWorkspaceRoot = await mkdtemp(
@@ -658,16 +678,18 @@ async function main() {
           ...baseEnvironment,
           ...fixture.appEnvironment,
           ...(checkAdaptiveInterview ? adaptiveInterviewEnvironment : {}),
-          ...(checkAdaptiveInterview && process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES
-            ? { NEXT_FONT_GOOGLE_MOCKED_RESPONSES: process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES }
-            : {}),
           SUPPORT_WORKSPACE_ROOT: supportWorkspaceRoot,
           NODE_ENV: "development",
           // Next's development advisory check is skipped in offline checks.
           CI: "1",
+          ...(process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES
+            ? { NEXT_FONT_GOOGLE_MOCKED_RESPONSES: process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES }
+            : {}),
           NODE_OPTIONS: `--import=${preload.href}`,
           EMORAPY_PRIVATE_PROTOTYPE_MODE: "1",
-          EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1",
+          ...(useOpenAI
+            ? { EMORAPY_PRIVATE_OPENAI_LIVE: "1" }
+            : { EMORAPY_PRIVATE_BROWSER_PROVIDER_PRELOAD: "1" }),
           EMORAPY_PRIVATE_BROWSER_RECEIPT_DIR: receipts,
           ...(values["avatar-simulation"]
             ? { PERSONAL_CHAT_AVATAR_SIMULATION_PRINCIPAL_ID: fixture.owner.id }
@@ -715,7 +737,22 @@ async function main() {
         throw new Error("Next exited before readiness.");
       }),
     ]);
-    if (checkAdaptiveInterview) {
+    if (useOpenAI) {
+      assert(localOpenAI && liveApiKey);
+      console.log(JSON.stringify({
+        provider: "openai",
+        scope: "local-fictional-only",
+        databaseMajor: fixture.databaseMajor,
+        runtimeRevision: fixture.descriptor.runtimeRevision,
+        policyRevision: fixture.descriptor.policyRevision,
+        fixtureNamespace: fixture.fixtureNamespace,
+        profileDigests: {
+          reply: fixture.descriptor.providerProfiles.reply.digest,
+          summary: fixture.descriptor.providerProfiles.summary.digest,
+        },
+        transportReceipts: receipts,
+      }));
+    } else if (checkAdaptiveInterview) {
       await verifyAdaptiveInterview(origin, fixture, receipts);
     } else if (checkProfileChat) {
       await verifyProfileChatConnection(origin, fixture, receipts);
@@ -732,7 +769,7 @@ async function main() {
     }
     if (!values.check && !focusedChecks.length && !shutdown.signal.aborted) {
       console.log(
-        `Personal Chat prototype: ${origin}/start · fictional accounts and replies only · Ctrl+C to stop`,
+        `Personal Chat prototype (${useOpenAI ? "live OpenAI" : "synthetic model"}): ${origin}/start · fictional accounts and replies only · Ctrl+C to stop`,
       );
       await Promise.race([
         childExit.then(() => {

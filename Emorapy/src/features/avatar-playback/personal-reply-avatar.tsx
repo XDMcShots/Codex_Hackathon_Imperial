@@ -7,9 +7,11 @@ import { ReplyPlayback } from "./reply-playback";
 
 export function PersonalReplyAvatar({
   principalId,
+  showSpeechPreview = false,
   reply,
 }: Readonly<{
   principalId: string;
+  showSpeechPreview?: boolean;
   reply?: Readonly<{
     threadId: string;
     threadVersion: number;
@@ -95,6 +97,7 @@ export function PersonalReplyAvatar({
       avatarName="Mia"
       standbyImage="/avatar-playback/mia-studio-standby.webp"
       showTranscript={false}
+      showSpeechPreview={showSpeechPreview}
     />
   );
 }
