@@ -22,10 +22,7 @@ import * as opportunity from './views/opportunity.js';
 import * as evidence from './views/evidence.js';
 import { DEFAULT_OPP_WEIGHTS } from './lib/opportunity.js';
 
-import * as home from './views/home.js';
-import * as liver from './views/liver.js';
-
-const VIEWS = { home, liver, herbs, dishes, atlas, opportunity, evidence, research, potency, grade, markets, data: quality };
+const VIEWS = { herbs, dishes, atlas, opportunity, evidence, research, potency, grade, markets, data: quality };
 
 // The rail follows the story of a product: grade it, prove what it can claim, find the next herbs, then sell.
 // It is a real sequence, so its stages are numbered.
@@ -60,8 +57,8 @@ const viewEl = document.getElementById('view');
 const navEl = document.getElementById('nav-links');
 
 function route() {
-  const [name = 'home', id = null] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-  return { name: VIEWS[name] ? name : 'home', id };
+  const [name = 'grade', id = null] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  return { name: VIEWS[name] ? name : 'grade', id };
 }
 
 function ctx() {
@@ -79,7 +76,7 @@ function navLink([id, label, th], current) {
 }
 
 function renderNav(current) {
-  navEl.innerHTML = `<div class="nav-group"><div class="nav-stage">Workspace</div>${navLink(['home', 'Overview', 'ภาพรวม'], current)}${navLink(['liver', 'Liver research', 'งานวิจัยตับ'], current)}</div>` + NAV.map((g) => `<div class="nav-group">
+  navEl.innerHTML = NAV.map((g) => `<div class="nav-group">
       <div class="nav-stage"><span class="nav-step">${g.step}</span>${g.label}<span class="th" lang="th">${g.thai}</span></div>
       ${g.items.map((it) => navLink(it, current)).join('')}
     </div>`).join('') + `<div class="nav-group nav-end">${navLink(['data', 'Data quality', 'คุณภาพข้อมูล'], current)}</div>`;
@@ -92,7 +89,7 @@ function render() {
   const r = route();
   renderNav(r.name);
   viewEl.innerHTML = VIEWS[r.name].render(ctx());
-  document.title = `${VIEWS[r.name].title} | Health & Discovery`;
+  document.title = `${VIEWS[r.name].title} | HerbGrade`;
 }
 
 /** Re-render one region (by element id) without touching inputs elsewhere on the page. */

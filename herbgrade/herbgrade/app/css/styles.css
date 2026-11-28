@@ -533,21 +533,3 @@ table.mini th:first-child, table.mini td:first-child { padding-left: 0; }
   .jar { max-width: 280px; }
 }
 @media (max-width: 520px) { .scan { grid-template-columns: minmax(0, 1fr); } .scan svg { width: 84px; height: 84px; } }
-
-/* Shared research workspace */
-body {font-size:16px;background-image:none;background-color:#f4f7fa}
-:root {--celadon:#f4f7fa;--paper:#fff;--paper-2:#f0f5f7;--line:#dae4e9;--ink:#102a43;--leaf:#0d9488;--turmeric:#5eead4;--turmeric-wash:#ccfbf1}
-.brand-name {font-size:18px;line-height:1.3}
-.workspace-home {max-width:1160px;margin:0 auto;padding:24px 0}
-.workspace-kicker {font-size:12px;font-weight:700;letter-spacing:2px;color:#087e73}
-.workspace-home h1 {margin:18px 0;font-size:clamp(36px,5vw,64px);letter-spacing:-2px}
-.workspace-intro {max-width:650px;color:#486276;font-size:18px;line-height:1.7}
-.workspace-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:36px 0}
-.workspace-card {display:flex;flex-direction:column;gap:18px;border:1px solid var(--line);border-radius:20px;background:white;padding:32px;text-decoration:none;box-shadow:0 8px 28px #102a4306;transition:transform .2s,border-color .2s}
-.workspace-card:hover {transform:translateY(-3px);border-color:#0d9488}
-.workspace-card p {color:#486276;line-height:1.7}.workspace-card strong {margin-top:auto;color:#087e73}
-.workspace-symbol {display:grid;place-items:center;width:52px;height:52px;background:#ccfbf1;border-radius:15px;color:#087e73;font-size:30px}
-.workspace-quick {display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;border-top:1px solid var(--line);padding:24px 0}.workspace-quick h2 {font-size:18px;margin-right:auto}.workspace-quick a {font-size:14px}
-.workspace-note {font-size:13px;max-width:800px;color:#486276;margin-top:20px}
-.liver-workspace {display:block;width:100%;height:calc(100vh - 64px);min-height:700px;border:0;border-radius:16px;background:#f4f7fa}
-@media(max-width:860px){.workspace-cards{grid-template-columns:1fr}.workspace-card{padding:24px}.liver-workspace{height:calc(100vh - 150px)}.workspace-home{padding:12px 0}}
