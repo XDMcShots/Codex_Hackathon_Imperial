@@ -7,11 +7,29 @@ export const mentalSupportName = "Mental Support";
 export const mentalSupportMission =
   "Make mental health support more accessible and more affordable.";
 
-export function MentalSupportIdentity() {
-  return (
-    <Link className={styles.wordmark} href="/">
+export function MentalSupportIdentity({
+  fullPage = false,
+}: {
+  fullPage?: boolean;
+}) {
+  const wordmark = (
+    <>
       <span className={styles.mark} aria-hidden="true" />
       {mentalSupportName}
+    </>
+  );
+  if (fullPage) {
+    return (
+      // A full navigation restores the ordinary homepage's microphone policy.
+      // eslint-disable-next-line @next/next/no-html-link-for-pages
+      <a className={styles.wordmark} href="/">
+        {wordmark}
+      </a>
+    );
+  }
+  return (
+    <Link className={styles.wordmark} href="/">
+      {wordmark}
     </Link>
   );
 }

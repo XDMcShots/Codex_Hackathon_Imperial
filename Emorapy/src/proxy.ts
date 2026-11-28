@@ -10,6 +10,10 @@ import {
   avatarDevDenied,
   avatarNoStore,
 } from "@/features/avatar-playback/dev-access";
+import {
+  canUseHomepageMia,
+  homepageMiaSessionPath,
+} from "@/features/mental-support/homepage-mia-access";
 import { isJudgeAccessAuthorized } from "@/server/auth/judge-access-gate";
 import { parseAuthEnvironment } from "@/server/config/auth-environment";
 import { parseJudgeAccessEnvironment } from "@/server/config/judge-access-environment";
@@ -123,6 +127,15 @@ export function proxy(
   event: NextFetchEvent,
 ): NextResponse | ReturnType<typeof clerkProxy>;
 export function proxy(request: NextRequest, event?: NextFetchEvent) {
+  if (request.nextUrl.pathname === homepageMiaSessionPath) {
+    // The route independently checks local opt-in and same-origin POST.
+    return canUseHomepageMia(request.headers)
+      ? NextResponse.next()
+      : new NextResponse(null, {
+          status: 404,
+          headers: { "Cache-Control": "no-store" },
+        });
+  }
   if (
     request.nextUrl.pathname === avatarPreviewPath ||
     request.nextUrl.pathname === avatarTokenPath
@@ -155,6 +168,19 @@ export function proxy(request: NextRequest, event?: NextFetchEvent) {
     return NextResponse.next();
   }
   if (isPublicHostedPath(request.nextUrl.pathname)) {
+    if (
+      request.nextUrl.pathname === "/" &&
+      request.nextUrl.searchParams.getAll("mia").length === 1 &&
+      request.nextUrl.searchParams.get("mia") === "1" &&
+      canUseHomepageMia(request.headers)
+    ) {
+      return NextResponse.next({
+        headers: {
+          "Cache-Control": "no-store",
+          "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
+        },
+      });
+    }
     return NextResponse.next();
   }
 

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 
 import { MentalSupportHomepage } from "@/features/mental-support/homepage";
+import {
+  canUseHomepageMia,
+  homepageMiaOrigin,
+} from "@/features/mental-support/homepage-mia-access";
 import {
   mentalSupportMission,
   mentalSupportName,
@@ -24,6 +29,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
-  return <MentalSupportHomepage />;
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ mia?: string | string[] }>;
+}) {
+  const showMia =
+    homepageMiaOrigin() !== null &&
+    (await searchParams).mia === "1" &&
+    canUseHomepageMia(await headers());
+  return <MentalSupportHomepage showMia={showMia} />;
 }
