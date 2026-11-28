@@ -173,8 +173,6 @@ Digital twin เป็นเครื่องมือประกอบงา�
 5. ตัวชี้วัดผลิตภัณฑ์ที่ลูกค้าต้องการคืออะไร: โภชนาการ อายุเก็บ รสชาติ ต้นทุน ความคงตัว หรือความสะดวกในการผลิต?
 6. ความได้เปรียบหลักจะเป็นข้อมูลเฉพาะไทย เวิร์กโฟลว์ R&D การจำลองกระบวนการ หรือเครือข่ายห้องแล็บ/ผู้ผลิต?
 
-## 14. ภาพรวมเชื่อมกับแนวคิดเดิม
+## 14. Repository scope
 
-โครงการนี้ต่อยอดจากแนวคิดอาหารไทยและการใช้ข้อมูลเพื่อ R&D แต่เป็นบริการ **B2B ตัวกลางประสานงานวิจัย** ส่วนแนวคิดแอปวางแผนอาหารเฉพาะบุคคลใน [CORE_CONCEPT.md](CORE_CONCEPT.md) เป็นผลิตภัณฑ์ **B2C/ผู้เชี่ยวชาญดูแลผู้ใช้** ที่มีข้อกำหนดทางคลินิกและข้อมูลสุขภาพต่างกัน ไม่ควรรวมสองระบบเป็นผลิตภัณฑ์เดียวโดยไม่แยกสิทธิ์ ข้อมูล และการตรวจสอบ
-
-แหล่งข้อมูลตั้งต้นและข้อควรระวังของต้นแบบเดิมอยู่ใน [PROTOTYPE_RESEARCH.md](PROTOTYPE_RESEARCH.md) และ [sample_dataset.json](sample_dataset.json); เนื้อหาเหล่านั้นเป็นวัสดุวิจัย/เดโม ไม่ใช่ฐานข้อมูลเชิงพาณิชย์หรือคลินิกที่ผ่านการรับรอง
+The repository now focuses on the B2B research-coordination concept, its bilingual workflow prototype, and a source-linked evidence index in [THAI_TRADITIONAL_MEDICINE_HERB_EVIDENCE.csv](THAI_TRADITIONAL_MEDICINE_HERB_EVIDENCE.csv). The evidence index is a research starting point; it is not a complete database, validated twin, clinical decision tool, or endorsement of product claims.
