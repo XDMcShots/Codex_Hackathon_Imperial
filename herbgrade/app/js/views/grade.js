@@ -1,8 +1,8 @@
 // Grade a batch: enter a lab result, see the grade and the consumer QR page.
-import { esc, join, options, plantName } from '../lib/dom.js';
+import { esc, join, options, plantName, botanicalNameHtml } from '../lib/dom.js';
 import { bandsFor, gradeFor, rangeLabel } from '../lib/grading.js';
 
-export const title = 'Grade a batch';
+export const title = 'Batch grading';
 
 function current({ data, state }) {
   const s = state.grade;
@@ -13,8 +13,8 @@ function current({ data, state }) {
 
 function bandsHtml(c) {
   const { scheme, unit, band } = current(c);
-  return join(bandsFor(scheme), (b) =>
-    `<div class="band ${b.level === band.level ? 'on' : ''}"><span>${esc(b.label)}</span><span>${esc(rangeLabel(b, unit))}</span></div>`);
+  return `<ol class="grade-steps" aria-label="Example grading ranges">${join(bandsFor(scheme), (b) =>
+    `<li class="grade-step ${b.level === band.level ? 'on' : ''}"><span class="grade-step-name">${esc(b.level === 0 ? 'Below first cutoff' : `Band ${b.min}+`)}</span><strong>${esc(rangeLabel(b, unit))}</strong>${b.level === band.level ? '<span class="grade-step-current">This batch falls here</span>' : ''}</li>`)}</ol>`;
 }
 
 function resultHtml(c) {
@@ -26,21 +26,22 @@ function resultHtml(c) {
     : (plant.foodPreparation || 'Traditional Thai food plant.');
   return `
     <div class="phone" aria-live="polite"><div class="screen">
-      <div class="note">Scanned from jar · herbgrade.example/${esc(s.lot)}</div>
+      <div class="row" style="justify-content:space-between"><strong>Example batch label</strong><span class="badge amber">Demo</span></div>
+      <div class="note">Lot ${esc(s.lot)} · sample display only</div>
       <div class="display" style="font-size:22px">${esc(scheme.product)}</div>
       <div class="row" style="gap:14px;flex-wrap:nowrap">
         <div class="seal"><span class="code">${esc(scheme.code)}</span><span class="lvl">${band.level === 0 ? '–' : `${esc(band.min)}+`}</span></div>
         <div><div style="font-weight:600">${band.level === 0 ? 'Below the lowest grade' : `Grade ${esc(band.label)}`}</div>
-          <div class="note" style="font-size:13px">${esc(s.value)} ${esc(unit)} ${esc(plant.marker)}, lab-verified</div></div>
+          <div class="note" style="font-size:13px">${esc(s.value)} ${esc(unit)} ${esc(plant.marker)} · example entered value</div></div>
       </div>
       <div class="meta">
-        <div><div class="k">Herb</div>${esc(plantName(plant))} <span class="latin">${esc(plant.binomial)}</span></div>
-        <div><div class="k">Origin</div>[Province], Thailand</div>
-        <div><div class="k">Lab</div>[Accredited lab]</div>
-        <div><div class="k">Certificate</div><a href="#/grade">View COA</a></div>
+        <div><div class="k">Herb</div>${esc(plantName(plant))} ${botanicalNameHtml(plant.botanical)}</div>
+        <div><div class="k">Origin</div>Not entered</div>
+        <div><div class="k">Lab and method</div>Not entered</div>
+        <div><div class="k">Certificate</div>Not connected in prototype</div>
       </div>
       <div style="border-top:1px solid var(--soft);padding-top:12px;font-size:13px"><strong>In the Thai kitchen:</strong> ${esc(kitchen)}</div>
-      <div class="note" style="font-size:11px">The grade states a measured compound level, not a health effect.</div>
+      <div class="note" style="font-size:11px">This example shows a proposed compound level. It does not establish potency, a health effect or a certified grade.</div>
     </div></div>`;
 }
 
@@ -48,19 +49,24 @@ export function render(c) {
   const { s, scheme, plant, unit } = current(c);
   const herbs = Object.keys(c.data.grading.schemes).map((id) => [id, plantName(c.data.plantById.get(id))]);
   return `
-    <header class="page-head"><h1>Grade a batch</h1>
-      <p>Enter the lab result for a lot. The grade and the consumer QR page update. Grade bands come from config/grading.json and are demo values.</p></header>
+    <header class="page-head"><h1>Grade a product batch</h1>
+      <p>Enter a lab result for one product lot and see which example band it falls into. This can help a supplier and buyer discuss a future specification; it is not a certified grade.</p></header>
+    <section class="callout grade-explainer" aria-label="What is a marker compound?">
+      <strong>What is a marker compound?</strong>
+      <p>It is a named chemical that a lab can measure in a product, here shown as milligrams per kilogram of finished product. It can help compare batches for consistency. It may not be the main active ingredient, and measuring it does not prove a health benefit.</p>
+      <p><strong>For this demo:</strong> the compound choices and cutoffs are placeholders. A real buyer specification needs an agreed product/sample basis, a validated analytical method, and evidence that the chosen compound is suitable for that purpose.</p>
+    </section>
     <div class="grade">
       <div class="card lot">
         <label>Herb and product
           <select class="select" data-change="herb">${options(herbs, s.herb)}</select></label>
         <label>Lot ID
           <input class="input" type="text" value="${esc(s.lot)}" data-input="lot"></label>
-        <label>${esc(plant.marker)}, ${esc(unit)} (lab result)
+        <label>Amount of ${esc(plant.marker)} in finished product (${esc(unit)})
           <input class="input" type="number" min="0" step="any" value="${esc(s.value)}" data-input="value"></label>
-        <div><div class="note" style="font-weight:600;margin-bottom:6px">Grade bands (demo)</div>
+        <div><div class="note" style="font-weight:600;margin-bottom:6px">Example grading cutoffs · not validated</div>
           <div class="bands" id="grade-bands">${bandsHtml(c)}</div></div>
-        <p class="note">Marker for ${esc(plantName(plant))} is set in config/plants_extra.json; product name "${esc(scheme.product)}" in config/grading.json.</p>
+        <p class="note">For ${esc(plantName(plant))}, this prototype proposes ${esc(plant.marker)} as the compound to measure in ${esc(scheme.product)}. The method, sample preparation and cutoffs still need validation.</p>
       </div>
       <div id="grade-result" style="flex:0 1 380px">${resultHtml(c)}</div>
     </div>`;

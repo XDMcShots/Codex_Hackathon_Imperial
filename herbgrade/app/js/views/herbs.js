@@ -1,5 +1,5 @@
 // Herb Explorer: all 70 plants with their compounds, lab evidence and linked dishes.
-import { esc, join, chip, options, SOURCE_LABEL, isInferred, plantName } from '../lib/dom.js';
+import { esc, join, chip, options, SOURCE_LABEL, isInferred, plantName, botanicalNameHtml } from '../lib/dom.js';
 import { evidenceScore, dishCount } from '../lib/scoring.js';
 
 export const title = 'Herb Explorer';
@@ -26,6 +26,42 @@ const FILTER_FN = {
 
 const SORTS = [['evidence', 'Evidence score'], ['dishes', 'Dish count'], ['name', 'Name'], ['no', 'Plants file order']];
 
+// Manually checked primary-paper links for the lemongrass citations. Extend only after
+// matching author, year, plant and study topic against an authoritative record.
+const VERIFIED_PAPERS = {
+  'cymbopogon-citratus|Oladeji et al. (2019)': ['https://doi.org/10.1016/j.sciaf.2019.e00137', 'Phytochemistry and pharmacological activities of Cymbopogon citratus: A review'],
+  'cymbopogon-citratus|Subramaniam, Yew & Sivasamugham (2020)': ['https://doi.org/10.1016/j.sajce.2020.05.010', 'Antibacterial activity of Cymbopogon citratus against clinically important bacteria'],
+  'cymbopogon-citratus|Rosmalena et al. (2019)': ['https://doi.org/10.3390/pathogens8020085', 'The antiviral effect of Indonesian medicinal plant extracts against dengue virus in vitro and in silico'],
+};
+
+function referenceItem(p, ref) {
+  const paper = VERIFIED_PAPERS[`${p.id}|${ref}`];
+  return `<li>${paper ? `<a href="${esc(paper[0])}" target="_blank" rel="noopener noreferrer" title="${esc(paper[1])}">${esc(ref)} ↗</a> <span class="note">Verified paper link</span>` : `${esc(ref)} <span class="note">Paper link not verified yet</span>`}</li>`;
+}
+
+function spiderMap(p) {
+  const groups = Object.entries(p.referenceGroups || {});
+  const active = groups.filter(([, refs]) => refs?.length);
+  if (active.length < 2) return '';
+  const width = 440, height = 300, cx = 220, cy = 145, radius = 88, max = 5;
+  const point = (i, value) => {
+    const a = -Math.PI / 2 + i * Math.PI * 2 / groups.length;
+    const r = radius * Math.min(value, max) / max;
+    return `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`;
+  };
+  const rings = [1, 2, 3, 4, 5].map((n) => `<polygon class="spider-grid" points="${groups.map((_, i) => point(i, n)).join(' ')}"/>`).join('');
+  const axes = groups.map(([label], i) => {
+    const a = -Math.PI / 2 + i * Math.PI * 2 / groups.length;
+    const x = cx + Math.cos(a) * radius, y = cy + Math.sin(a) * radius;
+    const lx = cx + Math.cos(a) * (radius + 25), ly = cy + Math.sin(a) * (radius + 25);
+    const count = p.referenceGroups[label].length;
+    return `<line class="spider-axis" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="spider-count" x="${(cx + Math.cos(a) * (radius * Math.min(count, max) / max + 9)).toFixed(1)}" y="${(cy + Math.sin(a) * (radius * Math.min(count, max) / max + 9)).toFixed(1)}">${count}</text><text class="spider-label" text-anchor="middle" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">${esc(label)}</text>`;
+  }).join('');
+  const polygon = groups.map(([label], i) => point(i, p.referenceGroups[label].length)).join(' ');
+  const refLists = groups.map(([label, refs]) => `<div class="spider-refgroup"><strong>${esc(label)} · ${refs.length}</strong>${refs.length ? `<ul class="refs">${join(refs, (ref) => referenceItem(p, ref))}</ul>` : '<p class="note">No citations recorded in this category.</p>'}</div>`).join('');
+  return `<section class="field spider-section"><div class="k">Research evidence map</div><p class="note">Each axis counts distinct citations recorded for this topic (scale 0–5; values above 5 are capped visually). This shows coverage in the source dataset, not strength, safety or clinical effectiveness.</p><svg class="spider" viewBox="0 0 ${width} ${height}" role="img" aria-label="Spider map of cited research coverage by topic for ${esc(p.thai)}"><title>Research citations by topic</title><desc>${groups.map(([label, refs]) => `${label}: ${refs.length}`).join('; ')}</desc>${rings}${axes}<polygon class="spider-area" points="${polygon}"/></svg><div class="spider-refs">${refLists}</div></section>`;
+}
+
 function visiblePlants({ data, state }) {
   const s = state.herbs;
   const q = s.q.trim().toLowerCase();
@@ -48,7 +84,7 @@ function listHtml(c) {
   return `<div class="count">${list.length} of ${c.data.plants.length} plants</div>
     <div class="scroll-list">${join(list, (p) => `
       <a class="item ${p.id === selected ? 'on' : ''}" href="#/herbs/${esc(p.id)}">
-        <span><span class="t">${esc(plantName(p))}</span><span class="s">${esc(p.thai)} · ${esc(p.binomial)}</span></span>
+        <span><span class="t">${esc(plantName(p))}</span><span class="s">${esc(p.thai)} · ${botanicalNameHtml(p.binomial)}</span></span>
         <span class="score" title="Evidence score out of 7">${evidenceScore(p)}/7</span>
       </a>`) || '<p class="note">No plants match.</p>'}</div>`;
 }
@@ -82,7 +118,7 @@ function detailHtml(c) {
   return `<article class="card detail">
     <div>
       <div class="eyebrow">${esc(p.thai)} · ${esc(p.local)} · ${esc(p.family)}</div>
-      <h2>${esc(plantName(p))} <span class="latin" style="font-family:Inter;font-size:15px;font-weight:400">${esc(p.botanical)}</span></h2>
+      <h2>${esc(plantName(p))} ${botanicalNameHtml(p.botanical)}</h2>
       <div class="row" style="margin-top:8px">
         ${p.hero ? '<span class="badge green">Hero herb</span>' : ''}
         ${p.marker ? `<span class="badge amber">Marker: ${esc(p.marker)}</span>` : '<span class="badge">No single marker yet</span>'}
@@ -102,6 +138,7 @@ function detailHtml(c) {
     ${field('Phytochemicals', p.phytochemicals)}
     ${field('Pharmacological properties', p.pharmacology)}
     ${field('Ethnomedicinal uses', p.ethnomedicinalUses)}
+    ${spiderMap(p)}
     ${field('Food preparation', p.foodPreparation ? `${p.foodPreparation}${p.partUsedAsFood ? ` · Part eaten: ${p.partUsedAsFood}` : ''}` : null)}
     <div class="field">
       <div class="row" style="justify-content:space-between">
@@ -110,7 +147,7 @@ function detailHtml(c) {
       </div>
       ${dishesHtml(p, c)}
     </div>
-    ${p.references.length ? `<details><summary class="note">References (${p.references.length})</summary><ul class="refs">${join(p.references, (r) => `<li>${esc(r)}</li>`)}</ul></details>` : ''}
+    ${p.references.length ? `<details><summary class="note">All source citations (${p.references.length})</summary><ul class="refs">${join(p.references, (r) => referenceItem(p, r))}</ul></details>` : ''}
     <p class="note">Lab and animal evidence as recorded in thai_food_plants_database.csv. Not clinical proof.</p>
   </article>`;
 }
