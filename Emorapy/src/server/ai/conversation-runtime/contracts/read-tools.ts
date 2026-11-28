@@ -9,6 +9,7 @@ import {
   type SourceRef,
   type TurnIdentity,
 } from "@/server/ai/conversation-runtime/contracts/turn";
+import { taskSchema } from "@/server/domain/support-workspace/contracts";
 
 const idSchema = z.string().min(1);
 const decimalStringSchema = z.string().regex(/^(0|[1-9][0-9]*)$/);
@@ -27,6 +28,25 @@ export const readSourceArgumentsSchema = z
     cursor: idSchema.nullable(),
   })
   .strict();
+
+export const toolArgumentsSchemas = {
+  search_history: searchHistoryArgumentsSchema,
+  read_source: readSourceArgumentsSchema,
+  read_todo: z.strictObject({}),
+} as const;
+
+export const personalTodoResultLimit = 20;
+export const personalTodoToolResultSchema = z
+  .strictObject({
+    kind: z.literal("personal_todo"),
+    callId: idSchema,
+    status: z.enum(["ok", "empty", "not_available"]),
+    tasks: z.array(taskSchema.omit({ id: true })).max(personalTodoResultLimit),
+    truncated: z.boolean(),
+  })
+  .refine(({ status, tasks, truncated }) =>
+    status === "ok" ? tasks.length > 0 : tasks.length === 0 && !truncated,
+  );
 
 const toolResultItemSchema = z
   .object({
@@ -92,6 +112,9 @@ export type SearchHistoryArguments = z.infer<
 >;
 export type ReadSourceArguments = z.infer<typeof readSourceArgumentsSchema>;
 export type ToolResult = z.infer<typeof toolResultSchema>;
+export type PersonalTodoToolResult = z.infer<
+  typeof personalTodoToolResultSchema
+>;
 export type ToolResultItem = z.infer<typeof toolResultItemSchema>;
 
 /** C4 ToolCall schema remains owned by context.ts. */
@@ -114,6 +137,7 @@ export interface ScopedReadTools {
     arguments_: ReadSourceArguments,
     server: ScopedReadServerContext,
   ): Promise<ToolResult>;
+  readTodo?(server: ScopedReadServerContext): Promise<PersonalTodoToolResult>;
 }
 
 export type { SourceRef };

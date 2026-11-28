@@ -22,6 +22,7 @@ import {
 import { createPrivateRuntimeContextSourceLoader } from "@/server/domain/private/private-runtime-context-source-loader";
 import { createPrivateRuntimeSourceReadPort } from "@/server/domain/private/private-runtime-source-read-port";
 import { loadPrivateRuntimeProfileNote } from "./private-runtime-profile-note";
+import { allowsPrivateRuntimeWorkspaceRead } from "./private-runtime-workspace-authority";
 import type {
   ConversationRuntimeContextLoadResult,
   ConversationRuntimeContextPort,
@@ -38,6 +39,7 @@ type CreatePrivateRuntimeContextPortOptions = Readonly<{
   supportedPublicationRuntimeRevisions: readonly string[];
   sourceContentReadBatchSize: number;
   maxMemorySourceRows?: number;
+  personalTodoRead?: boolean;
 }>;
 
 export function isPrivateRuntimeMemoryCapacityValid(
@@ -64,6 +66,7 @@ export function createPrivateRuntimeContextPort(
     fixtureNamespace,
     supportedPublicationRuntimeRevisions,
     sourceContentReadBatchSize,
+    ...(options.personalTodoRead === true ? { personalTodoRead: true } : {}),
     ...(maxMemorySourceRows === undefined ? {} : { maxMemorySourceRows }),
     checkpointMode: "generated",
   });
@@ -243,6 +246,17 @@ export function createPrivateRuntimeContextPort(
       lockSources: false,
     });
     if (memoryCheck.status !== "current") return memoryCheck;
+    if (
+      scope.personalTodoRead &&
+      !(await allowsPrivateRuntimeWorkspaceRead(
+        database,
+        fixtureNamespace,
+        principalId,
+        turn,
+      ).catch(() => false))
+    ) {
+      return { status: "changed" };
+    }
     if (
       scope.personalProfileNote !== undefined &&
       !isDeepStrictEqual(

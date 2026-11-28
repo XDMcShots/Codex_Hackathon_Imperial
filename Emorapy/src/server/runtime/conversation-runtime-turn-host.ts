@@ -45,6 +45,7 @@ import {
 import { type ConversationProviderOutcome } from "@/server/ai/conversation-runtime/contracts/outcome";
 import type {
   ReadSourceArguments,
+  PersonalTodoToolResult,
   ScopedReadServerContext,
   ScopedReadTools,
   SearchHistoryArguments,
@@ -386,6 +387,10 @@ export type ConversationRuntimeTurnHostDomainBundle<
       checkpointPort: ConversationRuntimeCheckpointPort;
       authorityPort: ConversationRuntimeAuthorityPort;
       publicationPort: ConversationRuntimePublicationPort<TPublication>;
+      readPersonalTodo?: (
+        principalId: string,
+        server: ScopedReadServerContext,
+      ) => Promise<PersonalTodoToolResult>;
     }>;
 
 export type CreateConversationRuntimeTurnHostOptions<
@@ -618,7 +623,7 @@ function authorizeWithOperationalBudget(
 function createDispatchBoundaryRouter(
   boundary: HardenedOpenAIResponsesRawBoundary,
   dispatches: ReadonlyMap<string, DispatchHandle>,
-  checkProfileNote: (scope: ScopeProjection) => Promise<boolean>,
+  checkCapturedContext: (scope: ScopeProjection) => Promise<boolean>,
 ): HardenedOpenAIResponsesRawBoundary {
   const execute: HardenedOpenAIResponsesRawBoundary["execute"] = async (
     request,
@@ -635,8 +640,11 @@ function createDispatchBoundaryRouter(
     }
     handle.consumed = true;
     if (
-      handle.scope.personalProfileNote &&
-      !(await checkProfileNote(handle.scope).catch(() => false))
+      (handle.scope.personalProfileNote ||
+        handle.snapshot.messages.some((message) =>
+          message.toolCalls.some((call) => call.name === "read_todo"),
+        )) &&
+      !(await checkCapturedContext(handle.scope).catch(() => false))
     ) {
       // The counted request no longer matches live authority. No raw send occurred.
       throw new ConversationRuntimeAttemptBoundaryError(
@@ -1042,6 +1050,7 @@ export function createConversationRuntimeTurnHost<
   const checkpointPort = domainBundle.checkpointPort;
   const authorityPort = domainBundle.authorityPort;
   const publicationPort = domainBundle.publicationPort;
+  const readPersonalTodo = domainBundle.readPersonalTodo;
   const operationService = createConversationRuntimeOperationService({
     database: options.database,
     fixtureNamespace,
@@ -3179,6 +3188,17 @@ export function createConversationRuntimeTurnHost<
         }
         const toolFailureState: { failure: string | null } = { failure: null };
         readTools = monitorReadTools(readTools, toolFailureState);
+        if (
+          config.policy.personalTodoRead &&
+          activeLoaded.scope.personalTodoRead &&
+          readPersonalTodo
+        ) {
+          readTools = {
+            ...readTools,
+            readTodo: (server) =>
+              readPersonalTodo(input.admission.principalId, server),
+          };
+        }
 
         if (isAborted(abortSignal)) {
           return incomplete(

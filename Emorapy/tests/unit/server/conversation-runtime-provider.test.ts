@@ -704,6 +704,69 @@ describe("conversation runtime OpenAI provider outcome", () => {
     expect(input.turn.trigger.source.sourceId).toBe("changed-after-send");
   });
 
+  it.each([
+    { label: "Shared", shared: true, enabled: false, arguments: "{}" },
+    {
+      label: "Personal without outside context",
+      shared: false,
+      enabled: false,
+      arguments: "{}",
+    },
+    {
+      label: "an owner override",
+      shared: false,
+      enabled: true,
+      arguments: '{"owner":"other"}',
+    },
+    {
+      label: "a prototype override",
+      shared: false,
+      enabled: true,
+      arguments: '{"__proto__":{}}',
+    },
+  ])("rejects read_todo with $label", async (testCase) => {
+    const base = testCase.shared ? sharedWireInput() : typedPersonalWireInput();
+    const request: ReturnType<typeof personalWireInput> = {
+      ...base,
+      policy: { ...base.policy, personalTodoRead: "owner_todo_v1" },
+      scope: testCase.enabled
+        ? { ...base.scope, personalTodoRead: true }
+        : base.scope,
+    };
+    const captured: CapturedRequest[] = [];
+    const outcome = await execute(
+      request,
+      fakeFetch(
+        [
+          {
+            body: responseBody({
+              output: [
+                {
+                  type: "function_call",
+                  call_id: "call_todo",
+                  name: "read_todo",
+                  arguments: testCase.arguments,
+                  status: "completed",
+                },
+              ],
+            }),
+          },
+        ],
+        captured,
+      ),
+    );
+    expect(outcome).toMatchObject({
+      kind: "failed_known",
+      reason: "provider_invalid_response",
+    });
+    const wire = JSON.parse(captured[0]!.body);
+    expect(wire.tools.map(({ name }: { name: string }) => name)).toEqual(
+      testCase.enabled
+        ? ["search_history", "read_source", "read_todo"]
+        : ["search_history", "read_source"],
+    );
+  });
+
   it("returns tool calls as a continuation even when text is also present", async () => {
     const captured: CapturedRequest[] = [];
     const fetch = fakeFetch(

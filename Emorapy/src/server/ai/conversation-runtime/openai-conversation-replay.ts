@@ -15,12 +15,13 @@ import {
   type AttemptObservation,
 } from "@/server/ai/conversation-runtime/contracts/outcome";
 import {
+  toolCallNameSchema,
   toolCallSchema,
   type ContextSnapshot,
 } from "@/server/ai/conversation-runtime/contracts/context";
 import {
-  readSourceArgumentsSchema,
-  searchHistoryArgumentsSchema,
+  personalTodoToolResultSchema,
+  toolArgumentsSchemas,
   toolResultSchema,
   type ConversationRuntimeToolCall,
 } from "@/server/ai/conversation-runtime/contracts/read-tools";
@@ -739,10 +740,9 @@ function prepareConversationFrameInput(
         ) {
           return failReplay();
         }
-        const argumentsResult =
-          parsedCall.data.name === "read_source"
-            ? readSourceArgumentsSchema.safeParse(parsedCall.data.arguments)
-            : searchHistoryArgumentsSchema.safeParse(parsedCall.data.arguments);
+        const argumentsResult = toolArgumentsSchemas[
+          parsedCall.data.name
+        ].safeParse(parsedCall.data.arguments);
         if (
           !argumentsResult.success ||
           !isDeepStrictEqual(argumentsResult.data, parsedCall.data.arguments)
@@ -957,12 +957,17 @@ function validateToolResultOutput(
   output: string,
   callId: string,
   dependencyRefs: ConversationRequestInput["scope"]["dependencyRefs"],
+  personalTodo: boolean,
 ): boolean {
   let value: unknown;
   try {
     value = JSON.parse(output);
   } catch {
     return false;
+  }
+  if (personalTodo) {
+    const parsed = personalTodoToolResultSchema.safeParse(value);
+    return parsed.success && parsed.data.callId === callId;
   }
   const parsed = toolResultSchema.safeParse(value);
   return (
@@ -1047,10 +1052,8 @@ function parseFrameToolCallArguments(
   name: unknown,
   argumentsText: unknown,
 ): Readonly<Record<string, unknown>> {
-  if (
-    (name !== "read_source" && name !== "search_history") ||
-    typeof argumentsText !== "string"
-  ) {
+  const parsedName = toolCallNameSchema.safeParse(name);
+  if (!parsedName.success || typeof argumentsText !== "string") {
     return failReplay();
   }
   let value: unknown;
@@ -1060,10 +1063,7 @@ function parseFrameToolCallArguments(
     return failReplay();
   }
   if (!isRecord(value)) return failReplay();
-  const parsed =
-    name === "read_source"
-      ? readSourceArgumentsSchema.safeParse(value)
-      : searchHistoryArgumentsSchema.safeParse(value);
+  const parsed = toolArgumentsSchemas[parsedName.data].safeParse(value);
   if (!parsed.success || !isDeepStrictEqual(parsed.data, value)) {
     return failReplay();
   }
@@ -1125,6 +1125,7 @@ function normalizeFrameFunctionOutput(
   allowRouteMetadata: boolean,
   dependencyRefs: ConversationRequestInput["scope"]["dependencyRefs"],
   projectedToolOutputs: ReadonlyMap<string, string> | null,
+  personalTodoCalls: ReadonlySet<string>,
 ): CompactedToolFrameProviderItem {
   const allowed = ["type", "call_id", "output", "status", "caller"];
   if (allowRouteMetadata) allowed.push("id", "created_by");
@@ -1154,7 +1155,12 @@ function normalizeFrameFunctionOutput(
   }
   if (
     projectedToolOutputs === null
-      ? !validateToolResultOutput(value.output, value.call_id, dependencyRefs)
+      ? !validateToolResultOutput(
+          value.output,
+          value.call_id,
+          dependencyRefs,
+          personalTodoCalls.has(value.call_id),
+        )
       : projectedToolOutputs.get(value.call_id) !== value.output
   ) {
     return failReplay();
@@ -1226,6 +1232,7 @@ function normalizeFrameProviderItems(
   projectedToolOutputs: ReadonlyMap<string, string> | null,
 ): readonly CompactedToolFrameProviderItem[] {
   const providerItems: CompactedToolFrameProviderItem[] = [];
+  const personalTodoCalls = new Set<string>();
   for (const item of items) {
     if (!isRecord(item) || typeof item.type !== "string") {
       return failReplay();
@@ -1241,6 +1248,9 @@ function normalizeFrameProviderItems(
       );
     } else if (item.type === "function_call") {
       providerItems.push(normalizeFrameFunctionCall(item, allowRouteMetadata));
+      if (item.name === "read_todo" && typeof item.call_id === "string") {
+        personalTodoCalls.add(item.call_id);
+      }
     } else if (item.type === "function_call_output") {
       providerItems.push(
         normalizeFrameFunctionOutput(
@@ -1248,6 +1258,7 @@ function normalizeFrameProviderItems(
           allowRouteMetadata,
           dependencyRefs,
           projectedToolOutputs,
+          personalTodoCalls,
         ),
       );
     } else {

@@ -15,7 +15,10 @@ import {
 import {
   readSourceArgumentsSchema,
   searchHistoryArgumentsSchema,
+  personalTodoToolResultSchema,
+  toolArgumentsSchemas,
   toolResultSchema,
+  type PersonalTodoToolResult,
   type ScopedReadServerContext,
   type ScopedReadTools,
   type ToolResult,
@@ -111,7 +114,7 @@ type PendingToolBatch = {
   baseConversation: ConversationRequestInput;
   calls: readonly ConversationRuntimeToolCall[];
   callsById: ReadonlyMap<string, ConversationRuntimeToolCall>;
-  results: Map<string, ToolResult>;
+  results: Map<string, ToolResult | PersonalTodoToolResult>;
 };
 type CoreAgentMessage =
   CoreUserMessage | CoreAssistantMessage | CoreToolResultMessage;
@@ -702,12 +705,14 @@ export async function runOpenClawConversationTurn(
           const tools = suppliedToolContinuation.scopedReadTools;
           const readSource = tools.readSource;
           const searchHistory = tools.searchHistory;
+          const readTodo = tools.readTodo;
           const prepareSnapshot = suppliedToolContinuation.prepareSnapshot;
           const allocateNextAttempt =
             suppliedToolContinuation.allocateNextAttempt;
           if (
             !isFunction(readSource) ||
             !isFunction(searchHistory) ||
+            (readTodo !== undefined && !isFunction(readTodo)) ||
             !isFunction(prepareSnapshot) ||
             !isFunction(allocateNextAttempt)
           ) {
@@ -716,6 +721,7 @@ export async function runOpenClawConversationTurn(
           return {
             readSource: readSource.bind(tools),
             searchHistory: searchHistory.bind(tools),
+            readTodo: readTodo?.bind(tools),
             prepareSnapshot: prepareSnapshot.bind(suppliedToolContinuation),
             allocateNextAttempt: allocateNextAttempt.bind(
               suppliedToolContinuation,
@@ -745,11 +751,12 @@ export async function runOpenClawConversationTurn(
     toolContinuation === null ? [] : wireToolDefinitions(conversation);
   if (
     toolContinuation !== null &&
-    (toolDefinitions.length !== 2 ||
-      !sameJsonValue(toolDefinitions.map(({ name }) => name).sort(), [
-        "read_source",
-        "search_history",
-      ]))
+    !sameJsonValue(
+      toolDefinitions.map(({ name }) => name).sort(),
+      toolContinuation.readTodo === undefined
+        ? ["read_source", "search_history"]
+        : ["read_source", "read_todo", "search_history"],
+    )
   ) {
     throw new Error("Conversation wire tool definitions are incomplete.");
   }
@@ -894,6 +901,15 @@ export async function runOpenClawConversationTurn(
           deepFreeze(structuredClone(parsedArguments.data)),
           serverContext,
         );
+      } else if (toolName === "read_todo" && continuation.readTodo) {
+        if (
+          !toolArgumentsSchemas.read_todo.safeParse(parsedCall.data.arguments)
+            .success
+        ) {
+          throw new Error("read_todo arguments failed native validation.");
+        }
+        toolCallCount += 1;
+        resultValue = await continuation.readTodo(serverContext);
       } else {
         throw new Error("OpenClaw requested an unsupported native tool.");
       }
@@ -901,7 +917,11 @@ export async function runOpenClawConversationTurn(
       if (externalAbortSignal?.aborted) {
         throw externalAbortSignal.reason ?? new Error("Tool call cancelled.");
       }
-      const parsedResult = toolResultSchema.safeParse(resultValue);
+      const resultSchema =
+        toolName === "read_todo"
+          ? personalTodoToolResultSchema
+          : toolResultSchema;
+      const parsedResult = resultSchema.safeParse(resultValue);
       if (
         !parsedResult.success ||
         parsedResult.data.callId !== parsedCall.data.callId
@@ -985,7 +1005,7 @@ export async function runOpenClawConversationTurn(
           "OpenClaw tool result is missing from the continuation.",
         );
       }
-      for (const item of toolResult.items) {
+      for (const item of "items" in toolResult ? toolResult.items : []) {
         const key = sourceIdentityKey(item.ref);
         const known = knownByIdentity.get(key);
         if (known !== undefined && !sameSourceRef(known, item.ref)) {
@@ -1282,12 +1302,9 @@ export async function runOpenClawConversationTurn(
                 ),
               );
             }
-            const argumentsResult =
-              parsedCall.data.name === "read_source"
-                ? readSourceArgumentsSchema.safeParse(parsedCall.data.arguments)
-                : searchHistoryArgumentsSchema.safeParse(
-                    parsedCall.data.arguments,
-                  );
+            const argumentsResult = toolArgumentsSchemas[
+              parsedCall.data.name
+            ].safeParse(parsedCall.data.arguments);
             if (!argumentsResult.success) {
               return stopLocally(
                 "callback_error",

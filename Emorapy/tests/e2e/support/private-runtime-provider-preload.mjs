@@ -19,6 +19,8 @@ if (enabled) {
     process.env.EMORAPY_PRIVATE_PROTOTYPE_MODE === "1";
   const profileChatCheck =
     localPrototype && process.env.EMORAPY_PRIVATE_PROFILE_CHAT_CHECK === "1";
+  const todoChatCheck =
+    localPrototype && process.env.EMORAPY_PRIVATE_TODO_CHAT_CHECK === "1";
   if (
     !["127.0.0.1", "localhost", "[::1]"].includes(
       applicationUrl.hostname.toLowerCase(),
@@ -80,6 +82,7 @@ if (enabled) {
       "reasoning",
       "store",
       "text",
+      "tool_choice",
       "tools",
       "truncation",
     ]) {
@@ -250,11 +253,44 @@ if (enabled) {
       );
     }
 
-    const reply =
+    let reply =
       replies[ordinal - 1] ??
       (profileChatCheck
         ? "Synthetic Personal reply for the Profile Chat check."
         : undefined);
+    let toolCall;
+    if (todoChatCheck && ordinal === 1) {
+      if (!projection.tools?.some(({ name }) => name === "read_todo")) {
+        await recordBlocked("generation", ordinal, "todo_tool_not_advertised");
+        throw new Error(
+          "Expected the Personal To-do tool on the first request.",
+        );
+      }
+      toolCall = {
+        id: "fc_personal_todo_check",
+        type: "function_call",
+        call_id: "call_personal_todo_check",
+        name: "read_todo",
+        arguments: "{}",
+        status: "completed",
+      };
+    } else if (todoChatCheck && ordinal === 2) {
+      const output = projection.input.find(
+        (item) =>
+          item.type === "function_call_output" &&
+          item.call_id === "call_personal_todo_check",
+      );
+      const result = JSON.parse(output?.output ?? "null");
+      if (
+        result?.kind !== "personal_todo" ||
+        result.status !== "ok" ||
+        typeof result.tasks?.[0]?.title !== "string"
+      ) {
+        await recordBlocked("generation", ordinal, "missing_todo_tool_output");
+        throw new Error("Expected a bounded To-do result on the continuation.");
+      }
+      reply = `Synthetic Personal To-do reply: ${result.tasks[0].title}`;
+    }
     if (!reply) {
       await recordBlocked("generation", ordinal, "missing_synthetic_reply");
       throw new Error("Personal synthetic reply was unavailable.");
@@ -277,24 +313,26 @@ if (enabled) {
         object: "response",
         status: "completed",
         model: projection.model,
-        output: [
-          {
-            id: `message_personal_browser_${ordinal}`,
-            type: "message",
-            role: "assistant",
-            status: "completed",
-            content: [
+        output: toolCall
+          ? [toolCall]
+          : [
               {
-                type: "output_text",
-                text: JSON.stringify({
-                  userVisibleText: reply,
-                  safetyCheckRequested: false,
-                }),
-                annotations: [],
+                id: `message_personal_browser_${ordinal}`,
+                type: "message",
+                role: "assistant",
+                status: "completed",
+                content: [
+                  {
+                    type: "output_text",
+                    text: JSON.stringify({
+                      userVisibleText: reply,
+                      safetyCheckRequested: false,
+                    }),
+                    annotations: [],
+                  },
+                ],
               },
             ],
-          },
-        ],
         usage: {
           input_tokens: Math.max(
             1,

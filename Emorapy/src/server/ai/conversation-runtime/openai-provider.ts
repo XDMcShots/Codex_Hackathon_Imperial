@@ -15,8 +15,10 @@ import {
 import { type CaseDelta } from "@/server/ai/conversation-runtime/contracts/case";
 import {
   conversationModelProfileSchema,
+  toolCallNameSchema,
   type ConversationModelProfile,
 } from "@/server/ai/conversation-runtime/contracts/context";
+import { toolArgumentsSchemas } from "@/server/ai/conversation-runtime/contracts/read-tools";
 import { type SharedCaseBriefMaintenanceReadyPlan } from "@/server/ai/conversation-runtime/shared-case-brief-maintenance-proposal";
 import {
   buildSharedCaseBriefMaintenanceResponseRequest,
@@ -387,6 +389,7 @@ function parseOutput(
   output: unknown,
   identity: ExecutionIdentity,
   responseFormat: ConversationModelProfile["responseFormat"],
+  personalTodoAllowed: boolean,
 ): ParsedProviderOutput {
   if (!Array.isArray(output)) {
     return { ok: false, reason: "provider_invalid_response" };
@@ -432,12 +435,14 @@ function parseOutput(
       continue;
     }
     if (item.type === "function_call") {
+      const name = toolCallNameSchema.safeParse(item.name);
       if (
         (item.status !== undefined && item.status !== "completed") ||
         typeof item.call_id !== "string" ||
         item.call_id.length === 0 ||
         seenCallIds.has(item.call_id) ||
-        (item.name !== "search_history" && item.name !== "read_source") ||
+        !name.success ||
+        (name.data === "read_todo" && !personalTodoAllowed) ||
         typeof item.arguments !== "string"
       ) {
         return { ok: false, reason: "provider_invalid_response" };
@@ -455,7 +460,11 @@ function parseOutput(
         return { ok: false, reason: "provider_invalid_response" };
       }
       const parsedArguments = jsonObjectSchema.safeParse(argumentsValue);
-      if (!parsedArguments.success) {
+      if (
+        !parsedArguments.success ||
+        (name.data === "read_todo" &&
+          !toolArgumentsSchemas.read_todo.safeParse(argumentsValue).success)
+      ) {
         return { ok: false, reason: "provider_invalid_response" };
       }
       seenCallIds.add(item.call_id);
@@ -463,7 +472,7 @@ function parseOutput(
         callId: item.call_id,
         operationId: identity.operationId,
         attemptId: identity.attemptId,
-        name: item.name,
+        name: name.data,
         arguments: parsedArguments.data,
         scopeDigest: identity.scopeDigest,
       });
@@ -993,6 +1002,9 @@ export async function executeOpenAIConversation(
     dispatched.response.output,
     identity,
     input.profile.responseFormat,
+    request.tools?.some(
+      (tool) => tool.type === "function" && tool.name === "read_todo",
+    ) === true,
   );
   if (!parsedOutput.ok) {
     return {

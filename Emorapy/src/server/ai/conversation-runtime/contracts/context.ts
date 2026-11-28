@@ -197,6 +197,7 @@ export const scopeProjectionSchema = z
     profileProjections: z.array(profileProjectionSchema),
     memoryProjections: privateMemoryProjectionsSchema.optional(),
     personalProfileNote: personalProfileNoteSchema.optional(),
+    personalTodoRead: z.literal(true).optional(),
     sharedCaseMemory: sharedCaseMemoryProjectionsSchema.optional(),
     relationshipSupportPolicyDigest: digestSchema.optional(),
     relationshipSupportPolicy: relationshipSupportPolicySchema.optional(),
@@ -247,6 +248,20 @@ export const scopeProjectionSchema = z
         path: ["personalProfileNote"],
         message:
           "A saved Profile note requires its owner's Personal conversation scope.",
+      });
+    }
+
+    if (
+      scope.personalTodoRead &&
+      (scope.result !== "allowed" ||
+        scope.purpose !== "conversation" ||
+        scope.relationshipId !== null ||
+        scope.audience.length !== 1)
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["personalTodoRead"],
+        message: "To-do requires a single-owner Personal conversation scope.",
       });
     }
 
@@ -342,12 +357,18 @@ const checkpointSchema = z
   })
   .strict();
 
+export const toolCallNameSchema = z.enum([
+  "search_history",
+  "read_source",
+  "read_todo",
+]);
+
 export const toolCallSchema = z
   .object({
     callId: idSchema,
     operationId: idSchema,
     attemptId: idSchema,
-    name: z.enum(["search_history", "read_source"]),
+    name: toolCallNameSchema,
     arguments: z.record(z.string(), z.json()),
     scopeDigest: digestSchema,
   })
@@ -447,6 +468,7 @@ export const conversationPolicySchema = z
     mode: idSchema,
     instructionsRef: idSchema,
     instructions: z.string(),
+    personalTodoRead: z.literal("owner_todo_v1").optional(),
     sharedSpeakerProjection: z.literal("room_participant_v1").optional(),
     sharedCaseMemoryProjection: z
       .literal("case_approved_perspectives_v1")

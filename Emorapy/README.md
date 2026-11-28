@@ -30,6 +30,14 @@ The command runs one local smoke check using fictional accounts. It verifies das
 
 Run `pnpm prototype:personal --check-profile-chat` to verify the Interview Profile connection in isolation. It checks the captured token count and generation requests as well as the reply published by ECR. The reply text is synthetic.
 
+### Saved To-do in Personal Chat
+
+Ask Personal Chat about your saved To-do list in a conversation that allows outside context. The ECR Chat Agent can read up to 20 saved tasks in list order with their completion status. The tool marks partial results and leaves the saved list unchanged. Switching to **Current conversation only** disables this tool for that conversation.
+
+Run `pnpm prototype:personal --check-todo-chat` to verify the read path with a local synthetic provider. The check covers the counted tool result, the subsequent generation request, and the published reply.
+
+The To-do capability changes the Personal policy to `ecr_personal_policy_v6`. The reply and summary provider profile digests both change because they share the policy configuration digest. Qualify the new exact profiles before rollout, including the reply token-count and continuation path.
+
 ### Interview Profile in Personal Chat
 
 After saving an Interview note, review the excerpt and allow Personal Chat to use it in future eligible replies. To revoke it, open **Memory → Profile** and select **Stop using this note**. Saving a Profile edit also ends that grant. The account-scoped `GET` and `POST /api/support-workspace?view=profile-chat` endpoint manages permission for one range of the saved Profile revision. Chat uses the excerpt only in the Personal ECR runtime (`ecr_v1`) when the conversation allows outside context.

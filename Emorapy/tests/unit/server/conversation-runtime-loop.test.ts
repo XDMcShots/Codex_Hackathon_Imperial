@@ -15,6 +15,7 @@ import {
 } from "@/server/ai/conversation-runtime/openai-conversation-replay";
 import { buildConversationInputCountProjection } from "@/server/ai/conversation-runtime/conversation-request-preflight";
 import type {
+  ConversationRuntimeToolCall,
   ScopedReadServerContext,
   ScopedReadTools,
   ToolResult,
@@ -118,7 +119,7 @@ function reasoningToolResponse(
     logprobs?: unknown[];
     functionCallId?: string;
     functionCallItemId?: string;
-    functionName?: "read_source" | "search_history";
+    functionName?: ConversationRuntimeToolCall["name"];
     functionArguments?: Record<string, unknown>;
   }> = {},
 ) {
@@ -472,6 +473,89 @@ function occurrences(value: string, needle: string): number {
 }
 
 describe("OpenClaw loop to conversation provider bridge", () => {
+  it("counts a completed empty To-do frame without re-running the read", async () => {
+    const base = personalWireInput();
+    const conversation: ReturnType<typeof personalWireInput> = {
+      ...base,
+      scope: { ...base.scope, personalTodoRead: true },
+      policy: { ...base.policy, personalTodoRead: "owner_todo_v1" },
+      snapshot: {
+        ...base.snapshot,
+        messages: base.snapshot.messages.filter(
+          ({ sourceRef }) => sourceRef !== null,
+        ),
+      },
+    };
+    const readTodo = vi.fn<NonNullable<ScopedReadTools["readTodo"]>>(
+      async ({ callId }) => ({
+        kind: "personal_todo",
+        callId,
+        status: "empty",
+        tasks: [],
+        truncated: false,
+      }),
+    );
+    const captured: CapturedRequest[] = [];
+    const proposedFrames: {
+      snapshot: ContextSnapshot;
+      preview: ProviderRequestPreview;
+    }[] = [];
+    const continuation = toolContinuationFor(
+      async () => {
+        throw new Error("Unexpected source read.");
+      },
+      {
+        async prepareSnapshot(snapshot, preview) {
+          proposedFrames.push({ snapshot, preview });
+          return defaultPreparedSnapshot(snapshot);
+        },
+      },
+    );
+    const result = await runToolTurn(
+      conversation,
+      fakeFetch(
+        [
+          reasoningToolResponse({
+            functionCallId: "call_todo_empty",
+            functionName: "read_todo",
+            functionArguments: {},
+          }),
+          responseBody("The saved list is empty."),
+        ],
+        captured,
+      ),
+      {
+        ...continuation,
+        scopedReadTools: { ...continuation.scopedReadTools, readTodo },
+      },
+    );
+    expect(readTodo).toHaveBeenCalledTimes(1);
+    expect(proposedFrames).toHaveLength(1);
+    const { snapshot, preview } = proposedFrames[0]!;
+    const next = { ...conversation, snapshot };
+    const frame = captureCompletedToolFrame(next, preview);
+    const replayed = createCompactedConversationRequestPreview(next, frame);
+    const expected = expect.objectContaining({
+      type: "function_call_output",
+      call_id: "call_todo_empty",
+      output: JSON.stringify({
+        kind: "personal_todo",
+        callId: "call_todo_empty",
+        status: "empty",
+        tasks: [],
+        truncated: false,
+      }),
+    });
+    expect(frame.providerItems).toContainEqual(expected);
+    expect(
+      buildConversationInputCountProjection(replayed).request.input,
+    ).toContainEqual(expected);
+    expect(result.core).toMatchObject({
+      status: "completed",
+      toolCallCount: 1,
+    });
+  });
+
   it("stops without a reply when a Personal typed result requests a safety check", async () => {
     const base = personalWireInput();
     const conversation = {

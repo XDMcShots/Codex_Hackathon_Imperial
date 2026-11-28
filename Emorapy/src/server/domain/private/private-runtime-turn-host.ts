@@ -5,6 +5,11 @@ import type {
   ConversationContextCountInput,
 } from "@/server/ai/conversation-runtime/conversation-context-assembler";
 import type { ConversationPolicy } from "@/server/ai/conversation-runtime/contracts/context";
+import {
+  personalTodoResultLimit,
+  type PersonalTodoToolResult,
+  type ScopedReadServerContext,
+} from "@/server/ai/conversation-runtime/contracts/read-tools";
 import type { HardenedOpenAIResponsesRawBoundary } from "@/server/ai/openai/hardened-openai-responses-boundary";
 import type { FrozenConversationRuntimeProviderProfile } from "@/server/ai/conversation-runtime/provider-request-binding";
 import type { RuntimeBudgetEnvironment } from "@/server/config/runtime-budget-environment";
@@ -18,6 +23,8 @@ import {
 import { createPrivateRuntimeExecutionPort } from "@/server/domain/private/private-runtime-execution-port";
 import type { PrivateRuntimePublication } from "@/server/domain/private/private-runtime-source-mapping";
 import { createPrivateRuntimePublicationPort } from "@/server/domain/private/private-runtime-publication-port";
+import { getSupportWorkspace } from "@/server/domain/support-workspace/support-workspace";
+import { allowsPrivateRuntimeWorkspaceRead } from "./private-runtime-workspace-authority";
 import {
   createInvalidConversationRuntimeTurnHost,
   createConversationRuntimeTurnHost,
@@ -193,6 +200,62 @@ export function createPrivateRuntimeTurnHost(
   }
 
   if (config !== null) {
+    const fixtureNamespace = config.fixtureNamespace;
+    const personalTodoRead =
+      commonOptions?.policy.personalTodoRead === "owner_todo_v1";
+    async function readPersonalTodo(
+      principalId: string,
+      { turn, scope, callId }: ScopedReadServerContext,
+    ): Promise<PersonalTodoToolResult> {
+      const unavailable: PersonalTodoToolResult = {
+        kind: "personal_todo",
+        callId,
+        status: "not_available",
+        tasks: [],
+        truncated: false,
+      };
+      if (
+        !scope.personalTodoRead ||
+        scope.result !== "allowed" ||
+        scope.purpose !== "conversation" ||
+        scope.relationshipId !== null ||
+        scope.threadId !== turn.threadId ||
+        scope.epoch !== turn.epoch ||
+        scope.audience.length !== 1 ||
+        scope.audience[0] !== principalId
+      ) {
+        return unavailable;
+      }
+      try {
+        return await database.transaction(async (transaction) => {
+          if (
+            !(await allowsPrivateRuntimeWorkspaceRead(
+              transaction,
+              fixtureNamespace,
+              principalId,
+              turn,
+            ))
+          ) {
+            return unavailable;
+          }
+          const { items } = await getSupportWorkspace({
+            id: principalId,
+          }).readTodo();
+          return {
+            kind: "personal_todo",
+            callId,
+            status: items.length === 0 ? "empty" : "ok",
+            tasks: items
+              .slice(0, personalTodoResultLimit)
+              .map(({ title, completed }) => ({ title, completed })),
+            truncated: items.length > personalTodoResultLimit,
+          };
+        });
+      } catch {
+        return unavailable;
+      }
+    }
+
     const executionPort = createPrivateRuntimeExecutionPort({
       database,
       fixtureNamespace: config.fixtureNamespace,
@@ -204,6 +267,7 @@ export function createPrivateRuntimeTurnHost(
       supportedPublicationRuntimeRevisions:
         config.supportedPublicationRuntimeRevisions,
       sourceContentReadBatchSize: config.sourceContentReadBatchSize,
+      ...(personalTodoRead ? { personalTodoRead: true } : {}),
       ...(config.maxMemorySourceRows === undefined
         ? {}
         : { maxMemorySourceRows: config.maxMemorySourceRows }),
@@ -234,6 +298,7 @@ export function createPrivateRuntimeTurnHost(
       checkpointPort,
       authorityPort,
       publicationPort,
+      ...(personalTodoRead ? { readPersonalTodo } : {}),
     });
   }
 

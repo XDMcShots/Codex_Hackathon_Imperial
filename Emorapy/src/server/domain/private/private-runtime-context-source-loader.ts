@@ -42,6 +42,7 @@ import {
 } from "./private-runtime-capabilities";
 import { createPrivateRuntimeSourceReadPort } from "./private-runtime-source-read-port";
 import { loadPrivateRuntimeProfileNote } from "./private-runtime-profile-note";
+import { allowsPrivateRuntimeWorkspaceRead } from "./private-runtime-workspace-authority";
 
 const uuidSchema = z.string().uuid();
 const positiveSafeIntegerSchema = z
@@ -116,6 +117,7 @@ export type CreatePrivateRuntimeContextSourceLoaderOptions = Readonly<{
   supportedPublicationRuntimeRevisions: readonly string[];
   sourceContentReadBatchSize: number;
   maxMemorySourceRows?: number;
+  personalTodoRead?: boolean;
   checkpointMode: "source_validated" | "generated";
 }>;
 
@@ -190,6 +192,7 @@ function scopeFor(
     PrivateRuntimeEffectivePreferenceProjectionResult,
     { status: "allowed" }
   >,
+  personalTodoRead: boolean,
   memoryProjections?: readonly PrivateMemoryProjection[],
   personalProfileNote?: PersonalProfileNote,
 ): ScopeProjection | null {
@@ -212,6 +215,7 @@ function scopeFor(
       (projection) => structuredClone(projection),
     ),
     ...(personalProfileNote === undefined ? {} : { personalProfileNote }),
+    ...(personalTodoRead ? { personalTodoRead: true } : {}),
     ...(memoryProjections === undefined
       ? {}
       : {
@@ -288,6 +292,7 @@ export function createPrivateRuntimeContextSourceLoader(
   ]);
   const sourceContentReadBatchSize = options.sourceContentReadBatchSize;
   const maxMemorySourceRows = options.maxMemorySourceRows;
+  const personalTodoRead = options.personalTodoRead === true;
   const checkpointMode: unknown = options.checkpointMode;
   const memoryCapacityValid =
     maxMemorySourceRows === undefined ||
@@ -561,6 +566,13 @@ export function createPrivateRuntimeContextSourceLoader(
       assessment.eligibleRefs,
       assessment.viewDigest,
       preferenceProjection,
+      personalTodoRead &&
+        (await allowsPrivateRuntimeWorkspaceRead(
+          database,
+          fixtureNamespace,
+          input.principalId,
+          input.turn,
+        ).catch(() => false)),
       memoryProjections,
       personalProfileNote,
     );
