@@ -6,34 +6,7 @@ import re
 from collections.abc import Iterable
 from typing import TypeVar
 
-from pydantic import BaseModel, ConfigDict
-
-from tamra.models import Design, Effect, Herb, Population
-
-
-class LanguageResult(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-
-class ParsedQuery(LanguageResult):
-    herb_id: str | None
-    product_type: str
-    outcome: str | None
-
-
-class StudyDraft(LanguageResult):
-    design: Design | None
-    population: Population | None
-    country: str | None
-    n: int | None
-    effect: Effect | None
-    outcome: str | None
-
-
-class ProtocolText(LanguageResult):
-    en: str
-    th: str
-
+from tamra.models import Herb, LanguageResult, ParsedQuery, ProtocolText, StudyDraft
 
 Result = TypeVar("Result", bound=LanguageResult)
 _OUTCOME_GROUPS = (
@@ -105,6 +78,32 @@ def _mentions(text: str, phrase: str) -> bool:
     )
 
 
+# Seed glucose results describe lowering. Exclude opposite and negated hypotheses
+# even if a live parser returns a valid catalogue endpoint for them.
+_INVERSE_GLUCOSE_EN = re.compile(
+    r"\b(?:rais(?:e[ds]?|ing)|ris(?:e[sn]?|ing)|rose|increas(?:e[ds]?|ing)|"
+    r"elevat(?:e[ds]?|ing|ion)|spik(?:e[ds]?|ing)|boost(?:s|ed|ing)?|"
+    r"higher|upward|up|unchanged|unaffected|ineffective|fails?|without|never|no|not)\b"
+    r"|n['’]t\b"
+)
+_INVERSE_GLUCOSE_TH = re.compile(r"เพิ่ม|สูงขึ้น|สูงกว่า|พุ่ง|มากขึ้น|ไม่|มิได้|ไร้ผล|เท่าเดิม|คงเดิม")
+
+
+def _scoped_outcome(question: str, outcome: str | None) -> str | None:
+    if outcome is None:
+        return None
+    endpoint = _normalise(outcome)
+    if not any(
+        term in endpoint for term in ("glucose", "blood sugar", "glycemic", "น้ำตาล")
+    ):
+        return outcome
+    # หรือไม่ at the end is an interrogative particle ("whether"), not a negation.
+    text = re.sub(r"หรือไม่(?:ครับ|คะ|ค่ะ)?[?.!\s]*$", "", _normalise(question))
+    if _INVERSE_GLUCOSE_EN.search(text) or _INVERSE_GLUCOSE_TH.search(text):
+        return None
+    return outcome
+
+
 def parse_question(
     q: str,
     herbs: Iterable[Herb],
@@ -122,6 +121,9 @@ def parse_question(
                 "Use only supplied herb IDs and outcomes. Use null when unknown or ambiguous. "
                 "For broad blood sugar questions prefer the catalogue's postprandial blood glucose "
                 "endpoint. For fasting questions use the fasting plasma glucose endpoint. "
+                "Glucose evidence addresses lowering. Return null for explicit raising, "
+                "negated, unchanged or competing-direction glucose claims. A neutral "
+                "endpoint question may browse the measured outcome. "
                 "Extract the product type, using unspecified if absent."
             ),
             {
@@ -137,6 +139,7 @@ def parse_question(
             result.herb_id = None
         if result.outcome not in outcome_names:
             result.outcome = None
+        result.outcome = _scoped_outcome(q, result.outcome)
         return result
 
     text = _normalise(q)
@@ -182,7 +185,7 @@ def parse_question(
     return ParsedQuery(
         herb_id=matched_ids.pop() if len(matched_ids) == 1 else None,
         product_type=product,
-        outcome=matches.pop() if len(matches) == 1 else None,
+        outcome=_scoped_outcome(q, matches.pop() if len(matches) == 1 else None),
     )
 
 
@@ -218,6 +221,49 @@ def extract_study(abstract: str, *, offline: bool | None = None) -> StudyDraft:
     )
 
 
+_THAI_DESIGNS = {
+    "Review endpoints, formulations and existing human findings with a clinical research unit "
+    "before proposing another study": "ร่วมกับหน่วยวิจัยทางคลินิกทบทวนผลลัพธ์ที่วัด "
+    "สูตรผลิตภัณฑ์ และผลการศึกษาในคนที่มีอยู่ ก่อนเสนอการศึกษาเพิ่มเติม",
+    "Single-arm human pilot study": "ดำเนินการศึกษานำร่องในคนแบบกลุ่มเดียว",
+    "In vitro bioassay with phytochemical standardisation": "ทดสอบฤทธิ์ทางชีวภาพในหลอดทดลองและกำหนดมาตรฐานสารพฤกษเคมี",
+    "Thai bridging study in a randomised trial of Thai adults": "ทำการทดลองแบบสุ่มในผู้ใหญ่ชาวไทยเพื่อประเมินว่าผลจากประชากรอื่นใช้กับคนไทยได้เพียงใด",
+    "Confirmatory randomised trial in Thai adults": "ทำการทดลองแบบสุ่มเพื่อยืนยันผลในผู้ใหญ่ชาวไทย",
+    "No new clinical study needed. Standardise the product": "กำหนดมาตรฐานผลิตภัณฑ์ โดยยังไม่จำเป็นต้องทำการศึกษาใหม่ในคน",
+}
+_THAI_ENDPOINTS = {
+    "postprandial blood glucose": "ระดับน้ำตาลในเลือดหลังอาหาร",
+    "fasting plasma glucose": "ระดับน้ำตาลในพลาสมาขณะอดอาหาร",
+    "obesity": "ภาวะอ้วน",
+    "inflammation": "การอักเสบ",
+}
+
+
+def _thai_gap(context: str) -> str:
+    description, has_herb, details = context.partition(" Herb: ")
+    design = _THAI_DESIGNS.get(description.rstrip("."), description)
+    if not has_herb:
+        return design
+    herb, _, endpoint = details.partition(". Endpoint: ")
+    herb_label = "ใบเตย" if herb == "Pandan" else herb
+    return f"{design} สมุนไพรที่ศึกษา: {herb_label} ผลลัพธ์ที่วัด: {_THAI_ENDPOINTS.get(endpoint, endpoint)}"
+
+
+def _thai_sample(sample: str) -> str:
+    if sample == "No participant enrollment":
+        return "ไม่มีการรับสมัครผู้เข้าร่วมการศึกษา"
+    if pilot := re.fullmatch(r"(\d+) participants in one arm", sample):
+        return f"รับผู้เข้าร่วม {pilot[1]} คนในกลุ่มเดียว"
+    if trial := re.fullmatch(
+        r"(\d+) analyzable and (\d+) enrolled per arm \((\d+) total enrolled\)", sample
+    ):
+        return (
+            f"ต้องมีข้อมูลสำหรับวิเคราะห์กลุ่มละ {trial[1]} คน "
+            f"จึงรับสมัครกลุ่มละ {trial[2]} คน รวมทั้งสิ้น {trial[3]} คน"
+        )
+    return sample
+
+
 def draft_protocol(
     gap: str, sample_size: str, partner: str, *, offline: bool | None = None
 ) -> ProtocolText:
@@ -238,7 +284,7 @@ def draft_protocol(
                 "and explain which questions remain open."
             ),
             th=(
-                f"คำถามการวิจัยและรูปแบบการศึกษา: {gap} แผนขนาดตัวอย่าง: {sample_size} "
+                f"คำถามการวิจัยและรูปแบบการศึกษา: {_thai_gap(gap)} แผนขนาดตัวอย่าง: {_thai_sample(sample_size)} "
                 f"หน่วยงานวิจัย: {partner} ก่อนเริ่มงาน ทีมวิจัยควรตกลงร่วมกันว่าจะตอบคำถามใด "
                 "ระบุวัตถุดิบที่จะศึกษา และบันทึกวิธีเตรียมตัวอย่างให้ชัดเจน "
                 "กำหนดผลลัพธ์หลัก วิธีวัด และสภาวะที่ใช้วัดไว้ล่วงหน้า "

@@ -39,12 +39,12 @@ def locked_state(directory: Path) -> Iterator[None]:
         raise OSError("The local evidence workspace is busy. Please retry.") from error
 
 
-def read_records(path: Path, model: type[Row]) -> dict[str, Row]:
+def read_records(path: Path, schema: TypeAdapter[dict[str, Row]]) -> dict[str, Row]:
     try:
         data = path.read_bytes()
     except FileNotFoundError:
         return {}
-    return TypeAdapter(dict[str, model]).validate_json(data)
+    return schema.validate_json(data)
 
 
 def write_records(path: Path, rows: Mapping[str, BaseModel]) -> None:

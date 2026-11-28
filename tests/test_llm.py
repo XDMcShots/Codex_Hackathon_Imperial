@@ -147,3 +147,77 @@ def test_live_schema_and_catalogue_boundary(
             "pandan extract", [pandan], ["inflammation"], offline=False
         )
     assert parsed.herb_id is None and parsed.outcome is None
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Can we say our pandan extract raises postprandial blood glucose?",
+        "Does pandan reduce or increase blood sugar?",
+        "Pandan does not lower blood sugar.",
+        "Pandan doesn’t lower blood sugar.",
+        "Does blood sugar go up with pandan?",
+        "Does pandan leave blood sugar unchanged?",
+        "สารสกัดใบเตยทำให้น้ำตาลในเลือดสูงขึ้นไหม",
+        "ใบเตยเพิ่มหรือลดระดับน้ำตาลในเลือด",
+        "ใบเตยไม่ได้ช่วยลดน้ำตาลในเลือดหรือไม่",
+    ],
+)
+@pytest.mark.parametrize("offline", [True, False])
+def test_glucose_direction_guard(
+    question: str, offline: bool, pandan: Herb, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    endpoint = "postprandial blood glucose"
+    monkeypatch.setattr(
+        llm,
+        "_structured",
+        lambda *_: llm.ParsedQuery(
+            herb_id="pandan", outcome=endpoint, product_type="extract"
+        ),
+    )
+    parsed = llm.parse_question(question, [pandan], [endpoint], offline=offline)
+    assert parsed.herb_id == "pandan" and parsed.outcome is None
+
+
+@pytest.mark.parametrize(
+    ("question", "endpoint"),
+    [
+        ("Does pandan affect fasting plasma glucose?", "fasting plasma glucose"),
+        ("Pandan extract for blood sugar control", "postprandial blood glucose"),
+        ("ใบเตยช่วยลดน้ำตาลในเลือดหรือไม่", "postprandial blood glucose"),
+    ],
+)
+def test_glucose_endpoint_browsing(question: str, endpoint: str, pandan: Herb) -> None:
+    parsed = llm.parse_question(question, [pandan], [endpoint], offline=True)
+    assert parsed.outcome == endpoint
+
+
+def test_pandan_protocol_translates_review_endpoint_and_enrollment() -> None:
+    from tamra.gaps import recommend_study
+
+    gap = recommend_study("C", "Thai")
+    assert gap is not None
+    context = f"{gap.description.rstrip('.')} Herb: Pandan. Endpoint: postprandial blood glucose"
+    protocol = llm.draft_protocol(
+        context, "No participant enrollment", "Mock Lab", offline=True
+    )
+    assert "ทบทวนผลลัพธ์ที่วัด" in protocol.th
+    assert "ใบเตย" in protocol.th and "ระดับน้ำตาลในเลือดหลังอาหาร" in protocol.th
+    assert "ไม่มีการรับสมัคร" in protocol.th and "Mock Lab" in protocol.th
+    assert "Review endpoints" not in protocol.th and "No participant" not in protocol.th
+    assert "Review endpoints" in protocol.en
+
+
+@pytest.mark.parametrize(
+    ("sample", "thai"),
+    [
+        ("30 participants in one arm", "รับผู้เข้าร่วม 30 คนในกลุ่มเดียว"),
+        (
+            "63 analyzable and 75 enrolled per arm (150 total enrolled)",
+            "ต้องมีข้อมูลสำหรับวิเคราะห์กลุ่มละ 63 คน จึงรับสมัครกลุ่มละ 75 คน รวมทั้งสิ้น 150 คน",
+        ),
+    ],
+)
+def test_protocol_preserves_enrollment_counts_in_thai(sample: str, thai: str) -> None:
+    protocol = llm.draft_protocol("Pilot", sample, "Mock Lab", offline=True)
+    assert sample in protocol.en and thai in protocol.th

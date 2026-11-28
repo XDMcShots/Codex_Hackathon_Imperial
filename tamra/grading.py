@@ -1,9 +1,8 @@
 """Deterministic grades for an herb and outcome's approved evidence."""
 
 from collections.abc import Iterable
-from dataclasses import dataclass
 
-from tamra.models import Study
+from tamra.models import Grade, Study
 
 _STRENGTHS = ("A", "B", "C", "D", "Tradition")
 _DESIGN_STRENGTH = {
@@ -23,13 +22,6 @@ _POPULATIONS = {
     "mixed": "Western",
 }
 _RELEVANCES = ("Thai", "Asian", "Western", "Non-human")
-
-
-@dataclass(frozen=True)
-class Grade:
-    strength: str | None
-    relevance: str
-    conflicting: bool
 
 
 def study_strength(study: Study) -> str | None:

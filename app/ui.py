@@ -12,6 +12,7 @@ from tamra.pipeline import (
     StudyBrief,
     approve_brief,
     approve_study,
+    exclude_study,
     run_query,
 )
 
@@ -135,13 +136,33 @@ def _save_study(study: Study) -> None:
         st.session_state.saved_notice = "Study metadata saved locally. Grade recalculated."
 
 
-def _show_study(study: Study, *, pending: bool) -> None:
+def _save_exclusion(study: Study) -> None:
+    reason = st.session_state[f"reason_{study.study_id}"].strip()
+    if not reason:
+        st.session_state.save_error = "Enter a reason before excluding the study."
+        return
+    try:
+        exclude_study(study.study_id, expected=study, reason=reason)
+    except (OSError, ValueError) as error:
+        st.session_state.save_error = str(error)
+    else:
+        st.session_state.saved_notice = "Exclusion saved locally. The study remains visible."
+    st.session_state.report_offline = True
+
+
+def _show_study(
+    study: Study, *, pending: bool = False, exclusion_reason: str | None = None
+) -> None:
     with st.container(border=True):
         st.markdown(f"**{study.title}** ({study.year})")
         strength = study_strength(study) or "Ungraded"
         relevance = study_relevance(study)
-        status = "Pending review" if pending else "Approved"
-        color = "orange" if pending else "green"
+        if exclusion_reason:
+            status, color = "Excluded", "gray"
+        elif pending:
+            status, color = "Pending review", "orange"
+        else:
+            status, color = "Approved", "green"
         st.markdown(
             f":{color}-badge[{status}] :gray-badge[Strength {strength}] "
             f":blue-badge[Relevance {relevance}] · {DESIGNS[study.design]}"
@@ -153,6 +174,8 @@ def _show_study(study: Study, *, pending: bool) -> None:
         st.caption(" · ".join(filter(None, [population, study.country, sample, study.compound])))
         if study.notes:
             st.write(study.notes)
+        if exclusion_reason:
+            st.write("Exclusion reason", exclusion_reason)
         source, approval = st.columns(2)
         source.link_button("Open study source", study.url)
         if pending:
@@ -163,6 +186,12 @@ def _show_study(study: Study, *, pending: bool) -> None:
                 on_click=_save_study,
                 args=(study,),
             )
+            with (
+                st.expander("Exclude with a reason"),
+                st.form(f"exclusion_{study.study_id}"),
+            ):
+                st.text_input("Exclusion reason", key=f"reason_{study.study_id}")
+                st.form_submit_button("Exclude study", on_click=_save_exclusion, args=(study,))
 
 
 def _save_brief(brief_id: str) -> None:
@@ -175,7 +204,7 @@ def _save_brief(brief_id: str) -> None:
         st.session_state.saved_notice = "Study brief saved locally."
 
 
-def _show_brief(brief: StudyBrief) -> None:
+def _show_brief(brief: StudyBrief, *, pending: bool) -> None:
     with st.container(border=True):
         st.markdown(f"### {DESIGNS.get(brief.design, _label(brief.design))}")
         st.write(brief.description)
@@ -202,7 +231,11 @@ def _show_brief(brief: StudyBrief) -> None:
         english.write(brief.protocol.en)
         thai.write(brief.protocol.th)
         st.button(
-            "Approve brief", key="approve_brief", on_click=_save_brief, args=(brief.brief_id,)
+            "Approve brief",
+            key="approve_brief",
+            disabled=pending,
+            on_click=_save_brief,
+            args=(brief.brief_id,),
         )
 
 
@@ -238,8 +271,11 @@ def _show_report(report: EvidenceReport) -> None:
         return
 
     st.subheader("Evidence map · แผนที่หลักฐาน")
-    st.caption(f"{len(report.studies)} approved · {len(report.candidates)} pending review")
-    if report.studies or report.candidates:
+    st.caption(
+        f"{len(report.studies)} approved · {len(report.candidates)} pending review"
+        f" · {len(report.excluded)} excluded"
+    )
+    if report.studies or report.candidates or report.excluded:
         st.caption(
             "Relevance describes the study population. Check the effect and limitations on each row."
         )
@@ -252,8 +288,10 @@ def _show_report(report: EvidenceReport) -> None:
     for study in report.candidates:
         _show_study(study, pending=True)
     for study in report.studies:
-        _show_study(study, pending=False)
-    if not report.studies and not report.candidates:
+        _show_study(study)
+    for excluded in report.excluded:
+        _show_study(excluded.study, exclusion_reason=excluded.reason)
+    if not (report.studies or report.candidates or report.excluded):
         st.caption("No studies are recorded for this question.")
 
     st.subheader("Compounds · สารประกอบ")
@@ -262,8 +300,8 @@ def _show_report(report: EvidenceReport) -> None:
     st.subheader("Study brief · แผนการศึกษา")
     if report.brief:
         if report.candidates:
-            st.caption("The study plan may change as pending sources are approved.")
-        _show_brief(report.brief)
+            st.caption("Review every pending source before approving the study brief.")
+        _show_brief(report.brief, pending=bool(report.candidates))
     else:
         st.caption("A study brief is unavailable for the current evidence grade.")
 

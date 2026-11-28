@@ -1,11 +1,13 @@
-"""Validated data models for Tamra's CSV tables."""
+"""Shared contracts for the catalogue, language adapter, evidence reports and review records."""
 
+from dataclasses import dataclass
 from typing import Annotated, Literal, Self
 
 from pydantic import (
     AfterValidator,
     BaseModel,
     BeforeValidator,
+    ConfigDict,
     Field,
     HttpUrl,
     StringConstraints,
@@ -48,7 +50,9 @@ def _blank_as_none(value: object) -> object:
 UrlText = Annotated[NonEmptyText, AfterValidator(_validate_url)]
 OptionalText = Annotated[NonEmptyText | None, BeforeValidator(_blank_as_none)]
 OptionalUrl = Annotated[UrlText | None, BeforeValidator(_blank_as_none)]
-RangeText = Annotated[str, StringConstraints(strip_whitespace=True, pattern=r"^[0-9]+-[0-9]+$")]
+RangeText = Annotated[
+    str, StringConstraints(strip_whitespace=True, pattern=r"^[0-9]+-[0-9]+$")
+]
 
 
 class Herb(BaseModel):
@@ -88,6 +92,11 @@ class Study(BaseModel):
     notes: OptionalText = None
 
 
+class ExcludedStudy(BaseModel):
+    study: Study
+    reason: NonEmptyText
+
+
 class Partner(BaseModel):
     partner_id: NonEmptyText
     name: NonEmptyText
@@ -117,9 +126,9 @@ class ClaimTier(BaseModel):
     strength: Strength
     relevance: Relevance
     tier: ClaimWording
-    disclaimer: Literal["Illustrative, not regulatory advice. Thai FDA review required."] = (
-        CLAIM_DISCLAIMER
-    )
+    disclaimer: Literal[
+        "Illustrative, not regulatory advice. Thai FDA review required."
+    ] = CLAIM_DISCLAIMER
 
 
 class Database(BaseModel):
@@ -135,15 +144,97 @@ class Database(BaseModel):
             ("herbs.csv", [row.herb_id for row in self.herbs]),
             ("studies.csv", [row.study_id for row in self.studies]),
             ("partners.csv", [row.partner_id for row in self.partners]),
-            ("claim_tiers.csv", [(row.strength, row.relevance) for row in self.claim_tiers]),
+            (
+                "claim_tiers.csv",
+                [(row.strength, row.relevance) for row in self.claim_tiers],
+            ),
         ):
             if len(keys) != len(set(keys)):
                 raise ValueError(f"{filename}: duplicate record key")
         herb_ids = {herb.herb_id for herb in self.herbs}
-        for filename, rows in (("compounds.csv", self.compounds), ("studies.csv", self.studies)):
+        for filename, rows in (
+            ("compounds.csv", self.compounds),
+            ("studies.csv", self.studies),
+        ):
             for row_number, row in enumerate(rows, start=2):
                 if row.herb_id not in herb_ids:
                     raise ValueError(
                         f"{filename}, row {row_number}: unknown herb_id {row.herb_id!r}"
                     )
         return self
+
+
+@dataclass(frozen=True)
+class Grade:
+    strength: str | None
+    relevance: str
+    conflicting: bool
+
+
+class LanguageResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ParsedQuery(LanguageResult):
+    herb_id: str | None
+    product_type: str
+    outcome: str | None
+
+
+class StudyDraft(LanguageResult):
+    design: Design | None
+    population: Population | None
+    country: str | None
+    n: int | None
+    effect: Effect | None
+    outcome: str | None
+
+
+class ProtocolText(LanguageResult):
+    en: str
+    th: str
+
+
+class StudyBrief(BaseModel):
+    brief_id: str
+    design: str
+    description: str
+    sample: str
+    partners: list[Partner]
+    protocol: ProtocolText
+
+
+class EvidenceReport(BaseModel):
+    question: str
+    parsed: ParsedQuery
+    herb: Herb | None
+    compounds: list[Compound]
+    studies: list[Study]
+    candidates: list[Study]
+    excluded: list[ExcludedStudy]
+    grade: Grade
+    message: str
+    tier: str
+    disclaimer: str = CLAIM_DISCLAIMER
+    brief: StudyBrief | None = None
+
+
+class SavedBrief(BaseModel):
+    brief: StudyBrief
+    question: str
+    parsed: ParsedQuery
+    grade: Grade
+    studies: list[Study]
+    evidence_ids: list[str]
+    pending_snapshot: list[Study] = Field(default_factory=list)
+    excluded_snapshot: list[ExcludedStudy] = Field(default_factory=list)
+    approved: bool = False
+
+
+class Question(BaseModel):
+    question: NonEmptyText
+
+
+class Exclusion(BaseModel):
+    expected: Study
+    reason: NonEmptyText
