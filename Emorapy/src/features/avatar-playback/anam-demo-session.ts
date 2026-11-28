@@ -13,14 +13,14 @@ export function createAnamPlaybackSession(options: {
     getSpeech: (text: string, signal: AbortSignal) => Promise<string>;
   }>;
 }): CreateAvatarPlaybackSession {
-  return (video, events) => {
+  return (video, events, outputContext) => {
     let client: AnamClient | undefined;
     let streamStart: Promise<void> | undefined;
     let removeListeners: (() => void) | undefined;
     let playbackSignal: AbortSignal | undefined;
     let getSpeech:
       Awaited<ReturnType<typeof options.authorize>>["getSpeech"] | undefined;
-    let audioContext: AudioContext | undefined;
+    let audioContext = outputContext;
     let audioSource: MediaStreamAudioSourceNode | undefined;
     let analyser: AnalyserNode | undefined;
     let remoteAudio: MediaStream | undefined;
@@ -62,11 +62,7 @@ export function createAnamPlaybackSession(options: {
 
         const hasVideoFrame =
           !video.paused && video.readyState >= 2 && video.videoWidth > 0;
-        if (
-          !playing &&
-          hasVideoFrame &&
-          (lastAudioAt !== undefined || (!canMeasureAudio && personaMessageId))
-        ) {
+        if (!playing && hasVideoFrame) {
           playing = true;
           events.onPlaying();
         }
@@ -88,7 +84,11 @@ export function createAnamPlaybackSession(options: {
     return {
       async connect(signal) {
         playbackSignal = signal;
-        if (options.observeSpeech && typeof AudioContext !== "undefined") {
+        if (
+          !audioContext &&
+          options.observeSpeech &&
+          typeof AudioContext !== "undefined"
+        ) {
           try {
             audioContext = new AudioContext();
             void audioContext.resume().catch(() => undefined);
@@ -182,6 +182,14 @@ export function createAnamPlaybackSession(options: {
         }
       },
       async enableSound() {
+        if (outputContext?.state === "running" && audioSource) {
+          // The Avatar button unlocked this audio output before the network work.
+          video.muted = true;
+          await video.play();
+          playbackSignal?.throwIfAborted();
+          audioSource.connect(outputContext.destination);
+          return true;
+        }
         void audioContext?.resume().catch(() => undefined);
         video.muted = false;
         try {
@@ -213,7 +221,8 @@ export function createAnamPlaybackSession(options: {
         clearInterval(poll);
         removeListeners?.();
         audioSource?.disconnect();
-        if (audioContext) void audioContext.close().catch(() => undefined);
+        if (audioContext && audioContext !== outputContext)
+          void audioContext.close().catch(() => undefined);
         // SDK startup may still create a streaming client after a local Stop.
         await streamStart?.catch(() => undefined);
         try {

@@ -12,6 +12,7 @@ export type CreateAvatarPlaybackSession = (
     onPlaying: () => void;
     onSpeechEnded: () => void;
   },
+  outputContext?: AudioContext,
 ) => AvatarPlaybackSession;
 
 export type AvatarPlaybackStatus =
@@ -102,24 +103,30 @@ export function createAvatarPlayback(
       video: HTMLVideoElement,
       text: string,
       createSession: CreateAvatarPlaybackSession,
+      outputContext?: AudioContext,
     ) {
       if (active || closing) return;
       video.muted = true;
       const abort = new AbortController();
-      const session = createSession(video, {
-        onDisconnected() {
-          if (active?.abort === abort) fail(active);
+      const session = createSession(
+        video,
+        {
+          onDisconnected() {
+            if (active?.abort === abort) fail(active);
+          },
+          onPlaying() {
+            if (active?.abort !== abort || !active.sent || active.playing)
+              return;
+            active.playing = true;
+            onStatus("playing");
+          },
+          onSpeechEnded() {
+            if (active?.abort === abort && active.playing)
+              finish(active, "ended");
+          },
         },
-        onPlaying() {
-          if (active?.abort !== abort || !active.sent || active.playing) return;
-          active.playing = true;
-          onStatus("playing");
-        },
-        onSpeechEnded() {
-          if (active?.abort === abort && active.playing)
-            finish(active, "ended");
-        },
-      });
+        outputContext,
+      );
       const attempt: Attempt = {
         video,
         session,

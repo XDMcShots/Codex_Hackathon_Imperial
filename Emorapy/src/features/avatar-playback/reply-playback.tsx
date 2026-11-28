@@ -2,7 +2,14 @@
 
 import { HeadphonesIcon, TextAaIcon } from "@phosphor-icons/react";
 import Image from "next/image";
-import { useLayoutEffect, useId, useRef, useState } from "react";
+import {
+  useCallback,
+  useLayoutEffect,
+  useId,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 
 import {
   createAvatarPlayback,
@@ -31,9 +38,13 @@ type ReplyPlaybackProps = {
   createSession: CreateAvatarPlaybackSession;
   simulation?: boolean;
   showTranscript?: boolean;
-  showSpeechPreview?: boolean;
   avatarName?: string;
   standbyImage?: string;
+  standbyVideo?: string;
+  autoplay?: Readonly<{
+    replySequence: number | undefined;
+    sendSequence: Readonly<RefObject<number>>;
+  }>;
 };
 
 export function ReplyPlayback({
@@ -41,15 +52,25 @@ export function ReplyPlayback({
   createSession,
   simulation = false,
   showTranscript = true,
-  showSpeechPreview = false,
   avatarName,
   standbyImage,
+  standbyVideo,
+  autoplay,
 }: ReplyPlaybackProps) {
-  const [mode, setMode] = useState<"text" | "avatar">("text");
+  const [mode, setMode] = useState<"text" | "avatar">(
+    autoplay ? "avatar" : "text",
+  );
   const [status, setStatus] = useState<AvatarPlaybackStatus>("idle");
   const [playback] = useState(() => createAvatarPlayback(setStatus));
   const video = useRef<HTMLVideoElement>(null);
   const videoId = useId();
+  const stageId = useId();
+  const disclosureId = useId();
+  const [voice, setVoice] = useState<"off" | "enabled" | "paused">("off");
+  const autoplayEnabled = voice === "enabled";
+  const attemptedThrough = useRef(0);
+  const output = useRef<AudioContext>(null);
+  const replySequence = autoplay?.replySequence;
   const canStop = [
     "connecting",
     "sound-blocked",
@@ -57,24 +78,82 @@ export function ReplyPlayback({
     "submitted",
     "playing",
   ].includes(status);
-  const canPlay =
-    !!replyText &&
-    !canStop &&
-    !["stopping", "stop-unconfirmed"].includes(status);
+  const available =
+    !canStop && !["stopping", "stop-unconfirmed"].includes(status);
   const showVideo = standbyImage ? status === "playing" : canStop;
+  const showVoiceAction = autoplay && !autoplayEnabled && available;
+
+  function enableAutoplay() {
+    if (!autoplay || autoplayEnabled) return;
+    // Include sends already in progress when the user opts in or resumes.
+    attemptedThrough.current = autoplay.sendSequence.current;
+    if (typeof AudioContext !== "undefined") {
+      try {
+        output.current = new AudioContext();
+        void output.current.resume().catch(() => undefined);
+      } catch {
+        // The player can ask for a separate Enable sound gesture if needed.
+      }
+    }
+    setVoice("enabled");
+  }
+
+  const stopPlayback = useCallback(() => {
+    playback.stop();
+    const context = output.current;
+    output.current = null;
+    if (context) void context.close().catch(() => undefined);
+  }, [playback]);
+
+  const pauseAutoplay = useCallback(() => {
+    stopPlayback();
+    setVoice((current) => (current === "enabled" ? "paused" : current));
+  }, [stopPlayback]);
 
   useLayoutEffect(() => {
     const stopWhenHidden = () => {
-      if (document.hidden) playback.stop();
+      if (document.hidden) pauseAutoplay();
     };
     document.addEventListener("visibilitychange", stopWhenHidden);
-    window.addEventListener("pagehide", playback.stop);
+    window.addEventListener("pagehide", pauseAutoplay);
     return () => {
       document.removeEventListener("visibilitychange", stopWhenHidden);
-      window.removeEventListener("pagehide", playback.stop);
-      playback.stop();
+      window.removeEventListener("pagehide", pauseAutoplay);
+      stopPlayback();
     };
-  }, [playback, replyText, createSession]);
+  }, [pauseAutoplay, stopPlayback]);
+
+  useLayoutEffect(() => playback.stop, [playback, replyText, createSession]);
+
+  useLayoutEffect(() => {
+    if (
+      mode !== "avatar" ||
+      !autoplayEnabled ||
+      document.hidden ||
+      !available ||
+      replySequence === undefined ||
+      replySequence <= attemptedThrough.current ||
+      !video.current ||
+      !replyText
+    ) {
+      return;
+    }
+    attemptedThrough.current = replySequence;
+    playback.play(
+      video.current,
+      replyText,
+      createSession,
+      output.current ?? undefined,
+    );
+  }, [
+    autoplayEnabled,
+    available,
+    createSession,
+    mode,
+    playback,
+    replySequence,
+    replyText,
+  ]);
 
   return (
     <section
@@ -82,32 +161,56 @@ export function ReplyPlayback({
       data-reply-mode={standbyImage ? mode : undefined}
       aria-label="Reply playback"
     >
-      <div className={styles.modes} role="group" aria-label="Reply mode">
-        <button
-          type="button"
-          aria-pressed={mode === "text"}
-          onClick={() => {
-            playback.stop();
-            setMode("text");
-          }}
-        >
-          <TextAaIcon aria-hidden="true" size={17} /> Text
-        </button>
-        <button
-          type="button"
-          aria-pressed={mode === "avatar"}
-          onClick={() => setMode("avatar")}
-        >
-          <HeadphonesIcon aria-hidden="true" size={17} />{" "}
-          {simulation && !showTranscript
-            ? "AI Avatar (simulation)"
-            : avatarName
-              ? `AI Avatar · ${avatarName}`
-              : "AI Avatar"}
-        </button>
-      </div>
+      {autoplay ? (
+        <div className={styles.stageBar}>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={mode === "avatar"}
+            aria-controls={stageId}
+            className={styles.stageToggle}
+            onClick={() => {
+              if (mode === "avatar") {
+                pauseAutoplay();
+                setMode("text");
+              } else {
+                setMode("avatar");
+              }
+            }}
+          >
+            Avatar
+            <span className={styles.stageTrack} aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        <div className={styles.modes} role="group" aria-label="Reply mode">
+          <button
+            type="button"
+            aria-pressed={mode === "text"}
+            onClick={() => {
+              playback.stop();
+              setMode("text");
+            }}
+          >
+            <TextAaIcon aria-hidden="true" size={17} /> Text
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === "avatar"}
+            onClick={() => setMode("avatar")}
+          >
+            <HeadphonesIcon aria-hidden="true" size={17} />{" "}
+            {simulation && !showTranscript
+              ? "AI Avatar (simulation)"
+              : avatarName
+                ? `AI Avatar · ${avatarName}`
+                : "AI Avatar"}
+          </button>
+        </div>
+      )}
       {showTranscript ? <p className={styles.reply}>{replyText}</p> : null}
       <div
+        id={stageId}
         className={standbyImage ? styles.roomAvatar : styles.avatar}
         hidden={mode !== "avatar"}
       >
@@ -122,6 +225,25 @@ export function ReplyPlayback({
                 className={styles.stageMedia}
                 hidden={showVideo}
               />
+            )}
+            {standbyVideo && mode === "avatar" && (
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                disablePictureInPicture
+                poster={standbyImage}
+                aria-hidden="true"
+                className={`${styles.stageMedia} ${styles.standbyVideo}`}
+                hidden={showVideo}
+              >
+                <source
+                  src={standbyVideo}
+                  type="video/mp4"
+                  media="(prefers-reduced-motion: no-preference)"
+                />
+              </video>
             )}
             <video
               id={videoId}
@@ -142,29 +264,32 @@ export function ReplyPlayback({
         )}
         {simulation && <video ref={video} hidden />}
         <div className={standbyImage ? styles.roomAvatarDetails : undefined}>
-          <p className={styles.disclosure}>
-            {simulation
-              ? "Simulation. No audio or video is streamed."
-              : "Anam will receive this reply to generate audio and video."}
-          </p>
-          {showSpeechPreview && replyText ? (
-            <p
-              className={styles.speechPreview}
-              tabIndex={0}
-              aria-label="Reply to be shared with Anam"
-            >
-              {replyText}
+          {!autoplay && (
+            <p className={styles.disclosure}>
+              {simulation
+                ? "Simulation. No audio or video is streamed."
+                : "Anam will receive this reply to generate audio and video."}
             </p>
-          ) : null}
+          )}
           <div className={styles.controls}>
             {status === "sound-blocked" ? (
               <button type="button" onClick={playback.enableSound}>
                 Enable sound
               </button>
+            ) : autoplay ? (
+              showVoiceAction && (
+                <button
+                  type="button"
+                  aria-describedby={disclosureId}
+                  onClick={enableAutoplay}
+                >
+                  {voice === "paused" ? "Resume voice" : "Enable voice"}
+                </button>
+              )
             ) : (
               <button
                 type="button"
-                disabled={!canPlay}
+                disabled={!replyText || !available}
                 onClick={() => {
                   if (video.current && replyText)
                     playback.play(video.current, replyText, createSession);
@@ -173,17 +298,27 @@ export function ReplyPlayback({
                 Play reply
               </button>
             )}
-            <button type="button" disabled={!canStop} onClick={playback.stop}>
-              Stop
-            </button>
+            {(!autoplay || autoplayEnabled) && (
+              <button
+                type="button"
+                disabled={!autoplay && !canStop}
+                onClick={autoplay ? pauseAutoplay : playback.stop}
+              >
+                Stop
+              </button>
+            )}
           </div>
-          <p className={styles.status} role="status">
+          <p id={disclosureId} className={styles.status} role="status">
             {simulation && status === "submitted"
               ? "Simulated playback started."
-              : statusText[status] ||
-                (standbyImage && !replyText
-                  ? "No reply available to play."
-                  : "")}
+              : showVoiceAction
+                ? "New eligible replies go to Anam for audio and video."
+                : statusText[status] ||
+                  (standbyImage && !replyText
+                    ? autoplay
+                      ? "Ready for your next message."
+                      : "No reply available to play."
+                    : "")}
           </p>
         </div>
       </div>

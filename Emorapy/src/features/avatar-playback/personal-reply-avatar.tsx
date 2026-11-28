@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, type RefObject } from "react";
 
 import { createAnamPlaybackSession } from "./anam-demo-session";
 import { ReplyPlayback } from "./reply-playback";
 
 export function PersonalReplyAvatar({
   principalId,
-  showSpeechPreview = false,
+  sendSequence,
   reply,
 }: Readonly<{
   principalId: string;
-  showSpeechPreview?: boolean;
+  sendSequence: Readonly<RefObject<number>>;
   reply?: Readonly<{
     threadId: string;
     threadVersion: number;
@@ -19,6 +19,7 @@ export function PersonalReplyAvatar({
     messageId: string;
     messageVersion: number;
     text: string;
+    sendSequence: number;
   }>;
 }>) {
   const query = reply
@@ -32,24 +33,10 @@ export function PersonalReplyAvatar({
   const url = reply
     ? `/api/private/threads/${reply.threadId}/avatar-playback?${query}`
     : undefined;
-  const [availableUrl, setAvailableUrl] = useState<string>();
-  if (availableUrl && availableUrl !== url) setAvailableUrl(undefined);
   const headers = useMemo(
     () => ({ "X-Emorapy-Expected-Principal": principalId }),
     [principalId],
   );
-
-  useEffect(() => {
-    if (!url) return;
-    const controller = new AbortController();
-    void fetch(url, { cache: "no-store", headers, signal: controller.signal })
-      .then((response) => {
-        if (!controller.signal.aborted && response.status === 204)
-          setAvailableUrl(url);
-      })
-      .catch(() => undefined);
-    return () => controller.abort();
-  }, [headers, url]);
 
   const createSession = useMemo(
     () =>
@@ -92,12 +79,13 @@ export function PersonalReplyAvatar({
 
   return (
     <ReplyPlayback
-      replyText={availableUrl === url ? reply?.text : undefined}
+      replyText={reply?.text}
       createSession={createSession}
       avatarName="Mia"
       standbyImage="/avatar-playback/mia-studio-standby.webp"
+      standbyVideo="/avatar-playback/mia-studio-standby.mp4"
       showTranscript={false}
-      showSpeechPreview={showSpeechPreview}
+      autoplay={{ sendSequence, replySequence: reply?.sendSequence }}
     />
   );
 }

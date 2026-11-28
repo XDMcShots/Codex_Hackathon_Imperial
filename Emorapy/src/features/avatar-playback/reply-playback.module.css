@@ -47,7 +47,7 @@
 }
 
 .modes button[aria-pressed="true"],
-.controls button:first-child:enabled {
+.player .controls button:first-child:enabled {
   border-color: var(--private);
   background: var(--private);
   color: white;
@@ -103,9 +103,61 @@
   border-bottom: 1px solid var(--rule);
 }
 
-.roomPlayer .modes {
-  padding: 0.4rem clamp(0.9rem, 3vw, 2.5rem);
-  border-bottom: 0;
+.stageBar {
+  padding-inline: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.stageToggle {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stageToggle:focus-visible,
+.roomAvatar .controls button:focus-visible {
+  outline: 2px solid var(--private);
+  outline-offset: 2px;
+}
+
+.stageTrack {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 2.125rem;
+  block-size: 1.25rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 1rem;
+  background: var(--surface-strong);
+}
+
+.stageTrack::before {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0.125rem;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  content: "";
+}
+
+.stageToggle[aria-checked="true"] .stageTrack {
+  border-color: var(--private);
+  background: var(--private);
+}
+
+.stageToggle[aria-checked="true"] .stageTrack::before {
+  inset-inline-start: 1rem;
+  background: white;
 }
 
 .roomPlayer[data-reply-mode="avatar"] {
@@ -150,7 +202,16 @@
 }
 
 .roomAvatar .controls button {
-  padding-inline: 0.6rem;
+  padding-inline: 0.45rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--private);
+  font-size: 0.875rem;
+}
+
+.roomAvatar .controls button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .stage {
@@ -195,12 +256,8 @@
   pointer-events: none;
 }
 
-.speechPreview {
-  max-block-size: 3em;
-  overflow: auto;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-  margin: 0.25rem 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
+@media (prefers-reduced-motion: reduce) {
+  .standbyVideo {
+    display: none;
+  }
 }

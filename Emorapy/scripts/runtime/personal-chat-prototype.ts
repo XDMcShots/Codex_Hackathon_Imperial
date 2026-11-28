@@ -764,7 +764,7 @@ async function main() {
       await verifyCompanionChat(origin, fixture, receipts);
     } else if (checkSaveTodoChat) {
       await verifyPersonalChatTodoSave(origin, fixture);
-    } else {
+    } else if (!values["avatar-live"] || values.check) {
       await verifyPersonalTurn(origin, fixture, receipts);
     }
     if (!values.check && !focusedChecks.length && !shutdown.signal.aborted) {

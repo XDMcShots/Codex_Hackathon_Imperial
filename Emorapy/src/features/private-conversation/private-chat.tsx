@@ -105,6 +105,7 @@ type FrozenPrivateMessage = Readonly<{
   body: string;
   revision: number | null;
   carriedFromHome: boolean;
+  avatarSendSequence?: number;
 }>;
 type WithdrawalCommandData = Readonly<{
   thread: PrivateThreadReadModel;
@@ -671,6 +672,18 @@ export function PrivateChat({
   // UX-010C: text carried from the Home launcher arrives as unsent text.
   const [carriedText] = useState(() => peekCarriedPrivateDraft(principal.id));
   const [draft, setDraft] = useState(carriedText ?? "");
+  const avatarEnabled =
+    personal &&
+    (personalAvatarMode === "live" || personalAvatarMode === "live-openai");
+  const avatarSendSequence = useRef(0);
+  const [firstAvatarThreadScope, setFirstAvatarThreadScope] = useState<string>();
+  const [avatarPublication, setAvatarPublication] = useState<Readonly<{
+    sendSequence: number;
+    threadId: string;
+    threadVersion: number;
+    messageId: string;
+    messageVersion: number;
+  }>>();
   const [suggestedChatPrompt, setSuggestedChatPrompt] = useState<string | null>(
     null,
   );
@@ -1578,7 +1591,10 @@ export function PrivateChat({
     }
   }
 
-  async function ensureThread(originalText: string) {
+  async function ensureThread(
+    originalText: string,
+    allowFirstAvatarThread: boolean,
+  ) {
     if (!principal.id) {
       denySession?.();
       return null;
@@ -1668,6 +1684,16 @@ export function PrivateChat({
       historyDataCurrent = false;
     }
     if (!currentView()) return null;
+    if (allowFirstAvatarThread) {
+      // The first typed send creates the thread without leaving this chat.
+      setFirstAvatarThreadScope(
+        JSON.stringify([
+          result.data.id,
+          result.data.currentContextSegmentId,
+          result.data.continuityEpoch,
+        ]),
+      );
+    }
     setThread(result.data);
     setRunHistory(null);
     return result.data;
@@ -1677,6 +1703,7 @@ export function PrivateChat({
     currentThread: PrivateThreadReadModel,
     sourceMessageId: string,
     newOperation = false,
+    avatarSend?: number,
   ) {
     if (!principal.id) {
       denyPrivateSession(currentThread);
@@ -1786,6 +1813,26 @@ export function PrivateChat({
       throw new Error("The AI response could not be confirmed.");
     }
     if (!ownsRunWait()) return;
+    if (avatarSend !== undefined) {
+      const run = currentPrivateConversationRun(result.data);
+      const reply = result.data.messages.at(-1);
+      if (
+        run?.id === responseOperationId &&
+        run.sourceMessageId === sourceMessageId &&
+        run.status === "validated" &&
+        reply?.authorType === "private_ai" &&
+        reply.id !== currentThread.messages.at(-1)?.id &&
+        !reply.personalChatModule
+      ) {
+        setAvatarPublication({
+          sendSequence: avatarSend,
+          threadId: result.data.id,
+          threadVersion: result.data.version,
+          messageId: reply.id,
+          messageVersion: reply.version,
+        });
+      }
+    }
     setThread((current) => {
       if (current === currentThread) return result.data;
       if (
@@ -2262,7 +2309,12 @@ export function PrivateChat({
         messageRequestInFlight.current = false;
         runRequestSourceIdsInFlight.current.add(saved.data.messageId);
         try {
-          await runConversation(projection, saved.data.messageId);
+          await runConversation(
+            projection,
+            saved.data.messageId,
+            false,
+            request.avatarSendSequence,
+          );
         } catch (runError) {
           if (flowOwner === messageFlowSequence.current) {
             setError(
@@ -2316,6 +2368,10 @@ export function PrivateChat({
     const submittedRevision =
       shortcutText === undefined ? draftRevision.current : null;
     const submittedFromHome = shortcutText === undefined && carriedFromHome;
+    const avatarSend =
+      avatarEnabled && shortcutText === undefined
+        ? ++avatarSendSequence.current
+        : undefined;
     const flowSequence = ++messageFlowSequence.current;
     clearErrors();
     followOwnMessage();
@@ -2323,7 +2379,7 @@ export function PrivateChat({
 
     sourceSensitiveRequest.current = true;
     try {
-      const selectedThread = await ensureThread(text);
+      const selectedThread = await ensureThread(text, avatarSend !== undefined);
       if (
         !selectedThread ||
         !isPrivateViewCurrent() ||
@@ -2342,6 +2398,7 @@ export function PrivateChat({
         }),
         revision: submittedRevision,
         carriedFromHome: submittedFromHome,
+        ...(avatarSend === undefined ? {} : { avatarSendSequence: avatarSend }),
       };
       messageRequest.current = request;
       await executeFrozenMessage(request, false, flowSequence);
@@ -2832,7 +2889,15 @@ export function PrivateChat({
           ?.id
       : undefined;
   const latestMessage = thread?.messages.at(-1);
+  const avatarThreadScope = avatarEnabled && thread
+    ? JSON.stringify([
+        thread.id,
+        thread.currentContextSegmentId,
+        thread.continuityEpoch,
+      ])
+    : undefined;
   const avatarReply =
+    avatarPublication &&
     !isPrivateStopped?.() &&
     status === "idle" &&
     readStatus !== "thread" &&
@@ -2840,7 +2905,11 @@ export function PrivateChat({
     thread?.status === "active" &&
     thread.contextMode === "ordinary" &&
     latestMessage?.authorType === "private_ai" &&
-    !latestMessage.personalChatModule
+    !latestMessage.personalChatModule &&
+    thread.id === avatarPublication.threadId &&
+    thread.version === avatarPublication.threadVersion &&
+    latestMessage.id === avatarPublication.messageId &&
+    latestMessage.version === avatarPublication.messageVersion
       ? {
           threadId: thread.id,
           threadVersion: thread.version,
@@ -2848,6 +2917,7 @@ export function PrivateChat({
           messageId: latestMessage.id,
           messageVersion: latestMessage.version,
           text: latestMessage.content,
+          sendSequence: avatarPublication.sendSequence,
         }
       : undefined;
 
@@ -3177,12 +3247,18 @@ export function PrivateChat({
           ) : null}
         </div>
 
-        {personal &&
-        (personalAvatarMode === "live" ||
-          personalAvatarMode === "live-openai") ? (
+        {avatarEnabled ? (
           <PersonalReplyAvatar
+            key={JSON.stringify([
+              principal.id,
+              avatarThreadScope === firstAvatarThreadScope
+                ? null
+                : avatarThreadScope,
+              thread?.status ?? "active",
+              thread?.contextMode ?? "ordinary",
+            ])}
             principalId={principal.id}
-            showSpeechPreview={personalAvatarMode === "live-openai"}
+            sendSequence={avatarSendSequence}
             {...(avatarReply ? { reply: avatarReply } : {})}
           />
         ) : null}

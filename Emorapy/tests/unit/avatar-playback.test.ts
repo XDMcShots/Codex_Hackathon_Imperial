@@ -168,6 +168,26 @@ describe("local Avatar playback", () => {
     );
   });
 
+  it("shows the Personal Avatar switch on with voice awaiting consent", () => {
+    const { createSession } = mockPlayback();
+    const rendered = renderToStaticMarkup(
+      createElement(ReplyPlayback, {
+        replyText: demoReply,
+        createSession,
+        showTranscript: false,
+        avatarName: "Mia",
+        standbyImage: "/avatar-playback/mia-studio-standby.webp",
+        autoplay: { replySequence: 1, sendSequence: { current: 1 } },
+      }),
+    );
+
+    expect(rendered).toContain('role="switch" aria-checked="true"');
+    expect(rendered).toContain('data-reply-mode="avatar"');
+    expect(rendered).toContain("Enable voice");
+    expect(rendered).toContain("New eligible replies go to Anam");
+    expect(createSession).not.toHaveBeenCalled();
+  });
+
   it("renders Text first, waits for sound, sends the fixture once, and stops independently", async () => {
     const { createSession, play, playback, session, status, video } =
       mockPlayback();
